@@ -54,3 +54,13 @@ Findings, with corrections to SPEC §4:
   `total_vat` and `total_gross`); tests expect both, rather than hiding one.
 - **Delivery date window: ±90 days around the issue date.** A sanity bound for catching swapped
   or misread dates, not a legal rule (advance and periodic invoices can legitimately differ).
+- **Number parsing follows Hungarian convention:** a lone comma is always decimal (`1,234` =
+  1.234) and a dot followed by exactly three digits is a thousands separator (`1.234` = 1234).
+  A lone dot not followed by three digits is decimal (`12.5`, from machine exports); with both
+  separators, the last one is decimal. Written precision is kept (`1 234,50` → `1234.50`).
+- **Dates are parsed year-first only** (`2026.12.08.`, `2026. december 8.`, ISO). Day-first
+  `08.12.2026` is rejected rather than guessed. Month matching ignores accents to survive OCR noise.
+- **String comparison keeps accents** (`normalize_text`): ő vs ö is a real error in a name,
+  not noise. Only case, whitespace and Unicode composition are normalized.
+- **Coverage is enforced:** `make test` runs with branch coverage and fails below 95 %
+  (Phase 1 ends at 100 %).

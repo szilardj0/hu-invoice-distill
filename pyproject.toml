@@ -73,3 +73,13 @@ markers = [
     "slow: long-running tests (deselect with -m 'not slow')",
     "gpu: tests that need a CUDA GPU",
 ]
+
+# ---------------------------------------------------------------- coverage
+[tool.coverage.run]
+branch = true
+source = ["hu_invoice"]
+
+[tool.coverage.report]
+fail_under = 95
+show_missing = true
+skip_covered = false

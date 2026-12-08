@@ -34,7 +34,7 @@ format:  ## Auto-fix lint issues and format code
 	$(RUN) ruff format .
 
 test:  ## Run the test suite
-	$(RUN) pytest
+	$(RUN) pytest --cov
 
 gen-records:  ## Generate N ground-truth invoice records (N=10000)
 	$(call not_implemented,Phase 2)
