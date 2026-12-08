@@ -1,0 +1,184 @@
+# SPEC: Hungarian Invoice Extraction via Distillation
+
+## 1. Goal and hypothesis
+
+**Hypothesis:** A 1–3B open-weight model, QLoRA-fine-tuned on teacher-generated data, reaches at least 95% of a frontier teacher's field-level accuracy on Hungarian invoice extraction, at under 5% of the cost per 1,000 invoices and with lower latency, and runs on a laptop CPU.
+
+The project succeeds if it answers that question with trustworthy numbers, whether the answer is yes or no.
+
+**Deliverables**
+1. Public GitHub repo with reproducible pipeline
+2. Fine-tuned LoRA adapter + merged GGUF on Hugging Face Hub
+3. Synthetic dataset + hand-verified test set on Hugging Face Hub (the test set is a small public benchmark)
+4. Hugging Face Space demo: paste invoice text → JSON + validation report
+5. README written results-first, plus an optional longer blog post
+
+## 2. Task definition
+
+**Input:** Plain text of one Hungarian invoice (from a PDF text dump, an email body, or OCR output). Images and PDFs are out of scope for v1; a v2 stretch goal is OCR on rendered images.
+
+**Output:** One JSON object conforming to the schema in §3. Fields not present in the invoice are `null` (never invented).
+
+**Single shared prompt:** All models (teacher, untuned student, fine-tuned student) use the same instruction prompt from `prompts.py`, so the comparison is fair. Few-shot baselines add examples drawn only from `train/`.
+
+## 3. Output schema
+
+```python
+class Party(BaseModel):
+    name: str
+    tax_number: str | None       # Hungarian adószám, "12345678-2-41"
+    eu_vat_number: str | None    # "HU12345678"
+    address: str | None
+    bank_account: str | None     # "12345678-12345678-12345678" or IBAN
+
+class LineItem(BaseModel):
+    description: str
+    quantity: Decimal
+    unit: str | None             # "db", "óra", "kg", "hó", ...
+    unit_price_net: Decimal
+    vat_rate: VatRate            # see below
+    net_amount: Decimal
+    vat_amount: Decimal | None
+    gross_amount: Decimal | None
+
+VatRate = Literal["27", "18", "5", "0", "AAM", "TAM", "EU", "FAD", "KBAET"]
+# AAM = alanyi adómentes, TAM = tárgyi adómentes,
+# FAD = fordított adózás (reverse charge), EU = intra-EU supply,
+# KBAET = Közösségen belüli adómentes termékértékesítés
+
+class Invoice(BaseModel):
+    invoice_number: str
+    invoice_type: Literal["normal", "storno", "modifying", "advance"]
+    issue_date: date             # számla kelte
+    delivery_date: date | None   # teljesítés dátuma
+    due_date: date | None        # fizetési határidő
+    payment_method: Literal["bank_transfer", "cash", "card", "other"] | None
+    currency: Literal["HUF", "EUR", "USD"]
+    seller: Party
+    buyer: Party
+    line_items: list[LineItem]
+    total_net: Decimal
+    total_vat: Decimal
+    total_gross: Decimal
+```
+
+Verify the Hungarian domain details above (VAT codes, tax number rules) against current NAV documentation before finalizing, and record the source in `docs/decisions.md`.
+
+## 4. Validators (`validators.py`)
+
+These serve three purposes: checking generated data, scoring "consistency" of model outputs, and post-processing in the demo.
+
+- **Tax number (adószám):** format `NNNNNNNN-N-NN`.
+  - First 8 digits (törzsszám): the 8th is a check digit. Weights 9,7,3,1,9,7,3 over digits 1–7; check = (10 − sum mod 10) mod 10.
+  - 9th digit (ÁFA-kód): 1–5.
+  - Last two digits (county code): valid set {02–20, 22, 41, 42, 43, 44, 51}.
+- **EU VAT number:** `HU` + the 8-digit törzsszám (must match the tax number when both are present).
+- **Bank account:** 2×8 or 3×8 digits; each 8-digit block has a check digit with repeating weights 9,7,3,1. IBAN: `HU` + 2 check digits + 24 digits, mod-97 check.
+- **Arithmetic:** quantity × unit_price_net ≈ net_amount per line; sum of lines = totals; net + VAT = gross. Tolerance ±1 HUF per line for rounding (±0.01 for EUR/USD).
+- **Dates:** issue_date ≤ due_date; delivery_date within a reasonable window of issue_date.
+
+Unit-test every validator against hand-computed examples, including ones that should fail.
+
+## 5. Data generation
+
+### 5.1 Records (`generator/records.py`)
+Generate ground-truth `Invoice` objects first. Labels are correct by construction.
+- Company names: combine Hungarian name parts + legal forms (Kft., Zrt., Bt., Nyrt., e.v.). Include sole traders (egyéni vállalkozó) with personal-style names.
+- Addresses: realistic Hungarian format (`1052 Budapest, Váci utca 12. 3/4.`) using a list of real town names and postal code ranges, with fictional street numbers.
+- Tax numbers and bank accounts: random but checksum-valid.
+- Line items: sector-specific catalogues (IT services, construction, catering, retail goods, consulting, transport) with plausible prices.
+- Distribution: mix of 1–15 line items, mixed VAT rates, ~10% EUR invoices, ~5% storno/modifying, ~10% with missing optional fields.
+
+### 5.2 Rendering to text (`generator/render.py`, `teacher_render.py`)
+Each record becomes input text in several ways:
+- **Template renders (deterministic):** 15–25 Jinja templates imitating common layouts (classic table, two-column header, compact receipt-like, invoicing-software exports). Vary number format (`1 234 567,50`, `1.234.567,50`, `1234567,5`), date format (`2026.12.08.`, `2026. 12. 08.`, `2026. december 8.`), labels (e.g. "Vevő" / "Megrendelő" / "Vásárló"), and field order.
+- **Teacher renders (free-form):** the teacher writes the invoice as an email body or freelancer-style invoice given the JSON. After generation, **verify that every non-null value appears in the text** (after normalization). Discard failures.
+- **Noise (`noise.py`):** applied to ~25% of samples — OCR-style character swaps (`0/O`, `1/l`, `ő/ö`, `ű/ü`, dropped accents), broken line wraps, merged columns, stray header/footer text.
+
+### 5.3 Splits
+- **Template-disjoint splits:** a subset of templates (~20%) is reserved for `test/` only, so the test measures generalization to unseen layouts.
+- Sizes: train up to 10k, val 500, synthetic test 500.
+- **Hand-verified test set:** 200–300 additional invoices made manually in real tools (Word, Excel, free invoicing software, an invoice-generating website) with fake data, then exported to text. Labels are created and double-checked by hand. This is the headline test set. Report results on both test sets separately.
+- **Leakage check (`make check-leakage`):** MinHash or n-gram Jaccard similarity between every test item and train/val; fail if any pair exceeds a threshold (start at 0.8).
+
+## 6. Teacher
+
+- Configurable endpoint (`configs/teacher.yaml`). Default plan: a large open-weight instruction model via an OpenAI-compatible API, so there are no terms-of-service questions about training on outputs. If a commercial API is used, check its terms first and note the conclusion in `docs/decisions.md`.
+- Two uses: (a) rendering free-form invoice text, (b) **baseline extraction** on the test sets.
+- Note on "distillation": training targets come from ground-truth records rather than from teacher extractions (labels are exact). Also run one ablation training on **teacher extractions** of the train inputs instead of ground truth to show the difference; this is the classic distillation setting and makes for an interesting result.
+- Disk cache all calls; track tokens and cost per call in `results/costs.jsonl`.
+
+## 7. Models and training
+
+- **Student candidates:** 2–3 current small open-weight instruction models in the 0.5–3B range (choose the newest strong multilingual ones at project start; record the choice and reason). Pick one as the primary.
+- **Method:** QLoRA (4-bit base) via Unsloth or TRL `SFTTrainer`. Loss on the assistant response only.
+- **Starting hyperparameters** (tune on `val/` only): LoRA r=16, alpha=32, dropout 0.05, all linear projections targeted; lr 2e-4, cosine schedule, warmup 3%; 2–3 epochs; max seq length 2048; effective batch size 16.
+- **Ablations (each is a chart in the README):**
+  1. Training set size: 500 / 2k / 5k / 10k
+  2. Model size: e.g. 0.5B vs 1.5B vs 3B
+  3. Ground-truth labels vs teacher-extracted labels
+  4. With vs without noisy samples in training
+- Final numbers: 3 seeds, mean ± std.
+
+## 8. Evaluation (`evaluate.py`)
+
+Run every model through `infer.py` on the same test sets, save raw predictions to `results/<run_id>/predictions.jsonl`, then score.
+
+**Metrics**
+| Metric | Definition |
+|---|---|
+| JSON validity | % of outputs that parse and validate against the schema |
+| Field exact match | per scalar field, after normalization (Decimal compare for money, ISO for dates, whitespace/case-insensitive for strings) |
+| Overall field accuracy | micro-average across all scalar fields |
+| Line-item F1 | match predicted to gold items with Hungarian algorithm on description similarity, then precision/recall/F1 on item fields |
+| Fully-correct invoice rate | % of invoices with every field correct (strict, the "real-world" metric) |
+| Consistency rate | % of outputs passing all validators in §4 |
+| Null discipline | rate of hallucinated values for fields that are null in gold |
+
+**Breakdowns:** per field, per template family (seen vs unseen layouts), clean vs noisy, HUF vs EUR, number of line items.
+
+**Error analysis:** sample 50 failures of the best student, categorize manually (number format, date confusion, seller/buyer swap, missed line item, hallucination, broken JSON, ...), and write the table into the README.
+
+## 9. Serving and benchmarks
+
+- **vLLM** (GPU): merged model, JSON-schema-guided decoding. Measure throughput (invoices/s) and p50/p95 latency at concurrency 1, 8, 32.
+- **llama.cpp** (CPU): GGUF Q4_K_M and Q8_0. Measure latency on a typical laptop; report the hardware.
+- Measure the accuracy impact of quantization and constrained decoding (with vs without).
+- **Cost per 1,000 invoices:**
+  - Teacher: actual token counts × current API price (record the date of the pricing).
+  - Student: GPU hourly price ÷ measured throughput; state the GPU and price assumption.
+- **FastAPI** endpoint `POST /extract` → `{invoice, validation_report, latency_ms}`.
+- **Demo (Gradio, HF Space):** paste text or pick a sample → JSON, highlighted validation issues, side-by-side with a teacher output cached for the samples.
+
+## 10. README structure (results-first)
+
+1. One-sentence summary + headline results table (teacher vs untuned vs fine-tuned: accuracy, fully-correct rate, p95 latency, cost/1k, runs on)
+2. Demo link + GIF
+3. Why this task (Hungarian specifics that make it hard)
+4. Approach diagram (data generation → training → eval → serving)
+5. Ablation charts
+6. Error analysis table
+7. Limitations (synthetic training data, text-only input, test set size)
+8. Reproduce it (commands + hardware + approximate cost)
+9. What I'd do next
+
+All numbers and charts are generated by `make report`.
+
+## 11. Milestones
+
+| # | Phase | Done when |
+|---|---|---|
+| 0 | Repo setup | `make setup lint test` pass in CI (GitHub Actions) |
+| 1 | Schema + validators + normalization | Full unit test coverage of §3–4 |
+| 2 | Record generator + template renderer | 10k records, all pass validators; 20 samples look realistic when reviewed |
+| 3 | Teacher client + free-form renders + noise | Value-presence check passes; costs tracked |
+| 4 | Splits + hand-verified test set + leakage check | Leakage check passes; ≥200 hand-verified items |
+| 5 | Evaluation + baselines | Teacher, zero-shot and few-shot student scored with breakdowns |
+| 6 | Fine-tuning + ablations | Primary model trained, 3 seeds; ablation results saved |
+| 7 | Serving + benchmarks | vLLM and llama.cpp numbers; cost table |
+| 8 | Demo + release | HF Space live; adapter, GGUF and dataset on HF Hub |
+| 9 | Write-up | README complete via `make report`; error analysis written |
+
+## 12. Out of scope (v1)
+
+Image/PDF input and layout models, multi-invoice documents, NAV Online Számla XML integration, user accounts or databases. Note them under "What I'd do next".

@@ -1,0 +1,61 @@
+# hu-invoice-distill — pipeline entry points. See CLAUDE.md for the command list.
+# Targets for phases not built yet fail loudly instead of silently doing nothing.
+
+.DEFAULT_GOAL := help
+UV ?= uv
+RUN := $(UV) run
+
+N ?= 10000
+MODEL ?=
+CONFIG ?= configs/train/qlora_base.yaml
+RUN_ID ?=
+
+define not_implemented
+	@echo "make $@: not implemented yet ($(1)). See docs/SPEC.md § Milestones." >&2
+	@exit 1
+endef
+
+.PHONY: help setup lint format test gen-records gen-data check-leakage baseline train eval bench report
+
+help:  ## List targets
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
+
+setup:  ## Install dependencies and git hooks
+	$(UV) sync
+	$(RUN) pre-commit install
+
+lint:  ## ruff check + ruff format --check + mypy --strict
+	$(RUN) ruff check .
+	$(RUN) ruff format --check .
+	$(RUN) mypy
+
+format:  ## Auto-fix lint issues and format code
+	$(RUN) ruff check --fix .
+	$(RUN) ruff format .
+
+test:  ## Run the test suite
+	$(RUN) pytest
+
+gen-records:  ## Generate N ground-truth invoice records (N=10000)
+	$(call not_implemented,Phase 2)
+
+gen-data:  ## Render records into train/val/test JSONL
+	$(call not_implemented,Phases 2-4)
+
+check-leakage:  ## Near-duplicate check between splits
+	$(call not_implemented,Phase 4)
+
+baseline:  ## Zero-/few-shot eval of a model (MODEL=<config>)
+	$(call not_implemented,Phase 5)
+
+train:  ## QLoRA fine-tuning (CONFIG=<yaml>)
+	$(call not_implemented,Phase 6)
+
+eval:  ## Score a run (RUN=<run_id>)
+	$(call not_implemented,Phase 5)
+
+bench:  ## Latency / throughput / cost benchmarks
+	$(call not_implemented,Phase 7)
+
+report:  ## Regenerate README tables and charts from results/
+	$(call not_implemented,Phase 9)
