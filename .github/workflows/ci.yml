@@ -17,7 +17,7 @@ jobs:
         python-version: ["3.11", "3.12"]
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2  # upstream has no floating v10 tag
         with:
           enable-cache: true
       - name: Pin Python
