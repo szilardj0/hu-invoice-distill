@@ -8,3 +8,28 @@ Short log of non-obvious choices and why. Newest at the bottom.
 - **Heavy ML dependencies are optional extras, added in the phase that needs them.** Phase 0 installs only the core (Pydantic, Typer, PyYAML) plus dev tools, so `make setup` is fast, works on Windows/CPU, and CI stays cheap. vLLM does not install on Windows, so it will live in a separate `serve-gpu` extra.
 - **Makefile targets for later phases exist now and fail loudly** ("not implemented yet (Phase N)"), so the command list in CLAUDE.md is complete from day one and nothing silently does nothing.
 - **`docs/SPEC.md`** is the spec's home (it started in the repo root; CLAUDE.md refers to `docs/SPEC.md`).
+
+## 2026-12-08 — Phase 1: Hungarian domain rules checked against official sources
+
+Sources:
+- **NAV Online Számla 3.0 interface specification (EN, edition 2026-02-12)**, from NAV's official repo
+  [nav-gov-hu/Online-Invoice](https://github.com/nav-gov-hu/Online-Invoice), `docs/API docs/en/`.
+  §4.1 (county codes), the `vatRate` value sets, and `VatCodeType [1-5]`.
+- **35/2017. (XII. 14.) MNB rendelet, 1. melléklet 1. pont** (bank account check digits),
+  [njt.jog.gov.hu](https://njt.jog.gov.hu/jogszabaly/2017-35-20-2C), consolidated text dated 2026-01-31.
+
+Findings, with corrections to SPEC §4:
+- **VAT rates:** NAV accepts 27 %, 18 %, 5 % and 0 %. No rate change in 2026.
+- **Tax number county codes:** SPEC listed {02–20, 22, 41–44, 51}. That is **wrong**. NAV §4.1 gives
+  02–20 for companies, **22–40 for sole proprietors** (same counties), 41–44 for Budapest/Pest and
+  large taxpayers, and 51 for exclusive competence. Valid set: **02–44 and 51**.
+- **Tax number VAT code (9th digit):** 1–5, matching NAV's `VatCodeType`.
+- **Törzsszám check digit:** weights 9,7,3,1,9,7,3 over digits 1–7; check = (10 − sum mod 10) mod 10.
+  NAV checks this "CDV" but doesn't publish the formula. Verified by hand against the published tax
+  numbers of several large public companies (not committed, per golden rule 2).
+- **Bank account (pénzforgalmi jelzőszám):** SPEC said "each 8-digit block has a check digit". That is
+  **wrong for 3×8**. The decree: digit 8 checks digits 1–7; in 2×8 form digit 16 checks 9–15; in 3×8
+  form **digit 24 checks 9–23 and digit 16 is free**. Weights 9,7,3,1 repeating from the left;
+  check = 10 − (sum mod 10), with 10 → 0.
+- **IBAN:** HU + 2 check digits + 24 digits, ISO 7064 mod-97. A 2×8 account is right-padded with
+  8 zeros (decree point 2 c).

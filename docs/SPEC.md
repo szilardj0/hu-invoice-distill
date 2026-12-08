@@ -41,10 +41,19 @@ class LineItem(BaseModel):
     vat_amount: Decimal | None
     gross_amount: Decimal | None
 
-VatRate = Literal["27", "18", "5", "0", "AAM", "TAM", "EU", "FAD", "KBAET"]
+VatRate = Literal[
+    "27", "18", "5", "0",                              # vatPercentage
+    "AAM", "TAM", "KBAET", "KBAUK", "EAM", "NAM",      # vatExemption/case
+    "ATK", "EUFAD37", "EUFADE", "EUE", "HO",           # vatOutOfScope/case
+    "FAD",                                             # vatDomesticReverseCharge
+]
+# Codes follow NAV Online Számla 3.0 (see docs/decisions.md, 2026-12-08).
 # AAM = alanyi adómentes, TAM = tárgyi adómentes,
-# FAD = fordított adózás (reverse charge), EU = intra-EU supply,
-# KBAET = Közösségen belüli adómentes termékértékesítés
+# KBAET / KBAUK = Közösségen belüli adómentes termékértékesítés (KBAUK: új közlekedési eszköz),
+# EAM = EU-n kívüli export, NAM = egyéb nemzetközi ügylethez kapcsolódó mentesség,
+# ATK = ÁFA tv. hatályán kívüli, EUFAD37 / EUFADE = másik tagállamban fordított adózású
+# (37. § szerinti / egyéb), EUE = másik tagállamban nem fordított adózású, HO = harmadik ország,
+# FAD = belföldi fordított adózás (ÁFA tv. 142. §)
 
 class Invoice(BaseModel):
     invoice_number: str
@@ -71,9 +80,9 @@ These serve three purposes: checking generated data, scoring "consistency" of mo
 - **Tax number (adószám):** format `NNNNNNNN-N-NN`.
   - First 8 digits (törzsszám): the 8th is a check digit. Weights 9,7,3,1,9,7,3 over digits 1–7; check = (10 − sum mod 10) mod 10.
   - 9th digit (ÁFA-kód): 1–5.
-  - Last two digits (county code): valid set {02–20, 22, 41, 42, 43, 44, 51}.
+  - Last two digits (county code): valid set {02–44, 51} (NAV spec §4.1: 02–20 companies, 22–40 sole proprietors, 41–44, 51).
 - **EU VAT number:** `HU` + the 8-digit törzsszám (must match the tax number when both are present).
-- **Bank account:** 2×8 or 3×8 digits; each 8-digit block has a check digit with repeating weights 9,7,3,1. IBAN: `HU` + 2 check digits + 24 digits, mod-97 check.
+- **Bank account:** 2×8 or 3×8 digits, weights 9,7,3,1 repeating; check = (10 − sum mod 10) mod 10. Digit 8 checks digits 1–7. 2×8: digit 16 checks 9–15. 3×8: digit 24 checks 9–23 (digit 16 is free). Source: 35/2017 MNB rendelet, 1. melléklet. IBAN: `HU` + 2 check digits + 24 digits, mod-97 check.
 - **Arithmetic:** quantity × unit_price_net ≈ net_amount per line; sum of lines = totals; net + VAT = gross. Tolerance ±1 HUF per line for rounding (±0.01 for EUR/USD).
 - **Dates:** issue_date ≤ due_date; delivery_date within a reasonable window of issue_date.
 
