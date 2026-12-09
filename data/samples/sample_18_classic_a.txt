@@ -1,0 +1,35 @@
+Számla
+Számla sorszáma: E-HSZ-2026-191
+
+Szállító:
+Bogdán Fuvarozó Bt.
+2100 Gödöllő,
+Ady Endre utca 89.
+Adószám: 28673657-1-13
+Pénzforgalmi számlaszám: HU80103748650402069100000000
+
+Vevő:
+Gál Ádám
+2400 Dunaújváros,
+Dózsa György út 98.
+
+Számla kelte: 2026. október 7.
+Teljesítés dátuma: 2026. október 7.
+Határidő: 2026. október 15.
+Fizetési mód: Átutalás
+Devizanem: HUF
+
+Megnevezés         Menny.  Me.         Egységár  Áfakulcs  Nettó érték  ÁFA  Bruttó érték
+-----------------------------------------------------------------------------------------
+Kiszállítás             2  alkalom       28 200       AAM       56 400    0        56 400
+Futárszolgálat          1  csomag         2 930       AAM        2 930    0         2 930
+Belföldi fuvardíj      24  km               488       AAM       11 712    0        11 712
+Raktározás              2  raklaphely     4 540       AAM        9 080    0         9 080
+Raklap                 12  db             4 500       AAM       54 000    0        54 000
+Rakodási díj            3  óra            6 460       AAM       19 380    0        19 380
+
+Összesen nettó: 153 502 Ft
+ÁFA összesen: 0 Ft
+Fizetendő összeg: 153 502 Ft
+
+Alanyi adómentes.

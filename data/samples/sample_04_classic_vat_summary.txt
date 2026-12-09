@@ -1,0 +1,33 @@
+SZÁMLA
+
+Eladó:
+Vass Tímea e.v.
+1051 Budapest,
+Ady Endre utca 66.
+Adószám: 80193982-1-43
+Bankszámla: 10971400-01091072-91686516
+
+Megrendelő:
+Biró Burkoló Bt.
+6726 Szeged,
+Táncsics Mihály utca 81.
+Adószám: 19435967-2-06
+
+Számlaszám: E-HSZ-2025-2870
+Kelt: 2025. augusztus 6.
+Teljesítés kelte: 2025. augusztus 4.
+Fizetés módja: Készpénz
+
+Termék/szolgáltatás  Menny.  Me.  Egységár  Nettó ár  ÁFA  ÁFA összeg  Bruttó érték
+-----------------------------------------------------------------------------------
+Kávéfőző                 10  db     50.900   509.000  AAM           0       509.000
+Friss tojás              84  db         64     5.376  AAM           0         5.376
+Kenyér                  181  kg      1.480   267.880  AAM           0       267.880
+
+ÁFA-összesítő (HUF):
+  AAM:   nettó 782.256   áfa 0   bruttó 782.256
+
+Összesen nettó: 782.256 HUF
+ÁFA összesen: 0 HUF
+Fizetendő: 782.256 HUF
+Alanyi adómentes.

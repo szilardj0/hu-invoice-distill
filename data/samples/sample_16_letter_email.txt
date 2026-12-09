@@ -1,0 +1,31 @@
+Tárgy: Számla SZ-2024/01520
+
+Tisztelt Partnerünk!
+
+Mellékelten küldjük SZ-2024/01520 sorszámú számlánkat, melynek adatai:
+
+Kelt: 2024. 09. 25.
+Teljesítés dátuma: 2024. 09. 23.
+Devizanem: EUR
+
+Termék/szolgáltatás   Menny.   Egység   Nettó egységár   Áfakulcs    Nettó   ÁFA összeg   Bruttó
+------------------------------------------------------------------------------------------------
+Könyvelési díj             1   hó               138,67        27%   138,67        37,44   176,11
+Bérszámfejtés             12   fő                14,24        27%   170,88        46,14   217,02
+Pénzügyi tanácsadás        5   óra               69,65        27%   348,25        94,03   442,28
+
+Összesen nettó: 657,8 €
+Áfa összesen: 177,61 €
+Végösszeg: 835,41 €
+
+Az áthárított adó forintban: 74193 Ft (MNB árfolyam: 1 EUR = 417,73 Ft)
+
+Vásárló:
+Kocsis Menedzsment Bt.
+1206 Budapest, Vörösmarty tér 66.
+Adószám: 11842864-2-41
+
+Üdvözlettel,
+Számlakibocsátó:
+Arany Tanácsadó és Szolgáltató Kft.
+Adószám: 35139678-2-16

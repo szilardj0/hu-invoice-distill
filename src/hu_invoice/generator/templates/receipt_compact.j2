@@ -1,0 +1,12 @@
+{{ title }} | {{ inv.invoice_number }} | {{ meta(["issue"], kv=" ") }}
+{{ party(seller, L.seller, split_address=False) }}
+{{ party(buyer, L.buyer, split_address=False) }}
+{{ meta(["delivery", "due", "payment", "currency"], sep="; ") }}
+
+{% for li in lines %}
+{{ loop.index }}) {{ li.desc }}  |  {{ li.qty }}{% if li.unit %} {{ li.unit }}{% endif %}  |  {{ li.price }}  |  {{ li.rate }}
+   {{ L.net }} {{ li.net }}{% if li.vat %}  /  {{ L.vat }} {{ li.vat }}  /  {{ L.gross }} {{ li.gross }}{% endif %}
+
+{% endfor %}
+{{ L.total_net }} {{ total_net }}  /  {{ L.total_vat }} {{ total_vat }}  /  {{ L.total_gross }} {{ total_gross }} {{ cur }}
+{% include "_footer.j2" %}

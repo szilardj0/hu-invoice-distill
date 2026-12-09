@@ -1,0 +1,28 @@
+Számla                         Számlaszám: 2024-000941
+                               Kiállítás dátuma: 2024. 03. 08.
+Kis Kereskedelmi Kft.          Teljesítés napja: 2024. 03. 03.
+                               Határidő: 2024. 04. 07.
+                               Fizetési mód: Átutalás
+
+Eladó:
+Kis Kereskedelmi Kft.
+6500 Baja,
+Szent István körút 159.
+Adószám: 31701051-2-03
+Pénzforgalmi számlaszám: 12091061-50182776
+
+Vevő:
+Veres Rendszerház Kft.
+6500 Baja,
+Liget sor 75.
+Adószám: 38627413-2-03
+
+Termék/szolgáltatás  Egységár  Menny.  Me.  Nettó ár  ÁFA %      ÁFA  Bruttó ár
+-------------------------------------------------------------------------------
+Kenyér                    871    12,5  kg     10.888    18%    1.960     12.848
+Napilap                   538      56  db     30.128     0%        0     30.128
+Kávéfőző              136.200       5  db    681.000    27%  183.870    864.870
+
+Nettó összesen: 722.016 Ft
+ÁFA összesen: 185.830 Ft
+Végösszeg: 907.846 Ft

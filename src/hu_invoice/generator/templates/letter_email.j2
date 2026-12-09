@@ -1,0 +1,20 @@
+Tárgy: {{ title }} {{ inv.invoice_number }}
+
+Tisztelt Partnerünk!
+
+Mellékelten küldjük {{ inv.invoice_number }} sorszámú számlánkat, melynek adatai:
+
+{{ meta(["issue", "delivery", "due", "payment", "currency"]) }}
+
+{{ table(["desc", "qty", "unit", "price", "rate", "net", "vat", "gross"], sep="   ") }}
+
+{{ L.total_net }}: {{ total_net }} {{ cur }}
+{{ L.total_vat }}: {{ total_vat }} {{ cur }}
+{{ L.total_gross }}: {{ total_gross }} {{ cur }}
+
+{% include "_footer.j2" %}
+
+{{ party(buyer, L.buyer, split_address=False) }}
+
+Üdvözlettel,
+{{ party(seller, L.seller, split_address=False) }}

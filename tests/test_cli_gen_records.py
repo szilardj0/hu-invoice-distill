@@ -61,3 +61,19 @@ def test_seed_override_changes_records_and_is_logged(tmp_path: Path) -> None:
     _run(b, "--seed", "7")
     assert a.read_bytes() != b.read_bytes()
     assert json.loads((b.parent / "MANIFEST.json").read_text(encoding="utf-8"))["seed"] == 7
+
+
+def test_render_samples_writes_twenty_texts_covering_every_template(tmp_path: Path) -> None:
+    result = runner.invoke(app, ["render-samples", "--config", CONFIG, "--out", str(tmp_path)])
+    assert result.exit_code == 0, result.output
+    rows = [json.loads(s) for s in (tmp_path / "samples.jsonl").read_text("utf-8").splitlines()]
+    assert len(rows) == 20
+    assert len(list(tmp_path.glob("sample_*.txt"))) == 20
+    assert len({r["template_id"] for r in rows}) == 17
+    assert len({r["id"] for r in rows}) == 20
+    assert {r["invoice"]["invoice_type"] for r in rows} == {
+        "normal",
+        "storno",
+        "modifying",
+        "advance",
+    }

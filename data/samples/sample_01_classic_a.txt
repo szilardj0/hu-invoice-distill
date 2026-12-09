@@ -1,0 +1,29 @@
+Számla
+Számla sorszáma: E-KSZ-2024-1880
+
+Eladó:
+Takács Generálkivitelező és Szolgáltató Kft.
+1125 Budapest,
+Deák Ferenc tér 158. 2/4.
+Adószám: 18997192-2-41
+Bankszámlaszám: HU02101279172591079300000000
+
+Vásárló:
+Bogdán Mária
+2600 Vác,
+Liget sor 38.
+
+Kiállítás dátuma: 2024.05.14.
+Teljesítés kelte: 2024.05.11.
+Határidő: 2024.05.22.
+Fizetési mód: Átutalás
+Pénznem: HUF
+
+Tétel         Mennyiség  Egység  Egységár  Áfakulcs  Nettó érték  Áfa érték  Bruttó ár
+--------------------------------------------------------------------------------------
+Cement 25 kg         12  zsák       3 180       27%       38 160     10 303     48 463
+Burkolás              5  m2        14 100       27%       70 500     19 035     89 535
+
+Összesen nettó: 108 660 HUF
+Áfa összesen: 29 338 HUF
+Fizetendő összeg: 137 998 HUF

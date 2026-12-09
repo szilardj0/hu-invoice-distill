@@ -1,0 +1,37 @@
+==================== Számla ====================
+Számlaszám: E-MTX-2026-7222
+Kiállítás dátuma: 2026. 01. 02.
+Teljesítés napja: 2026. 01. 02.
+Határidő: 2026. 01. 02.
+
+Megrendelő:
+Bodnár és Társa Kft.
+4400 Nyíregyháza,
+Kölcsey utca 103.
+Adószám: 16275180-2-15
+Bankszámla: 10760358-25006003
+
+Eladó:
+Hegedűs Burkoló és Szolgáltató Kft.
+8200 Veszprém, Szent István körút 4. 5/30.
+Adószám: 19134439-2-19
+Bankszámla: 10972975-20373597
+
+Fizetési mód: Kártya
+
+Megnevezés                Áfakulcs  Menny.  Egység   Nettó egységár    Nettó     ÁFA  Bruttó érték
+--------------------------------------------------------------------------------------------------
+Kőműves munka                  27%       3  óra              11 600   34 800   9 396        44 196
+Gipszkarton lap                27%       6  db                2 450   14 700   3 969        18 669
+Kerámia burkolólap             27%       6  m2               21 700  130 200  35 154       165 354
+Konténeres sittszállítás       27%       2  alkalom          66 000  132 000  35 640       167 640
+Festés, mázolás                27%       2  m2                2 570    5 140   1 388         6 528
+Állványbérlés                  27%       2  nap              10 500   21 000   5 670        26 670
+Cement 25 kg                   27%      20  zsák              3 640   72 800  19 656        92 456
+Villanyszerelési munka         27%       1  óra               7 560    7 560   2 041         9 601
+Burkolás                       27%       1  m2                7 150    7 150   1 931         9 081
+Kávéfőző                       27%       1  db               38 600   38 600  10 422        49 022
+
+Összesen nettó (Ft): 463 950
+Áfa összesen (Ft): 125 267
+Fizetendő összeg (Ft): 589 217

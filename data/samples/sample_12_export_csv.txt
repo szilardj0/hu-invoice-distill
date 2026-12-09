@@ -1,0 +1,19 @@
+SZTORNÓ SZÁMLA;2026-005523
+Számla kelte;2026-10-10
+Teljesítés napja;2026-10-07
+Esedékesség;2026-10-18
+Fizetés módja;Banki átutalás
+Devizanem;HUF
+Eladó;Gál Consulting Kft.;2400 Dunaújváros, Bajcsy-Zsilinszky út 10. 3/20.;21663554-1-07;;10954034-81472444
+Megrendelő;Pásztor József e.v.;2800 Tatabánya, Fő utca 85. 6/28.;74277120-2-31;;
+
+Megnevezés;Mennyiség;Egység;Egységár;ÁFA %;Nettó;ÁFA;Bruttó
+Pénzügyi tanácsadás;-6;óra;44500;AAM;-267000;0;-267000
+Bérszámfejtés;-10;fő;3490;AAM;-34900;0;-34900
+Jogi tanácsadás;-1;óra;47600;AAM;-47600;0;-47600
+
+Nettó összesen;-349500
+ÁFA összesen;0
+Végösszeg;-349500;Ft
+Alanyi adómentes.
+Az eredeti számla sorszáma: 2026-005433

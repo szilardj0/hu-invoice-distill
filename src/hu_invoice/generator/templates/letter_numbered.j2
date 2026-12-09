@@ -1,0 +1,22 @@
+{{ title }}
+
+1. {{ L.invoice_number }}: {{ inv.invoice_number }}
+2. {{ party(seller, L.seller, split_address=False)|indent(3) }}
+3. {{ party(buyer, L.buyer, split_address=False)|indent(3) }}
+4. Dátumok és fizetés:
+   {{ meta(["issue", "delivery", "due", "payment", "currency"])|indent(3) }}
+5. Tételek:
+{% for li in lines %}
+   {{ loop.index }}. {{ li.desc }}
+      {{ L.quantity }}: {{ li.qty }}{% if li.unit %} {{ li.unit }}{% endif %}
+
+      {{ L.unit_price }}: {{ li.price }} {{ cur }}
+      {{ L.vat_rate }}: {{ li.rate }}
+      {{ L.net }}: {{ li.net }} {{ cur }}
+{% if li.vat %}
+      {{ L.vat }}: {{ li.vat }} {{ cur }}
+      {{ L.gross }}: {{ li.gross }} {{ cur }}
+{% endif %}
+{% endfor %}
+6. {{ L.total_net }}: {{ total_net }} {{ cur }}; {{ L.total_vat }}: {{ total_vat }} {{ cur }}; {{ L.total_gross }}: {{ total_gross }} {{ cur }}
+{% include "_footer.j2" %}

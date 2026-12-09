@@ -1,0 +1,17 @@
+Számla | MTX202405608 | Számla kelte 2024. 09. 03.
+Szállító:
+Juhász és Társa Kft.
+3300 Eger, Ady Endre utca 104.
+Adószám: 15551557-2-10
+Bankszámla: HU96 1206 9691 8353 5482 0000 0000
+Vásárló:
+Thamesford Components Ltd
+14 Riverside Way, Reading RG1 8AA, Egyesült Királyság
+Esedékesség: 2024. 10. 03.; Pénznem: EUR
+
+1) Fa raklap  |  1  |  13,6  |  EAM
+   Nettó ár 13,6  /  Áfa érték 0  /  Bruttó érték 13,6
+2) Ipari alkatrész  |  2  |  93,61  |  EAM
+   Nettó ár 187,22  /  Áfa érték 0  /  Bruttó érték 187,22
+Összesen nettó 200,82  /  ÁFA összesen 0  /  Fizetendő összeg 200,82 €
+Adómentes termékexport (Áfa tv. 98. §).

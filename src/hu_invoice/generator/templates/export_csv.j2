@@ -1,0 +1,11 @@
+{{ title }};{{ inv.invoice_number }}
+{{ meta(["issue", "delivery", "due", "payment", "currency"], kv=";") }}
+{{ L.seller }};{{ seller.name }};{{ seller.address or "" }};{{ seller.tax_number or "" }};{{ seller.eu_vat_number or "" }};{{ seller.bank_account or "" }}
+{{ L.buyer }};{{ buyer.name }};{{ buyer.address or "" }};{{ buyer.tax_number or "" }};{{ buyer.eu_vat_number or "" }};{{ buyer.bank_account or "" }}
+
+{{ table(["desc", "qty", "unit", "price", "rate", "net", "vat", "gross"], sep=";") }}
+
+{{ L.total_net }};{{ total_net }}
+{{ L.total_vat }};{{ total_vat }}
+{{ L.total_gross }};{{ total_gross }};{{ cur }}
+{% include "_footer.j2" %}

@@ -1,0 +1,10 @@
+{{ title }} – {{ inv.invoice_number }}
+
+{{ two_columns(party_lines(buyer, L.buyer, split_address=False), party_lines(seller, L.seller, split_address=False), gap=8) }}
+
+{{ meta(["issue", "delivery", "due", "payment", "currency"], sep="    ") }}
+
+{{ table(["desc", "qty", "unit", "price", "net", "rate", "vat", "gross"], sep="   ") }}
+
+{{ L.total_gross }}: {{ total_gross }} {{ cur }}   ({{ L.total_net }} {{ total_net }} + {{ L.total_vat }} {{ total_vat }})
+{% include "_footer.j2" %}

@@ -1,0 +1,12 @@
+{{ two_columns([title, "", seller.name], meta_lines(["number", "issue", "delivery", "due", "payment"]), gap=10) }}
+
+{{ party(seller, L.seller) }}
+
+{{ party(buyer, L.buyer) }}
+
+{{ table(["desc", "price", "qty", "unit", "net", "rate", "vat", "gross"]) }}
+
+{{ L.total_net }}: {{ total_net }} {{ cur }}
+{{ L.total_vat }}: {{ total_vat }} {{ cur }}
+{{ L.total_gross }}: {{ total_gross }} {{ cur }}
+{% include "_footer.j2" %}

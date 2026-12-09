@@ -1,0 +1,23 @@
+## MÓDOSÍTÓ SZÁMLA INV-2024-7571
+
+| | Eladó | Vevő |
+|---|---|---|
+| Név | Nagy és Társa Bt. | Orsós Attila e.v. |
+| Cím | 2800 Tatabánya, Mártírok útja 93. |  |
+| Adószám | 37091408-2-11 | 89044380-2-41 |
+| EU adószám |  |  |
+| Bankszámla |  |  |
+
+Kelt: 2024. június 3. · Határidő: 2024. június 11. · Fizetés módja: Átutalás · Pénznem: HUF
+
+| Tétel              | Mennyiség | Me.  | Egységár | Áfakulcs | Nettó ár |
+--------------------------------------------------------------------------
+| Cement 25 kg       |        -1 | zsák |     2800 |     27 % |    -2800 |
+| Kerámia burkolólap |        -1 | m2   |    19400 |     27 % |   -19400 |
+| Állványbérlés      |         2 | nap  |    15800 |     27 % |    31600 |
+| Gipszkarton lap    |         2 | db   |     3750 |     27 % |     7500 |
+
+**Összesen nettó:** 16900 HUF
+**Áfa összesen:** 4563 HUF
+**Bruttó összesen:** 21463 HUF
+Az eredeti számla sorszáma: INV-2024-7409

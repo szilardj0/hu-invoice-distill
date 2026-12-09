@@ -24,9 +24,8 @@ from hu_invoice.schema import Invoice, Party
 _SPACE_VARIANTS = re.compile("[\u00a0\u202f\u2009]")
 _SEPARATORS = re.compile(r"[\s\-]")
 
-# A number must not continue into digits, a decimal part, or another 3-digit group.
-_NUM_BEFORE = r"(?<!\d)(?<!\d[.,])(?<!\d )"
-_NUM_AFTER = r"(?!\d)(?![.,]\d)(?! \d{3}(?!\d))"
+# A number must not continue into digits, a decimal part, or another 3-digit group:
+# "38 100" is not found in "138 100", "38 1000", "38 100,5" or "1 238 100".
 
 _MONTH_ABBREVIATIONS = (
     "jan.", "febr.", "márc.", "ápr.", "máj.", "jún.",
@@ -76,11 +75,29 @@ def _number_forms(value: Decimal) -> set[str]:
     return forms
 
 
-def _has_number(text: str, value: Decimal) -> bool:
-    return any(
-        re.search(_NUM_BEFORE + re.escape(form) + _NUM_AFTER, text) is not None
-        for form in _number_forms(value)
+def _bounded_at(text: str, i: int, j: int) -> bool:
+    """True if text[i:j] is a whole number, not part of a longer one."""
+    before, after = text[max(0, i - 2) : i], text[j : j + 5]
+    if before[-1:].isdigit() or (len(before) == 2 and before[0].isdigit() and before[1] in "., "):
+        return False
+    if after[:1].isdigit() or (after[:1] in ".," and after[1:2].isdigit()):
+        return False
+    return not (
+        after[:1] == " "
+        and after[1:4].isdigit()
+        and len(after[1:4]) == 3
+        and not after[4:5].isdigit()
     )
+
+
+def _has_number(text: str, value: Decimal) -> bool:
+    for form in _number_forms(value):
+        i = text.find(form)
+        while i != -1:
+            if _bounded_at(text, i, i + len(form)):
+                return True
+            i = text.find(form, i + 1)
+    return False
 
 
 def _date_forms(d: date) -> set[str]:
@@ -98,7 +115,8 @@ def _date_forms(d: date) -> set[str]:
 
 def _has_date(text: str, d: date) -> bool:
     return any(
-        re.search(rf"(?<!\d){re.escape(form)}(?!\d)", text) is not None for form in _date_forms(d)
+        form in text and re.search(rf"(?<!\d){re.escape(form)}(?!\d)", text) is not None
+        for form in _date_forms(d)
     )
 
 

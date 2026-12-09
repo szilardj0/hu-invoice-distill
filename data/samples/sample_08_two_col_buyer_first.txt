@@ -1,0 +1,21 @@
+SZÁMLA – SZ-2025/01026
+
+Vevő:                                        Kiállító:
+Jadranska Trgovina d.o.o.                    Fodor és Társa Bt.
+Ilica 145, 10000 Zagreb, Horvátország        1084 Budapest, Rózsa utca 71.
+EU adószám: HR71841827165                    Adószám: 35887931-2-42
+                                             EU adószám: HU35887931
+                                             Bankszámlaszám: HU71 1204 5194 6858 4910 9036 0717
+
+Kelt: 2025.02.09.    Teljesítés dátuma: 2025.02.09.    Határidő: 2025.02.24.    Fizetés módja: Banki átutalás    Devizanem: EUR
+
+Tétel                Mennyiség   Me.       Nettó egységár   Nettó ár   Áfakulcs   ÁFA   Bruttó ár
+-------------------------------------------------------------------------------------------------
+Ipari alkatrész              2   db                197,91     395,82      KBAET     0      395,82
+Acélprofil                 7,5   kg                   2,7      20,25      KBAET     0       20,25
+Csomagolóanyag              20   tekercs            21,86      437,2      KBAET     0       437,2
+Fa raklap                   20   db                  6,68      133,6      KBAET     0       133,6
+Elektronikai modul           6   db                318,04    1908,24      KBAET     0     1908,24
+
+Végösszeg: 2895,11 EUR   (Összesen nettó 2895,11 + Áfa összesen 0)
+Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §).

@@ -307,11 +307,13 @@ def _lines(
 
     n = 1 + _weighted(rng, dict(enumerate(cfg.line_count_weights)))
     pool = _pool(rng, scenario, sector)[:n]
+    # Domestic reverse charge (Áfa tv. 142. §) covers the whole construction job, not single lines.
+    reverse_charge = fad_allowed and rng.random() < cfg.fad_invoice_rate
     lines = []
     for item in pool:
         if fixed_code is not None:
             code = fixed_code
-        elif item.construction_service and fad_allowed and rng.random() < cfg.fad_line_rate:
+        elif item.construction_service and reverse_charge:
             code = "FAD"
         elif item.zero_rated_from is not None and delivery >= item.zero_rated_from:
             code = "0"

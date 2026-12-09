@@ -57,7 +57,7 @@ class GenerationConfig(_Config):
     three_block_account_rate: float = Rate
     iban_rate: float = Rate
     fractional_quantity_rate: float = Rate
-    fad_line_rate: float = Rate
+    fad_invoice_rate: float = Rate
     atk_line_rate: float = Rate
     missing_optional: MissingOptional
 

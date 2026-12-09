@@ -1,0 +1,26 @@
+Számla                                Számlaszám: E-VSZ-2026-7544
+
+Szállító:                                     Vevő:
+Kék Madár Építőipari és Szolgáltató Kft.      Kovács Gábor e.v.
+1123 Budapest, Deák Ferenc tér 48.            1162 Budapest, Széchenyi tér 75. 6/15.
+Adószám: 30272617-2-43                        Adószám: 71744281-2-41
+Uniós adószám: HU30272617                     Uniós adószám: HU71744281
+Bankszámla: 11667313-72863982-38040756
+
+Kiállítás dátuma: 2026. november 8.      Devizanem: HUF
+Teljesítés napja: 2026. november 3.
+
+Megnevezés                Mennyiség  Egység   Egységár  ÁFA %  Nettó érték  Áfa érték  Bruttó érték
+---------------------------------------------------------------------------------------------------
+Cement 25 kg                      1  zsák        2.480    27%        2.480        670         3.150
+Gipszkarton lap                   8  db          3.110    27%       24.880      6.718        31.598
+Villanyszerelési munka          7,5  óra        13.900    FAD      104.250          0       104.250
+Burkolás                       3,25  m2          9.230    FAD       29.998          0        29.998
+Konténeres sittszállítás         20  alkalom    83.500    27%    1.670.000    450.900     2.120.900
+Kőműves munka                     3  óra         6.000    FAD       18.000          0        18.000
+Állványbérlés                     5  nap        18.100    27%       90.500     24.435       114.935
+
+Nettó összesen:     1.940.108 Ft
+ÁFA összesen:       482.723 Ft
+Fizetendő összeg:   2.422.831 Ft
+Fordított adózás (Áfa tv. 142. §), az adót a vevő fizeti.

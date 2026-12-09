@@ -1,0 +1,14 @@
+{{ title|upper }}  {{ inv.invoice_number }}
+================================================================================
+{{ meta(["issue", "delivery", "due", "payment", "currency"])|upper }}
+--------------------------------------------------------------------------------
+{{ party(seller, L.seller|upper, split_address=False) }}
+--------------------------------------------------------------------------------
+{{ party(buyer, L.buyer|upper, split_address=False) }}
+================================================================================
+{{ table(["desc", "unit", "qty", "price", "net", "rate", "vat", "gross"], sep="    ") }}
+================================================================================
+{{ L.total_net|upper }}: {{ total_net }}
+{{ L.total_vat|upper }}: {{ total_vat }}
+{{ L.total_gross|upper }}: {{ total_gross }} {{ inv.currency }}
+{% include "_footer.j2" %}

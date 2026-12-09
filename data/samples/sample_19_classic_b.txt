@@ -1,0 +1,31 @@
+==================== Számla ====================
+Sorszám: INV-2025-5041
+Számla kelte: 2025. december 25.
+Teljesítés napja: 2025. december 25.
+Határidő: 2025. december 25.
+
+Vevő:
+Mészáros Catering Kft.
+6500 Baja,
+Madách Imre utca 121.
+Adószám: 35627775-2-03
+
+Számlakibocsátó:
+Lukács Szállítmányozó Kft.
+1226 Budapest, Szabadság tér 120.
+Adószám: 17087331-2-41
+Közösségi adószám: HU17087331
+Bankszámla: 10920631-36604598-62286599
+
+Fizetés módja: Készpénz
+
+Megnevezés         Áfakulcs  Mennyiség  M.e.     Egységár  Nettó ár  ÁFA összeg  Bruttó ár
+------------------------------------------------------------------------------------------
+Rakodási díj            27%          5  óra          6260     31300        8451      39751
+Belföldi fuvardíj       27%          9  km            518      4662        1259       5921
+Raklap                  27%          1  db           4700      4700        1269       5969
+Kiszállítás             27%          3  alkalom     11800     35400        9558      44958
+
+Nettó összesen (Ft): 76062
+Áfa összesen (Ft): 20537
+Fizetendő összeg (Ft): 96599

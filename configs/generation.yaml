@@ -36,7 +36,7 @@ seller_eu_vat_rate: 0.35        # domestic seller prints its EU VAT number
 three_block_account_rate: 0.3   # 3x8 instead of 2x8 bank account
 iban_rate: 0.1                  # seller's account printed as an IBAN (higher for EUR/USD)
 fractional_quantity_rate: 0.15  # quantity like 2.5 for divisible units (óra, kg, m2, ...)
-fad_line_rate: 0.3              # construction line to a VAT-registered buyer uses FAD
+fad_invoice_rate: 0.3           # construction invoice to a VAT-registered buyer is reverse charged
 atk_line_rate: 0.02             # an extra out-of-scope line (e.g. penalty) on domestic invoices
 
 # ~10% of invoices drop optional fields (SPEC §5.1). Each listed field is nulled with

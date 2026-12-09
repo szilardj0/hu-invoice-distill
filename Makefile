@@ -15,7 +15,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records gen-data check-leakage baseline train eval bench report
+.PHONY: help setup lint format test gen-records render-samples gen-data check-leakage baseline train eval bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -39,8 +39,11 @@ test:  ## Run the test suite
 gen-records:  ## Generate N ground-truth invoice records (N=10000)
 	$(RUN) python -m hu_invoice.generator.cli gen-records --config configs/generation.yaml -n $(N)
 
+render-samples:  ## Render 20 varied template samples to data/samples/ for review
+	$(RUN) python -m hu_invoice.generator.cli render-samples --config configs/generation.yaml
+
 gen-data:  ## Render records into train/val/test JSONL
-	$(call not_implemented,Phases 2-4)
+	$(call not_implemented,Phases 3-4)
 
 check-leakage:  ## Near-duplicate check between splits
 	$(call not_implemented,Phase 4)

@@ -1,0 +1,15 @@
+==================== {{ title }} ====================
+{{ meta(["number", "issue", "delivery", "due"]) }}
+
+{{ party(buyer, L.buyer) }}
+
+{{ party(seller, L.seller, split_address=False) }}
+
+{{ meta(["payment"]) }}
+
+{{ table(["desc", "rate", "qty", "unit", "price", "net", "vat", "gross"]) }}
+
+{{ L.total_net }} ({{ cur }}): {{ total_net }}
+{{ L.total_vat }} ({{ cur }}): {{ total_vat }}
+{{ L.total_gross }} ({{ cur }}): {{ total_gross }}
+{% include "_footer.j2" %}

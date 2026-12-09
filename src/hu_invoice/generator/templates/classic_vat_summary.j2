@@ -1,0 +1,20 @@
+{{ title }}
+
+{{ party(seller, L.seller) }}
+
+{{ party(buyer, L.buyer) }}
+
+{{ meta(["number", "issue", "delivery", "due", "payment"]) }}
+
+{{ table(["desc", "qty", "unit", "price", "net", "rate", "vat", "gross"]) }}
+
+ÁFA-összesítő ({{ cur }}):
+{% for g in vat_summary() %}
+  {{ g.rate }}:   nettó {{ g.net }}{% if g.vat %}   áfa {{ g.vat }}   bruttó {{ g.gross }}{% endif %}
+
+{% endfor %}
+
+{{ L.total_net }}: {{ total_net }} {{ cur }}
+{{ L.total_vat }}: {{ total_vat }} {{ cur }}
+{{ L.total_gross }}: {{ total_gross }} {{ cur }}
+{% include "_footer.j2" %}

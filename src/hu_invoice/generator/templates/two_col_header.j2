@@ -1,0 +1,10 @@
+{{ title }}                                {{ L.invoice_number }}: {{ inv.invoice_number }}
+
+{{ two_columns(party_lines(seller, L.seller, split_address=False), party_lines(buyer, L.buyer, split_address=False)) }}
+
+{{ two_columns(meta_lines(["issue", "delivery"]), meta_lines(["due", "payment", "currency"])) }}
+
+{{ table(["desc", "qty", "unit", "price", "rate", "net", "vat", "gross"]) }}
+
+{{ two_columns([L.total_net ~ ":", L.total_vat ~ ":", L.total_gross ~ ":"], [total_net ~ " " ~ cur, total_vat ~ " " ~ cur, total_gross ~ " " ~ cur], gap=3) }}
+{% include "_footer.j2" %}

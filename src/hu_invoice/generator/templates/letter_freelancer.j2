@@ -1,0 +1,24 @@
+{{ title }} – {{ inv.invoice_number }}
+
+Kedves {{ buyer.name }}!
+
+Az elvégzett munkáról az alábbi számlát állítom ki.
+
+{% for li in lines %}
+- {{ li.desc }}: {{ li.qty }}{% if li.unit %} {{ li.unit }}{% endif %} × {{ li.price }} {{ cur }} = {{ li.net }} {{ cur }} ({{ li.rate }}{% if li.vat %}, áfa {{ li.vat }} {{ cur }}, bruttó {{ li.gross }} {{ cur }}{% endif %})
+{% endfor %}
+
+Összesen nettó {{ total_net }} {{ cur }}, áfa {{ total_vat }} {{ cur }}, fizetendő {{ total_gross }} {{ cur }}.
+
+{{ meta(["issue", "delivery", "due", "payment"]) }}
+
+{% for n in notes() %}
+{{ n }}
+{% endfor %}
+
+{% if buyer.address or buyer.tax_number or buyer.eu_vat_number %}
+{{ party(buyer, L.buyer) }}
+
+{% endif %}
+Üdvözlettel:
+{{ party(seller, L.seller) }}

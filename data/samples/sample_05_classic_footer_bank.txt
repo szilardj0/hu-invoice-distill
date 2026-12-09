@@ -1,0 +1,32 @@
+Király Építőipari Bt.
+1071 Budapest, Széchenyi tér 121.
+Adószám: 30597312-2-42
+
+                         SZÁMLA
+                Számlaszám: MTX202606689
+
+Vevő:
+Bakony Áruház és Szolgáltató Kft.
+9021 Győr,
+Bem József utca 104. 3/15.
+Adószám: 13854562-2-08
+
+Kiállítás dátuma: 2026.09.08.
+Teljesítés dátuma: 2026.09.08.
+Esedékesség: 2026.09.08.
+Fizetés módja: Készpénz
+
+Tétel                     Mennyiség  Egység   Nettó egységár  ÁFA %  Nettó ár  ÁFA  Bruttó
+------------------------------------------------------------------------------------------
+Gyógytorna                        6  alkalom           12600    TAM     75600    0   75600
+Fogorvosi kezelés                 1  alkalom           58400    TAM     58400    0   58400
+Felnőttképzési tanfolyam          2  fő               162900    TAM    325800    0  325800
+Lakásbérleti díj                  1  hó               336700    TAM    336700    0  336700
+Nyelvóra                         10  óra                6380    TAM     63800    0   63800
+
+Fizetendő összeg: 860300 HUF
+(Nettó összesen: 860300 HUF, ÁFA összesen: 0 HUF)
+
+Tárgyi adómentes (Áfa tv. 85. §).
+--
+Király Építőipari Bt. · Pénzforgalmi számlaszám: 11669229-94995955-83407126

@@ -1,0 +1,82 @@
+"""Template renderer: every template shows every label value, deterministically."""
+
+import re
+from functools import cache
+from pathlib import Path
+
+import pytest
+
+from hu_invoice.config import GenerationConfig, load_config
+from hu_invoice.generator.records import GeneratedRecord, generate_records
+from hu_invoice.generator.render import TEMPLATE_DIR, TEMPLATES, render
+from hu_invoice.value_presence import missing_values
+
+CONFIG = Path(__file__).parents[1] / "configs" / "generation.yaml"
+TEMPLATE_IDS = [t.template_id for t in TEMPLATES]
+
+
+@cache
+def _records() -> list[GeneratedRecord]:
+    return list(generate_records(load_config(CONFIG, GenerationConfig), 250))
+
+
+def test_fifteen_to_twenty_five_templates_in_several_families() -> None:
+    assert 15 <= len(TEMPLATES) <= 25
+    assert len(set(TEMPLATE_IDS)) == len(TEMPLATE_IDS)
+    families = {t.family for t in TEMPLATES}
+    assert len(families) >= 4
+    assert all(sum(t.family == f for t in TEMPLATES) >= 2 for f in families)
+
+
+def test_every_template_file_is_registered() -> None:
+    files = {p.stem for p in TEMPLATE_DIR.glob("*.j2") if not p.stem.startswith("_")}
+    assert files == set(TEMPLATE_IDS)
+
+
+@pytest.mark.parametrize("template_id", TEMPLATE_IDS)
+def test_every_value_is_present_in_every_render(template_id: str) -> None:
+    for i, rec in enumerate(_records()):
+        rendered = render(rec, template_id, variant=i % 3)
+        missing = missing_values(rec.invoice, rendered.text)
+        assert not missing, f"{rec.record_id}: {missing}\n{rendered.text}"
+
+
+def test_renders_cover_all_scenarios_and_invoice_types() -> None:
+    assert {r.scenario for r in _records()} >= {"domestic", "aam_seller", "eu_goods"}
+    assert {r.invoice.invoice_type for r in _records()} == {
+        "normal",
+        "storno",
+        "modifying",
+        "advance",
+    }
+
+
+def test_render_is_deterministic_and_variant_changes_style() -> None:
+    rec = _records()[0]
+    assert render(rec, "classic_a") == render(rec, "classic_a")
+    texts = {render(rec, "classic_a", variant=v).text for v in range(5)}
+    assert len(texts) > 1
+
+
+def test_original_invoice_number_differs_from_own() -> None:
+    for rec in _records():
+        if rec.invoice.invoice_type in ("storno", "modifying"):
+            text = render(rec, "classic_a").text
+            line = next(s for s in text.splitlines() if s.startswith("Az eredeti számla"))
+            assert line.split(": ", 1)[1] != rec.invoice.invoice_number
+
+
+def test_no_unrendered_template_syntax_or_python_reprs() -> None:
+    for rec in _records()[:50]:
+        for tid in TEMPLATE_IDS:
+            text = render(rec, tid).text
+            for bad in ("{{", "{%", "None", "Decimal(", "datetime."):
+                assert bad not in text, (tid, bad)
+
+
+def test_vat_rate_and_vat_amount_columns_have_different_labels() -> None:
+    for rec in _records()[:100]:
+        for v in range(3):
+            header = render(rec, "classic_a", variant=v).text.split("\n-")[0].splitlines()[-1]
+            cells = re.split(r"s{2,}", header.strip())
+            assert cells.count("ÁFA") <= 1, header

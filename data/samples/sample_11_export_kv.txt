@@ -1,0 +1,18 @@
+# Számla
+szamla_sorszam: VSZ202409746
+Kiállítás dátuma: 2024.10.31.
+Teljesítés kelte: 2024.10.23.
+Esedékesség: 2024.12.30.
+Fizetés módja: Átutalás
+Devizanem: EUR
+elado_nev: Hársfa Rendszerház és Szolgáltató Kft.
+elado_cim: 5000 Szolnok, Táncsics Mihály utca 107.
+elado_adoszam: 27323964-2-16
+elado_bankszamla: HU73116033462798395305682032
+vevo_nev: Beogradska Razmena d.o.o.
+tetel[1]: Gépbeüzemelés külföldön | 1  | 2282.83 | HO | 2282.83
+tetel[2]: Szerelési munka a helyszínen | 4  | 41.93 | HO | 167.72
+osszesen_netto: 2450.55
+osszesen_afa: 0.00
+osszesen_brutto: 2450.55 EUR
+megjegyzes: A teljesítés helye harmadik ország.

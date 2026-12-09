@@ -61,3 +61,12 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
 - **Value-presence matching is lenient on format, strict on value:** every number/date style is
   accepted, but "38 100" is not found inside "138 100". Numbers are matched on text whose
   whitespace is not collapsed, so templates must separate table columns by 2+ spaces (or `|`).
+- **Templates are layout only:** label synonyms, number/date styles, the item table and legal notes
+  are prepared in `render.py`; 17 Jinja layouts in 5 families (classic, two-column, receipt,
+  export, letter) so Phase 4 can hold out whole layouts. Every template is tested to show every
+  non-null value of 250 records.
+- **Renders carry the legally required extras** (VAT-exemption notes, the original invoice number on
+  storno/modifying invoices, the VAT in HUF with an exchange rate on foreign-currency invoices), so
+  the student learns to ignore numbers that aren't labels.
+- **Reverse charge (FAD) is decided per invoice,** not per line: it covers the whole construction
+  job, so mixing FAD and 27 % for similar services on one invoice would be unrealistic.

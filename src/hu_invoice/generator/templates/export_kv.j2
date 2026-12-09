@@ -1,0 +1,31 @@
+# {{ title }}
+szamla_sorszam: {{ inv.invoice_number }}
+{{ meta(["issue", "delivery", "due", "payment", "currency"]) }}
+elado_nev: {{ seller.name }}
+{% if seller.address %}elado_cim: {{ seller.address }}
+{% endif %}
+{% if seller.tax_number %}elado_adoszam: {{ seller.tax_number }}
+{% endif %}
+{% if seller.eu_vat_number %}elado_kozossegi_adoszam: {{ seller.eu_vat_number }}
+{% endif %}
+{% if seller.bank_account %}elado_bankszamla: {{ seller.bank_account }}
+{% endif %}
+vevo_nev: {{ buyer.name }}
+{% if buyer.address %}vevo_cim: {{ buyer.address }}
+{% endif %}
+{% if buyer.tax_number %}vevo_adoszam: {{ buyer.tax_number }}
+{% endif %}
+{% if buyer.eu_vat_number %}vevo_kozossegi_adoszam: {{ buyer.eu_vat_number }}
+{% endif %}
+{% if buyer.bank_account %}vevo_bankszamla: {{ buyer.bank_account }}
+{% endif %}
+{% for li in lines %}
+tetel[{{ loop.index }}]: {{ li.desc }} | {{ li.qty }} {{ li.unit }} | {{ li.price }} | {{ li.rate }} | {{ li.net }}{% if li.vat %} | {{ li.vat }} | {{ li.gross }}{% endif %}
+
+{% endfor %}
+osszesen_netto: {{ total_net }}
+osszesen_afa: {{ total_vat }}
+osszesen_brutto: {{ total_gross }} {{ cur }}
+{% for n in notes() %}
+megjegyzes: {{ n }}
+{% endfor %}

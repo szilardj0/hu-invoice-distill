@@ -10,6 +10,7 @@ import pytest
 
 from hu_invoice.config import GenerationConfig, load_config
 from hu_invoice.generator.records import GeneratedRecord, generate_record, generate_records
+from hu_invoice.generator.vocab import CATALOG
 from hu_invoice.schema import Invoice, VatRate
 from hu_invoice.validators import is_valid_tax_number, validate_invoice
 
@@ -205,3 +206,14 @@ def test_zero_rate_only_from_its_legal_start_date(sample: list[GeneratedRecord])
             if li.description in starts and li.vat_rate.isdigit():  # not AAM sellers
                 seen_rates[li.description].add(li.vat_rate)
     assert seen_rates["Vényköteles gyógyszer"] == {"0", "5"}  # the range straddles 2026-09-01
+
+
+def test_reverse_charge_is_decided_per_invoice(sample: list[GeneratedRecord]) -> None:
+    for r in sample:
+        rates = {li.vat_rate for li in r.invoice.line_items if li.description in _CONSTRUCTION}
+        assert not ("FAD" in rates and len(rates) > 1), r.record_id
+
+
+_CONSTRUCTION = {
+    i.description for items in CATALOG.values() for i in items if i.construction_service
+}

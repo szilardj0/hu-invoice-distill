@@ -1,0 +1,29 @@
+{{ seller.name }}
+{% if seller.address %}{{ seller.address }}
+{% endif %}
+{% if seller.tax_number %}{{ L.tax_number }}: {{ seller.tax_number }}
+{% endif %}
+{% if seller.eu_vat_number %}{{ L.eu_vat_number }}: {{ seller.eu_vat_number }}
+{% endif %}
+{% if seller.bank_account %}{{ L.bank_account }}: {{ seller.bank_account }}
+{% endif %}
+--------------------------------
+{{ title }}
+{{ inv.invoice_number }}
+--------------------------------
+{{ party(buyer, L.buyer) }}
+--------------------------------
+{% for li in lines %}
+{{ li.desc }}
+  {{ li.qty }}{% if li.unit %} {{ li.unit }}{% endif %} x {{ li.price }} = {{ li.net }}   {{ li.rate }}
+{% if li.vat %}
+  {{ L.vat }}: {{ li.vat }}   {{ L.gross }}: {{ li.gross }}
+{% endif %}
+{% endfor %}
+--------------------------------
+{{ L.total_net }}: {{ total_net }} {{ cur }}
+{{ L.total_vat }}: {{ total_vat }} {{ cur }}
+{{ L.total_gross }}: {{ total_gross }} {{ cur }}
+--------------------------------
+{{ meta(["issue", "delivery", "due", "payment"]) }}
+{% include "_footer.j2" %}

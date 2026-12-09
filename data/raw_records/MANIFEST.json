@@ -2,8 +2,8 @@
   "n": 10000,
   "seed": 20261208,
   "config": "configs/generation.yaml",
-  "config_sha256": "efbcf4f5e15c7626e2c6a0ed0f6ebb53f9ff9e2ec68f8754e00a7eb4a2980305",
-  "output_sha256": "ccac5ff65cf71a6e6b42d4b7e02e3ff7b8af9ffbff85114ef3fabcef7ad43d7a",
+  "config_sha256": "d6eb899d34eb7cf7ad4149a1e2eaa02517c8cba22720dc4619700e94dfbc205c",
+  "output_sha256": "24b1bec12b43f07a3ca4a63a54df90dc7d76d190f117a500a62cf3dabcfa8a73",
   "validator_failures": 0,
   "scenarios": {
     "aam_seller": 627,
