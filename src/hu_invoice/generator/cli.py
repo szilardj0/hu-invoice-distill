@@ -196,7 +196,7 @@ def teacher_render(
         "data/raw_records/records.jsonl"
     ),
     n: Annotated[int, typer.Option("-n", help="Number of records to render.")] = 2000,
-    attempts: Annotated[int, typer.Option(min=1, help="Tries per record before giving up.")] = 2,
+    attempts: Annotated[int, typer.Option(min=1, help="Tries per record before giving up.")] = 3,
     out: Annotated[Path, typer.Option(help="Output directory.")] = Path("data/teacher_renders"),
     yes: Annotated[bool, typer.Option("--yes", help="Skip the cost confirmation.")] = False,
 ) -> None:

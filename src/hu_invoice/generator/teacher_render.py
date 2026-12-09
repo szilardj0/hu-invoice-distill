@@ -237,6 +237,7 @@ def clean_text(text: str) -> str:
     """Strip the Markdown a chat model adds even when told not to (fences, bold)."""
     text = re.sub(r"^```[a-z]*\s*$", "", text, flags=re.MULTILINE)
     text = text.replace("**", "")
+    text = drop_normal_type_line(text)
     return text.strip() + "\n"
 
 
@@ -271,6 +272,101 @@ def invented_values(inv: Invoice, text: str, notes: Sequence[str] = ()) -> list[
     return list(dict.fromkeys(found))
 
 
+_LABEL_STEMS = {
+    "tax_number": ("adó",),
+    "eu_vat_number": ("közösségi", "eu", "vat", "áfa", "adó"),
+    "bank_account": ("számla", "szla", "iban"),
+    "currency": ("pénznem", "valuta", "deviza"),
+    "issue_date": ("kelt", "kiállít", "kibocsát", "dátum"),
+    "delivery_date": ("teljesít", "szállít"),
+    "due_date": ("határidő", "esedék", "fizet"),
+}
+_DATE_FIELDS = ("issue_date", "delivery_date", "due_date")
+_ROLE_STEMS = {
+    "seller": ("eladó", "szállító", "kiállító", "értékesítő", "számlakibocsátó"),
+    "buyer": ("vevő", "megrendelő", "vásárló"),
+}
+# The label right before a value: the text after the last separator, up to a colon.
+_LABEL_BEFORE = re.compile(r"([^\n|;:,]*):[ \t]*$")
+
+
+def _label_before(text: str, start: int) -> str | None:
+    line_start = text.rfind("\n", 0, start) + 1
+    m = _LABEL_BEFORE.search(text[line_start:start])
+    if m is None:
+        return None
+    label = re.split(f" [-{chr(0x2013)}] ", m.group(1))[-1]  # hyphen or en dash between pairs
+    return label.strip().lower()
+
+
+def _flexible(value: str) -> re.Pattern[str]:
+    """Match an identifier written with or without spaces/hyphens between its characters."""
+    chars = [re.escape(c) for c in value if c.isalnum()]
+    return re.compile(r"(?<![0-9A-Za-z])" + r"[ -]?".join(chars) + r"(?![0-9A-Za-z])")
+
+
+def _date_spans(text: str) -> list[tuple[int, str]]:
+    return [(m.start(), m.group()) for p in (_NUMERIC_DATE, _NAMED_DATE) for m in p.finditer(text)]
+
+
+def mislabeled_values(inv: Invoice, text: str) -> list[str]:
+    """Fields whose value directly follows a label naming something else.
+
+    Only "Label: value" pairs are checked (table cells have no label of their own). Caught:
+    an identifier under the wrong kind of label ("Bankkártya: <account>") or the other party's
+    role ("Eladó adószáma: <buyer's tax number>"), a currency code not under a currency label
+    ("Áfa: HUF"), and a date under another date's label (when the two dates differ).
+    """
+    found: list[str] = []
+
+    def judge(field: str, start: int, role: str | None = None) -> None:
+        label = _label_before(text, start)
+        if label is None:
+            return
+        own = _LABEL_STEMS[field.rsplit(".", 1)[-1]]
+        wrong = not any(s in label for s in own)
+        if field.endswith("bank_account") and label == "bank":  # "Bank: 1177...", a real form
+            wrong = False
+        if role is not None:
+            other = "buyer" if role == "seller" else "seller"
+            wrong |= any(s in label for s in _ROLE_STEMS[other])
+        if field in _DATE_FIELDS:
+            others = (f for f in _DATE_FIELDS if f != field)
+            wrong |= any(s in label for f in others for s in _LABEL_STEMS[f] if s != "dátum")
+        if wrong:
+            found.append(field)
+
+    for role, party in (("seller", inv.seller), ("buyer", inv.buyer)):
+        for key in ("tax_number", "eu_vat_number", "bank_account"):
+            value = getattr(party, key)
+            if value is not None:
+                for m in _flexible(value).finditer(text):
+                    judge(f"{role}.{key}", m.start(), role)
+    for m in re.finditer(rf"(?<![A-Za-z]){inv.currency}(?![A-Za-z])", text):
+        judge("currency", m.start())
+    dates = [(f, getattr(inv, f)) for f in _DATE_FIELDS if getattr(inv, f) is not None]
+    unique = {d: f for f, d in dates if sum(d == other for _, other in dates) == 1}
+    for start, s in _date_spans(text):
+        try:
+            field = unique.get(parse_hu_date(s))
+        except ValueError:
+            continue
+        if field is not None:
+            judge(field, start)
+    return list(dict.fromkeys(found))
+
+
+_NORMAL_TYPE_LINE = re.compile(
+    r"^[ \t]*[-•*]?[ \t]*számla[ \t]*típus(?:a)?[ \t]*:[ \t]*normál(?: számla)?[ \t]*\n?",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
+def drop_normal_type_line(text: str) -> str:
+    """Remove "Számla típusa: normál számla": no real invoice says so; the prompt did."""
+    return _NORMAL_TYPE_LINE.sub("", text)
+
+
 def check_render(
     inv: Invoice, text: str, notes: Sequence[str] = (), finish_reason: str | None = "stop"
 ) -> list[str]:
@@ -288,4 +384,5 @@ def check_render(
         reasons.append("english")
     reasons += [f"missing:{p}" for p in missing_values(inv, text)]
     reasons += [f"invented:{v}" for v in invented_values(inv, text, notes)]
+    reasons += [f"mislabeled:{f}" for f in mislabeled_values(inv, text)]
     return reasons

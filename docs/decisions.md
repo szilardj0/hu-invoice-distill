@@ -106,3 +106,10 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   the keep rate by line count, style and invoice type, so a bias towards short invoices is visible.
 - **Noise keeps the gold labels** ("1O 5OO" is still 10 500): the student should recover true
   values from OCR-damaged text. Noise has its own config so changing it does not alter records.
+- **Teacher renders are also checked for mislabels:** in "Label: value" pairs, an identifier,
+  currency code or date under the wrong label ("Bankkártya: <account>", "Áfa: HUF",
+  "Cégjegyzékszám: <tax number>") discards the render. gpt-oss-20b made such slips in about a
+  third of its texts. The prompt's "Számla típusa: normál számla" line is removed from texts.
+- **Render teacher runs at low reasoning effort, up to 3 attempts per record.** On the same 20
+  first-attempt prompts, medium effort kept 7 vs 6 texts but took ~3x the tokens (~48 s vs
+  ~15 s per call), so low effort yields more kept texts per hour.

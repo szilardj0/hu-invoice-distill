@@ -8,7 +8,9 @@ from hu_invoice.generator.teacher_render import (
     build_request,
     check_render,
     clean_text,
+    drop_normal_type_line,
     invented_values,
+    mislabeled_values,
 )
 from hu_invoice.schema import Invoice
 from tests.fake_teacher import hungarian_facts
@@ -100,6 +102,48 @@ def test_format_problems(inv: Invoice, text: str, finish: str, reason: str) -> N
 
 def test_empty_text(inv: Invoice) -> None:
     assert check_render(inv, "  \n", finish_reason="length") == ["truncated", "empty"]
+
+
+@pytest.mark.parametrize(
+    ("old", "new", "field"),
+    [
+        ("Bankszámla: 11773009", "Bankkártya: 11773009", "seller.bank_account"),
+        ("Pénznem: HUF", "Áfa: HUF", "currency"),
+        ("Adószám: 24680242-2-13", "Eladó adószáma: 24680242-2-13", "buyer.tax_number"),
+        ("Fizetési határidő: 2026.03.10.", "Teljesítés: 2026.03.10.", "due_date"),
+        ("Fizetési határidő: 2026.03.10.", "Dátum: 2026.03.10.", "due_date"),
+    ],
+)
+def test_mislabeled_values_are_reported(inv: Invoice, old: str, new: str, field: str) -> None:
+    assert GOOD_EMAIL.count(old) == 1
+    assert f"mislabeled:{field}" in check_render(inv, GOOD_EMAIL.replace(old, new))
+
+
+def test_values_without_a_label_of_their_own_are_not_judged(inv: Invoice) -> None:
+    # A table cell, a sentence and an "a, b" list: none has a "Label:" right before the value.
+    text = (
+        GOOD_EMAIL
+        + "Fizetési adatok  11773009-12345676  HUF\nUtalás a 11773009-12345676 számlára.\n"
+    )
+    assert mislabeled_values(inv, text) == []
+    # Equal issue and delivery dates can't be told apart, so neither is judged.
+    assert mislabeled_values(inv, "Teljesítés: 2026.03.02.\nKelt: 2026.03.02.") == []
+
+
+def test_bank_alone_is_a_valid_account_label(inv: Invoice) -> None:
+    assert mislabeled_values(inv, "Bank: 11773009-12345676") == []
+    assert mislabeled_values(inv, "Bankfiók: 11773009-12345676") == ["seller.bank_account"]
+
+
+def test_spaced_identifiers_are_still_judged(inv: Invoice) -> None:
+    assert mislabeled_values(inv, "Adószám: 1177 3009 1234 5676") == ["seller.bank_account"]
+
+
+def test_normal_type_line_is_dropped() -> None:
+    text = "SZÁMLA\nSzámla típusa: normál számla\n- Számlatípus: Normál\nSorszám: 1\n"
+    assert drop_normal_type_line(text) == "SZÁMLA\nSorszám: 1\n"
+    storno = "Számla típusa: sztornó számla\n"
+    assert drop_normal_type_line(storno) == storno
 
 
 def test_clean_text_strips_fences_and_bold() -> None:
