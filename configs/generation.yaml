@@ -1,0 +1,46 @@
+# Ground-truth invoice record generation (src/hu_invoice/generator/records.py).
+# Weights are relative; they need not sum to 1. Changing anything here changes the data,
+# so regenerate records and everything downstream.
+
+seed: 20261208
+
+date_range:
+  start: 2024-01-01
+  end: 2026-11-30
+
+currency_weights: {HUF: 95.5, EUR: 3.5, USD: 1}       # domestic; overall EUR ~10% (SPEC)
+foreign_currency_weights: {HUF: 30, EUR: 55, USD: 15}  # EU / export scenarios
+
+invoice_type_weights: {normal: 93, storno: 2.5, modifying: 2.5, advance: 2}
+
+payment_method_weights: {bank_transfer: 70, cash: 12, card: 13, other: 5}
+
+# Which VAT situation an invoice is in. Rare scenarios exist so every NAV code is learnable.
+scenario_weights:
+  domestic: 78          # HU seller and buyer, percentage rates (+ occasional FAD / ATK lines)
+  aam_seller: 6         # seller under personal tax exemption (alanyi adómentes): all lines AAM
+  tam_service: 3        # tax-exempt activity (education, healthcare): TAM lines
+  eu_goods: 4           # goods to an EU business: KBAET (rarely KBAUK)
+  eu_services: 4        # services to an EU business: EUFAD37 (rarely EUFADE)
+  eu_other: 1           # other-member-state supply without reverse charge: EUE
+  export_goods: 2       # goods to a non-EU buyer: EAM
+  third_country: 1.5    # services performed in a third country: HO
+  intl_other: 0.5       # other exemptions linked to international transactions: NAM
+
+# Number of line items: weight for 1, 2, ..., 15 lines.
+line_count_weights: [30, 18, 12, 9, 7, 5, 4, 3, 3, 2, 2, 1.5, 1.5, 1, 1]
+
+private_buyer_rate: 0.15        # domestic buyer is a private person (no tax number)
+sole_trader_rate: 0.2           # a Hungarian party is a sole trader (e.v.)
+seller_eu_vat_rate: 0.35        # domestic seller prints its EU VAT number
+three_block_account_rate: 0.3   # 3x8 instead of 2x8 bank account
+iban_rate: 0.1                  # seller's account printed as an IBAN (higher for EUR/USD)
+fractional_quantity_rate: 0.15  # quantity like 2.5 for divisible units (óra, kg, m2, ...)
+fad_line_rate: 0.3              # construction line to a VAT-registered buyer uses FAD
+atk_line_rate: 0.02             # an extra out-of-scope line (e.g. penalty) on domestic invoices
+
+# ~10% of invoices drop optional fields (SPEC §5.1). Each listed field is nulled with
+# this probability, independently, on an invoice chosen for dropping.
+missing_optional:
+  invoice_rate: 0.10
+  field_rate: 0.5

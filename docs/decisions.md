@@ -45,3 +45,16 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
 - **Invisible characters are written as `\u` escapes** and ruff's RUF001–003 stay on, so a no-break
   space or Unicode minus can't slip into the source unseen.
 - **`make test` enforces branch coverage ≥ 95 %** (Phase 1 ends at 100 %).
+
+## 2026-12-09 — Phase 2: record generator
+
+- **Records come from VAT scenarios** (domestic, AAM seller, TAM, EU goods/services, export, ...)
+  weighted in `configs/generation.yaml`, so every NAV code appears with a plausible buyer and item.
+- **Each record is seeded by (seed, index):** record i is identical whatever N is, so adding
+  records never reshuffles existing ones.
+- **The 0 % rate depends on the delivery date:** newspapers from 2024-01-01, prescription drugs from
+  2026-09-01 (NAV); before that, the same items are 5 %.
+- **Domestic currency weights are tuned so the overall EUR share is ~10 %** (SPEC §5.1), since
+  EU/export scenarios use EUR more often.
+- **`gen-records` writes a MANIFEST.json** (seed, config hash, output hash, validator failures) and
+  exits non-zero if any record fails a validator.

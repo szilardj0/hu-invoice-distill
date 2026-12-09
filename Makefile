@@ -37,7 +37,7 @@ test:  ## Run the test suite
 	$(RUN) pytest --cov
 
 gen-records:  ## Generate N ground-truth invoice records (N=10000)
-	$(call not_implemented,Phase 2)
+	$(RUN) python -m hu_invoice.generator.cli gen-records --config configs/generation.yaml -n $(N)
 
 gen-data:  ## Render records into train/val/test JSONL
 	$(call not_implemented,Phases 2-4)

@@ -1,0 +1,19 @@
+{
+  "n": 10000,
+  "seed": 20261208,
+  "config": "configs/generation.yaml",
+  "config_sha256": "efbcf4f5e15c7626e2c6a0ed0f6ebb53f9ff9e2ec68f8754e00a7eb4a2980305",
+  "output_sha256": "ccac5ff65cf71a6e6b42d4b7e02e3ff7b8af9ffbff85114ef3fabcef7ad43d7a",
+  "validator_failures": 0,
+  "scenarios": {
+    "aam_seller": 627,
+    "domestic": 7703,
+    "eu_goods": 388,
+    "eu_other": 114,
+    "eu_services": 423,
+    "export_goods": 213,
+    "intl_other": 54,
+    "tam_service": 327,
+    "third_country": 151
+  }
+}
