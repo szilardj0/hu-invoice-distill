@@ -67,7 +67,12 @@ def test_giro_check_digit(digits: str, expected: int) -> None:
         "12345676-2-40",  # last sole-proprietor county
         "12345676-2-44",
         "12345676-2-51",
-        "12345676241",  # separators are optional
+        # Separators are ignored, exactly as normalize_tax_number ignores them:
+        # validators judge the value, not its formatting.
+        "12345676241",
+        "12345676 - 2 - 41",
+        "1234 5676-2-41",
+        "1234567-6-2-41",
     ],
 )
 def test_valid_tax_numbers(value: str) -> None:
@@ -87,9 +92,10 @@ def test_valid_tax_numbers(value: str) -> None:
         "12345676-2-50",
         "12345676-2-52",
         "12345676-2-4",  # too short
-        "1234567-6-2-41",  # wrong grouping
-        "12345676 2-41-",  # trailing junk
-        "１２３４５６７６-2-41",  # full-width digits are not ASCII digits
+        "12345676-2-411",  # too long
+        "12345676-2-41x",  # trailing junk
+        "12345676/2/41",  # not a separator
+        "\uff11\uff12\uff13\uff14\uff15\uff16\uff17\uff16-2-41",  # full-width, not ASCII
         "",
     ],
 )
@@ -100,7 +106,17 @@ def test_invalid_tax_numbers(value: str) -> None:
 # ---------------------------------------------------------------- EU VAT number
 
 
-@pytest.mark.parametrize("value", ["HU12345676", "HU13000000", "DE123456789", "ATU12345678"])
+@pytest.mark.parametrize(
+    "value",
+    [
+        "HU12345676",
+        "HU13000000",
+        "DE123456789",
+        "ATU12345678",
+        "hu12345676",  # case and separators are formatting, not value
+        "HU 12345676",
+    ],
+)
 def test_valid_eu_vat_numbers(value: str) -> None:
     assert is_valid_eu_vat_number(value)
 
@@ -111,7 +127,7 @@ def test_valid_eu_vat_numbers(value: str) -> None:
         "HU12345675",  # wrong törzsszám check digit
         "HU1234567",  # too short
         "HU123456760",  # too long
-        "hu12345676",  # country prefix must be upper case
+        "HU1234567X",  # HU numbers are all digits
         "XX123456789",  # not an EU country
         "DE",  # no number
         "",
@@ -130,6 +146,7 @@ def test_invalid_eu_vat_numbers(value: str) -> None:
         "11773009-12345676",
         "11773009 12345676",
         "1177300912345676",
+        "11773009 - 12345676",  # spaced hyphen, accepted by normalize_bank_account too
         # 3x8: digit 24 = 2 covers digits 9-23 (sum 308). Digit 16 is 8, which would be
         # WRONG under a per-block rule (block "1234567?" needs 6), so this case pins the
         # decree's rule over the original SPEC wording.
@@ -169,6 +186,8 @@ def test_invalid_domestic_bank_accounts(value: str) -> None:
         "HU28117730091234567600000000",  # 2x8 account padded with zeros
         "HU85117730091234567890123452",  # 3x8 account
         "DE89370400440532013000",  # published German example: other countries need mod 97 only
+        "hu42117730161111101800000000",  # case and separators are formatting, not value
+        "HU42-1177-3016-1111-1018-0000-0000",
     ],
 )
 def test_valid_ibans(value: str) -> None:
@@ -187,7 +206,7 @@ def test_valid_ibans(value: str) -> None:
         # mod 97 passes but the BBAN is malformed (23 digits / letters). Computed by script.
         "HU7611773009123456760000000",
         "HU6611773009ABCDEFGH00000000",
-        "hu42117730161111101800000000",
+        "HU42.1177.3016.1111.1018.0000.0000",  # dots are not IBAN separators
         "",
     ],
 )
@@ -231,6 +250,32 @@ def test_eu_vat_number_must_match_tax_number(invoice_data: dict[str, Any]) -> No
     invoice_data["seller"]["eu_vat_number"] = "HU24680242"  # valid, but another company's
     issues = validate_invoice(Invoice.model_validate(invoice_data))
     assert _codes(issues) == {"eu_vat_mismatch"}
+
+
+def test_vat_group_member_may_show_the_groups_eu_vat_number(invoice_data: dict[str, Any]) -> None:
+    # NAV spec 2.1.4: a VAT group's ID carries VAT code 5, a member's own number code 4, and
+    # the community VAT number belongs to the group. So a code-4 number need not match it.
+    invoice_data["seller"]["tax_number"] = "12345676-4-41"
+    invoice_data["seller"]["eu_vat_number"] = "HU24680242"
+    assert validate_invoice(Invoice.model_validate(invoice_data)) == []
+
+
+def test_vat_group_id_must_match_its_eu_vat_number(invoice_data: dict[str, Any]) -> None:
+    invoice_data["seller"]["tax_number"] = "12345676-5-41"
+    invoice_data["seller"]["eu_vat_number"] = "HU24680242"
+    assert _codes(validate_invoice(Invoice.model_validate(invoice_data))) == {"eu_vat_mismatch"}
+
+
+def test_eu_vat_match_ignores_formatting(invoice_data: dict[str, Any]) -> None:
+    invoice_data["seller"]["tax_number"] = "1234 5676-2-41"
+    invoice_data["seller"]["eu_vat_number"] = "hu 12345676"
+    assert validate_invoice(Invoice.model_validate(invoice_data)) == []
+
+
+def test_eu_vat_mismatch_found_through_formatting(invoice_data: dict[str, Any]) -> None:
+    invoice_data["seller"]["tax_number"] = "12345676 2 41"
+    invoice_data["seller"]["eu_vat_number"] = "hu 24680242"
+    assert _codes(validate_invoice(Invoice.model_validate(invoice_data))) == {"eu_vat_mismatch"}
 
 
 def test_invalid_buyer_bank_account_is_reported(invoice_data: dict[str, Any]) -> None:
@@ -294,8 +339,13 @@ def test_zero_vat_codes_with_zero_vat_are_consistent(
     assert validate_invoice(Invoice.model_validate(invoice_data)) == []
 
 
-def test_exempt_code_with_vat_charged_is_reported(invoice_data: dict[str, Any]) -> None:
-    invoice_data["line_items"][0]["vat_rate"] = "AAM"  # VAT stays 8100: wrong for an exemption
+@pytest.mark.parametrize("code", ["AAM", "EUE", "HO", "FAD"])
+def test_non_percentage_code_with_vat_charged_is_reported(
+    invoice_data: dict[str, Any], code: str
+) -> None:
+    # NAV spec, error 71/72 and warning 595: exempt, out-of-scope (EUE and HO included) and
+    # domestic reverse-charge lines must carry zero VAT. Foreign VAT is not shown as line VAT.
+    invoice_data["line_items"][0]["vat_rate"] = code  # VAT stays 8100
     assert _codes(validate_invoice(Invoice.model_validate(invoice_data))) == {
         "line_vat_rate_mismatch"
     }

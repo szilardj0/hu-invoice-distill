@@ -45,8 +45,6 @@ select = [
     "PTH",      # use pathlib
     "N",        # naming
 ]
-# Hungarian text in strings/comments (ő, ű, á, ...) is intentional.
-ignore = ["RUF001", "RUF002", "RUF003"]
 
 [tool.ruff.format]
 quote-style = "double"

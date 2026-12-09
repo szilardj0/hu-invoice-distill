@@ -2,8 +2,8 @@
 
 Used to check generated data, to score the consistency of model outputs, and to annotate
 demo output. Rules and their official sources are logged in docs/decisions.md (2026-12-08).
-Identifier checks accept separators ("-" or " ") between groups; canonical formatting is
-normalize.py's job.
+Identifier checks judge the value, not its formatting: they accept exactly what the
+normalize.py canonicalizers accept (any whitespace or "-" separators, any case).
 """
 
 import re
@@ -13,6 +13,11 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict
 
+from hu_invoice.normalize import (
+    normalize_bank_account,
+    normalize_eu_vat_number,
+    normalize_tax_number,
+)
 from hu_invoice.schema import Invoice, LineItem, Party
 
 # ---------------------------------------------------------------- check digits
@@ -37,8 +42,6 @@ def tax_number_check_digit(first_seven: str) -> int:
 
 # ---------------------------------------------------------------- tax number
 
-_TAX_RE = re.compile(r"([0-9]{8})[- ]?([0-9])[- ]?([0-9]{2})")
-
 
 def _valid_county(code: int) -> bool:
     # NAV Online Számla spec §4.1: 02-20 companies, 22-40 sole proprietors, 41-44, 51.
@@ -49,13 +52,20 @@ def _valid_torzsszam(eight: str) -> bool:
     return tax_number_check_digit(eight[:7]) == int(eight[7])
 
 
+def _tax_digits(value: str) -> str | None:
+    """The 11 digits of a tax number, or None if it isn't shaped like one."""
+    try:
+        return normalize_tax_number(value).replace("-", "")
+    except ValueError:
+        return None
+
+
 def is_valid_tax_number(value: str) -> bool:
     """Hungarian adószám NNNNNNNN-N-NN: törzsszám check digit, VAT code 1-5, county code."""
-    m = _TAX_RE.fullmatch(value)
-    if m is None:
+    d = _tax_digits(value)
+    if d is None:
         return False
-    torzsszam, vat_code, county = m.groups()
-    return _valid_torzsszam(torzsszam) and 1 <= int(vat_code) <= 5 and _valid_county(int(county))
+    return _valid_torzsszam(d[:8]) and 1 <= int(d[8]) <= 5 and _valid_county(int(d[9:]))
 
 
 # ---------------------------------------------------------------- EU VAT number
@@ -65,15 +75,21 @@ _EU_COUNTRIES = frozenset({
     "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK",
     "XI",  # Northern Ireland (goods)
 })  # fmt: skip
-_EU_VAT_RE = re.compile(r"([A-Z]{2})([0-9A-Z]{2,12})")
+
+
+def _canonical_eu_vat(value: str) -> str | None:
+    try:
+        return normalize_eu_vat_number(value)
+    except ValueError:
+        return None
 
 
 def is_valid_eu_vat_number(value: str) -> bool:
     """HU numbers: HU + törzsszám with a valid check digit. Other EU countries: format only."""
-    m = _EU_VAT_RE.fullmatch(value)
-    if m is None or m.group(1) not in _EU_COUNTRIES:
+    vat = _canonical_eu_vat(value)
+    if vat is None or vat[:2] not in _EU_COUNTRIES:
         return False
-    country, number = m.groups()
+    country, number = vat[:2], vat[2:]
     if country == "HU":
         return re.fullmatch(r"[0-9]{8}", number) is not None and _valid_torzsszam(number)
     return True
@@ -81,8 +97,13 @@ def is_valid_eu_vat_number(value: str) -> bool:
 
 # ---------------------------------------------------------------- bank accounts
 
-_DOMESTIC_RE = re.compile(r"[0-9]{8}(?:[- ]?[0-9]{8}){1,2}")
-_IBAN_RE = re.compile(r"[A-Z]{2}[0-9]{2}[0-9A-Z]{11,30}")
+
+def _canonical_account(value: str) -> str | None:
+    """ "8-8" / "8-8-8" digits or a compact upper-case IBAN, or None if neither shape."""
+    try:
+        return normalize_bank_account(value)
+    except ValueError:
+        return None
 
 
 def _valid_domestic_digits(d: str) -> bool:
@@ -96,9 +117,10 @@ def _valid_domestic_digits(d: str) -> bool:
 
 def is_valid_hu_bank_account(value: str) -> bool:
     """Domestic account number (pénzforgalmi jelzőszám), 2x8 or 3x8 digits."""
-    if _DOMESTIC_RE.fullmatch(value) is None:
+    account = _canonical_account(value)
+    if account is None or not account[0].isdigit():
         return False
-    return _valid_domestic_digits(re.sub(r"[- ]", "", value))
+    return _valid_domestic_digits(account.replace("-", ""))
 
 
 def _iban_mod97(iban: str) -> int:
@@ -108,8 +130,8 @@ def _iban_mod97(iban: str) -> int:
 
 def is_valid_iban(value: str) -> bool:
     """IBAN with ISO 7064 mod-97 check; HU IBANs must also embed a valid domestic account."""
-    iban = value.replace(" ", "")
-    if _IBAN_RE.fullmatch(iban) is None or _iban_mod97(iban) != 1:
+    iban = _canonical_account(value)
+    if iban is None or not iban[0].isalpha() or _iban_mod97(iban) != 1:
         return False
     if not iban.startswith("HU"):
         return True
@@ -160,6 +182,7 @@ def _tolerance(currency: str) -> Decimal:
 
 def _party_issues(party: Party, prefix: str) -> list[Issue]:
     issues: list[Issue] = []
+    tax_digits = None if party.tax_number is None else _tax_digits(party.tax_number)
     tax_ok = party.tax_number is not None and is_valid_tax_number(party.tax_number)
     if party.tax_number is not None and not tax_ok:
         issues.append(
@@ -180,9 +203,12 @@ def _party_issues(party: Party, prefix: str) -> list[Issue]:
             )
         elif (
             tax_ok
-            and party.tax_number is not None
-            and party.eu_vat_number.startswith("HU")
-            and party.eu_vat_number[2:] != party.tax_number[:8]
+            and tax_digits is not None
+            # A VAT group member (VAT code 4) shows the group's community VAT number, which
+            # carries the group's törzsszám, not its own (NAV Online Számla spec 2.1.4).
+            and tax_digits[8] != "4"
+            and (eu_vat := normalize_eu_vat_number(party.eu_vat_number)).startswith("HU")
+            and eu_vat[2:] != tax_digits[:8]
         ):
             issues.append(
                 Issue(
@@ -206,7 +232,11 @@ def _party_issues(party: Party, prefix: str) -> list[Issue]:
 
 
 def _expected_vat(item: LineItem) -> Decimal:
-    """VAT implied by the rate code. Exempt, out-of-scope and reverse-charge lines carry 0."""
+    """VAT implied by the rate code.
+
+    Exempt, out-of-scope (EUE and HO included) and domestic reverse-charge lines must carry
+    zero line VAT: NAV Online Számla spec, errors 71 and 72, warning 595.
+    """
     if item.vat_rate.isdigit():
         return item.net_amount * Decimal(item.vat_rate) / 100
     return Decimal(0)

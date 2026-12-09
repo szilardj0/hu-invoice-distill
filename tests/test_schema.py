@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 from pydantic import ValidationError
+from pydantic_core import PydanticSerializationError
 
 from hu_invoice.schema import Invoice, LineItem
 
@@ -162,3 +163,20 @@ def test_json_schema_types_money_as_number_only() -> None:
 def test_json_schema_types_optional_money_as_number_or_null() -> None:
     item = LineItem.model_json_schema()["properties"]["vat_amount"]
     assert item["anyOf"] == [{"type": "number"}, {"type": "null"}]
+
+
+# ---------------------------------------------------------------- precision guard
+
+
+def test_money_too_precise_for_a_json_float_is_refused(invoice_data: dict[str, Any]) -> None:
+    # 19 significant digits: float() would silently round it, changing the gold label.
+    invoice_data["line_items"][0]["quantity"] = "1234567.123456789012"
+    inv = Invoice.model_validate(invoice_data)
+    with pytest.raises(PydanticSerializationError, match="precision"):
+        inv.model_dump_json()
+
+
+def test_money_at_invoice_precision_still_serializes(invoice_data: dict[str, Any]) -> None:
+    invoice_data["total_net"] = "123456789012.34"  # 14 significant digits
+    raw = Invoice.model_validate(invoice_data).model_dump_json()
+    assert '"total_net":123456789012.34,' in raw

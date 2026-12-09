@@ -7,6 +7,7 @@ import pytest
 
 from hu_invoice.normalize import (
     normalize_bank_account,
+    normalize_eu_vat_number,
     normalize_tax_number,
     normalize_text,
     parse_currency,
@@ -16,8 +17,8 @@ from hu_invoice.normalize import (
 
 # ---------------------------------------------------------------- numbers
 
-NBSP = " "
-NARROW_NBSP = " "
+NBSP = "\u00a0"
+NARROW_NBSP = "\u202f"
 
 
 @pytest.mark.parametrize(
@@ -45,7 +46,7 @@ NARROW_NBSP = " "
         ("90600", "90600"),
         ("  42  ", "42"),
         ("-1 234,50", "-1234.50"),
-        ("−1 234,50", "-1234.50"),  # Unicode minus sign
+        ("\u22121 234,50", "-1234.50"),  # Unicode minus sign
         ("+5", "5"),
         ("0", "0"),
     ],
@@ -221,6 +222,26 @@ def test_normalize_bank_account_rejects_malformed(text: str) -> None:
 @pytest.mark.parametrize(
     ("text", "expected"),
     [
+        ("HU12345676", "HU12345676"),
+        ("hu12345676", "HU12345676"),
+        ("HU 1234 5676", "HU12345676"),
+        ("HU-12345676", "HU12345676"),
+        ("atu12345678", "ATU12345678"),
+    ],
+)
+def test_normalize_eu_vat_number(text: str, expected: str) -> None:
+    assert normalize_eu_vat_number(text) == expected
+
+
+@pytest.mark.parametrize("text", ["", "HU", "12345676", "HU1234/5676", "HU1234567890123"])
+def test_normalize_eu_vat_number_rejects_malformed(text: str) -> None:
+    with pytest.raises(ValueError, match="EU VAT number"):
+        normalize_eu_vat_number(text)
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
         ("Példa Szoftver Kft.", "példa szoftver kft."),
         ("  PÉLDA   Szoftver\tKft. ", "példa szoftver kft."),
         (f"Váci{NBSP}utca 12.", "váci utca 12."),
@@ -238,5 +259,38 @@ def test_normalize_text_keeps_accents() -> None:
 
 def test_normalize_text_unifies_composed_and_decomposed_accents() -> None:
     composed = "á"  # á
-    decomposed = "á"  # a + combining acute
+    decomposed = "a\u0301"  # a + combining acute
     assert normalize_text(composed) == normalize_text(decomposed)
+
+
+# ---------------------------------------------------------------- dot-decimal mode
+# Machine exports often use a decimal point. "2.500" is 2500 in Hungarian text but 2.5 there,
+# so callers that know (or want to try) the export convention pass dot_decimal=True.
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("2.500", "2.500"),
+        ("1234.56", "1234.56"),
+        ("1,234.56", "1234.56"),
+        ("1,234,567", "1234567"),
+        ("1 234.5", "1234.5"),
+        ("-0.25", "-0.25"),
+        ("42", "42"),
+    ],
+)
+def test_parse_number_dot_decimal(text: str, expected: str) -> None:
+    result = parse_hu_number(text, dot_decimal=True)
+    assert result == Decimal(expected)
+    assert str(result) == expected.replace(",", "")
+
+
+@pytest.mark.parametrize("text", ["1.234.567", "1 234,50", "1,5", "1.2.3"])
+def test_parse_number_dot_decimal_rejects_comma_decimals(text: str) -> None:
+    with pytest.raises(ValueError, match="number"):
+        parse_hu_number(text, dot_decimal=True)
+
+
+def test_default_mode_still_reads_dot_groups_as_thousands() -> None:
+    assert parse_hu_number("2.500") == Decimal("2500")

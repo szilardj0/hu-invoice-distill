@@ -14,13 +14,16 @@ from pydantic import BaseModel, ConfigDict, PlainSerializer, WithJsonSchema
 def _decimal_to_json_number(value: Decimal) -> int | float:
     """Whole amounts become ints (90600, not 90600.0); others become floats.
 
-    Invoice amounts have at most ~15 significant digits, which float's shortest
-    repr round-trips exactly. Pydantic parses JSON floats back via str(), so
-    reading the output never introduces binary-float error.
+    Pydantic parses JSON floats back via str(), so a value whose float repr
+    round-trips is read back exactly. Values that don't fit a float (beyond ~15
+    significant digits) are refused rather than silently rounded.
     """
     if value == value.to_integral_value():
         return int(value)
-    return float(value)
+    as_float = float(value)
+    if Decimal(repr(as_float)) != value:
+        raise ValueError(f"{value} has more precision than a JSON number can carry exactly")
+    return as_float
 
 
 Money = Annotated[

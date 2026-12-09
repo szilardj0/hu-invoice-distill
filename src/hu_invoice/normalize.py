@@ -12,7 +12,7 @@ from hu_invoice.schema import Currency
 
 # ---------------------------------------------------------------- numbers
 
-_SPACES = "    "  # space, no-break space, narrow no-break space, thin space
+_SPACES = " \u00a0\u202f\u2009"  # space, no-break space, narrow no-break space, thin space
 _INT_SPACE = rf"[0-9]{{1,3}}(?:[{_SPACES}][0-9]{{3}})+"
 _INT_DOT = r"[0-9]{1,3}(?:\.[0-9]{3})+"
 _INT_COMMA = r"[0-9]{1,3}(?:,[0-9]{3})+"
@@ -29,17 +29,26 @@ _NUMBER_PATTERNS = [
     re.compile(rf"({_INT_PLAIN})\.([0-9]+)"),
 ]
 
+# dot_decimal=True: "." is always the decimal point and "," only ever groups thousands.
+_DOT_DECIMAL_PATTERNS = [
+    re.compile(rf"({_INT_SPACE})(?:\.([0-9]+))?"),
+    re.compile(rf"({_INT_COMMA})(?:\.([0-9]+))?"),
+    re.compile(rf"({_INT_PLAIN})(?:\.([0-9]+))?"),
+]
 
-def parse_hu_number(text: str) -> Decimal:
+
+def parse_hu_number(text: str, *, dot_decimal: bool = False) -> Decimal:
     """Parse "1 234 567,50", "1.234.567,50", "1234567,5" and similar into an exact Decimal.
 
     The written precision is kept: "1 234,50" gives Decimal("1234.50").
+    By default Hungarian conventions apply, so "2.500" is 2500. Pass dot_decimal=True for
+    text known to use a decimal point (e.g. machine exports), where "2.500" is 2.5.
     """
-    s = text.strip().replace("−", "-")
+    s = text.strip().replace("\u2212", "-")
     sign = ""
     if s and s[0] in "+-":
         sign, s = ("-" if s[0] == "-" else ""), s[1:]
-    for pattern in _NUMBER_PATTERNS:
+    for pattern in _DOT_DECIMAL_PATTERNS if dot_decimal else _NUMBER_PATTERNS:
         m = pattern.fullmatch(s)
         if m is not None:
             integer = re.sub(rf"[{_SPACES}.,]", "", m.group(1))
@@ -135,6 +144,17 @@ def normalize_tax_number(text: str) -> str:
     if len(digits) != 11 or not digits.isascii() or not digits.isdigit():
         raise ValueError(f"Not a tax number (need 11 digits): {text!r}")
     return f"{digits[:8]}-{digits[8]}-{digits[9:]}"
+
+
+_EU_VAT_SHAPE = re.compile(r"[A-Z]{2}[0-9A-Z]{2,12}")
+
+
+def normalize_eu_vat_number(text: str) -> str:
+    """Canonical EU VAT number: upper case, no separators. Checks shape only."""
+    compact = _SEPARATORS.sub("", text).upper()
+    if _EU_VAT_SHAPE.fullmatch(compact) is None:
+        raise ValueError(f"Not an EU VAT number: {text!r}")
+    return compact
 
 
 def normalize_bank_account(text: str) -> str:
