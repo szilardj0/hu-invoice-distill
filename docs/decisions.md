@@ -58,3 +58,6 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   EU/export scenarios use EUR more often.
 - **`gen-records` writes a MANIFEST.json** (seed, config hash, output hash, validator failures) and
   exits non-zero if any record fails a validator.
+- **Value-presence matching is lenient on format, strict on value:** every number/date style is
+  accepted, but "38 100" is not found inside "138 100". Numbers are matched on text whose
+  whitespace is not collapsed, so templates must separate table columns by 2+ spaces (or `|`).
