@@ -85,3 +85,24 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   patterns, floor/door numbers) stay in code, and MANIFEST.json also records a hash of the
   generator code and vocabulary so any data change shows up.
 - **The date range bounds every date:** delivery dates are clamped to its start.
+
+## 2026-12-09 — Phase 3: zero-cost teachers
+
+- **The project must cost nothing to run** (user decision). Training and benchmarks run on the
+  local RTX 3060 (12 GB); no API or GPU is paid for.
+- **Two teachers, both open-weight:** a mid-size model served locally by llama.cpp writes the
+  free-form renders (unlimited, slow); a large model on a provider's free tier does the baseline
+  extraction. The hypothesis now says "large open-weight teacher" instead of "frontier teacher".
+- **The teacher-label ablation shrinks to a 2k-item train subset,** compared with ground-truth
+  training on the same 2k items, because 10k extraction calls do not fit free-tier limits.
+- **The render teacher gets pre-formatted facts, not raw JSON:** values come already written in a
+  Hungarian number/date style chosen per request, so style variety is controlled by us and a
+  teacher copying them verbatim passes the check (tested on every scenario).
+- **Teacher renders are also checked for invented values:** any tax number, bank account,
+  IBAN/EU VAT-shaped string or date that the record does not contain discards the render, since a
+  null gold label next to an invented value would teach the student to ignore real data. Invented
+  amounts or names are not detected.
+- **Rejected renders get one retry with a different style/layout prompt,** and the manifest logs
+  the keep rate by line count, style and invoice type, so a bias towards short invoices is visible.
+- **Noise keeps the gold labels** ("1O 5OO" is still 10 500): the student should recover true
+  values from OCR-damaged text. Noise has its own config so changing it does not alter records.

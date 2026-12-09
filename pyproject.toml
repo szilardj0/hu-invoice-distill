@@ -5,6 +5,7 @@ description = "Distill a large teacher LLM into a small student model for struct
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "httpx>=0.29.0",
     "jinja2>=3.1",
     "pydantic>=2.9",
     "pyyaml>=6.0",

@@ -1,0 +1,17 @@
+# Render teacher: writes free-form invoice texts (SPEC §5.2, §6).
+# A llama.cpp server on this machine (llama-server --port 8080); local, so nothing is billed.
+# The model must have a permissive license for training on its outputs (Apache 2.0 here).
+name: render_local
+base_url: http://127.0.0.1:8080/v1
+model: gpt-oss-20b
+api_key_env: null
+seed: 20261209
+params:
+  temperature: 0.8
+  top_p: 0.95
+  max_tokens: 2500
+  seed: 20261209
+billed_price: {input: 0, output: 0}
+requests_per_minute: null
+timeout_s: 600
+max_retries: 3

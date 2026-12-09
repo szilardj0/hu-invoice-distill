@@ -6,6 +6,7 @@ UV ?= uv
 RUN := $(UV) run
 
 N ?= 10000
+N_RENDERS ?= 2000
 MODEL ?=
 CONFIG ?= configs/train/qlora_base.yaml
 RUN_ID ?=
@@ -15,7 +16,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples gen-data check-leakage baseline train eval bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render gen-data check-leakage baseline train eval bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -41,6 +42,9 @@ gen-records:  ## Generate N ground-truth invoice records (N=10000)
 
 render-samples:  ## Render 20 varied template samples to data/samples/ for review
 	$(RUN) python -m hu_invoice.generator.cli render-samples --config configs/generation.yaml
+
+teacher-render:  ## Free-form renders by the local render teacher (llama-server on :8080, N=2000)
+	$(RUN) python -m hu_invoice.generator.cli teacher-render --config configs/teacher/render_local.yaml -n $(N_RENDERS)
 
 gen-data:  ## Render records into train/val/test JSONL
 	$(call not_implemented,Phases 3-4)

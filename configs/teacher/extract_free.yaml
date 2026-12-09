@@ -1,0 +1,17 @@
+# Extraction teacher: baseline extraction on the test sets (SPEC §6).
+# A large open-weight model on a provider's free tier. Check the provider's current limits and
+# terms before a run; a 429 with a long Retry-After stops the job, and a rerun resumes from cache.
+name: extract_free
+base_url: https://api.groq.com/openai/v1
+model: openai/gpt-oss-120b
+api_key_env: GROQ_API_KEY
+seed: 20261209
+params:
+  temperature: 0
+  max_tokens: 4000
+  reasoning_effort: low
+billed_price: {input: 0, output: 0}
+requests_per_minute: 20
+timeout_s: 120
+max_retries: 5
+max_retry_wait_s: 120

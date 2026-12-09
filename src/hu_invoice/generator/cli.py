@@ -2,16 +2,25 @@
 
 import hashlib
 import json
+import random
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Any
 
 import typer
 
-from hu_invoice.config import GenerationConfig, load_config
+from hu_invoice.config import GenerationConfig, TeacherConfig, load_config
+from hu_invoice.generator.io import read_records, write_jsonl
 from hu_invoice.generator.records import GeneratedRecord, generate_record, generate_records
 from hu_invoice.generator.render import TEMPLATES, render
+from hu_invoice.generator.teacher_render import (
+    PROMPT_VERSION,
+    build_request,
+    check_render,
+    clean_text,
+)
+from hu_invoice.teacher import Teacher, TeacherError, call_cost
 from hu_invoice.validators import validate_invoice
 from hu_invoice.value_presence import missing_values
 
@@ -140,6 +149,132 @@ def render_samples(
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     typer.echo(f"Wrote {len(rows)} samples to {out}")
+
+
+# ---------------------------------------------------------------- teacher renders
+
+_CALLS_NEEDING_CONFIRMATION = 100  # CLAUDE.md: ask before runs of more than 100 API calls
+_CHARS_PER_TOKEN = 3.0  # rough, for Hungarian text; only used for the estimate
+
+
+def confirm_spend(
+    cfg: TeacherConfig, calls: int, prompt_chars: float, completion_tokens: int, yes: bool
+) -> None:
+    """Print a cost estimate and ask for confirmation when a run makes more than 100 calls."""
+    if calls <= _CALLS_NEEDING_CONFIRMATION:
+        return
+    prompt_tokens = round(prompt_chars / _CHARS_PER_TOKEN)
+    cost = call_cost(cfg.billed_price, calls * prompt_tokens, calls * completion_tokens)
+    typer.echo(
+        f"{calls} uncached calls to {cfg.name} ({cfg.model} at {cfg.base_url}), "
+        f"~{prompt_tokens} prompt + up to {completion_tokens} completion tokens each. "
+        f"Estimated billed cost: ${cost:.2f}."
+    )
+    if not yes:
+        typer.confirm("Proceed?", abort=True)
+
+
+def _line_bucket(n: int) -> str:
+    return "1" if n == 1 else "2-4" if n <= 4 else "5-9" if n <= 9 else "10+"
+
+
+@app.command("teacher-render")
+def teacher_render(
+    config: Annotated[Path, typer.Option(help="Render teacher config YAML.")] = Path(
+        "configs/teacher/render_local.yaml"
+    ),
+    seed: Annotated[int | None, typer.Option(help="Override the config's seed.")] = None,
+    records: Annotated[Path, typer.Option(help="Ground-truth records JSONL.")] = Path(
+        "data/raw_records/records.jsonl"
+    ),
+    n: Annotated[int, typer.Option("-n", help="Number of records to render.")] = 2000,
+    attempts: Annotated[int, typer.Option(min=1, help="Tries per record before giving up.")] = 2,
+    out: Annotated[Path, typer.Option(help="Output directory.")] = Path("data/teacher_renders"),
+    yes: Annotated[bool, typer.Option("--yes", help="Skip the cost confirmation.")] = False,
+) -> None:
+    """Have the render teacher write free-form texts for N records; keep those that pass.
+
+    Calls are cached, so an interrupted run resumes where it stopped when rerun.
+    """
+    cfg = load_config(config, TeacherConfig)
+    if seed is not None:
+        cfg = cfg.model_copy(update={"seed": seed})
+    pool = list(read_records(records))
+    chosen = [
+        pool[i] for i in sorted(random.Random(cfg.seed).sample(range(len(pool)), min(n, len(pool))))
+    ]
+    teacher = Teacher(cfg)
+
+    first = [build_request(r, cfg.seed) for r in chosen]
+    uncached = [q for q in first if not teacher.is_cached(q.messages)]
+    prompt_chars = sum(len(m["content"]) for q in uncached for m in q.messages) / max(
+        len(uncached), 1
+    )
+    max_tokens = int(cfg.params.get("max_tokens", 2000))
+    confirm_spend(cfg, len(uncached), prompt_chars, max_tokens, yes)
+
+    accepted: list[dict[str, Any]] = []
+    rejected: list[dict[str, Any]] = []
+    stats: dict[str, Counter[str]] = {k: Counter() for k in ("tried", "kept")}
+    reasons: Counter[str] = Counter()
+    stopped = ""
+    try:
+        for k, record in enumerate(chosen, 1):
+            bucket = f"lines {_line_bucket(len(record.invoice.line_items))}"
+            for attempt in range(attempts):
+                req = first[k - 1] if attempt == 0 else build_request(record, cfg.seed, attempt)
+                result = teacher.complete(req.messages)
+                text = clean_text(result.text)
+                problems = check_render(record.invoice, text, req.notes, result.finish_reason)
+                row = {
+                    "id": record.record_id,
+                    "attempt": attempt,
+                    "style": req.style,
+                    "number_style": req.number_style,
+                    "date_style": req.date_style,
+                    "text": text,
+                }
+                for key in (bucket, f"style {req.style}", f"type {record.invoice.invoice_type}"):
+                    stats["tried"][key] += 1
+                    stats["kept"][key] += not problems
+                if not problems:
+                    accepted.append(row)
+                    break
+                reasons.update(
+                    p.split(":", 1)[0] if p.startswith("invented") else p for p in problems
+                )
+                rejected.append({**row, "problems": problems})
+            if k % 25 == 0:
+                typer.echo(f"{k}/{len(chosen)} records, {len(accepted)} kept")
+    except TeacherError as exc:
+        stopped = str(exc)
+
+    write_jsonl(out / "renders.jsonl", accepted)
+    write_jsonl(out / "rejects.jsonl", rejected)
+    tried = len(accepted) + len(rejected)
+    manifest = {
+        "teacher": cfg.model_dump(mode="json"),
+        "prompt_version": PROMPT_VERSION,
+        "records": records.as_posix(),
+        "records_sha256": hashlib.sha256(records.read_bytes()).hexdigest(),
+        "records_chosen": len(chosen),
+        "attempts_per_record": attempts,
+        "calls": tried,
+        "kept": len(accepted),
+        "keep_rate": round(len(accepted) / tried, 4) if tried else None,
+        "keep_rate_by": {
+            key: round(stats["kept"][key] / count, 4)
+            for key, count in sorted(stats["tried"].items())
+        },
+        "reject_reasons": dict(reasons.most_common()),
+        "stopped_early": stopped or None,
+    }
+    with (out / "MANIFEST.json").open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
+    typer.echo(f"Kept {len(accepted)} of {tried} teacher renders; wrote {out}")
+    if stopped:
+        typer.echo(f"Stopped early: {stopped}\nRerun the same command to resume.", err=True)
+        raise typer.Exit(code=1)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,191 @@
+"""Teacher client: an OpenAI-compatible chat endpoint with a disk cache and a cost log (SPEC §6).
+
+Every call is cached on disk, keyed by a hash of model + messages + params, so reruns are free
+and a job stopped by a rate limit resumes where it left off. Each uncached call appends one line
+(tokens and billed cost) to the cost log.
+"""
+
+import hashlib
+import json
+import os
+import time
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from decimal import Decimal
+from pathlib import Path
+from typing import Any
+
+import httpx
+
+from hu_invoice.config import Price, TeacherConfig
+
+Message = dict[str, str]
+
+_RETRY_STATUSES = frozenset({408, 409, 429, 500, 502, 503, 504})
+_MILLION = Decimal(1_000_000)
+
+
+class TeacherError(RuntimeError):
+    """The endpoint failed and retrying did not help."""
+
+
+class RateLimitedError(TeacherError):
+    """The endpoint asks to wait longer than max_retry_wait_s (typically a daily quota)."""
+
+
+@dataclass(frozen=True)
+class Completion:
+    text: str
+    finish_reason: str | None
+    prompt_tokens: int
+    completion_tokens: int
+    cached: bool
+    cache_key: str
+
+
+def cache_key(model: str, messages: Sequence[Message], params: dict[str, Any]) -> str:
+    payload = {"model": model, "messages": list(messages), "params": params}
+    blob = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+
+def call_cost(price: Price, prompt_tokens: int, completion_tokens: int) -> Decimal:
+    return (price.input * prompt_tokens + price.output * completion_tokens) / _MILLION
+
+
+def _retry_after(response: httpx.Response) -> float | None:
+    value = response.headers.get("retry-after")
+    if value is None:
+        return None
+    try:
+        return max(0.0, float(value))
+    except ValueError:
+        return None
+
+
+class Teacher:
+    """Sequential client; inject `client`, `sleep` and `clock` in tests."""
+
+    def __init__(
+        self,
+        cfg: TeacherConfig,
+        *,
+        client: httpx.Client | None = None,
+        sleep: Callable[[float], None] = time.sleep,
+        clock: Callable[[], float] = time.monotonic,
+    ) -> None:
+        self.cfg = cfg
+        headers = {"Content-Type": "application/json"}
+        if cfg.api_key_env is not None:
+            key = os.environ.get(cfg.api_key_env)
+            if not key:
+                raise TeacherError(f"Set the {cfg.api_key_env} environment variable.")
+            headers["Authorization"] = f"Bearer {key}"
+        self._client = client or httpx.Client(timeout=cfg.timeout_s)
+        self._headers = headers
+        self._sleep = sleep
+        self._clock = clock
+        self._last_request: float | None = None
+
+    # ------------------------------------------------------------ cache
+
+    def key(self, messages: Sequence[Message]) -> str:
+        return cache_key(self.cfg.model, messages, self.cfg.params)
+
+    def _cache_path(self, key: str) -> Path:
+        return self.cfg.cache_dir / key[:2] / f"{key}.json"
+
+    def is_cached(self, messages: Sequence[Message]) -> bool:
+        return self._cache_path(self.key(messages)).exists()
+
+    # ------------------------------------------------------------ calls
+
+    def complete(self, messages: Sequence[Message]) -> Completion:
+        key = self.key(messages)
+        path = self._cache_path(key)
+        if path.exists():
+            data = json.loads(path.read_text(encoding="utf-8"))
+            return Completion(
+                text=data["text"],
+                finish_reason=data["finish_reason"],
+                prompt_tokens=data["prompt_tokens"],
+                completion_tokens=data["completion_tokens"],
+                cached=True,
+                cache_key=key,
+            )
+
+        body = self._post({"model": self.cfg.model, "messages": list(messages), **self.cfg.params})
+        try:
+            choice = body["choices"][0]
+            text = choice["message"].get("content") or ""
+            finish_reason = choice.get("finish_reason")
+            usage = body.get("usage") or {}
+            prompt_tokens = int(usage.get("prompt_tokens", 0))
+            completion_tokens = int(usage.get("completion_tokens", 0))
+        except (KeyError, IndexError, TypeError, AttributeError) as exc:
+            raise TeacherError(f"Unexpected response shape: {str(body)[:300]}") from exc
+
+        record = {
+            "text": text,
+            "finish_reason": finish_reason,
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "model": self.cfg.model,
+            "params": self.cfg.params,
+            "messages": list(messages),
+        }
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(path)  # atomic: an interrupted write never leaves a half cache entry
+        self._log_cost(key, prompt_tokens, completion_tokens)
+        return Completion(text, finish_reason, prompt_tokens, completion_tokens, False, key)
+
+    def _throttle(self) -> None:
+        rpm = self.cfg.requests_per_minute
+        if rpm is None or self._last_request is None:
+            return
+        wait = 60.0 / rpm - (self._clock() - self._last_request)
+        if wait > 0:
+            self._sleep(wait)
+
+    def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
+        url = self.cfg.base_url.rstrip("/") + "/chat/completions"
+        problem = ""
+        for attempt in range(self.cfg.max_retries + 1):
+            self._throttle()
+            self._last_request = self._clock()
+            wait: float | None = None
+            try:
+                response = self._client.post(url, json=payload, headers=self._headers)
+            except httpx.TransportError as exc:
+                problem = f"{type(exc).__name__}: {exc}"
+            else:
+                if response.status_code == 200:
+                    result: dict[str, Any] = response.json()
+                    return result
+                problem = f"HTTP {response.status_code}: {response.text[:300]}"
+                if response.status_code not in _RETRY_STATUSES:
+                    raise TeacherError(problem)
+                wait = _retry_after(response)
+                if wait is not None and wait > self.cfg.max_retry_wait_s:
+                    raise RateLimitedError(f"{problem} (retry after {wait:.0f} s)")
+            if attempt < self.cfg.max_retries:
+                self._sleep(wait if wait is not None else min(2.0**attempt, 60.0))
+        raise TeacherError(f"Gave up after {self.cfg.max_retries + 1} attempts: {problem}")
+
+    def _log_cost(self, key: str, prompt_tokens: int, completion_tokens: int) -> None:
+        cost = call_cost(self.cfg.billed_price, prompt_tokens, completion_tokens)
+        entry = {
+            "time": datetime.now(UTC).isoformat(timespec="seconds"),
+            "teacher": self.cfg.name,
+            "model": self.cfg.model,
+            "cache_key": key,
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "billed_usd": float(cost),
+        }
+        self.cfg.cost_log.parent.mkdir(parents=True, exist_ok=True)
+        with self.cfg.cost_log.open("a", encoding="utf-8", newline="\n") as fh:
+            fh.write(json.dumps(entry, ensure_ascii=False) + "\n")

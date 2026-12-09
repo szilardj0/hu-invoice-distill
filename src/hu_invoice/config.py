@@ -1,8 +1,9 @@
 """Typed configuration loaded from configs/*.yaml."""
 
 from datetime import date
+from decimal import Decimal
 from pathlib import Path
-from typing import Literal, TypeVar
+from typing import Any, Literal, TypeVar
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -66,6 +67,47 @@ class GenerationConfig(_Config):
     fad_invoice_rate: float = Rate
     atk_line_rate: float = Rate
     missing_optional: MissingOptional
+
+
+class Price(_Config):
+    """USD per million tokens."""
+
+    input: Decimal = Field(default=Decimal(0), ge=0)
+    output: Decimal = Field(default=Decimal(0), ge=0)
+
+
+class TeacherConfig(_Config):
+    """One OpenAI-compatible chat endpoint (SPEC §6)."""
+
+    name: str
+    base_url: str
+    model: str
+    # Name of the environment variable holding the API key; None for a local server.
+    api_key_env: str | None = None
+    seed: int
+    # Sent with every request and part of the cache key (temperature, max_tokens, ...).
+    params: dict[str, Any] = Field(default_factory=dict)
+    # What the endpoint bills: 0 for a local server or a free tier.
+    billed_price: Price = Price()
+    requests_per_minute: float | None = Field(default=None, gt=0)
+    timeout_s: float = Field(default=300, gt=0)
+    max_retries: int = Field(default=5, ge=0)
+    # A 429 asking to wait longer than this means a daily limit: stop, rerun later.
+    max_retry_wait_s: float = Field(default=120, ge=0)
+    cache_dir: Path = Path(".cache/teacher")
+    cost_log: Path = Path("results/costs.jsonl")
+
+
+class NoiseConfig(_Config):
+    """OCR-style corruption (SPEC §5.2); rates are per eligible unit, see noise.py."""
+
+    seed: int
+    sample_rate: float = Rate
+    char_swap_rate: float = Rate
+    accent_drop_rate: float = Rate
+    line_break_rate: float = Rate
+    merge_columns_rate: float = Rate
+    stray_text_rate: float = Rate
 
 
 C = TypeVar("C", bound=BaseModel)

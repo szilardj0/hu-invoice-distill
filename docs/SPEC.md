@@ -2,7 +2,7 @@
 
 ## 1. Goal and hypothesis
 
-**Hypothesis:** A 1–3B open-weight model, QLoRA-fine-tuned on teacher-generated data, reaches at least 95% of a frontier teacher's field-level accuracy on Hungarian invoice extraction, at under 5% of the cost per 1,000 invoices and with lower latency, and runs on a laptop CPU.
+**Hypothesis:** A 1–3B open-weight model, QLoRA-fine-tuned on teacher-generated data, reaches at least 95% of a large open-weight teacher's field-level accuracy on Hungarian invoice extraction, at under 5% of the cost per 1,000 invoices and with lower latency, and runs on a laptop CPU.
 
 The project succeeds if it answers that question with trustworthy numbers, whether the answer is yes or no.
 
@@ -101,7 +101,7 @@ Generate ground-truth `Invoice` objects first. Labels are correct by constructio
 ### 5.2 Rendering to text (`generator/render.py`, `teacher_render.py`)
 Each record becomes input text in several ways:
 - **Template renders (deterministic):** 15–25 Jinja templates imitating common layouts (classic table, two-column header, compact receipt-like, invoicing-software exports). Vary number format (`1 234 567,50`, `1.234.567,50`, `1234567,5`), date format (`2026.12.08.`, `2026. 12. 08.`, `2026. december 8.`), labels (e.g. "Vevő" / "Megrendelő" / "Vásárló"), and field order.
-- **Teacher renders (free-form):** the teacher writes the invoice as an email body or freelancer-style invoice given the JSON. After generation, **verify that every non-null value appears in the text** (after normalization). Discard failures.
+- **Teacher renders (free-form):** an LLM writes the invoice as an email body or freelancer-style invoice given the JSON. To keep the project free to run, this "render teacher" is a mid-size open-weight model served locally by llama.cpp (see §6). After generation, **verify that every non-null value appears in the text** (after normalization). Discard failures.
 - **Noise (`noise.py`):** applied to ~25% of samples — OCR-style character swaps (`0/O`, `1/l`, `ő/ö`, `ű/ü`, dropped accents), broken line wraps, merged columns, stray header/footer text.
 
 ### 5.3 Splits
@@ -112,10 +112,12 @@ Each record becomes input text in several ways:
 
 ## 6. Teacher
 
-- Configurable endpoint (`configs/teacher.yaml`). Default plan: a large open-weight instruction model via an OpenAI-compatible API, so there are no terms-of-service questions about training on outputs. If a commercial API is used, check its terms first and note the conclusion in `docs/decisions.md`.
-- Two uses: (a) rendering free-form invoice text, (b) **baseline extraction** on the test sets.
-- Note on "distillation": training targets come from ground-truth records rather than from teacher extractions (labels are exact). Also run one ablation training on **teacher extractions** of the train inputs instead of ground truth to show the difference; this is the classic distillation setting and makes for an interesting result.
-- Disk cache all calls; track tokens and cost per call in `results/costs.jsonl`.
+- **Zero-cost constraint:** the project must run without paying for APIs or GPUs. Every teacher is an open-weight model (permissive license, so training on outputs raises no terms-of-service questions) reached through an OpenAI-compatible endpoint configured in `configs/teacher/*.yaml`.
+- Two uses, two teachers:
+  - (a) **render teacher:** writes free-form invoice text. A mid-size model served locally by llama.cpp on the RTX 3060 (12 GB): no rate limits, no cost, slower.
+  - (b) **extraction teacher:** the **baseline extraction** on the test sets and the yardstick of the hypothesis. A large open-weight model (≥100B) on a provider's free tier; daily rate limits make this a multi-day, resumable job. If a provider's terms restrict this use, note it in `docs/decisions.md` and switch provider.
+- Note on "distillation": training targets come from ground-truth records rather than from teacher extractions (labels are exact). Also run one ablation training on **teacher extractions** of the train inputs instead of ground truth to show the difference; this is the classic distillation setting and makes for an interesting result. Under the free-tier limits the ablation uses a 2k-item train subset, compared against ground-truth training on the same 2k items.
+- Disk cache all calls; track tokens and cost per call in `results/costs.jsonl` (the billed cost, which is 0 here). The cost table of §9 uses the provider's list price for paid use.
 
 ## 7. Models and training
 
@@ -125,7 +127,7 @@ Each record becomes input text in several ways:
 - **Ablations (each is a chart in the README):**
   1. Training set size: 500 / 2k / 5k / 10k
   2. Model size: e.g. 0.5B vs 1.5B vs 3B
-  3. Ground-truth labels vs teacher-extracted labels
+  3. Ground-truth labels vs teacher-extracted labels (2k-item train subset, see §6)
   4. With vs without noisy samples in training
 - Final numbers: 3 seeds, mean ± std.
 
@@ -155,7 +157,7 @@ Run every model through `infer.py` on the same test sets, save raw predictions t
 - Measure the accuracy impact of quantization and constrained decoding (with vs without).
 - **Cost per 1,000 invoices:**
   - Teacher: actual token counts × current API price (record the date of the pricing).
-  - Student: GPU hourly price ÷ measured throughput; state the GPU and price assumption.
+  - Student: GPU hourly price ÷ measured throughput; state the GPU and price assumption (training and benchmarks run on a local RTX 3060; the cloud price is an assumption for comparison).
 - **FastAPI** endpoint `POST /extract` → `{invoice, validation_report, latency_ms}`.
 - **Demo (Gradio, HF Space):** paste text or pick a sample → JSON, highlighted validation issues, side-by-side with a teacher output cached for the samples.
 

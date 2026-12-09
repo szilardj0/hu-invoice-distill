@@ -1,0 +1,8 @@
+# OCR-style noise (SPEC §5.2). Rates are per eligible unit; see src/hu_invoice/noise.py.
+seed: 20261209
+sample_rate: 0.25         # share of samples that get noise (applied in Phase 4)
+char_swap_rate: 0.01      # per confusable character (0/O, 1/l, 5/S, ő/ö, ű/ü, ...)
+accent_drop_rate: 0.3     # per noisy sample: drop accents from a stretch of text
+line_break_rate: 0.04     # per long line: break it at a space
+merge_columns_rate: 0.15  # per line with a column gap: collapse the gap to one space
+stray_text_rate: 0.4      # per noisy sample: add a page header/footer or scanner junk

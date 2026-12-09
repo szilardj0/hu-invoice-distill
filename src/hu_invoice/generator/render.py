@@ -271,22 +271,7 @@ class _Context:
         return out
 
     def notes(self) -> list[str]:
-        out = []
-        codes = dict.fromkeys(li.vat_rate for li in self.inv.line_items)
-        out += [VAT_NOTES[c] for c in codes if c in VAT_NOTES]
-        if self.inv.invoice_type in ("storno", "modifying"):
-            out.append(f"Az eredeti számla sorszáma: {_original_number(self.inv, self.rng)}")
-        if self.inv.currency != "HUF" and self.inv.total_vat != 0:
-            rate = (
-                Decimal(vocab.HUF_PER[self.inv.currency]) * Decimal(self.rng.uniform(0.95, 1.05))
-            ).quantize(Decimal("0.01"))
-            huf = (self.inv.total_vat * rate).quantize(Decimal(1), rounding=ROUND_HALF_UP)
-            out.append(
-                f"Az áthárított adó forintban: {format_amount(huf, self.number_style, 0)} Ft "
-                f"(MNB árfolyam: 1 {self.inv.currency} = "
-                f"{format_amount(rate, self.number_style, 2)} Ft)"
-            )
-        return out
+        return legal_notes(self.inv, self.rng, self.number_style)
 
     def as_dict(self) -> dict[str, Any]:
         helpers: dict[str, Callable[..., Any]] = {
@@ -315,6 +300,27 @@ class _Context:
             "total_vat": self.money(inv.total_vat),
             "total_gross": self.money(inv.total_gross),
         }
+
+
+def legal_notes(inv: Invoice, rng: random.Random, number_style: str) -> list[str]:
+    """Notes the law requires on this invoice: VAT exemptions, the original invoice's number
+    (storno/modifying) and, on foreign-currency invoices, the VAT in HUF with the exchange rate.
+    """
+    out = []
+    codes = dict.fromkeys(li.vat_rate for li in inv.line_items)
+    out += [VAT_NOTES[c] for c in codes if c in VAT_NOTES]
+    if inv.invoice_type in ("storno", "modifying"):
+        out.append(f"Az eredeti számla sorszáma: {_original_number(inv, rng)}")
+    if inv.currency != "HUF" and inv.total_vat != 0:
+        rate = (Decimal(vocab.HUF_PER[inv.currency]) * Decimal(rng.uniform(0.95, 1.05))).quantize(
+            Decimal("0.01")
+        )
+        huf = (inv.total_vat * rate).quantize(Decimal(1), rounding=ROUND_HALF_UP)
+        out.append(
+            f"Az áthárított adó forintban: {format_amount(huf, number_style, 0)} Ft "
+            f"(MNB árfolyam: 1 {inv.currency} = {format_amount(rate, number_style, 2)} Ft)"
+        )
+    return out
 
 
 def _original_number(inv: Invoice, rng: random.Random) -> str:
