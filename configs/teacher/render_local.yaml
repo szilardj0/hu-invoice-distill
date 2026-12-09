@@ -9,8 +9,9 @@ seed: 20261209
 params:
   temperature: 0.8
   top_p: 0.95
-  max_tokens: 2500
+  max_tokens: 4000
   seed: 20261209
+  chat_template_kwargs: {reasoning_effort: low}
 billed_price: {input: 0, output: 0}
 requests_per_minute: null
 timeout_s: 600

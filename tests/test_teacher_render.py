@@ -11,6 +11,7 @@ from hu_invoice.generator.teacher_render import (
     invented_values,
 )
 from hu_invoice.schema import Invoice
+from tests.fake_teacher import hungarian_facts
 
 # The conftest invoice as a teacher might write it (email style): every value, nothing invented.
 GOOD_EMAIL = """Tisztelt Kovács és Társa Bt.!
@@ -125,12 +126,18 @@ def test_prompt_rules_follow_the_invoice_type(records: list[GeneratedRecord]) ->
 
 def test_null_fields_are_not_in_the_prompt(records: list[GeneratedRecord]) -> None:
     r = next(r for r in records if r.invoice.buyer.tax_number is None)
-    assert "Vevő adószáma" not in build_request(r, seed=1).messages[1]["content"]
+    assert "buyer Hungarian tax number" not in build_request(r, seed=1).messages[1]["content"]
 
 
-def test_a_teacher_copying_the_facts_would_pass(records: list[GeneratedRecord]) -> None:
-    """The facts block alone carries every value in a checkable form, and nothing extra."""
+def test_a_teacher_translating_the_facts_would_pass(records: list[GeneratedRecord]) -> None:
+    """The facts carry every value in a checkable form, and nothing extra."""
     for r in records:
         req = build_request(r, seed=7)
-        facts = req.messages[1]["content"].split("Invoice data:\n", 1)[1]
-        assert check_render(r.invoice, facts, req.notes) == [], r.record_id
+        text = hungarian_facts(req.messages[1]["content"])
+        assert check_render(r.invoice, text, req.notes) == [], (r.record_id, text)
+
+
+def test_copying_the_english_keys_is_rejected(records: list[GeneratedRecord]) -> None:
+    req = build_request(records[0], seed=7)
+    facts = req.messages[1]["content"].split("Invoice data:\n", 1)[1]
+    assert "english" in check_render(records[0].invoice, facts, req.notes)

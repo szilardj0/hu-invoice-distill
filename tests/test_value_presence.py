@@ -1,11 +1,12 @@
 """Value-presence check: every non-null label value must be readable in the invoice text."""
 
+from decimal import Decimal
 from typing import Any
 
 import pytest
 
 from hu_invoice.schema import Invoice
-from hu_invoice.value_presence import missing_values
+from hu_invoice.value_presence import _number_positions, missing_values
 
 # Hand-written rendering of tests/conftest.py's invoice, in mixed styles on purpose.
 TEXT = """
@@ -72,6 +73,22 @@ def test_number_must_not_match_inside_a_longer_number(invoice_data: dict[str, An
     # "38 100" must not be satisfied by "138 100" or "38 1000".
     text = TEXT.replace("38 100", "138 100")
     assert "line_items[0].gross_amount" in missing_values(_inv(invoice_data), text)
+
+
+@pytest.mark.parametrize(
+    ("snippet", "found"),
+    [
+        ("EUFAD37 38100", True),  # a code then a plain number: a group has exactly 3 digits
+        ("7 38100", True),
+        ("1.38100", False),  # could be the decimal 1.381 (plain_dot style)
+        ("1 381 00", False),  # not the value at all
+        ("12 038 100", False),  # "038 100" can't follow a space; "38 100" is inside it
+        ("1,38100", False),  # could be the fraction of 1,38100
+    ],
+)
+def test_digit_and_separator_before_a_number(snippet: str, found: bool) -> None:
+    text = f"Összesen:  {snippet}  Ft"
+    assert bool(_number_positions(text, Decimal("38100"))) is found
 
 
 def test_null_fields_are_not_required(invoice_data: dict[str, Any]) -> None:

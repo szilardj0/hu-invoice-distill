@@ -129,8 +129,14 @@ def _number_forms(value: Decimal) -> frozenset[str]:
 def _bounded_at(text: str, i: int, j: int) -> bool:
     """True if text[i:j] is a whole number, not part of a longer one."""
     before, after = text[max(0, i - 2) : i], text[j : j + 5]
-    if before[-1:].isdigit() or (len(before) == 2 and before[0].isdigit() and before[1] in "., "):
+    if before[-1:].isdigit():
         return False
+    if len(before) == 2 and before[0].isdigit() and before[1] in "., ":
+        # "37 195200" is two numbers: a thousands group after "37 " has exactly 3 digits.
+        # After a comma or dot it may be a fraction ("37,195200", "37.195200"): rejected.
+        lead = len(text[i:j]) - len(text[i:j].lstrip("0123456789"))
+        if before[1] in ".," or lead == 3:
+            return False
     if after[:1].isdigit() or (after[:1] in ".," and after[1:2].isdigit()):
         return False
     return not (

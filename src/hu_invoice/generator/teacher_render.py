@@ -7,7 +7,8 @@ layout hint. Its text is kept only if `check_render` finds no problem:
 - every non-null value is readable in it (value_presence.missing_values);
 - it adds no identifier or date the record doesn't have: a gold label of null must not sit next
   to an invented tax number or due date;
-- it is complete (not cut off by max_tokens) and is plain text, not Markdown or JSON.
+- it is complete (not cut off by max_tokens) and is plain Hungarian text, not Markdown, JSON or
+  the prompt's English data keys.
 """
 
 import random
@@ -25,7 +26,7 @@ from hu_invoice.schema import Invoice, LineItem, Party
 from hu_invoice.teacher import Message
 from hu_invoice.value_presence import missing_values
 
-PROMPT_VERSION = "render-v1"
+PROMPT_VERSION = "render-v2"
 STYLES = ("email", "freelancer")
 _NUMBER_STYLES = ("space_comma", "dot_comma", "plain_comma")
 _DATE_STYLES = ("dotted", "spaced", "long")
@@ -78,6 +79,12 @@ _NAMED_DATE = re.compile(
     re.IGNORECASE,
 )
 _SCHEMA_KEYS = ("invoice_number", "line_items", "unit_price_net", "total_gross", "vat_rate")
+# English keys of the prompt's data block; any of them in the text means the teacher copied it.
+_ENGLISH_KEYS = re.compile(
+    r"\b(?:invoice (?:number|type)|issue date|due date|payment method|seller|buyer|unit price|"
+    r"required note|totals?|quantity|gross|VAT amount)\b",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -95,17 +102,17 @@ def _compact(s: str) -> str:
     return re.sub(r"[\s./-]", "", s).upper()
 
 
-def _party_facts(label: str, p: Party) -> list[str]:
-    out = [f"{label} neve: {p.name}"]
+def _party_facts(role: str, p: Party) -> list[str]:
+    out = [f"{role} name: {p.name}"]
     for key, name in (
-        ("address", "címe"),
-        ("tax_number", "adószáma"),
-        ("eu_vat_number", "közösségi adószáma"),
-        ("bank_account", "bankszámlaszáma"),
+        ("address", "address"),
+        ("tax_number", "Hungarian tax number"),
+        ("eu_vat_number", "EU VAT number"),
+        ("bank_account", "bank account"),
     ):
         value = getattr(p, key)
         if value is not None:
-            out.append(f"{label} {name}: {value}")
+            out.append(f"{role} {name}: {value}")
     return out
 
 
@@ -113,45 +120,49 @@ def _item_facts(i: int, li: LineItem, money: dict[str, str], number_style: str) 
     rate = f"{li.vat_rate}%" if li.vat_rate.isdigit() else li.vat_rate
     qty = format_quantity(li.quantity, number_style)
     parts = [
-        f"{i}. {li.description}",
-        f"mennyiség: {qty}" + (f" {li.unit}" if li.unit else ""),
-        f"nettó egységár: {money['unit_price_net']}",
-        f"ÁFA: {rate}",
-        f"nettó érték: {money['net_amount']}",
+        f"item {i}: {li.description}",
+        f"quantity {qty}" + (f" {li.unit}" if li.unit else ""),
+        f"net unit price {money['unit_price_net']}",
+        f"VAT {rate}",
+        f"net {money['net_amount']}",
     ]
     if li.vat_amount is not None:
-        parts.append(f"ÁFA összeg: {money['vat_amount']}")
+        parts.append(f"VAT amount {money['vat_amount']}")
     if li.gross_amount is not None:
-        parts.append(f"bruttó érték: {money['gross_amount']}")
-    return " | ".join(parts)
+        parts.append(f"gross {money['gross_amount']}")
+    return "; ".join(parts)
 
 
 def invoice_facts(
     inv: Invoice, rng: random.Random, number_style: str, date_style: str, notes: Sequence[str]
 ) -> str:
-    """The record as Hungarian "label: value" lines, values formatted in the chosen style."""
+    """The record as English-keyed lines with Hungarian-formatted values.
+
+    The keys are English on purpose: the teacher has to choose the Hungarian wording itself,
+    instead of copying a ready-made Hungarian layout (render-v1 did, and its texts looked like
+    one more template).
+    """
     decimals = 0 if inv.currency == "HUF" else 2
 
     def money(value: Decimal) -> str:
         return format_amount(value, number_style, decimals)
 
     lines = [
-        f"Számla sorszáma: {inv.invoice_number}",
-        f"Számla típusa: {_TYPE_TEXT[inv.invoice_type]}",
+        f"invoice number: {inv.invoice_number}",
+        f"invoice type: {_TYPE_TEXT[inv.invoice_type]}",
     ]
     for key, label in (
-        ("issue_date", "Kiállítás dátuma"),
-        ("delivery_date", "Teljesítés dátuma"),
-        ("due_date", "Fizetési határidő"),
+        ("issue_date", "issue date"),
+        ("delivery_date", "delivery (fulfilment) date"),
+        ("due_date", "payment due date"),
     ):
         d = getattr(inv, key)
         if d is not None:
             lines.append(f"{label}: {format_date(d, date_style)}")
     if inv.payment_method is not None:
-        lines.append(f"Fizetési mód: {rng.choice(_PAYMENT[inv.payment_method])}")
-    lines.append(f"Pénznem: {inv.currency}")
-    lines += _party_facts("Eladó", inv.seller) + _party_facts("Vevő", inv.buyer)
-    lines.append("Tételek:")
+        lines.append(f"payment method: {rng.choice(_PAYMENT[inv.payment_method])}")
+    lines.append(f"currency: {inv.currency}")
+    lines += _party_facts("seller", inv.seller) + _party_facts("buyer", inv.buyer)
     for i, li in enumerate(inv.line_items, 1):
         amounts = {
             k: money(getattr(li, k))
@@ -160,19 +171,20 @@ def invoice_facts(
         }
         lines.append(_item_facts(i, li, amounts, number_style))
     lines.append(
-        f"Összesen: nettó {money(inv.total_net)}, ÁFA {money(inv.total_vat)}, "
-        f"bruttó (fizetendő) {money(inv.total_gross)}"
+        f"totals: net {money(inv.total_net)}; VAT {money(inv.total_vat)}; "
+        f"gross (amount payable) {money(inv.total_gross)}"
     )
-    if notes:
-        lines.append("Kötelező megjegyzések (szó szerint):")
-        lines += [f"- {n}" for n in notes]
+    lines += [f"required note: {n}" for n in notes]
     return "\n".join(lines)
 
 
 def _rules(inv: Invoice) -> list[str]:
     rules = [
-        "Include every value listed below, written exactly as given (same digits, signs, "
-        "decimal commas and date format). Change only the layout and the wording around them.",
+        "Write the whole document in Hungarian. The data below has English keys: never copy "
+        "them, and do not copy the data's layout either. Use the Hungarian labels and layout a "
+        "real invoice of this kind would use, in your own words.",
+        "Include every value, written exactly as given (same digits, signs, decimal commas and "
+        "date format). Names, item descriptions, units and VAT codes stay as given, too.",
         "Keep every minus sign: negative amounts stay negative.",
         "Do not add any data that is not listed: no other dates, tax numbers, bank account "
         "numbers, amounts, people, phone numbers, e-mail addresses or web addresses.",
@@ -180,12 +192,12 @@ def _rules(inv: Invoice) -> list[str]:
         "Vevő or Megrendelő.",
         "Write the payment method after the label 'Fizetési mód:'.",
         "Include every line item with its quantity, unit, unit price, VAT rate and amounts.",
-        "Write VAT codes that are not percentages (e.g. AAM, TAM, EAM) exactly as given.",
+        "Copy each required note word for word.",
     ]
     if inv.invoice_type == "normal":
         rules.append(
             "This is a normal invoice: never use the words sztornó, storno, érvénytelenítő, "
-            "módosító, helyesbítő or előleg."
+            "módosító, helyesbítő or előleg, and do not call it a 'normál számla', just a számla."
         )
     else:
         rules.append(f"The title must say that this is a {_TYPE_TEXT[inv.invoice_type]}.")
@@ -272,6 +284,8 @@ def check_render(
         reasons.append("json")
     if re.search(r"^#{1,6} ", text, flags=re.MULTILINE):
         reasons.append("markdown")
+    if _ENGLISH_KEYS.search(text):
+        reasons.append("english")
     reasons += [f"missing:{p}" for p in missing_values(inv, text)]
     reasons += [f"invented:{v}" for v in invented_values(inv, text, notes)]
     return reasons

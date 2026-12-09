@@ -3,6 +3,7 @@
 import hashlib
 import json
 import random
+import re
 from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
@@ -174,6 +175,13 @@ def confirm_spend(
         typer.confirm("Proceed?", abort=True)
 
 
+def _reason_kind(problem: str) -> str:
+    """Group reject reasons: 'missing:line_items[3].unit' -> 'missing:line_items[].unit'."""
+    if problem.startswith("invented:"):
+        return "invented"
+    return re.sub(r"\[\d+\]", "[]", problem)
+
+
 def _line_bucket(n: int) -> str:
     return "1" if n == 1 else "2-4" if n <= 4 else "5-9" if n <= 9 else "10+"
 
@@ -240,9 +248,7 @@ def teacher_render(
                 if not problems:
                     accepted.append(row)
                     break
-                reasons.update(
-                    p.split(":", 1)[0] if p.startswith("invented") else p for p in problems
-                )
+                reasons.update(_reason_kind(p) for p in problems)
                 rejected.append({**row, "problems": problems})
             if k % 25 == 0:
                 typer.echo(f"{k}/{len(chosen)} records, {len(accepted)} kept")

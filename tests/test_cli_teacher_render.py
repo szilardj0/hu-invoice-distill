@@ -14,6 +14,7 @@ from hu_invoice.generator import cli
 from hu_invoice.generator.io import read_records, write_jsonl
 from hu_invoice.generator.records import generate_record
 from hu_invoice.teacher import Teacher
+from tests.fake_teacher import hungarian_facts
 
 ROOT = Path(__file__).parents[1]
 runner = CliRunner()
@@ -22,7 +23,7 @@ runner = CliRunner()
 def _facts_or_junk(request: httpx.Request) -> httpx.Response:
     """Copy the prompt facts (a passing render) for some prompts, junk for the rest."""
     prompt = json.loads(request.content)["messages"][1]["content"]
-    facts = prompt.split("Invoice data:\n", 1)[1]
+    facts = hungarian_facts(prompt)
     good = "Tone: formal" in prompt  # about a third of prompts: a deterministic mix
     text = f"```\n**SZÁMLA**\n{facts}```" if good else "Kedves Vevő! Küldöm a számlát."
     return httpx.Response(
