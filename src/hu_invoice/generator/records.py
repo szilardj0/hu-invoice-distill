@@ -19,10 +19,8 @@ from hu_invoice.schema import Currency, Invoice, InvoiceType, LineItem, Party, V
 from hu_invoice.validators import giro_check_digit, tax_number_check_digit
 
 K = TypeVar("K")
-T = TypeVar("T")
 
 _EU_SCENARIOS = frozenset({"eu_goods", "eu_services", "eu_other"})
-_NON_EU_SCENARIOS = frozenset({"export_goods", "third_country", "intl_other"})
 _DOMESTIC_BUYER_SCENARIOS = frozenset({"domestic", "aam_seller", "tam_service"})
 
 
@@ -160,7 +158,7 @@ def _hungarian_party(
     name = f"{_person_name(rng)} e.v." if sole else _company_name(rng, sector)
     if sole and not place.budapest:
         county = place.county + 20
-    elif not sole and name.endswith(("Zrt.", "Nyrt.")) and rng.random() < 0.15:
+    elif not sole and name.endswith(("Zrt.", "Nyrt.")) and rng.random() < cfg.large_taxpayer_rate:
         county = rng.choice((44, 51))  # large-taxpayer directorates
     else:
         county = place.county
@@ -220,7 +218,7 @@ def _pool(rng: random.Random, scenario: Scenario, sector: str) -> list[CatalogIt
     return own + rng.sample(others, len(others))
 
 
-def _scenario_code(rng: random.Random, scenario: Scenario) -> VatRate | None:
+def _scenario_code(rng: random.Random, cfg: GenerationConfig, scenario: Scenario) -> VatRate | None:
     """The VAT code every line of a non-domestic scenario carries (None: per item)."""
     codes: dict[str, VatRate] = {
         "aam_seller": "AAM",
@@ -232,7 +230,7 @@ def _scenario_code(rng: random.Random, scenario: Scenario) -> VatRate | None:
         "intl_other": "NAM",
     }
     if scenario == "eu_services":
-        return "EUFADE" if rng.random() < 0.1 else "EUFAD37"
+        return "EUFADE" if rng.random() < cfg.eufade_rate else "EUFAD37"
     return codes.get(scenario)
 
 
@@ -298,11 +296,11 @@ def _lines(
     fad_allowed: bool,
     delivery: date,
 ) -> list[LineItem]:
-    fixed_code = _scenario_code(rng, scenario)
+    fixed_code = _scenario_code(rng, cfg, scenario)
     if invoice_type == "advance":
         code: VatRate = fixed_code or "27"
         return [_line(rng, cfg, vocab.ADVANCE_ITEM, code, currency, quantity=Decimal(1))]
-    if scenario == "eu_goods" and rng.random() < 0.05:
+    if scenario == "eu_goods" and rng.random() < cfg.kbauk_rate:
         return [_line(rng, cfg, vocab.NEW_VEHICLE_ITEM, "KBAUK", currency, quantity=Decimal(1))]
 
     n = 1 + _weighted(rng, dict(enumerate(cfg.line_count_weights)))
@@ -326,9 +324,43 @@ def _lines(
     if invoice_type == "storno":
         lines = [_negated(li) for li in lines]
     elif invoice_type == "modifying":
-        k = rng.randint(1, len(lines))
-        lines = [_negated(li) if i < k else li for i, li in enumerate(lines)]
+        lines = _modified(rng, lines, currency)
     return lines
+
+
+def _with_amounts(li: LineItem, quantity: Decimal, price: Decimal, currency: Currency) -> LineItem:
+    net = _round(quantity * price, currency)
+    rate = li.vat_rate
+    vat = _round(net * Decimal(rate) / 100, currency) if rate.isdigit() else Decimal(0)
+    return li.model_copy(
+        update={
+            "quantity": quantity,
+            "unit_price_net": price,
+            "net_amount": net,
+            "vat_amount": vat,
+            "gross_amount": net + vat,
+        }
+    )
+
+
+def _modified(rng: random.Random, lines: list[LineItem], currency: Currency) -> list[LineItem]:
+    """A modifying invoice: never a full reversal (that would be a storno).
+
+    With several lines, a strict subset is credited and the rest are billed as additions.
+    A single line gets a partial quantity change or a unit-price correction, up or down.
+    """
+    if len(lines) > 1:
+        k = rng.randint(1, len(lines) - 1)
+        return [_negated(li) if i < k else li for i, li in enumerate(lines)]
+    li = lines[0]
+    if li.quantity > 1 and li.quantity == li.quantity.to_integral_value() and rng.random() < 0.6:
+        delta = Decimal(rng.randint(1, int(li.quantity) - 1))
+        qty = -delta if rng.random() < 0.7 else delta
+        return [_with_amounts(li, qty, li.unit_price_net, currency)]
+    share = Decimal(rng.choice(("0.05", "0.1", "0.15", "0.2", "0.25")))
+    price = max(_round(li.unit_price_net * share, currency), _quantum(currency))
+    sign = -1 if rng.random() < 0.7 else 1
+    return [_with_amounts(li, li.quantity, sign * price, currency)]
 
 
 # ---------------------------------------------------------------- dates and numbers
@@ -339,7 +371,8 @@ def _dates(
 ) -> tuple[date, date, date | None]:
     span = (cfg.date_range.end - cfg.date_range.start).days
     issue = cfg.date_range.start + timedelta(days=rng.randint(0, span))
-    delivery = issue - timedelta(days=rng.choice((0, 0, 0, 0, 1, 2, 3, 5, 7, 8)))
+    lag = timedelta(days=rng.choice((0, 0, 0, 0, 1, 2, 3, 5, 7, 8)))
+    delivery = max(cfg.date_range.start, issue - lag)  # the range bounds every date
     due: date | None
     if payment in ("cash", "card"):
         due = issue if rng.random() < 0.6 else None
@@ -404,7 +437,7 @@ def generate_record(cfg: GenerationConfig, index: int) -> GeneratedRecord:
     invoice_type: InvoiceType = _weighted(rng, cfg.invoice_type_weights)
     payment = _weighted(rng, cfg.payment_method_weights)
 
-    iban_rate = cfg.iban_rate if currency == "HUF" else 0.5
+    iban_rate = cfg.iban_rate if currency == "HUF" else cfg.foreign_iban_rate
     seller = _hungarian_party(
         rng,
         cfg,
@@ -425,8 +458,8 @@ def generate_record(cfg: GenerationConfig, index: int) -> GeneratedRecord:
             cfg,
             rng.choice(vocab.SECTORS),
             vat_code=2,
-            eu_vat=rng.random() < 0.2,
-            bank_account=rng.random() < 0.1,
+            eu_vat=rng.random() < cfg.buyer_eu_vat_rate,
+            bank_account=rng.random() < cfg.buyer_bank_account_rate,
             iban=False,
         )
     else:

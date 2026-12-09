@@ -318,15 +318,33 @@ class _Context:
 
 
 def _original_number(inv: Invoice, rng: random.Random) -> str:
-    """A plausible earlier invoice number in the same series (never the invoice's own)."""
-    matches = list(re.finditer(r"\d+", inv.invoice_number))
+    """An earlier invoice number in the same series (never the invoice's own).
+
+    Only the sequence part changes; a year written into the number stays a year. The first
+    invoice of a year points to one late in the previous year.
+    """
+    number = inv.invoice_number
+    matches = list(re.finditer(r"\d+", number))
     if not matches:
-        return f"{inv.invoice_number}-0"
+        return f"{number}-0"
     m = matches[-1]
-    n = int(m.group())
-    earlier = n - rng.randint(1, min(n - 1, 200)) if n > 1 else n + 1
-    digits = str(earlier).zfill(len(m.group()))
-    return inv.invoice_number[: m.start()] + digits + inv.invoice_number[m.end() :]
+    run, year = m.group(), str(inv.issue_date.year)
+    # "{prefix}{year}{n:05d}" writes year and sequence as one run of digits.
+    year_in_run = len(run) > len(year) and run.startswith(year)
+    head, seq = (run[: len(year)], run[len(year) :]) if year_in_run else ("", run)
+    n = int(seq)
+    if n > 1:
+        earlier = n - rng.randint(1, min(n - 1, 200))
+        return number[: m.start()] + head + str(earlier).zfill(len(seq)) + number[m.end() :]
+    previous = str(inv.issue_date.year - 1)
+    late = str(rng.randint(min(500, 10 ** len(seq) - 1), 10 ** len(seq) - 1)).zfill(len(seq))
+    if year_in_run:
+        return number[: m.start()] + previous + late + number[m.end() :]
+    prefix = number[: m.start()]
+    at = prefix.rfind(year)
+    if at != -1:
+        prefix = prefix[:at] + previous + prefix[at + len(year) :]
+    return prefix + late + number[m.end() :]
 
 
 # ---------------------------------------------------------------- entry points

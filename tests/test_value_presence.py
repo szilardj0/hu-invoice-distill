@@ -115,3 +115,121 @@ def test_currency_needs_a_matching_word_or_symbol(invoice_data: dict[str, Any]) 
     invoice_data["currency"] = "EUR"
     assert "currency" in missing_values(_inv(invoice_data), TEXT)  # only Ft / HUF printed
     assert "currency" not in missing_values(_inv(invoice_data), TEXT + " Összesen EUR-ban")
+
+
+# ---------------------------------------------------------------- review fixes
+
+
+def _storno(invoice_data: dict[str, Any]) -> tuple[Invoice, str]:
+    data = invoice_data
+    data["invoice_type"] = "storno"
+    for li in data["line_items"]:
+        for k in ("quantity", "net_amount", "vat_amount", "gross_amount"):
+            li[k] = -li[k]
+    for k in ("total_net", "total_vat", "total_gross"):
+        data[k] = -data[k]
+    lines = {
+        "Szoftverfejlesztés    2       óra     15 000     27%   30 000   8 100   38 100":
+        "Szoftverfejlesztés    -2      óra     15 000     27%   -30 000   -8 100   -38 100",
+        "Szakkönyv előfizetés  1       hó      50.000     5 %   50.000   2.500   52.500":
+        "Szakkönyv előfizetés  -1      hó      50.000     5 %   -50.000   -2.500   -52.500",
+        "80 000 Ft   ÁFA: 10 600 Ft   Fizetendő: 90 600 Ft":
+        "-80 000 Ft   ÁFA: -10 600 Ft   Fizetendő: -90 600 Ft",
+    }  # fmt: skip
+    text = TEXT
+    for a, b in lines.items():
+        assert text.count(a) == 1
+        text = text.replace(a, b)
+    return _inv(data), "SZTORNÓ\n" + text
+
+
+def test_negative_amounts_need_their_minus_sign(invoice_data: dict[str, Any]) -> None:
+    inv, text = _storno(invoice_data)
+    assert missing_values(inv, text) == []
+    assert "total_gross" in missing_values(inv, text.replace("-90 600", "90 600"))
+    assert "total_gross" not in missing_values(inv, text.replace("-90 600", "(90 600)"))
+    assert "total_gross" not in missing_values(inv, text.replace("-90 600", chr(0x2212) + "90 600"))
+
+
+def test_positive_amount_printed_negative_is_missing(invoice_data: dict[str, Any]) -> None:
+    text = TEXT.replace("Fizetendő: 90 600", "Fizetendő: -90 600")
+    assert "total_gross" in missing_values(_inv(invoice_data), text)
+
+
+def test_hyphen_inside_an_identifier_is_not_a_minus(invoice_data: dict[str, Any]) -> None:
+    invoice_data["line_items"][0]["quantity"] = 42
+    invoice_data["line_items"][0]["net_amount"] = 630000
+    # "00042" in the invoice number must not count; the quantity is not printed anywhere else.
+    text = TEXT.replace("Szoftverfejlesztés    2 ", "Szoftverfejlesztés    ? ")
+    assert "line_items[0].quantity" in missing_values(_inv(invoice_data), text)
+
+
+def test_equal_values_need_one_occurrence_per_field(invoice_data: dict[str, Any]) -> None:
+    # Issue and delivery date are both 2026-03-02: dropping one of them is caught.
+    text = TEXT.replace("Teljesítés: 2026.03.02.", "")
+    missing = missing_values(_inv(invoice_data), text)
+    assert {"issue_date", "delivery_date"} <= set(missing)
+    # Unit price 50 000 == net 50 000 on line 2: printing it once is not enough.
+    text = TEXT.replace("hó      50.000     5 %   50.000", "hó                 5 %   50.000")
+    assert "line_items[1].unit_price_net" in missing_values(_inv(invoice_data), text)
+
+
+def test_one_rate_mention_does_not_cover_several_lines(invoice_data: dict[str, Any]) -> None:
+    invoice_data["line_items"][1].update(vat_rate="27", vat_amount=13500, gross_amount=63500)
+    invoice_data.update(total_vat=21600, total_gross=101600)
+    text = (
+        TEXT.replace("2.500   52.500", "13.500   63.500")
+        .replace("10 600", "21 600")
+        .replace("90 600", "101 600")
+    )
+    assert missing_values(_inv(invoice_data), text.replace("5 %", "27%")) == []
+    assert "line_items[1].vat_rate" in missing_values(_inv(invoice_data), text.replace("5 %", "  "))
+
+
+def test_text_fields_must_match_whole_words(invoice_data: dict[str, Any]) -> None:
+    text = TEXT.replace("Kovács és Társa Bt.", "Kovács és Társa Bt.x")
+    assert "buyer.name" in missing_values(_inv(invoice_data), text)
+    text = TEXT.replace("Fő tér 1.", "Fő tér 12.")
+    assert "buyer.address" in missing_values(_inv(invoice_data), text)
+
+
+def test_identifier_must_not_be_part_of_a_longer_one(invoice_data: dict[str, Any]) -> None:
+    text = TEXT.replace("SZ-2026/00042", "SZ-2026/000421")
+    assert "invoice_number" in missing_values(_inv(invoice_data), text)
+    text = TEXT.replace("11773009-12345676", "1177 3009 1234 5676")  # spacing only
+    assert "seller.bank_account" not in missing_values(_inv(invoice_data), text)
+
+
+def test_payment_word_must_follow_a_payment_label(invoice_data: dict[str, Any]) -> None:
+    invoice_data["payment_method"] = "other"
+    text = TEXT.replace("átutalás", "") + "\nEgyéb nemzetközi ügylethez kapcsolódó adómentesség."
+    assert "payment_method" in missing_values(_inv(invoice_data), text)
+    text = TEXT.replace("átutalás", "egyéb")
+    assert "payment_method" not in missing_values(_inv(invoice_data), text)
+    invoice_data["payment_method"] = "card"
+    text = TEXT.replace("Fizetési mód: átutalás", "Fizetés módja: bankkártyával")
+    assert "payment_method" not in missing_values(_inv(invoice_data), text)
+
+
+def test_normal_invoice_must_not_claim_another_type(invoice_data: dict[str, Any]) -> None:
+    assert "invoice_type" in missing_values(_inv(invoice_data), "SZTORNÓ " + TEXT)
+
+
+def test_swapped_seller_and_buyer_are_reported(invoice_data: dict[str, Any]) -> None:
+    text = (
+        TEXT.replace("Eladó: Példa Szoftver Kft.", "Eladó: @@")
+        .replace("Vevő: Kovács és Társa Bt.", "Vevő: Példa Szoftver Kft.")
+        .replace("Eladó: @@", "Eladó: Kovács és Társa Bt.")
+    )
+    missing = missing_values(_inv(invoice_data), text)
+    assert {"seller.name", "buyer.name"} <= set(missing)
+
+
+def test_role_label_on_its_own_line_counts(invoice_data: dict[str, Any]) -> None:
+    text = TEXT.replace("Vevő: Kovács és Társa Bt.", "Vevő:\nPélda Szoftver Kft.")
+    assert "seller.name" in missing_values(_inv(invoice_data), text)
+    # A two-column header ("Eladó:   Vevő:" then both names) is not a swap.
+    two_col = TEXT.replace(
+        "Eladó: Példa Szoftver Kft.", "Eladó:          Vevő:\nPélda Szoftver Kft.    Kovács"
+    )
+    assert "seller.name" not in missing_values(_inv(invoice_data), two_col)

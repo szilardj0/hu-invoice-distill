@@ -67,7 +67,7 @@ def test_foreign_currency_amounts_have_at_most_two_decimals(
             assert amount == amount.quantize(Decimal("0.01"))
 
 
-def test_dates_fall_in_configured_range(
+def test_issue_dates_fall_in_configured_range(
     cfg: GenerationConfig, sample: list[GeneratedRecord]
 ) -> None:
     for r in sample:
@@ -217,3 +217,24 @@ def test_reverse_charge_is_decided_per_invoice(sample: list[GeneratedRecord]) ->
 _CONSTRUCTION = {
     i.description for items in CATALOG.values() for i in items if i.construction_service
 }
+
+
+def test_modifying_invoices_are_never_full_reversals(sample: list[GeneratedRecord]) -> None:
+    modifying = [r for r in sample if r.invoice.invoice_type == "modifying"]
+    assert len(modifying) >= 50
+    for r in modifying:
+        lines = r.invoice.line_items
+        if len(lines) > 1:
+            assert any(li.net_amount > 0 for li in lines), r.record_id
+            assert any(li.net_amount < 0 for li in lines), r.record_id
+    # Single-line ones are partial changes: some go up, most go down.
+    signs = {r.invoice.total_net > 0 for r in modifying if len(r.invoice.line_items) == 1}
+    assert signs == {True, False}
+
+
+def test_delivery_dates_do_not_precede_the_range(
+    cfg: GenerationConfig, sample: list[GeneratedRecord]
+) -> None:
+    deliveries = [r.invoice.delivery_date for r in sample if r.invoice.delivery_date]
+    assert min(deliveries) >= cfg.date_range.start
+    assert min(deliveries) == cfg.date_range.start  # clamped, not just lucky

@@ -1,6 +1,8 @@
 """Template renderer: every template shows every label value, deterministically."""
 
+import random
 import re
+from datetime import date
 from functools import cache
 from pathlib import Path
 
@@ -8,7 +10,7 @@ import pytest
 
 from hu_invoice.config import GenerationConfig, load_config
 from hu_invoice.generator.records import GeneratedRecord, generate_records
-from hu_invoice.generator.render import TEMPLATE_DIR, TEMPLATES, render
+from hu_invoice.generator.render import TEMPLATE_DIR, TEMPLATES, _original_number, render
 from hu_invoice.value_presence import missing_values
 
 CONFIG = Path(__file__).parents[1] / "configs" / "generation.yaml"
@@ -80,3 +82,25 @@ def test_vat_rate_and_vat_amount_columns_have_different_labels() -> None:
             header = render(rec, "classic_a", variant=v).text.split("\n-")[0].splitlines()[-1]
             cells = re.split(r"s{2,}", header.strip())
             assert cells.count("ÁFA") <= 1, header
+
+
+@pytest.mark.parametrize(
+    ("number", "expected"),
+    [
+        ("VSZ202400150", r"VSZ2024\d{5}"),  # year and sequence in one digit run
+        ("VSZ202400001", r"VSZ2023\d{5}"),  # first of the year -> previous year
+        ("SZ-2024/00042", r"SZ-2024/000[0-4]\d"),
+        ("SZ-2024/00001", r"SZ-2023/\d{5}"),
+        ("INV-2024-0001", r"INV-2023-\d{4}"),
+        ("E-KSZ-2024-1", r"E-KSZ-2023-\d"),
+        ("2024-000777", r"2024-000\d{3}"),
+    ],
+)
+def test_original_number_is_earlier_in_the_same_series(number: str, expected: str) -> None:
+    rec = _records()[0]
+    inv = rec.invoice.model_copy(update={"invoice_number": number, "issue_date": date(2024, 5, 1)})
+    for seed in range(20):
+        original = _original_number(inv, random.Random(seed))
+        assert re.fullmatch(expected, original), original
+        assert original != number
+        assert len(original) == len(number)

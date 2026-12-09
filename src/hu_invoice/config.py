@@ -56,6 +56,12 @@ class GenerationConfig(_Config):
     seller_eu_vat_rate: float = Rate
     three_block_account_rate: float = Rate
     iban_rate: float = Rate
+    foreign_iban_rate: float = Rate
+    buyer_eu_vat_rate: float = Rate
+    buyer_bank_account_rate: float = Rate
+    large_taxpayer_rate: float = Rate
+    kbauk_rate: float = Rate
+    eufade_rate: float = Rate
     fractional_quantity_rate: float = Rate
     fad_invoice_rate: float = Rate
     atk_line_rate: float = Rate

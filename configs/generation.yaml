@@ -34,7 +34,13 @@ private_buyer_rate: 0.15        # domestic buyer is a private person (no tax num
 sole_trader_rate: 0.2           # a Hungarian party is a sole trader (e.v.)
 seller_eu_vat_rate: 0.35        # domestic seller prints its EU VAT number
 three_block_account_rate: 0.3   # 3x8 instead of 2x8 bank account
-iban_rate: 0.1                  # seller's account printed as an IBAN (higher for EUR/USD)
+iban_rate: 0.1                  # HUF invoice: seller's account printed as an IBAN
+foreign_iban_rate: 0.5          # EUR/USD invoice: seller's account printed as an IBAN
+buyer_eu_vat_rate: 0.2          # Hungarian business buyer prints its EU VAT number
+buyer_bank_account_rate: 0.1    # Hungarian business buyer prints its bank account
+large_taxpayer_rate: 0.15       # Zrt./Nyrt. registered at a large-taxpayer directorate (44, 51)
+kbauk_rate: 0.05                # EU goods invoice is a single new vehicle (KBAUK)
+eufade_rate: 0.1                # EU services invoice is EUFADE instead of EUFAD37
 fractional_quantity_rate: 0.15  # quantity like 2.5 for divisible units (óra, kg, m2, ...)
 fad_invoice_rate: 0.3           # construction invoice to a VAT-registered buyer is reverse charged
 atk_line_rate: 0.02             # an extra out-of-scope line (e.g. penalty) on domestic invoices

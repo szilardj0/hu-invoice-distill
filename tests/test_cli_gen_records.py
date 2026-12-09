@@ -44,6 +44,7 @@ def test_manifest_records_count_seed_and_config_hash(tmp_path: Path) -> None:
     assert manifest["n"] == 50
     assert manifest["seed"] == 20261208
     assert len(manifest["config_sha256"]) == 64
+    assert len(manifest["generator_sha256"]) == 64
     assert manifest["validator_failures"] == 0
     assert sum(manifest["scenarios"].values()) == 50
 

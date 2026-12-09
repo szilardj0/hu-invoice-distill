@@ -2,14 +2,25 @@
 
 Used to verify template renders and to discard teacher-written renders that drop or alter a
 value. Matching is lenient about formatting (number/date styles, case, whitespace, separators)
-and strict about values: "38 100" is not found inside "138 100".
+and strict about values:
+
+- numbers and words must stand alone: "38 100" is not found in "138 100", "Nagy Anna" not in
+  "Nagy Annamária";
+- a negative amount needs its minus sign (or parentheses), a positive one must not have one;
+- a value needed by n fields must occur n times, so equal values (issue and delivery date on
+  the same day, net == gross on a 0 % line) can't all be satisfied by one occurrence;
+- a party's name must not be introduced by the other party's role label ("Vevő: <seller>").
+
+Passing is necessary, not sufficient: it does not prove each value sits next to its own label.
 """
 
 import re
 import unicodedata
-from collections.abc import Iterator
+from collections import defaultdict
+from collections.abc import Hashable, Iterator
 from datetime import date
 from decimal import Decimal
+from functools import lru_cache
 
 from hu_invoice.generator.formatting import (
     DATE_STYLES,
@@ -21,11 +32,12 @@ from hu_invoice.generator.formatting import (
 from hu_invoice.normalize import normalize_text
 from hu_invoice.schema import Invoice, Party
 
-_SPACE_VARIANTS = re.compile("[\u00a0\u202f\u2009]")
+# Whitespace other than space, tab and newline (no-break and thin spaces, CR, ...) -> space.
+_ODD_SPACES = re.compile(r"[^\S \t\n]")
 _SEPARATORS = re.compile(r"[\s\-]")
-
-# A number must not continue into digits, a decimal part, or another 3-digit group:
-# "38 100" is not found in "138 100", "38 1000", "38 100,5" or "1 238 100".
+# _SEPARATORS as a set, for text already through normalize_text (all whitespace is a space).
+_SEPARATOR_CHARS = frozenset(" -")
+_MINUS_SIGNS = "-" + chr(0x2212)
 
 _MONTH_ABBREVIATIONS = (
     "jan.", "febr.", "márc.", "ápr.", "máj.", "jún.",
@@ -37,12 +49,16 @@ _INVOICE_TYPE_WORDS = {
     "modifying": ("módosító", "helyesbítő"),
     "advance": ("előleg",),
 }
+# Matched as word prefixes, so Hungarian suffixes are fine ("átutalással", "kártyával").
 _PAYMENT_WORDS = {
     "bank_transfer": ("átutalás", "utalás"),
     "cash": ("készpénz",),
-    "card": ("kártya",),
+    "card": ("kártya", "kártyá", "bankkártya", "bankkártyá"),
     "other": ("egyéb", "utánvét", "kompenzáció", "csekk"),
 }
+# The payment word must follow a payment label, so e.g. the NAM note "Egyéb nemzetközi ..."
+# does not count as payment method "other".
+_PAYMENT_LABEL = r"fizet(?:ési|és)?\s*(?:mód(?:ja)?)?\s*[:;|]?\s*(?:\w+\s+)?"
 _CURRENCY_WORDS = {
     "HUF": ("huf", "ft", "forint"),
     "EUR": ("eur", "€", "euró", "euro"),
@@ -54,25 +70,60 @@ _VAT_PHRASES = {
     "FAD": ("fordított adózás",),
     "KBAET": ("közösségen belüli",),
 }
+_ROLE_WORDS = {
+    "seller": ("eladó", "elado", "szállító", "kiállító", "számlakibocsátó", "értékesítő"),
+    "buyer": ("vevő", "vevo", "megrendelő", "vásárló"),
+}
 
 
 def _prepare(text: str) -> str:
-    return normalize_text(_SPACE_VARIANTS.sub(" ", text))
+    return normalize_text(_ODD_SPACES.sub(" ", text))
+
+
+def _is_word_char(c: str) -> bool:
+    return c.isalnum() or c == "_"
+
+
+def _word_positions(text: str, word: str) -> list[int]:
+    """Start positions of `word` (normalized) not glued to letters/digits on either side.
+
+    Plain string search instead of a regex per value: names and descriptions are nearly all
+    unique, and compiling a pattern for each dominated the run time.
+    """
+    w = normalize_text(word)
+    out: list[int] = []
+    i = text.find(w) if w else -1
+    while i != -1:
+        j = i + len(w)
+        # A letter or digit right next to the match glues it to a longer word ("Bt.x" too).
+        glued_before = i > 0 and _is_word_char(text[i - 1]) and _is_word_char(w[0])
+        glued_after = j < len(text) and _is_word_char(text[j])
+        if not (glued_before or glued_after):
+            out.append(i)
+        i = text.find(w, i + 1)
+    return out
+
+
+def _count_word(text: str, word: str) -> int:
+    return len(_word_positions(text, word))
 
 
 def _has_word(text: str, word: str) -> bool:
-    w = re.escape(normalize_text(word))
-    return re.search(rf"(?<!\w){w}(?!\w)", text) is not None
+    return bool(_word_positions(text, word))
 
 
-def _number_forms(value: Decimal) -> set[str]:
+# ---------------------------------------------------------------- numbers
+
+
+@lru_cache(maxsize=1 << 16)
+def _number_forms(value: Decimal) -> frozenset[str]:
     v = abs(value)
     forms = set()
     for decimals in range(4):
         if v != v.quantize(Decimal(1).scaleb(-decimals)):
             continue
         forms |= {format_amount(v, style, decimals) for style in NUMBER_STYLES}
-    return forms
+    return frozenset(forms)
 
 
 def _bounded_at(text: str, i: int, j: int) -> bool:
@@ -90,17 +141,30 @@ def _bounded_at(text: str, i: int, j: int) -> bool:
     )
 
 
-def _has_number(text: str, value: Decimal) -> bool:
+def _negative_at(text: str, i: int, j: int) -> bool:
+    """A minus sign right before (not a hyphen inside a word), or accounting parentheses."""
+    if i >= 1 and text[i - 1] in _MINUS_SIGNS and not (i >= 2 and text[i - 2].isalnum()):
+        return True
+    return i >= 1 and text[i - 1] == "(" and text[j : j + 1] == ")"
+
+
+def _number_positions(text: str, value: Decimal) -> set[int]:
+    out = set()
     for form in _number_forms(value):
         i = text.find(form)
         while i != -1:
-            if _bounded_at(text, i, i + len(form)):
-                return True
+            j = i + len(form)
+            if _bounded_at(text, i, j) and _negative_at(text, i, j) == (value < 0):
+                out.add(i)
             i = text.find(form, i + 1)
-    return False
+    return out
 
 
-def _date_forms(d: date) -> set[str]:
+# ---------------------------------------------------------------- dates
+
+
+@lru_cache(maxsize=1 << 12)
+def _date_forms(d: date) -> frozenset[str]:
     forms = {format_date(d, style) for style in DATE_STYLES}
     forms |= {
         f"{d.year}.{d.month}.{d.day}.",
@@ -110,20 +174,64 @@ def _date_forms(d: date) -> set[str]:
     }
     # Also accept each form without its final dot.
     forms |= {f.rstrip(".") for f in forms}
-    return {normalize_text(f) for f in forms}
+    return frozenset(normalize_text(f) for f in forms)
 
 
-def _has_date(text: str, d: date) -> bool:
-    return any(
-        form in text and re.search(rf"(?<!\d){re.escape(form)}(?!\d)", text) is not None
-        for form in _date_forms(d)
-    )
+def _date_positions(text: str, d: date) -> set[int]:
+    out = set()
+    for form in _date_forms(d):
+        if form in text:
+            out |= {m.start() for m in re.finditer(rf"(?<!\d){re.escape(form)}(?!\d)", text)}
+    return out
 
 
-def _has_identifier(text: str, compact_text: str, value: str) -> bool:
-    if _has_word(text, value):
-        return True
-    return _SEPARATORS.sub("", normalize_text(value)) in compact_text
+# ---------------------------------------------------------------- identifiers and roles
+
+
+class _Compact:
+    """The text without spaces and hyphens, mapped back to positions in the original."""
+
+    def __init__(self, text: str) -> None:
+        self.text = text
+        self.index = [i for i, c in enumerate(text) if c not in _SEPARATOR_CHARS]
+        self.compact = "".join(text[i] for i in self.index)
+
+    def has(self, value: str) -> bool:
+        """Whole identifier, ignoring spaces and hyphens inside it ("HU28 1177 ...")."""
+        core = _SEPARATORS.sub("", normalize_text(value))
+        k = self.compact.find(core) if core else -1
+        while k != -1:
+            start, end = self.index[k], self.index[k + len(core) - 1] + 1
+            glued_before = start > 0 and _is_word_char(self.text[start - 1])
+            glued_after = end < len(self.text) and _is_word_char(self.text[end])
+            if not (glued_before and _is_word_char(core[0])) and not (
+                glued_after and _is_word_char(core[-1])
+            ):
+                return True
+            k = self.compact.find(core, k + 1)
+        return False
+
+
+_ROLE_LABELS = {
+    role: re.compile(rf"(?<!\w)(?:{'|'.join(map(re.escape, words))})[\w ]{{0,12}}?\s*[:;|]?")
+    for role, words in _ROLE_WORDS.items()
+}
+# The same label, ending right where a name starts.
+_ROLE_PREFIXES = {role: re.compile(p.pattern + r"\s*$") for role, p in _ROLE_LABELS.items()}
+
+
+def _introduced_by_other_role(lines: list[str], name: str, other_role: str) -> bool:
+    """True if `name` follows the other party's role label: "Vevő: <seller name>"."""
+    label = _ROLE_LABELS[other_role]
+    for k, line in enumerate(lines):
+        for p in _word_positions(line, name):
+            if _ROLE_PREFIXES[other_role].search(line[:p]):
+                return True  # "Vevő: <name>" on one line
+        if label.fullmatch(line):  # "Vevő:" alone, "<name>" on the next non-empty line
+            nxt = next((s for s in lines[k + 1 :] if s), "")
+            if 0 in _word_positions(nxt, name):
+                return True
+    return False
 
 
 def _party_values(party: Party, prefix: str) -> Iterator[tuple[str, str, str]]:
@@ -136,55 +244,75 @@ def _party_values(party: Party, prefix: str) -> Iterator[tuple[str, str, str]]:
         yield f"{prefix}.address", "text", party.address
 
 
+# ---------------------------------------------------------------- the check
+
+
 def missing_values(inv: Invoice, text: str) -> list[str]:
-    """Paths of non-null fields whose value can't be found in `text`."""
+    """Paths of non-null fields whose value can't be found in `text` (see module doc)."""
     t = _prepare(text)
-    compact = _SEPARATORS.sub("", t)
+    compact = _Compact(t)
+    lines = [normalize_text(s) for s in _ODD_SPACES.sub(" ", text).splitlines()]
     # Numbers are matched where whitespace is not collapsed: in "30 000   8 100" the wide gap is
     # a column break, while a single space may be a thousands separator.
-    spaced = unicodedata.normalize("NFC", _SPACE_VARIANTS.sub(" ", text))
+    spaced = unicodedata.normalize("NFC", _ODD_SPACES.sub(" ", text))
     missing: list[str] = []
 
     def need(path: str, found: bool) -> None:
         if not found:
             missing.append(path)
 
-    need("invoice_number", _has_identifier(t, compact, inv.invoice_number))
+    # Values several fields may share: each group must occur at least once per field.
+    groups: dict[tuple[str, Hashable], list[str]] = defaultdict(list)
+
+    need("invoice_number", compact.has(inv.invoice_number))
     if inv.invoice_type in _INVOICE_TYPE_WORDS:
         need("invoice_type", any(w in t for w in _INVOICE_TYPE_WORDS[inv.invoice_type]))
+    else:  # a normal invoice must not call itself storno, modifying or advance
+        other_words = [w for words in _INVOICE_TYPE_WORDS.values() for w in words]
+        need("invoice_type", not any(w in t for w in other_words))
     for key in ("issue_date", "delivery_date", "due_date"):
         d = getattr(inv, key)
         if d is not None:
-            need(key, _has_date(t, d))
+            groups[("date", d)].append(key)
     if inv.payment_method is not None:
-        need("payment_method", any(w in t for w in _PAYMENT_WORDS[inv.payment_method]))
+        words = "|".join(re.escape(w) for w in _PAYMENT_WORDS[inv.payment_method])
+        need("payment_method", re.search(rf"{_PAYMENT_LABEL}(?<!\w)(?:{words})", t) is not None)
     need("currency", any(_has_word(t, w) for w in _CURRENCY_WORDS[inv.currency]))
 
-    for path, kind, value in [
-        *_party_values(inv.seller, "seller"),
-        *_party_values(inv.buyer, "buyer"),
-    ]:
-        if kind == "identifier":
-            need(path, _has_identifier(t, compact, value))
-        else:
-            need(path, normalize_text(value) in t)
+    for prefix, party, other in (("seller", inv.seller, "buyer"), ("buyer", inv.buyer, "seller")):
+        for path, kind, value in _party_values(party, prefix):
+            if kind == "identifier":
+                need(path, compact.has(value))
+            else:
+                need(path, _has_word(t, value))
+        if _introduced_by_other_role(lines, party.name, other):
+            missing.append(f"{prefix}.name")
 
     for i, li in enumerate(inv.line_items):
         p = f"line_items[{i}]"
-        need(f"{p}.description", normalize_text(li.description) in t)
+        need(f"{p}.description", _has_word(t, li.description))
         if li.unit is not None:
-            need(f"{p}.unit", _has_word(t, li.unit))
-        if li.vat_rate.isdigit():
-            rate_found = re.search(rf"(?<!\d){li.vat_rate}\s?%", t) is not None
-        else:
-            words = (li.vat_rate, *_VAT_PHRASES.get(li.vat_rate, ()))
-            rate_found = any(_has_word(t, w) for w in words)
-        need(f"{p}.vat_rate", rate_found)
+            groups[("unit", li.unit)].append(f"{p}.unit")
+        groups[("rate", li.vat_rate)].append(f"{p}.vat_rate")
         for key in ("quantity", "unit_price_net", "net_amount", "vat_amount", "gross_amount"):
             amount = getattr(li, key)
             if amount is not None:
-                need(f"{p}.{key}", _has_number(spaced, amount))
-
+                groups[("number", amount)].append(f"{p}.{key}")
     for key in ("total_net", "total_vat", "total_gross"):
-        need(key, _has_number(spaced, getattr(inv, key)))
-    return missing
+        groups[("number", getattr(inv, key))].append(key)
+
+    for (kind, wanted), paths in groups.items():
+        if kind == "number":
+            found = len(_number_positions(spaced, wanted))  # type: ignore[arg-type]
+        elif kind == "date":
+            found = len(_date_positions(t, wanted))  # type: ignore[arg-type]
+        elif kind == "unit":
+            found = _count_word(t, str(wanted))
+        elif str(wanted).isdigit():
+            found = len(re.findall(rf"(?<!\d){wanted}\s?%", t))
+        else:
+            phrases = (str(wanted), *_VAT_PHRASES.get(str(wanted), ()))
+            found = sum(_count_word(t, w) for w in phrases)
+        if found < len(paths):
+            missing.extend(paths)
+    return sorted(set(missing), key=missing.index)

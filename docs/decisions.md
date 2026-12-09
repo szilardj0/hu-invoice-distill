@@ -70,3 +70,18 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   the student learns to ignore numbers that aren't labels.
 - **Reverse charge (FAD) is decided per invoice,** not per line: it covers the whole construction
   job, so mixing FAD and 27 % for similar services on one invoice would be unrealistic.
+
+## 2026-12-09 — Phase 2 review fixes
+
+- **Modifying invoices are never full reversals:** several lines → a strict subset is credited;
+  one line → a partial quantity change or a unit-price correction (up or down). A full reversal
+  is a storno, and half the "modifying" class had been exactly that.
+- **Value presence got stricter, since it will gate teacher renders:** a negative amount needs its
+  minus sign (or parentheses); a value needed by n fields must occur n times; text fields and
+  identifiers must be whole words; payment words must follow a payment label; a normal invoice
+  must not call itself storno/advance; "Vevő: <seller name>" counts as a swap. It still does not
+  prove each value sits next to its own label.
+- **Every generation rate that shapes labels lives in the config;** purely cosmetic choices (name
+  patterns, floor/door numbers) stay in code, and MANIFEST.json also records a hash of the
+  generator code and vocabulary so any data change shows up.
+- **The date range bounds every date:** delivery dates are clamped to its start.

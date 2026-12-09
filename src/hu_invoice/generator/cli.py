@@ -23,6 +23,14 @@ def main() -> None:
     """Generate synthetic Hungarian invoice data."""
 
 
+def _generator_hash() -> str:
+    """Hash of the generator's code and vocabulary: data changes even when the config doesn't."""
+    h = hashlib.sha256()
+    for name in ("records.py", "vocab.py"):
+        h.update((Path(__file__).parent / name).read_bytes().replace(b"\r\n", b"\n"))
+    return h.hexdigest()
+
+
 @app.command("gen-records")
 def gen_records(
     config: Annotated[Path, typer.Option(help="Generation config YAML.")] = Path(
@@ -54,6 +62,7 @@ def gen_records(
         "seed": cfg.seed,
         "config": config.as_posix(),
         "config_sha256": hashlib.sha256(cfg.model_dump_json().encode("utf-8")).hexdigest(),
+        "generator_sha256": _generator_hash(),
         "output_sha256": hashlib.sha256(out.read_bytes()).hexdigest(),
         "validator_failures": failures,
         "scenarios": dict(sorted(scenarios.items())),
