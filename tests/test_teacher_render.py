@@ -185,3 +185,12 @@ def test_copying_the_english_keys_is_rejected(records: list[GeneratedRecord]) ->
     req = build_request(records[0], seed=7)
     facts = req.messages[1]["content"].split("Invoice data:\n", 1)[1]
     assert "english" in check_render(records[0].invoice, facts, req.notes)
+
+
+def test_payment_rule_follows_the_record(records: list[GeneratedRecord]) -> None:
+    known = next(r for r in records if r.invoice.payment_method is not None)
+    unknown = next(r for r in records if r.invoice.payment_method is None)
+    assert "after the label 'Fizetési mód:'" in build_request(known, seed=1).messages[1]["content"]
+    prompt = build_request(unknown, seed=1).messages[1]["content"]
+    assert "payment method is unknown" in prompt
+    assert "Fizetési mód" not in prompt

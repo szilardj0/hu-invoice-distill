@@ -113,3 +113,8 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
 - **Render teacher runs at low reasoning effort, up to 3 attempts per record.** On the same 20
   first-attempt prompts, medium effort kept 7 vs 6 texts but took ~3x the tokens (~48 s vs
   ~15 s per call), so low effort yields more kept texts per hour.
+- **The render teacher is Qwen3.6-35B-A3B, not gpt-oss-20b** (both Apache 2.0, both local). On the
+  same 20 first-attempt prompts Qwen kept 16 texts vs 6, wrote natural Hungarian, and rarely
+  mislabeled; it is slower per token (~20 vs ~40 tok/s, MoE experts partly in RAM) but needs no
+  reasoning tokens (~28 s per call). Qwen4 (Dec 2026) does not fit 12 GB VRAM + 32 GB RAM at a
+  usable quantization. gpt-oss's config stays in configs/teacher/render_local_gptoss.yaml.

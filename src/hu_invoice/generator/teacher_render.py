@@ -26,7 +26,7 @@ from hu_invoice.schema import Invoice, LineItem, Party
 from hu_invoice.teacher import Message
 from hu_invoice.value_presence import missing_values
 
-PROMPT_VERSION = "render-v2"
+PROMPT_VERSION = "render-v3"
 STYLES = ("email", "freelancer")
 _NUMBER_STYLES = ("space_comma", "dot_comma", "plain_comma")
 _DATE_STYLES = ("dotted", "spaced", "long")
@@ -190,10 +190,13 @@ def _rules(inv: Invoice) -> list[str]:
         "numbers, amounts, people, phone numbers, e-mail addresses or web addresses.",
         "Introduce the seller with a word like Eladó, Szállító or Kiállító, and the buyer with "
         "Vevő or Megrendelő.",
-        "Write the payment method after the label 'Fizetési mód:'.",
         "Include every line item with its quantity, unit, unit price, VAT rate and amounts.",
         "Copy each required note word for word.",
     ]
+    if inv.payment_method is not None:
+        rules.append("Write the payment method after the label 'Fizetési mód:'.")
+    else:  # render-v2 asked for the label anyway and got an empty "Fizetési mód:" line
+        rules.append("The payment method is unknown: do not mention it.")
     if inv.invoice_type == "normal":
         rules.append(
             "This is a normal invoice: never use the words sztornó, storno, érvénytelenítő, "

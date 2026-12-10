@@ -43,7 +43,7 @@ gen-records:  ## Generate N ground-truth invoice records (N=10000)
 render-samples:  ## Render 20 varied template samples to data/samples/ for review
 	$(RUN) python -m hu_invoice.generator.cli render-samples --config configs/generation.yaml
 
-teacher-render:  ## Free-form renders by the local render teacher (llama-server on :8080, N=2000)
+teacher-render:  ## Free-form renders by the local render teacher (Qwen3.6 on llama-server :8080)
 	$(RUN) python -m hu_invoice.generator.cli teacher-render --config configs/teacher/render_local.yaml -n $(N_RENDERS)
 
 gen-data:  ## Render records into train/val/test JSONL

@@ -204,7 +204,7 @@ def test_throttles_to_requests_per_minute(tmp_path: Path) -> None:
     assert sleeps == [pytest.approx(2.0)]  # 3 s between requests, 1 s already passed
 
 
-@pytest.mark.parametrize("name", ["render_local", "extract_free"])
+@pytest.mark.parametrize("name", ["render_local", "render_local_gptoss", "extract_free"])
 def test_shipped_teacher_configs_load(name: str) -> None:
     cfg = load_config(Path(f"configs/teacher/{name}.yaml"), TeacherConfig)
     assert cfg.billed_price == Price()  # the project must cost nothing (docs/decisions.md)
