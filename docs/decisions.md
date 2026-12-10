@@ -142,3 +142,11 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   Weakness kept visible in the README: only the layout is unseen, the contents share the
   generator's distribution. Test-only templates live under `templates_external/` and are never
   read by the training renderers (enforced by a test).
+- **13 external templates, checked on two extractions (2026-12-10).** 9 Invoice Ninja designs,
+  sparksuite, Inambe, anvilco (MIT) and tahirtaous (Unlicense) were adapted by
+  `scripts/adapt_invoiceninja.py` / `scripts/adapt_html_templates.py` (markup and CSS kept,
+  labels translated, values as Jinja tags). Narrow cells wrap, so a value counts as present if
+  the layout text (model input) or the reading-order text of the same PDF contains it, with
+  "word-\nword" rejoined; numbers and dates use no-break spaces as invoicing software prints them.
+  Items still failing (5 of 130 on the first run: mid-word wraps, a clipped footer) are left out,
+  which slightly favours easy layouts; the keep rate is in MANIFEST.json.

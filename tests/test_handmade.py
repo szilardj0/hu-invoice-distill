@@ -316,3 +316,13 @@ def test_cli_cards_extract_build(tmp_path: Path, configs: Any) -> None:
     rows = [json.loads(s) for s in paths.test_set.read_text(encoding="utf-8").splitlines()]
     assert [(r["id"], r["tool"]) for r in rows] == [("hm-001", "Word")]
     assert json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["items"] == 1
+
+
+def test_alt_text_rescues_values_split_by_layout(invoice_data: dict[str, Any]) -> None:
+    split = GOOD_EMAIL.replace("Szoftverfejlesztés", "Szoftver-\nfejlesztés")
+    invoice_data["line_items"][0]["description"] = "Szoftver-fejlesztés"
+    item = _item(invoice_data)
+    layout = split.replace("Szoftver-\nfejlesztés", "Szoftver-     30 000\nfejlesztés")
+    assert check_item(item, layout).status == "problems"
+    assert check_item(item, layout, alt_text=split).status in ("ok", "warnings")
+    assert check_item(item, layout, alt_text="semmi").status == "problems"

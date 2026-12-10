@@ -1,0 +1,71 @@
+                                          Bizonylat         Számla
+                                          Számla            E-HSZ-2026-
+                                          sorszáma          6192
+                                          Kelt              2026-09-25
+                                          Teljesítés        2026-09-25
+                                          Fizetési          2026-10-25
+                                          határidő
+                                          Fizetési mód      Átutalás
+                                          Fizetendő         13 776 872 Ft
+
+
+
+
+Eladó:                                                            Vevő:
+
+
+Boros Gábor e.v.            2030 Érd,                             Somogyi Tamás
+Adószám: 64936585-2-        Madách Imre utca 41.                  1142 Budapest,
+33                                                                Kölcsey utca 143.
+Közösségi adószám:
+HU64936585
+Bankszámla:
+10818815-58277034
+
+
+
+
+
+Megnevezés            Menny.         Egység          Nettó             ÁFA        Nettó           ÁFA                Bruttó
+                                                     egységár                                     összeg
+
+
+Jogi                  5              óra             49 400            27%        247 000         66 690             313 690
+tanácsadás
+
+
+Pénzügyi              0,5            óra             40 300            27%        20 150          5 441               25 591
+tanácsadás
+
+
+Üzleti terv           12             db              745 300           27%        8 943 600       2 414 772       11 358 372
+készítése
+
+
+Adóbevallás           10             db              111 800           27%        1 1   18 000    301 860          1 419 860
+elkészítése
+
+
+Bérszámfejtés         3              fő              4 360             27%        13 080          3 532               16 612
+
+
+Könyvelési díj        1              hó              247 200           27%        247 200         66 744             313 944
+
+
+Burkolás              20             m2              8 760             27%        175 200         47 304             222 504
+
+
+Adatmentés            1              hó              31 900            27%        31 900          8 613               40 513
+felhőben
+Megnevezés          Menny.        Egység         Nettó           ÁFA       Nettó          ÁFA               Bruttó
+                                                 egységár                                 összeg
+
+
+Raklap              10            db             5 180           27%       51 800         13 986             65 786
+
+
+                                                                   Nettó összesen                10 847 930 Ft
+
+                                                                   ÁFA összesen                    2 928 942 Ft
+
+                                                                   Fizetendő                     13 776 872 Ft

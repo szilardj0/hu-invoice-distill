@@ -124,5 +124,14 @@
     "total_gross": 13776872
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "invoiceninja-playful",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": null,
+    "label": "7b4b96afd62cf1cb"
+  }
 }

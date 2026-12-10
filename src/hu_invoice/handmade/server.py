@@ -23,6 +23,7 @@ from hu_invoice.handmade.store import (
     item_state,
     load_item,
     read_check_text,
+    read_order_text,
     read_text,
     save_item,
 )
@@ -49,7 +50,9 @@ def detail(paths: Paths, item_id: str) -> dict[str, Any]:
     return {
         "item": item,
         "text": read_text(paths, item_id),
-        "check": check_item(item, read_check_text(paths, item_id)).to_json(),
+        "check": check_item(
+            item, read_check_text(paths, item_id), read_order_text(paths, item_id)
+        ).to_json(),
         "checks": state.checks,
         "required": state.required,
         "done": state.done,
@@ -73,7 +76,8 @@ def update(paths: Paths, item_id: str, body: dict[str, Any]) -> dict[str, Any]:
 
 def mark_checked(paths: Paths, item_id: str, today: date) -> dict[str, Any] | None:
     item = load_item(paths, item_id)
-    if check_item(item, read_check_text(paths, item_id)).status not in ("ok", "warnings"):
+    check = check_item(item, read_check_text(paths, item_id), read_order_text(paths, item_id))
+    if check.status not in ("ok", "warnings"):
         return None
     add_check(item, read_text(paths, item_id), today)
     save_item(paths, item)

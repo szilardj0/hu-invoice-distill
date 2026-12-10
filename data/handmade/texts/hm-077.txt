@@ -1,0 +1,35 @@
+Kocsis Tamás e.v.                   Zemplén Szaküzlet Zrt.
+1149 Budapest,                      Adószám: 29942495-2-42
+Fő utca 91.                         Bankszámla: 11454496-30639128
+Adószám: 77074809-2-41
+                                    1234 Budapest,
+                                    Dózsa György út 134.
+
+
+
+
+                                                                      Számla sorszáma   KSZ202609255
+ELŐLEGSZÁMLA                                                          Kelt              2026.10.08.
+                                                                      Teljesítés        2026.10.06.
+                                                                      Fizetési határidő 2026.10.08.
+#KSZ202609255                                                         Fizetési mód      Kártya
+                                                                      Fizetendő         479298 Ft
+
+
+
+
+  Megnevezés          Menny.      Egység       Nettó          ÁFA      Nettó      ÁFA           Bruttó
+                                               egységár                           összeg
+
+
+  Előleg a
+  megrendelés         1           alkalom      377400         27%      377400     101898       479298
+  alapján
+
+
+                                                                 Nettó összesen              377400 Ft
+
+                                                                 ÁFA összesen                101898 Ft
+
+
+                                                                 Fizetendő                   479298 Ft

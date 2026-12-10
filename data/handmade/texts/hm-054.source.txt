@@ -1,0 +1,28 @@
+Kárpát Rendszerház Kft.
+Adószám: 11297817-2-19
+Bankszámla: 16221181-28377973
+8200 Veszprém,
+Batthyány utca 68.
+SZÁMLA
+Számla sorszáma E-ABC-2024-3006
+Kelt 2024.07.01.
+Teljesítés 2024.07.01.
+Fizetési határidő 2024.07.16.
+Fizetési mód Banki átutalás
+Fizetendő 5589778 Ft
+Alföld Építő Kft.
+1125 Budapest,
+Széchenyi tér 81.
+Adószám: 11760708-2-43
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Informatikai
+tanácsadás 20 óra 18200 27% 364000 98280 462280
+Szoftverfejlesztés 1 óra 27400 27% 27400 7398 34798
+Monitor 27" 3 db 132100 27% 396300 107001 503301
+Webtárhely-
+szolgáltatás 6 hó 12000 27% 72000 19440 91440
+Laptop 6 db 408700 27% 2452200 662094 3114294
+Rendszerüzemeltetés 5 hó 217900 27% 1089500 294165 1383665
+Nettó összesen 4401400 Ft
+ÁFA összesen 1188378 Ft
+Fizetendő 5589778 Ft

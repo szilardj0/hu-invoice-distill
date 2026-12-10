@@ -44,5 +44,14 @@
     "total_gross": 2149
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "sparksuite",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "087df55e31157ca5"
+  }
 }

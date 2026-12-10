@@ -34,6 +34,7 @@ from hu_invoice.generator.render import CURRENCY_TEXT, PAYMENT_TEXT, TITLES
 from hu_invoice.schema import Invoice, Party
 
 TEMPLATE_KINDS = ("html", "docx", "xlsx")
+NBSP = chr(0xA0)
 
 
 @dataclass(frozen=True)
@@ -43,11 +44,17 @@ class Style:
 
 
 def _address_lines(address: str | None) -> list[str]:
-    """'1052 Budapest, Váci utca 12.' -> ['1052 Budapest', 'Váci utca 12.']."""
+    """'1052 Budapest, Váci utca 12.' -> ['1052 Budapest,', 'Váci utca 12.'] (the comma kept)."""
     if not address:
         return []
     head, sep, tail = address.partition(", ")
-    return [head, tail] if sep else [address]
+    return [head + ",", tail] if sep else [address]
+
+
+def _nbsp(value: str) -> str:
+    """Numbers and dates keep together in narrow table cells, as invoicing software prints them
+    ("2 132 000" must not wrap after "2 132")."""
+    return value.replace(" ", NBSP)
 
 
 def _party(p: Party) -> dict[str, Any]:
@@ -67,11 +74,11 @@ def card_context(item_id: str, inv: Invoice, notes: list[str], style: Style) -> 
     decimals = 0 if inv.currency == "HUF" else 2
 
     def money(v: Decimal | None) -> str | None:
-        return None if v is None else format_amount(v, style.number_style, decimals)
+        return None if v is None else _nbsp(format_amount(v, style.number_style, decimals))
 
     def day(key: str) -> str | None:
         d = getattr(inv, key)
-        return None if d is None else format_date(d, style.date_style)
+        return None if d is None else _nbsp(format_date(d, style.date_style))
 
     def rate(code: str) -> str:
         return f"{code}%" if code.isdigit() else code
@@ -80,7 +87,7 @@ def card_context(item_id: str, inv: Invoice, notes: list[str], style: Style) -> 
         {
             "no": i,
             "description": li.description,
-            "quantity": format_quantity(li.quantity, style.number_style),
+            "quantity": _nbsp(format_quantity(li.quantity, style.number_style)),
             "unit": li.unit,
             "unit_price": money(li.unit_price_net),
             "vat_rate": rate(li.vat_rate),

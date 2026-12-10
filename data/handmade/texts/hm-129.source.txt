@@ -1,0 +1,35 @@
+Bizonylat Számla
+Számla
+sorszáma
+INV-2024-
+1417
+Kelt 2024-04-05
+Teljesítés 2024-03-31
+Fizetési mód Kártya
+Fizetendő 466 712 Ft
+Eladó:
+Pál Kereskedelmi és
+Szolgáltató Kft.
+Adószám: 35605641-
+2-42
+Bankszámla:
+10349179-70311544-
+61204011
+1172 Budapest,
+Dózsa György út 103.
+1/5.
+Vevő:
+Fehérló Fuvarozó és Szolgáltató Zrt.
+1022 Budapest,
+Béke utca 48.
+Adószám: 17641520-2-42
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Tisztítószer 20 l 1 230 27% 24 600 6 642 31 242
+Sertéskaraj 12 kg 4 150 5% 49 800 2 490 52 290
+Munkavédelmi
+kesztyű 1 pár 772 27% 772 208 980
+Vényköteles
+gyógyszer 20 db 18 200 5% 364 000 18 200 382 200
+Nettó összesen 439 172 Ft
+ÁFA összesen 27 540 Ft
+Fizetendő 466 712 Ft

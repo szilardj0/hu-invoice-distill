@@ -1,0 +1,47 @@
+Balog Katalin e.v.                    1212 Budapest,
+Adószám: 88747042-2-41                Vasút utca 143.
+Bankszámla: 10793839-
+04046217
+
+
+
+SZÁMLA
+
+
+  Számla sorszáma            E-MTX-2024-2440            Őrség Web és Szolgáltató Kft.
+  Kelt                       2024.03.18.                1036 Budapest,
+  Teljesítés                 2024.03.10.                Madách Imre utca 8. 8/9.
+  Fizetési mód               Kártya                     Adószám: 34081321-2-43
+
+  Fizetendő                  9178383 Ft
+
+
+
+
+  Megnevezés              Menny.     Egység      Nettó          ÁFA      Nettó         ÁFA            Bruttó
+                                                 egységár                              összeg
+
+
+  Szoftverfejlesztés      2          óra         15500          27%      31000         8370           39370
+
+
+  Irodai                  8          db          37300          27%      298400        80568          378968
+  szoftverlicenc
+
+
+  Laptop                  20         db          331500         27%      6630000       1790100        8420100
+
+
+  Internet-               1          hó          11700          5%       11700         585            12285
+  hozzáférés
+
+
+  Webtárhely-             12         hó          21500          27%      258000        69660          327660
+  szolgáltatás
+
+
+                                                                    Nettó összesen                 7229100 Ft
+
+                                                                    ÁFA összesen                   1949283 Ft
+
+                                                                    Fizetendő                      9178383 Ft

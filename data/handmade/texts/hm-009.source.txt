@@ -1,0 +1,31 @@
+Számla
+Számla #: 2025-000301
+Kelt: 2025.08.09.
+Teljesítés: 2025.08.08.
+Deák Építőipari Zrt.
+6500 Baja,
+Táncsics Mihály utca 117.
+Adószám: 25509489-2-03
+Bankszámla: 10396250-46767909
+Katona András
+1214 Budapest,
+Kazinczy utca 57. 3/12.
+Fizetés
+Fizetési mód: Bankkártya Pénznem: Ft
+Tétel Ár
+Fogorvosi kezelés
+20 alkalom × 107 200, ÁFA TAM
+2 144 000 + 0 = 2 144 000
+Nyelvóra
+1 óra × 5 340, ÁFA TAM
+5 340 + 0 = 5 340
+Gyógytorna
+10 alkalom × 13 800, ÁFA TAM
+138 000 + 0 = 138 000
+Lakásbérleti díj
+10 hó × 306 600, ÁFA TAM
+3 066 000 + 0 = 3 066 000
+Nettó: 5 353 340 Ft
+ÁFA: 0 Ft
+Összesen: 5 353 340 Ft
+Tárgyi adómentes (Áfa tv. 85. §).

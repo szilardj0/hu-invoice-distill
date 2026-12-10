@@ -46,5 +46,14 @@
     "total_gross": 292.72
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "invoiceninja-business",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "7e033ea7c7faf1a6"
+  }
 }

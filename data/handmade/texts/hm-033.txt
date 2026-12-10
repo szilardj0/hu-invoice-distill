@@ -1,0 +1,42 @@
+Balázs és Társa Bt.                                        2600 Vác,
+
+Adószám: 23986459-2-13                                     Kölcsey utca 78. 7/25.
+
+Közösségi adószám: HU23986459
+
+Bankszámla: HU21120144190165394800000000
+
+
+
+
+Vevő:
+
+Rheinkiesel Logistik GmbH
+Hafenstraße 7,                                                              Bizonylat                 Számla
+68159 Mannheim, Németország                                                 Számla sorszáma           INV-2025-5026
+                                                                            Kelt                      2025-05-09
+Közösségi adószám: DE788343741                                              Teljesítés                2025-05-09
+                                                                            Fizetési határidő         2025-06-08
+                                                                            Fizetési mód              Átutalás
+                                                                            Fizetendő                 292,72 EUR
+
+
+
+
+
+
+  Megnevezés            Menny.        Egység         Nettó            ÁFA              Nettó        ÁFA            Bruttó
+                                                     egységár                                       összeg
+
+
+  Marketing             8             óra            36,59            EUFAD37          292,72       0,00           292,72
+  tanácsadás
+
+  Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás
+  igénybevevője fizeti.
+
+                                                                            Nettó összesen                   292,72 EUR
+
+                                                                            ÁFA összesen                        0,00 EUR
+
+                                                                            Fizetendő                        292,72 EUR

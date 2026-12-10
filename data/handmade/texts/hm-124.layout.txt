@@ -1,0 +1,46 @@
+                                         Bizonylat         SZÁMLA
+                                         Számla            ABC202506144
+                                         sorszáma
+                                         Kelt              2025-02-13
+                                         Teljesítés        2025-02-06
+                                         Fizetési          2025-02-21
+                                         határidő
+                                         Fizetési mód      Utánvét
+                                         Fizetendő         13 383,32 EUR
+
+
+
+
+Eladó:                                                          Vevő:
+
+
+Katona Balázs e.v.                      1164                    Limmat Präzision AG
+Adószám: 73661711-2-42                  Budapest,               Seestrasse 88,
+Bankszámla:                             Zrínyi                  8002 Zürich, Svájc
+HU47120923231134261800000000            Miklós utca
+                                        33. 6/20.
+
+
+
+
+
+Megnevezés            Menny.         Egység         Nettó             ÁFA       Nettó           ÁFA              Bruttó
+                                                    egységár                                    összeg
+
+
+Gépbeüzemelés         5              alkalom        2 644,39          HO        13 221,95       0,00           13 221,95
+külföldön
+
+
+Szerelési
+munka a               3              óra            53,79             HO        161,37          0,00              161,37
+helyszínen
+
+
+A teljesítés helye harmadik ország.
+
+                                                                       Nettó összesen               13 383,32 EUR
+
+                                                                       ÁFA összesen                       0,00 EUR
+
+                                                                       Fizetendő                    13 383,32 EUR

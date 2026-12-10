@@ -1,0 +1,23 @@
+SZÁMLA
+Számla #: SZ-2024/09081
+Kelt: 2024.01.13.
+Teljesítés: 2024.01.11.
+Esedékes: 2024.01.13.
+Kőris Áruház Kft.
+1048 Budapest,
+Béke utca 65.
+Adószám: 22306050-2-42
+Közösségi adószám: HU22306050
+Bankszámla: 10305722-52677470-52869200
+Németh István
+1121 Budapest,
+Rákóczi út 127. 1/18.
+Fizetés
+Fizetési mód: Készpénz Pénznem: Ft
+Tétel Ár
+Irodaszer csomag
+6 csomag × 6 750, ÁFA 27%
+40 500 + 10 935 = 51 435
+Nettó: 40 500 Ft
+ÁFA: 10 935 Ft
+Összesen: 51 435 Ft

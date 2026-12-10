@@ -20,7 +20,21 @@ quotas:                  # filled in this order (rarest first); sums to 200
 # Automatic filling: layout id -> template in templates_external/<template>/ and value styles.
 # Layouts without an entry are skipped by `handmade fill`.
 templates_dir: templates_external
-layouts: {}
+layouts:
+  L01: {template: sparksuite, number_style: space_comma, date_style: dotted}
+  L02: {template: invoiceninja-bold, number_style: dot_comma, date_style: spaced}
+  L03: {template: inambe, number_style: plain_comma, date_style: long}
+  L04: {template: invoiceninja-business, number_style: space_comma, date_style: iso}
+  L05: {template: anvilco, number_style: dot_comma, date_style: dotted}
+  L06: {template: invoiceninja-clean, number_style: plain_dot, date_style: dotted}
+  L07: {template: tahirtaous, number_style: space_comma, date_style: spaced}
+  L08: {template: invoiceninja-creative, number_style: plain_comma, date_style: dotted}
+  L09: {template: invoiceninja-elegant, number_style: space_comma, date_style: long}
+  L10: {template: invoiceninja-hipster, number_style: dot_comma, date_style: dotted}
+  L11: {template: invoiceninja-modern, number_style: space_comma, date_style: dotted}
+  L12: {template: invoiceninja-plain, number_style: plain_comma, date_style: spaced}
+  L13: {template: invoiceninja-playful, number_style: space_comma, date_style: iso}
+  # L14-L20: Word/Excel templates from the Office gallery (kept locally, see SOURCE.md)
 scan_rate: 0.3          # share of filled invoices that go through simulated scan + Tesseract OCR
 spot_check_size: 40     # random auto-accepted invoices reviewed by hand; the error rate is reported
 edge_path: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"

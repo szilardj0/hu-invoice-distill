@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="hu">
+  <head>
+    <base href="{{ base_href }}"><title>Számla</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="elegant.css">
+  </head>
+
+  <body>
+    <div class="company-logo-wrapper">
+      </div>
+
+    <hr class="double-border">
+
+    <div class="client-entity-wrapper">
+      <div class="wrapper-left-side">
+        <div class="text-with-client">
+          <h2 class="wrapper-info-text">Vevő</h2>
+          <div id="client-details"><span>{{ buyer.name }}</span>
+{% for line in buyer.address_lines %}<span>{{ line }}</span>{% endfor %}
+{% if buyer.tax_number %}<span>Adószám: {{ buyer.tax_number }}</span>{% endif %}
+{% if buyer.eu_vat_number %}<span>Közösségi adószám: {{ buyer.eu_vat_number }}</span>{% endif %}
+{% if buyer.bank_account %}<span>Bankszámla: {{ buyer.bank_account }}</span>{% endif %}</div>
+        </div>
+
+        <div class="company-info">
+          <div id="company-details"><span>{{ seller.name }}</span>
+{% if seller.tax_number %}<span>Adószám: {{ seller.tax_number }}</span>{% endif %}
+{% if seller.eu_vat_number %}<span>Közösségi adószám: {{ seller.eu_vat_number }}</span>{% endif %}
+{% if seller.bank_account %}<span>Bankszámla: {{ seller.bank_account }}</span>{% endif %}</div>
+
+          <div id="company-address">{% for line in seller.address_lines %}<span>{{ line }}</span>{% endfor %}</div>
+        </div>
+      </div>
+
+      <div class="wrapper-right-side">
+        <h2 class="wrapper-info-text">Adatok</h2>
+        <table id="entity-details">{% if title %}<tr><th>Bizonylat</th>
+<th>{{ title }}</th></tr>{% endif %}
+{% if invoice_number %}<tr><th>Számla sorszáma</th>
+<th>{{ invoice_number }}</th></tr>{% endif %}
+{% if issue_date %}<tr><th>Kelt</th>
+<th>{{ issue_date }}</th></tr>{% endif %}
+{% if delivery_date %}<tr><th>Teljesítés</th>
+<th>{{ delivery_date }}</th></tr>{% endif %}
+{% if due_date %}<tr><th>Fizetési határidő</th>
+<th>{{ due_date }}</th></tr>{% endif %}
+{% if payment %}<tr><th>Fizetési mód</th>
+<th>{{ payment }}</th></tr>{% endif %}
+<tr><th>Fizetendő</th>
+<th>{{ total_gross }} {{ currency }}</th></tr></table>
+      </div>
+    </div>
+
+    <table id="product-table" cellspacing="0">
+      <thead><th>Megnevezés</th><th>Menny.</th><th>Egység</th><th>Nettó egységár</th><th>ÁFA</th><th>Nettó</th><th>ÁFA összeg</th><th>Bruttó</th></thead>
+      <tbody>{% for item in items %}<tr><td>{{ item.description }}</td><td>{{ item.quantity }}</td><td>{{ item.unit or "" }}</td><td>{{ item.unit_price }}</td><td>{{ item.vat_rate }}</td><td>{{ item.net }}</td><td>{{ item.vat or "" }}</td><td>{{ item.gross or "" }}</td></tr>{% endfor %}</tbody>
+      </table>
+
+    <div id="product-table-footer">{% if notes %}<div><span data-element="product-table-public-notes-label">{% for n in notes %}{{ n }}<br>{% endfor %}</span><span></span><span></span></div>{% endif %}
+<div><span></span><span data-element="product-table-subtotal-label">Nettó összesen</span><span data-element="product-table-subtotal">{{ total_net }} {{ currency }}</span></div>
+<div><span></span><span data-element="product-table-subtotal-label">ÁFA összesen</span><span data-element="product-table-subtotal">{{ total_vat }} {{ currency }}</span></div>
+<div><span></span><span data-element="product-table-subtotal-label">Fizetendő</span><span data-element="product-table-subtotal">{{ total_gross }} {{ currency }}</span></div></div>
+
+    <p class="thanks-label">Köszönjük!</p>
+    <hr class="double-border">
+  </body>
+</html>

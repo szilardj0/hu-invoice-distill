@@ -46,5 +46,14 @@
     "total_gross": 169.11
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "invoiceninja-clean",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "a213e66eb00a4a26"
+  }
 }

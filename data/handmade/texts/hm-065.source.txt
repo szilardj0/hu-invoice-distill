@@ -1,0 +1,33 @@
+Tétel Menny. Egységár ÁFA Nettó ÁFA összeg Bruttó
+Adóbevallás elkészítése 12 db 102 100 27% 1 225 200 330 804 1 556 004
+Könyvelési díj 12 hó 143 000 27% 1 716 000 463 320 2 179 320
+Bérszámfejtés 6 fő 7 320 27% 43 920 11 858 55 778
+Üzleti terv készítése 1 db 521 000 27% 521 000 140 670 661 670
+Pénzügyi tanácsadás 8 óra 29 900 27% 239 200 64 584 303 784
+Jogi tanácsadás 4 óra 54 400 27% 217 600 58 752 276 352
+Webtárhely-szolgáltatás 6 hó 24 200 27% 145 200 39 204 184 404
+Vényköteles gyógyszer 6 db 12 600 5% 75 600 3 780 79 380
+Biró Consulting Kft. SZÁMLA
+Sorszám: SZ-2024/09247
+Eladó: Biró Consulting Kft.
+6724 Szeged,
+Béke utca 70.
+Adószám: 39514077-2-06
+Bankszámla: 10725687-17612414
+Vevő: Vadrózsa
+Nagykereskedelmi Kft.
+1202 Budapest,
+Rózsa utca 132.
+Adószám: 32285873-2-42
+Nettó :
+ÁFA :
+Összesen :
+4 183 720 Ft
+1 112 972 Ft
+5 296 692 Ft
+Fizetés
+Kelt: 2024. 10. 01.
+Teljesítés: 2024. 10. 01.
+Fizetési határidő: 2024. 10. 31.
+Fizetési mód: Átutalás
+Megjegyzés

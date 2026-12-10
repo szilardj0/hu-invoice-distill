@@ -1,0 +1,37 @@
+Vass és Társa Kft.                Orosz és Társa Kft.
+9700 Szombathely,                 Adószám: 35719964-2-43
+Damjanich utca 128.               Bankszámla: 10949762-
+Adószám: 29783072-2-18            96395155-81261605
+
+                                  1173 Budapest,
+                                  Petőfi Sándor utca 17.
+
+
+
+
+                                                                    Számla sorszáma   SZ-2026/03455
+ÉRVÉNYTELENÍTŐ                                                      Kelt              2026.02.18.
+                                                                    Teljesítés        2026.02.13.
+SZÁMLA (SZTORNÓ)                                                    Fizetési határidő 2026.04.04.
+                                                                    Fizetési mód      Banki átutalás
+#SZ-2026/03455                                                      Fizetendő         -67056 Ft
+
+
+
+
+  Megnevezés         Menny.      Egység      Nettó          ÁFA      Nettó      ÁFA         Bruttó
+                                             egységár                           összeg
+
+
+  Villanyszerelési   -4          óra         13200          27%      -52800     -14256       -67056
+  munka
+
+
+  Az eredeti számla sorszáma: SZ-2026/03397
+
+                                                               Nettó összesen             -52800 Ft
+
+                                                               ÁFA összesen               -14256 Ft
+
+
+                                                               Fizetendő                  -67056 Ft

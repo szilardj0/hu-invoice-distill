@@ -1,0 +1,25 @@
+Szabó Futár és Szolgáltató Kft.
+Adószám: 25822807-2-41
+Bankszámla:
+HU08104730980050400900000000
+1098 Budapest,
+Mártírok útja 18.
+Gulyás és Társa Kft.
+4024 Debrecen,
+Arany János utca 144.
+Adószám: 33822565-2-09
+Bizonylat Számla
+Számla sorszáma SZ-2026/08879
+Kelt 2026. 02. 06.
+Teljesítés 2026. 02. 06.
+Fizetési határidő 2026. 02. 14.
+Fizetési mód Banki átutalás
+Fizetendő 317.348 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Raktározás 12 raklaphely 4.910 27% 58.920 15.908 74.828
+Kiszállítás 8 alkalom 9.400 27% 75.200 20.304 95.504
+Rakodási díj 12 óra 7.040 27% 84.480 22.810 107.290
+Raklap 8 db 3.910 27% 31.280 8.446 39.726
+Nettó összesen 249.880 Ft
+ÁFA összesen 67.468 Ft
+Fizetendő 317.348 Ft

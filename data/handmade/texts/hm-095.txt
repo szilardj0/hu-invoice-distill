@@ -1,0 +1,44 @@
+ELADÓ:                                         VEVŐ:
+
+Orsós és Társa Kft.                            Napfény Szoftver Kft.
+Adószám: 24481768-2-20                         1064 Budapest,
+Közösségi adószám: HU24481768                  Szabadság tér 151.
+Bankszámla: 10728192-03039067                  Adószám: 29757701-2-41
+8900 Zalaegerszeg,
+Madách Imre utca 20.
+SZÁMLA
+
+
+SZÁMLA SORSZÁMA INV-2025-7935              KELT 2025.06.01.      TELJESÍTÉS 2025.05.30.        FIZETÉSI
+HATÁRIDŐ 2025.07.01.        FIZETÉSI MÓD Utánvét        FIZETENDŐ 790.343 Ft
+
+
+MEGNEVEZÉS           MENNY.      EGYSÉG       NETTÓ             ÁFA      NETTÓ        ÁFA           BRUTTÓ
+                                              EGYSÉGÁR                                ÖSSZEG
+
+
+Kerámia              2           m2           7.320             27%      14.640       3.953          18.593
+burkolólap
+
+
+Kőműves              3           óra          6.410             FAD      19.230       0              19.230
+munka
+
+
+Konténeres           8           alkalom      62.700            27%      501.600      135.432       637.032
+sittszállítás
+
+
+Állványbérlés        4           nap          18.600            27%      74.400       20.088         94.488
+
+
+Burkolás             2           m2           10.500            FAD      21.000       0              21.000
+
+
+Fordított adózás (Áfa tv. 142. §), az adót a vevő fizeti.
+
+                                                                  Nettó összesen                 630.870 Ft
+
+                                                                  ÁFA összesen                   159.473 Ft
+
+                                                                  Fizetendő                      790.343 Ft

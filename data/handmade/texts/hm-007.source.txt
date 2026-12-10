@@ -1,0 +1,23 @@
+SZÁMLA
+Számla #: INV-2024-2743
+Kelt: 2024.12.17.
+Teljesítés: 2024.12.09.
+Esedékes: 2025.02.15.
+Hársfa Tetőfedő és Szolgáltató Kft.
+7100 Szekszárd,
+Mártírok útja 135.
+Adószám: 24437099-2-17
+Közösségi adószám: HU24437099
+Bankszámla: 16289293-04964333
+Biró András
+1212 Budapest,
+Petőfi Sándor utca 54.
+Fizetés
+Fizetési mód: Banki átutalás Pénznem: Ft
+Tétel Ár
+Állványbérlés
+4 nap × 24 300, ÁFA 27%
+97 200 + 26 244 = 123 444
+Nettó: 97 200 Ft
+ÁFA: 26 244 Ft
+Összesen: 123 444 Ft

@@ -1,0 +1,24 @@
+Délibáb Építő és Szolgáltató Kft.
+Adószám: 22352790-2-14
+Bankszámla: 11767657-52143021
+8600 Siófok,
+Szabadság tér 113.
+Galamb Pénzügyi Kft.
+3300 Eger,
+Zrínyi Miklós utca 112.
+Adószám: 32882229-2-10
+Bankszámla: 10174115-32840070-86980867
+Bizonylat Érvénytelenítő számla (sztornó)
+Számla sorszáma MTX202400224
+Kelt 2024. 10. 16.
+Teljesítés 2024. 10. 08.
+Fizetési határidő 2024. 11. 15.
+Fizetési mód Banki átutalás
+Fizetendő -99.568 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Állványbérlés -1 nap 8.000 27% -8.000 -2.160 -10.160
+Kerámia burkolólap -4 m2 17.600 27% -70.400 -19.008 -89.408
+Az eredeti számla sorszáma: MTX202400075
+Nettó összesen -78.400 Ft
+ÁFA összesen -21.168 Ft
+Fizetendő -99.568 Ft

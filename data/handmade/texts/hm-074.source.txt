@@ -1,0 +1,28 @@
+Zemplén Futár Kft.
+2030 Érd,
+Szabadság tér 104. 6/28.
+Adószám: 36637272-2-13
+Közösségi adószám:
+HU36637272
+Somló Kisker Kft.
+Adószám: 29788390-2-41
+Közösségi adószám:
+HU29788390
+SZÁMLA  #INV-2024-
+6949
+Számla sorszáma INV-2024-6949
+Kelt 2024.05.21.
+Fizetési határidő 2024.06.05.
+Fizetendő 551354 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Szakkönyv 1 11500 5% 11500 575 12075
+Vényköteles
+gyógyszer 1 15800 5% 15800 790 16590
+Irodaszer
+csomag 12 21400 27% 256800 69336 326136
+Kenyér 100 1430 18% 143000 25740 168740
+Munkavédelmi
+kesztyű 10 2190 27% 21900 5913 27813
+Nettó összesen 449000 Ft
+ÁFA összesen 102354 Ft
+Fizetendő 551354 Ft

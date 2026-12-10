@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <base href="{{ base_href }}">
+  <title>Számla</title>
+  <link rel="stylesheet" href="./modern-normalize.css">
+  <link rel="stylesheet" href="./invoice.css">
+  <link rel="stylesheet" href="./invoice-pdf.css">
+</head>
+<body>
+
+<table class="invoice-info-container">
+  <tr>
+    <td rowspan="2" class="client-name">
+      {{ buyer.name }}
+    </td>
+    <td>
+      {{ seller.name }}
+    </td>
+  </tr>
+  <tr>
+    <td>
+      {{ seller.address or "" }}
+    </td>
+  </tr>
+  <tr>
+    <td>
+      {% for line in buyer.address_lines %}{{ line }} {% endfor %}
+      {% if buyer.tax_number %}<br>Adószám: <strong>{{ buyer.tax_number }}</strong>{% endif %}
+      {% if buyer.eu_vat_number %}<br>Közösségi adószám: <strong>{{ buyer.eu_vat_number }}</strong>{% endif %}
+      {% if buyer.bank_account %}<br>Bankszámla: <strong>{{ buyer.bank_account }}</strong>{% endif %}
+    </td>
+    <td>
+      {% if seller.tax_number %}Adószám: {{ seller.tax_number }}{% endif %}
+    </td>
+  </tr>
+  <tr>
+    <td>
+      {{ title }} kelte: <strong>{{ issue_date }}</strong>
+      {% if delivery_date %}<br>Teljesítés: <strong>{{ delivery_date }}</strong>{% endif %}
+    </td>
+    <td>
+      {% if seller.eu_vat_number %}Közösségi adószám: {{ seller.eu_vat_number }}{% endif %}
+    </td>
+  </tr>
+  <tr>
+    <td>
+      Számlaszám: <strong>{{ invoice_number }}</strong>
+    </td>
+    <td>
+    </td>
+  </tr>
+</table>
+
+
+<table class="line-items-container">
+  <thead>
+    <tr>
+      <th class="heading-quantity">Menny.</th>
+      <th class="heading-description">Megnevezés</th>
+      <th class="heading-price">Egységár</th>
+      <th class="heading-price">ÁFA</th>
+      <th class="heading-subtotal">Nettó</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.quantity }} {{ item.unit or "" }}</td>
+      <td>{{ item.description }}{% if item.gross %}<br><small>ÁFA: {{ item.vat }} · bruttó: {{ item.gross }}</small>{% endif %}</td>
+      <td class="right">{{ item.unit_price }}</td>
+      <td class="right">{{ item.vat_rate }}</td>
+      <td class="bold">{{ item.net }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+
+<table class="line-items-container has-bottom-border">
+  <thead>
+    <tr>
+      <th>Fizetési adatok</th>
+      <th>Határidő</th>
+      <th>Fizetendő</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="payment-info">
+        {% if payment %}<div>
+          Fizetési mód: <strong>{{ payment }}</strong>
+        </div>{% endif %}
+        {% if seller.bank_account %}<div>
+          Számlaszám: <strong>{{ seller.bank_account }}</strong>
+        </div>{% endif %}
+        <div>
+          Nettó: <strong>{{ total_net }}</strong> · ÁFA: <strong>{{ total_vat }}</strong>
+        </div>
+      </td>
+      <td class="large">{{ due_date or "" }}</td>
+      <td class="large total">{{ total_gross }} {{ currency }}</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="footer">
+  <div class="footer-info">
+    {% for n in notes %}{{ n }}<br />{% endfor %}
+  </div>
+  <div class="footer-thanks">
+    <span>Köszönjük!</span>
+  </div>
+</div>
+</body>
+</html>

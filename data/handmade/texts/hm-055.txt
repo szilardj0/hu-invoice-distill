@@ -1,0 +1,45 @@
+Nagy Attila e.v.                     7100 Szekszárd,
+Adószám: 76883910-2-37               Mártírok útja 22.
+Bankszámla: 10762381-
+98229809-09674445
+
+
+
+SZÁMLA
+
+
+  Számla sorszáma             E-BKS-2026-88           Kocsis és Társa Kft.
+  Kelt                        2026.04.18.             4400 Nyíregyháza,
+  Teljesítés                  2026.04.10.             Batthyány utca 26.
+  Fizetési határidő           2026.05.18.             Adószám: 31844466-2-15
+
+  Fizetési mód                Banki átutalás
+  Fizetendő                   424180 Ft
+
+
+
+
+  Megnevezés              Menny.      Egység      Nettó         ÁFA       Nettó        ÁFA         Bruttó
+                                                  egységár                             összeg
+
+
+  Szoftverfejlesztés      1           óra         19300         27%       19300        5211        24511
+
+
+  Webtárhely-             2           hó          29400         27%       58800        15876       74676
+  szolgáltatás
+
+
+  Adatmentés              3           hó          68500         27%       205500       55485       260985
+  felhőben
+
+
+  Informatikai            2           óra         25200         27%       50400        13608       64008
+  tanácsadás
+
+
+                                                                  Nettó összesen                334000 Ft
+
+                                                                  ÁFA összesen                   90180 Ft
+
+                                                                  Fizetendő                     424180 Ft

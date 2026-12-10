@@ -1,0 +1,24 @@
+Őrség Adatkezelő Kft.
+Adószám: 39946050-2-06
+Bankszámla: 10101607-12615024-42134616
+6800 Hódmezővásárhely,
+Ipari park 156.
+Vevő:
+Szilágyi és Társa Kft.
+1029 Budapest,
+Madách Imre utca 143.
+Adószám: 15724337-2-41
+Bizonylat Számla
+Számla sorszáma E-MTX-2024-8770
+Kelt 2024-11-23
+Teljesítés 2024-11-20
+Fizetési határidő 2024-12-08
+Fizetési mód Átutalás
+Fizetendő 297 688 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Szoftverfejlesztés 5 óra 14 200 27% 71 000 19 170 90 170
+Adatmentés
+felhőben 2 hó 81 700 27% 163 400 44 118 207 518
+Nettó összesen 234 400 Ft
+ÁFA összesen 63 288 Ft
+Fizetendő 297 688 Ft

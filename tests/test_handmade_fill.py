@@ -107,8 +107,8 @@ def test_context_formats_values_and_hides_missing(invoice_data: dict[str, Any]) 
     assert ctx["invoice_number"] == "SZ-2026/00042"
     assert ctx["issue_date"] == "2026.03.02."
     assert ctx["due_date"] is None and ctx["items"][0]["unit"] is None
-    assert ctx["total_gross"] == "90 600"
-    assert ctx["seller"]["address_lines"] == ["1052 Budapest", "Váci utca 12. 3/4."]
+    assert ctx["total_gross"] == "90" + chr(0xA0) + "600"  # no line break inside a number
+    assert ctx["seller"]["address_lines"] == ["1052 Budapest,", "Váci utca 12. 3/4."]
     assert ctx["notes"] == ["Alanyi adómentes."]
     assert ctx == card_context("hm-001", _invoice(invoice_data), ["Alanyi adómentes."], STYLE)
 
@@ -139,7 +139,7 @@ def test_fill_docx(tmp_path: Path, invoice_data: dict[str, Any]) -> None:
     ctx = card_context("hm-001", _invoice(invoice_data), [], STYLE)
     out = fill_docx(base / "word" / "template.docx", ctx, tmp_path / "x.docx")
     text = "\n".join(p.text for p in Document(str(out)).paragraphs)
-    assert "SZ-2026/00042" in text and "Második: 30 000" in text
+    assert "SZ-2026/00042" in text and "Második: 30" + chr(0xA0) + "000" in text
     assert "{{" not in text and "{%" not in text
 
 
@@ -157,7 +157,7 @@ def test_fill_xlsx_repeats_item_row(
     assert values[0][:2] == [ctx["title"], "SZ-2026/00042"]
     assert [r[0] for r in values[2 : 2 + n_items]] == [f"Tétel {i}" for i in range(n_items)]
     totals_row = 2 + max(n_items, 1) if n_items else 2
-    assert values[totals_row][:2] == ["Összesen", "90 600"]
+    assert values[totals_row][:2] == ["Összesen", "90" + chr(0xA0) + "600"]
     if n_items > 1:
         assert [str(r) for r in ws.merged_cells.ranges] == [f"C{totals_row + 1}:D{totals_row + 1}"]
 
@@ -212,7 +212,9 @@ def setup(tmp_path: Path, invoice_data: dict[str, Any], monkeypatch: pytest.Monk
         save_item(paths, item)
     save_item(paths, new_item("own-001", "own"))
     # The fake export writes text, not a PDF: read it back as text.
-    monkeypatch.setattr(pipeline, "extract_text", lambda p: p.read_text(encoding="utf-8"))
+    monkeypatch.setattr(
+        pipeline, "extract_text", lambda p, layout=True: p.read_text(encoding="utf-8")
+    )
     return paths, cfg
 
 
@@ -358,7 +360,7 @@ def test_real_export_roundtrip(tmp_path: Path, invoice_data: dict[str, Any], tem
     finally:
         t.close()
     text = extract_text(pdf)
-    assert "SZ-2026/00042" in text and "90 600" in text
+    assert "SZ-2026/00042" in text and "90 600" in text.replace(chr(0xA0), " ")
     if kind != "xlsx":
         assert "Példa Szoftver" in text and "Eladó" in text  # accents survive the round trip
     pages = rasterize(pdf, 100)

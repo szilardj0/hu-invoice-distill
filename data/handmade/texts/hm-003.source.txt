@@ -1,0 +1,25 @@
+SZÁMLA
+Számla #: ABC/2025/3379
+Kelt: 2025.06.04.
+Teljesítés: 2025.05.30.
+Esedékes: 2025.06.19.
+Takács Burkoló Kft.
+4400 Nyíregyháza,
+Széchenyi tér 24.
+Adószám: 25509685-2-15
+Közösségi adószám: HU25509685
+Bankszámla: 10805837-06617525
+Carpatica Comerț S.R.L.
+Strada Memorandumului 9,
+400114 Cluj-Napoca, Románia
+Közösségi adószám: RO22388140
+Fizetés
+Fizetési mód: Átutalás Pénznem: USD
+Tétel Ár
+Ipari alkatrész
+1 db × 113,19, ÁFA KBAET
+113,19 + 0,00 = 113,19
+Nettó: 113,19 USD
+ÁFA: 0,00 USD
+Összesen: 113,19 USD
+Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §).

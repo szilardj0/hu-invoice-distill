@@ -18,7 +18,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 from pydantic import ValidationError
 from pypdf import PdfReader
@@ -67,8 +67,13 @@ class Paths:
         """The model input: PDF text, or OCR text for a scanned item."""
         return self.texts / f"{item_id}.txt"
 
+    def layout_text(self, item_id: str) -> Path:
+        """For a scanned item: the clean PDF layout text (its input is the OCR text)."""
+        return self.texts / f"{item_id}.layout.txt"
+
     def source_text(self, item_id: str) -> Path:
-        """For a scanned item: the clean PDF text the checker reads (OCR errors are wanted)."""
+        """For an auto-filled item: the PDF text in reading order, which the checker reads
+        (layout text interleaves wrapped cells; OCR text has wanted errors)."""
         return self.texts / f"{item_id}.source.txt"
 
 
@@ -118,9 +123,15 @@ def read_text(paths: Paths, item_id: str) -> str | None:
 
 
 def read_check_text(paths: Paths, item_id: str) -> str | None:
-    """The text the checker compares the label with."""
-    path = paths.source_text(item_id)
+    """The layout text the checker compares the label with (the clean one for a scan)."""
+    path = paths.layout_text(item_id)
     return path.read_text(encoding="utf-8") if path.exists() else read_text(paths, item_id)
+
+
+def read_order_text(paths: Paths, item_id: str) -> str | None:
+    """The reading-order text of an auto-filled PDF, if any (a second chance for the checker)."""
+    path = paths.source_text(item_id)
+    return path.read_text(encoding="utf-8") if path.exists() else None
 
 
 def label_fingerprint(invoice: Any) -> str:
@@ -163,11 +174,14 @@ def add_check(item: dict[str, Any], text: str | None, today: date) -> int:
 # ---------------------------------------------------------------- extraction
 
 
-def extract_text(path: Path) -> str:
-    """Plain text of an export. PDFs keep their layout (column gaps), like a real text dump."""
+def extract_text(path: Path, layout: bool = True) -> str:
+    """Plain text of an export. By default PDFs keep their layout (column gaps), like a real
+    text dump; `layout=False` gives reading order instead, where a cell wrapped over several
+    lines stays together (what the checker reads)."""
     if path.suffix.lower() == ".pdf":
         reader = PdfReader(path)
-        pages = [page.extract_text(extraction_mode="layout") for page in reader.pages]
+        mode: Literal["plain", "layout"] = "layout" if layout else "plain"
+        pages = [page.extract_text(extraction_mode=mode) for page in reader.pages]
         text = "\n".join(pages)
     else:
         raw = path.read_bytes()
@@ -244,7 +258,16 @@ _MESSAGES = {
 }
 
 
-def check_item(item: dict[str, Any], text: str | None) -> CheckResult:
+def _join_hyphen_breaks(text: str) -> str:
+    """'Webtárhely-\nszolgáltatás' -> 'Webtárhely-szolgáltatás': a narrow cell wrapped the word
+    after its own hyphen (the hyphen is part of the value, not a hyphenation mark)."""
+    return re.sub(r"(?<=\w)-\n\s*(?=\w)", "-", text)
+
+
+def check_item(item: dict[str, Any], text: str | None, alt_text: str | None = None) -> CheckResult:
+    """Check the label against `text`. A value missing there counts as present if `alt_text`
+    (the same PDF in reading order) has it: layout text splits wrapped cells, reading order
+    merges number columns, and a value printed on the page shows up intact in one of them."""
     if text is None:
         return CheckResult("no_text")
     if item["invoice"] is None:
@@ -261,6 +284,7 @@ def check_item(item: dict[str, Any], text: str | None) -> CheckResult:
     problems = [
         {"field": p, "message": f"Nem található a szövegben: {_value_at(data, p)}"}
         for p in missing_values(inv, text)
+        if alt_text is None or p in missing_values(inv, _join_hyphen_breaks(alt_text))
     ]
     warnings = [
         {"field": "", "message": f"A szövegben van, a címkében nincs: {v}"}
@@ -290,7 +314,9 @@ def item_state(paths: Paths, item: dict[str, Any]) -> ItemState:
     checks, required = valid_checks(item, text), required_checks(item)
     if item.get("excluded"):
         return ItemState("excluded", checks, required, False)
-    status = check_item(item, read_check_text(paths, item["id"])).status
+    status = check_item(
+        item, read_check_text(paths, item["id"]), read_order_text(paths, item["id"])
+    ).status
     if text is None:
         status = "no_text"
     # Unreviewed auto items need a clean check; reviewed ones may keep accepted warnings.

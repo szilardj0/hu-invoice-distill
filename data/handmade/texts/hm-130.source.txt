@@ -1,0 +1,34 @@
+Bizonylat Érvénytelenítő számla (sztornó)
+Számla
+sorszáma ABC/2026/2452
+Kelt 2026-06-14
+Teljesítés 2026-06-14
+Fizetési
+határidő 2026-06-22
+Fizetési
+mód Banki átutalás
+Fizetendő -766 545 Ft
+Eladó:
+Vörös Ildikó e.v.
+Adószám: 93647443-
+2-41
+Bankszámla:
+11481988-79367177-
+78008512
+1041 Budapest,
+Petőfi Sándor utca
+115.
+Vevő:
+Pannon Rendszerház Kft.
+6001 Kecskemét,
+Madách Imre utca 97.
+Adószám: 19231969-2-03
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Sör 0,5 l -177 db 870 27% -153 990 -41 577 -195 567
+Szállás -8 éj 53 700 18% -429 600 -77 328 -506 928
+Rendezvény
+catering -5 fő 12 200 5% -61 000 -3 050 -64 050
+Az eredeti számla sorszáma: ABC/2026/2351
+Nettó összesen -644 590 Ft
+ÁFA összesen -121 955 Ft
+Fizetendő -766 545 Ft

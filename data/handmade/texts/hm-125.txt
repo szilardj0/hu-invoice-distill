@@ -1,0 +1,71 @@
+                                        Bizonylat        Számla
+                                        Számla           PRM202500866
+                                        sorszáma
+                                        Kelt             2025-02-03
+                                        Teljesítés       2025-01-31
+                                        Fizetési mód     Bankkártya
+                                        Fizetendő        1 005 121 Ft
+
+
+
+
+Eladó:                                                         Vevő:
+
+
+Bakony Kisker Kft.        1226 Budapest,                       Pál és Társa Kft.
+Adószám: 17840891-        Batthyány utca 154.                  1133 Budapest,
+2-42                                                           Hunyadi János utca 85. 6/21.
+Közösségi adószám:                                             Adószám: 11442615-2-43
+HU17840891
+Bankszámla:
+11785615-23883569
+
+
+
+
+
+Megnevezés             Menny.         Egység         Nettó             ÁFA        Nettó         ÁFA            Bruttó
+                                                     egységár                                   összeg
+
+
+Kenyér                 86             kg             1 200             18%        103 200       18 576         121 776
+
+
+Kávéfőző               1              db             120 600           27%        120 600       32 562         153 162
+
+
+Szakkönyv              6              db             16 900            5%         101 400       5 070          106 470
+
+
+Friss tojás            44             db             110               5%         4 840         242              5 082
+
+
+Irodaszer              10             csomag         22 200            27%        222 000       59 940         281 940
+csomag
+
+
+Vényköteles            12             db             5 020             5%         60 240        3 012           63 252
+gyógyszer
+
+
+Napilap                185            db             495               0%         91 575        0               91 575
+
+
+Tisztítószer           10             l              2 370             27%        23 700        6 399           30 099
+
+
+Fénymásolópapír        5              doboz          15 500            27%        77 500        20 925          98 425
+A4
+Megnevezés            Menny.        Egység        Nettó           ÁFA       Nettó        ÁFA           Bruttó
+                                                  egységár                               összeg
+
+
+Munkavédelmi          20            pár           2 100           27%       42 000       11 340         53 340
+kesztyű
+
+
+                                                                 Nettó összesen                 847 055 Ft
+
+                                                                 ÁFA összesen                   158 066 Ft
+
+                                                                 Fizetendő                    1 005 121 Ft

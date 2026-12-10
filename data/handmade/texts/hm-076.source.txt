@@ -1,0 +1,22 @@
+Szűcs Áruház Zrt.
+4400 Nyíregyháza,
+Bem József utca 7.
+Adószám: 38563779-2-15
+Szabó és Társa Kft.
+Adószám: 12677377-2-02
+Bankszámla: 16208489-12296008
+7632 Pécs,
+Jókai Mór utca 154.
+SZÁMLA  #2025-009224
+Számla sorszáma 2025-009224
+Kelt 2025.05.29.
+Teljesítés 2025.05.28.
+Fizetési mód Készpénz
+Fizetendő 401800 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Lakásbérleti
+díj 1 hó 401800 TAM 401800 0 401800
+Tárgyi adómentes (Áfa tv. 85. §).
+Nettó összesen 401800 Ft
+ÁFA összesen 0 Ft
+Fizetendő 401800 Ft

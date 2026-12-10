@@ -1,0 +1,53 @@
+                                           Bizonylat          Számla
+                                           Számla             BKS202606622
+                                           sorszáma
+                                           Kelt               2026-10-19
+                                           Teljesítés         2026-10-18
+                                           Fizetési határidő  2026-10-27
+                                           Fizetési mód       Átutalás
+                                           Fizetendő          272 460 Ft
+
+
+
+
+Eladó:                                                             Vevő:
+
+
+Pilis Könyvelő Nyrt.        1075 Budapest,                         Wisła Dystrybucja Sp. z o.o.
+Adószám: 21529306-2-        Liget sor 94.                          ul. Grodzka 22,
+41                                                                 31-006 Kraków, Lengyelország
+Közösségi adószám:                                                 Közösségi adószám: PL5926830644
+HU21529306
+Bankszámla:
+10992155-48116639
+
+
+
+
+
+Megnevezés               Menny.         Egység          Nettó             ÁFA             Nettó         ÁFA            Bruttó
+                                                        egységár                                        összeg
+
+
+Szoftverfejlesztési      4              óra             23 700            EUFAD37         94 800        0                94 800
+szolgáltatás
+
+
+Marketing                1              óra             23 400            EUFAD37         23 400        0                23 400
+tanácsadás
+
+
+Fordítás                 8              oldal           5 220             EUFAD37         41 760        0                41 760
+
+
+Mérnöki tervezés         5              óra             22 500            EUFAD37         112 500       0              112 500
+
+
+Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás
+igénybevevője fizeti.
+
+                                                                           Nettó összesen                      272 460 Ft
+
+                                                                           ÁFA összesen                                0 Ft
+
+                                                                           Fizetendő                           272 460 Ft

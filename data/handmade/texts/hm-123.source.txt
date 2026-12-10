@@ -1,0 +1,35 @@
+Bizonylat Számla
+Számla
+sorszáma BKS202606622
+Kelt 2026-10-19
+Teljesítés 2026-10-18
+Fizetési határidő 2026-10-27
+Fizetési mód Átutalás
+Fizetendő 272 460 Ft
+Eladó:
+Pilis Könyvelő Nyrt.
+Adószám: 21529306-2-
+41
+Közösségi adószám:
+HU21529306
+Bankszámla:
+10992155-48116639
+1075 Budapest,
+Liget sor 94.
+Vevő:
+Wisła Dystrybucja Sp. z o.o.
+ul. Grodzka 22,
+31-006 Kraków, Lengyelország
+Közösségi adószám: PL5926830644
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Szoftverfejlesztési
+szolgáltatás 4 óra 23 700 EUFAD37 94 800 0 94 800
+Marketing
+tanácsadás 1 óra 23 400 EUFAD37 23 400 0 23 400
+Fordítás 8 oldal 5 220 EUFAD37 41 760 0 41 760
+Mérnöki tervezés 5 óra 22 500 EUFAD37 112 500 0 112 500
+Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás
+igénybevevője fizeti.
+Nettó összesen 272 460 Ft
+ÁFA összesen 0 Ft
+Fizetendő 272 460 Ft

@@ -1,0 +1,48 @@
+Számla
+Számla #: E-HSZ-2026-1910
+Kelt: 2026.04.27.
+Teljesítés: 2026.04.20.
+Esedékes: 2026.05.05.
+Horváth Logisztikai Kft.
+9700 Szombathely,
+Liget sor 147.
+Adószám: 13607487-2-18
+Közösségi adószám: HU13607487
+Bankszámla: 10824360-15666541
+Sipos Építő Bt.
+2400 Dunaújváros,
+Hunyadi János utca 120.
+Adószám: 37472973-2-07
+Fizetés
+Fizetési mód: Átutalás Pénznem: Ft
+Tétel Ár
+Raktározás
+2 raklaphely × 3 470, ÁFA 27%
+6 940 + 1 874 = 8 814
+Raklap
+1 db × 3 440, ÁFA 27%
+3 440 + 929 = 4 369
+Rakodási díj
+7,5 óra × 6 690, ÁFA 27%
+50 175 + 13 547 = 63 722
+Belföldi fuvardíj
+12,5 km × 295, ÁFA 27%
+3 688 + 996 = 4 684
+Futárszolgálat
+10 csomag × 2 800, ÁFA 27%
+28 000 + 7 560 = 35 560
+Kiszállítás
+1 alkalom × 12 700, ÁFA 27%
+12 700 + 3 429 = 16 129
+Üzleti terv készítése
+5 db × 426 400, ÁFA 27%
+2 132 000 + 575 640 = 2 707 640
+Gipszkarton lap
+2 db × 3 380, ÁFA 27%
+6 760 + 1 825 = 8 585
+Sertéskaraj
+8 kg × 3 820, ÁFA 5%
+30 560 + 1 528 = 32 088
+Nettó: 2 274 263 Ft
+ÁFA: 607 328 Ft
+Összesen: 2 881 591 Ft

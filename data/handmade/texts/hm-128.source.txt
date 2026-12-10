@@ -1,0 +1,44 @@
+Bizonylat Számla
+Számla
+sorszáma
+E-HSZ-2026-
+6192
+Kelt 2026-09-25
+Teljesítés 2026-09-25
+Fizetési
+határidő 2026-10-25
+Fizetési mód Átutalás
+Fizetendő 13 776 872 Ft
+Eladó:
+Boros Gábor e.v.
+Adószám: 64936585-2-
+33
+Közösségi adószám:
+HU64936585
+Bankszámla:
+10818815-58277034
+2030 Érd,
+Madách Imre utca 41.
+Vevő:
+Somogyi Tamás
+1142 Budapest,
+Kölcsey utca 143.
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Jogi
+tanácsadás 5 óra 49 400 27% 247 000 66 690 313 690
+Pénzügyi
+tanácsadás 0,5 óra 40 300 27% 20 150 5 441 25 591
+Üzleti terv
+készítése 12 db 745 300 27% 8 943 600 2 414 772 11 358 372
+Adóbevallás
+elkészítése 10 db 111 800 27% 1 118 000 301 860 1 419 860
+Bérszámfejtés 3 fő 4 360 27% 13 080 3 532 16 612
+Könyvelési díj 1 hó 247 200 27% 247 200 66 744 313 944
+Burkolás 20 m2 8 760 27% 175 200 47 304 222 504
+Adatmentés
+felhőben 1 hó 31 900 27% 31 900 8 613 40 513
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Raklap 10 db 5 180 27% 51 800 13 986 65 786
+Nettó összesen 10 847 930 Ft
+ÁFA összesen 2 928 942 Ft
+Fizetendő 13 776 872 Ft

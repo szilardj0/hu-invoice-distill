@@ -44,3 +44,5 @@ Thumbs.db
 
 # Filled documents before export (rebuilt by `make handmade-fill`)
 data/handmade/work/
+# Auto-filled card PDFs (rebuilt by `make handmade-fill`; the extracted texts are committed)
+data/handmade/exports/hm-*.pdf

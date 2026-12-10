@@ -1,0 +1,24 @@
+Számla # 2026-008442
+Dráva Bisztró Kft.
+4024 Debrecen,
+Béke utca 99.
+Adószám: 19905020-2-09
+Szőke Tibor e.v.
+3100 Salgótarján,
+Bem József utca 138.
+Adószám: 89216671-2-32
+Kiállítás dátuma 2026. február 6.
+Teljesítés dátuma 2026. február 6.
+Fizetési mód Átutalás
+Részösszeg 129303
+Összesen 143750 Ft
+Termék Mennyiség Ár
+Kávé
+Nettó egységár: 721 · ÁFA 5% 43 31003
+Üdítőital
+Nettó egységár: 900 · ÁFA 5% 41 36900
+Szállás
+Nettó egységár: 61400 · ÁFA 18% 1 61400
+Nettó összesen 129303
+ÁFA 14447
+Végösszeg 143750 Ft

@@ -1,0 +1,53 @@
+ELADÓ:                                         VEVŐ:
+
+Őrség Menedzsment Kft.                         Kőris Konyha és Szolgáltató
+Adószám: 29899098-2-13                         Kft.
+Bankszámla: 11619114-45139727                  1172 Budapest,
+2000 Szentendre,                               Vörösmarty tér 78.
+Fő utca 114.                                   Adószám: 38594557-2-42
+
+SZÁMLA
+
+
+SZÁMLA SORSZÁMA SZ-2025/07984              KELT 2025.02.19.       TELJESÍTÉS 2025.02.19.        FIZETÉSI
+HATÁRIDŐ 2025.03.06.        FIZETÉSI MÓD Banki átutalás        FIZETENDŐ 9.692.386 Ft
+
+
+MEGNEVEZÉS          MENNY.      EGYSÉG       NETTÓ            ÁFA       NETTÓ          ÁFA              BRUTTÓ
+                                             EGYSÉGÁR                                  ÖSSZEG
+
+
+Pénzügyi            5           óra          28.800           27%       144.000        38.880           182.880
+tanácsadás
+
+
+Bérszámfejtés       10          fő           5.050            27%       50.500         13.635            64.135
+
+
+Üzleti terv         6           db           778.300          27%       4.669.800      1.260.846      5.930.646
+készítése
+
+
+Könyvelési díj      12          hó           103.400          27%       1.240.800      335.016        1.575.816
+
+
+Adóbevallás         1           db           114.600          27%       114.600        30.942           145.542
+elkészítése
+
+
+Jogi                2           óra          49.200           27%       98.400         26.568           124.968
+tanácsadás
+
+
+Hálózati            12          db           88.200           27%       1.058.400      285.768        1.344.168
+switch
+
+
+Laptop              1           db           255.300          27%       255.300        68.931           324.231
+
+
+                                                                  Nettó összesen                7.631.800 Ft
+
+                                                                  ÁFA összesen                  2.060.586 Ft
+
+                                                                  Fizetendő                     9.692.386 Ft

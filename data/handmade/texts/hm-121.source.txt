@@ -1,0 +1,32 @@
+Bizonylat Számla
+Számla
+sorszáma MTX202408120
+Kelt 2024-06-08
+Teljesítés 2024-06-06
+Fizetési
+határidő 2024-06-16
+Fizetési mód Banki átutalás
+Fizetendő 5 512 Ft
+Eladó:
+Kőris Nagykereskedelmi és
+Szolgáltató Kft.
+Adószám: 21284421-2-02
+Közösségi adószám: HU21284421
+Bankszámla:
+HU79162857324284130200000000
+7623
+Pécs,
+Arany
+János
+utca 145.
+Vevő:
+Simon Web Kft.
+2800 Tatabánya,
+Széchenyi tér 37.
+Adószám: 33907105-2-11
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Munkavédelmi
+kesztyű 2 pár 2 170 27% 4 340 1 172 5 512
+Nettó összesen 4 340 Ft
+ÁFA összesen 1 172 Ft
+Fizetendő 5 512 Ft

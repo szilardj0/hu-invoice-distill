@@ -1,0 +1,25 @@
+Rába Szállítmányozó Kft.
+Adószám: 10445505-1-42
+Bankszámla: 10356151-76531675
+1078 Budapest,
+Jókai Mór utca 122. 3/25.
+Vevő:
+Fekete és Társa Kft.
+1093 Budapest,
+Kölcsey utca 53.
+Adószám: 13346065-2-42
+Közösségi adószám: HU13346065
+Bizonylat SZÁMLA
+Számla sorszáma 2025-007099
+Kelt 2025-03-03
+Teljesítés 2025-03-03
+Fizetési határidő 2025-04-02
+Fizetési mód Banki átutalás
+Fizetendő 29 660 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Raktározás 4 raklaphely 4 040 AAM 16 160 0 16 160
+Kiszállítás 1 alkalom 13 500 AAM 13 500 0 13 500
+Alanyi adómentes.
+Nettó összesen 29 660 Ft
+ÁFA összesen 0 Ft
+Fizetendő 29 660 Ft

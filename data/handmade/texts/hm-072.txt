@@ -1,0 +1,40 @@
+Somló Bisztró Kft.                   Fazekas László e.v.
+3300 Eger,                           Adószám: 96408106-2-42
+Zrínyi Miklós utca 43.               Bankszámla: 12098037-34789878
+Adószám: 39204819-2-10
+                                     1193 Budapest,
+                                     Bajcsy-Zsilinszky út 58.
+
+
+
+
+                                                                         Számla sorszáma     ABC202405514
+SZÁMLA                                                                   Kelt                2024.07.10.
+                                                                         Teljesítés          2024.07.10.
+                                                                         Fizetési határidő   2024.07.25.
+#ABC202405514                                                            Fizetési mód        Banki átutalás
+                                                                         Fizetendő           50678 Ft
+
+
+
+
+  Megnevezés         Menny.       Egység         Nettó            ÁFA      Nettó      ÁFA           Bruttó
+                                                 egységár                             összeg
+
+
+  Belföldi           78           km             433              27%      33774      9119           42893
+  fuvardíj
+
+
+  Raktározás         1            raklaphely     3560             27%      3560       961              4521
+
+
+  Raklap             1            db             2570             27%      2570       694              3264
+
+
+                                                                    Nettó összesen                 39904 Ft
+
+                                                                    ÁFA összesen                   10774 Ft
+
+
+                                                                    Fizetendő                      50678 Ft

@@ -1,0 +1,33 @@
+Somló Vendéglátó Kft.                1105 Budapest,
+Adószám: 13338824-2-43               Vasút utca 70.
+Bankszámla: 16231362-
+69774752-53842678
+
+
+
+SZÁMLA
+
+
+  Számla sorszáma             ABC/2026/0702           Horváth Catering Bt.
+  Kelt                        2026.03.17.             1192 Budapest,
+  Teljesítés                  2026.03.15.             Vasút utca 45.
+  Fizetési határidő           2026.03.25.             Adószám: 35886734-2-43
+
+  Fizetési mód                Banki átutalás
+  Fizetendő                   628704 Ft
+
+
+
+
+  Megnevezés        Menny.      Egység      Nettó            ÁFA       Nettó        ÁFA          Bruttó
+                                            egységár                                összeg
+
+
+  Szállás           12          éj          44400            18%       532800       95904        628704
+
+
+                                                                 Nettó összesen               532800 Ft
+
+                                                                 ÁFA összesen                   95904 Ft
+
+                                                                 Fizetendő                    628704 Ft

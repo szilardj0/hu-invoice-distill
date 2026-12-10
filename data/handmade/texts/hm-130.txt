@@ -1,0 +1,50 @@
+                                         Bizonylat    Érvénytelenítő
+                                                      számla (sztornó)
+                                         Számla       ABC/2026/2452
+                                         sorszáma
+                                         Kelt         2026-06-14
+                                         Teljesítés   2026-06-14
+                                         Fizetési     2026-06-22
+                                         határidő
+                                         Fizetési     Banki átutalás
+                                         mód
+                                         Fizetendő    -766 545 Ft
+
+
+
+
+Eladó:                                                          Vevő:
+
+
+Vörös Ildikó e.v.          1041 Budapest,                       Pannon Rendszerház Kft.
+Adószám: 93647443-         Petőfi Sándor utca                   6001 Kecskemét,
+2-41                       115.                                 Madách Imre utca 97.
+Bankszámla:                                                     Adószám: 19231969-2-03
+11481988-79367177-
+78008512
+
+
+
+
+
+Megnevezés            Menny.         Egység          Nettó             ÁFA        Nettó          ÁFA             Bruttó
+                                                     egységár                                    összeg
+
+
+Sör 0,5 l             -177           db              870               27%        -153 990       -41 577        -195 567
+
+
+Szállás               -8             éj              53 700            18%        -429 600       -77 328        -506 928
+
+
+Rendezvény            -5             fő              12 200            5%         -61 000        -3 050          -64 050
+catering
+
+
+Az eredeti számla sorszáma: ABC/2026/2351
+
+                                                                       Nettó összesen                   -644 590 Ft
+
+                                                                       ÁFA összesen                     -121 955 Ft
+
+                                                                       Fizetendő                        -766 545 Ft

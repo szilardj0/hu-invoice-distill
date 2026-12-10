@@ -1,0 +1,40 @@
+                                       Bizonylat        Számla
+                                       Számla           MTX202408120
+                                       sorszáma
+                                       Kelt             2024-06-08
+                                       Teljesítés       2024-06-06
+                                       Fizetési         2024-06-16
+                                       határidő
+                                       Fizetési mód     Banki átutalás
+                                       Fizetendő        5 512 Ft
+
+
+
+
+Eladó:                                                        Vevő:
+
+
+Kőris Nagykereskedelmi és               7623                  Simon Web Kft.
+Szolgáltató Kft.                        Pécs,                 2800 Tatabánya,
+Adószám: 21284421-2-02                  Arany                 Széchenyi tér 37.
+Közösségi adószám: HU21284421           János                 Adószám: 33907105-2-11
+Bankszámla:                             utca 145.
+HU79162857324284130200000000
+
+
+
+
+
+Megnevezés            Menny.        Egység         Nettó             ÁFA        Nettó       ÁFA            Bruttó
+                                                   egységár                                 összeg
+
+
+Munkavédelmi          2             pár            2 170             27%        4 340       1 172            5 512
+kesztyű
+
+
+                                                                     Nettó összesen                      4 340 Ft
+
+                                                                     ÁFA összesen                        1 172 Ft
+
+                                                                     Fizetendő                           5 512 Ft

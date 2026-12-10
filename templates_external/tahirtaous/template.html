@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="hu">
+<head>
+	<base href="{{ base_href }}" />
+	<meta charset="UTF-8">
+	<title>Számla</title>
+	<link rel="stylesheet" href="bootstrap2.css">
+	<style>
+
+	body, h1, h2, h3, h4, h5, h6{
+		font-family: 'Bree Serif', serif;
+	}
+	</style>
+</head>
+<body>
+
+	<div class="container">
+
+		<div class="row">
+			<div class="col-xs-6">
+			  <h1>
+			      {{ seller.name }}
+			  </h1>
+			</div>
+			<div class="col-xs-6 text-right">
+			  <h1>{{ title | upper }}</h1>
+			  <h1><small>Sorszám: {{ invoice_number }}</small></h1>
+			</div>
+		</div>
+
+		  <div class="row">
+		    <div class="col-xs-5">
+		      <div class="panel panel-default">
+		              <div class="panel-heading">
+		                <h4>Eladó: {{ seller.name }}</h4>
+		              </div>
+		              <div class="panel-body">
+		                <p>
+		                  {% for line in seller.address_lines %}{{ line }}<br>{% endfor %}
+		                  {% if seller.tax_number %}Adószám: {{ seller.tax_number }}<br />{% endif %}
+{% if seller.eu_vat_number %}Közösségi adószám: {{ seller.eu_vat_number }}<br />{% endif %}
+{% if seller.bank_account %}Bankszámla: {{ seller.bank_account }}<br />{% endif %}
+		                </p>
+		              </div>
+		            </div>
+		    </div>
+		    <div class="col-xs-5 col-xs-offset-2 text-right">
+		      <div class="panel panel-default">
+		              <div class="panel-heading">
+		                <h4>Vevő: {{ buyer.name }}</h4>
+		              </div>
+		              <div class="panel-body">
+		                <p>
+		                  {% for line in buyer.address_lines %}{{ line }}<br>{% endfor %}
+		                  {% if buyer.tax_number %}Adószám: {{ buyer.tax_number }}<br />{% endif %}
+{% if buyer.eu_vat_number %}Közösségi adószám: {{ buyer.eu_vat_number }}<br />{% endif %}
+{% if buyer.bank_account %}Bankszámla: {{ buyer.bank_account }}<br />{% endif %}
+		                </p>
+		              </div>
+		            </div>
+		    </div>
+		  </div>
+
+		         <table class="table table-bordered">
+        <thead>
+          <tr>
+            <th><h4>Tétel</h4></th>
+            <th><h4>Menny.</h4></th>
+            <th><h4>Egységár</h4></th>
+            <th><h4>ÁFA</h4></th>
+            <th><h4>Nettó</h4></th>
+            <th><h4>ÁFA összeg</h4></th>
+            <th><h4>Bruttó</h4></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in items %}
+          <tr>
+            <td>{{ item.description }}</td>
+            <td class="text-right">{{ item.quantity }} {{ item.unit or "" }}</td>
+            <td class="text-right">{{ item.unit_price }}</td>
+            <td class="text-right">{{ item.vat_rate }}</td>
+            <td class="text-right">{{ item.net }}</td>
+            <td class="text-right">{{ item.vat or "-" }}</td>
+            <td class="text-right">{{ item.gross or "-" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+		<div class="row text-right">
+			<div class="col-xs-2 col-xs-offset-8">
+				<p>
+					<strong>
+						Nettó : <br>
+						ÁFA : <br>
+						Összesen : <br>
+					</strong>
+				</p>
+			</div>
+			<div class="col-xs-2">
+				<strong>
+					{{ total_net }} {{ currency }} <br>
+					{{ total_vat }} {{ currency }} <br>
+					{{ total_gross }} {{ currency }} <br>
+				</strong>
+			</div>
+		</div>
+
+
+		<div class="row">
+		  <div class="col-xs-5">
+		    <div class="panel panel-info">
+			  <div class="panel-heading">
+			    <h4>Fizetés</h4>
+			  </div>
+			  <div class="panel-body">
+			    <p>Kelt: {{ issue_date }}</p>
+			    {% if delivery_date %}<p>Teljesítés: {{ delivery_date }}</p>{% endif %}
+			    {% if due_date %}<p>Fizetési határidő: {{ due_date }}</p>{% endif %}
+			    {% if payment %}<p>Fizetési mód: {{ payment }}</p>{% endif %}
+			  </div>
+			</div>
+		  </div>
+		  <div class="col-xs-7">
+		   <div class="span7">
+			  <div class="panel panel-info">
+			    <div class="panel-heading">
+			      <h4>Megjegyzés</h4>
+			    </div>
+			    <div class="panel-body">
+			      <p>
+			        {% for n in notes %}{{ n }}<br />{% endfor %}
+			      </p>
+			    </div>
+			  </div>
+			</div>
+		  </div>
+		</div>
+
+	</div>
+
+</body>
+</html>

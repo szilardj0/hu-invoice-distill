@@ -1,0 +1,30 @@
+Bizonylat Helyesbítő számla
+Számla
+sorszáma 2025-005459
+Kelt 2025-05-27
+Teljesítés 2025-05-27
+Fizetési mód Kártya
+Fizetendő -38 786 Ft
+Eladó:
+Mátra Szállítmányozó
+Kft.
+Adószám: 12508196-
+2-42
+Közösségi adószám:
+HU12508196
+Bankszámla:
+11634571-47843536
+1096 Budapest,
+Kölcsey utca 97. 8/10.
+Vevő:
+Hegedűs Bisztró Kft.
+8900 Zalaegerszeg,
+Liget sor 83. 6/29.
+Adószám: 37776064-2-20
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Raktározás -10 raklaphely 5 250 27% -52 500 -14 175 -66 675
+Futárszolgálat 12 csomag 1 830 27% 21 960 5 929 27 889
+Az eredeti számla sorszáma: 2025-005299
+Nettó összesen -30 540 Ft
+ÁFA összesen -8 246 Ft
+Fizetendő -38 786 Ft

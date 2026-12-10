@@ -44,5 +44,14 @@
     "total_gross": 555498
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "tahirtaous",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "91a171bc4dd22bcd"
+  }
 }

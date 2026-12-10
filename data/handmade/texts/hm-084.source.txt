@@ -1,0 +1,25 @@
+Vevő
+Pannon Catering Kft.
+Adószám: 30154982-2-05
+Bakony Építőipari Kft.
+Adószám: 27403231-2-41
+Adatok
+Bizonylat Számla
+Számla sorszáma SZ-2025/00519
+Kelt 2025. június 2.
+Teljesítés 2025. május 30.
+Fizetési mód Banki átutalás
+Fizetendő 377 355 Ft
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Kőműves munka 3 10 500 27% 31 500 8 505 40 005
+Konténeres
+sittszállítás 6 35 000 27% 210 000 56 700 266 700
+Villanyszerelési
+munka 2,5 12 600 27% 31 500 8 505 40 005
+Cement 25 kg 1 3 030 27% 3 030 818 3 848
+Kerámia
+burkolólap 1 21 100 27% 21 100 5 697 26 797
+Nettó összesen 297 130 Ft
+ÁFA összesen 80 225 Ft
+Fizetendő 377 355 Ft
+Köszönjük!

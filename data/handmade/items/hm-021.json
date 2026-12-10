@@ -86,5 +86,14 @@
     "total_gross": 2094
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "inambe",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": null,
+    "label": "6bd6b4806cecf290"
+  }
 }

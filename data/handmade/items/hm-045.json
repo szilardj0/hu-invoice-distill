@@ -54,5 +54,14 @@
     "total_gross": 217936
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "anvilco",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "7ff1defdd9246a4f"
+  }
 }

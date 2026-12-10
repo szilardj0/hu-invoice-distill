@@ -1,0 +1,35 @@
+Bizonylat Számla
+Számla
+sorszáma
+SZ-
+2026/07692
+Kelt 2026-09-07
+Teljesítés 2026-09-06
+Fizetési határidő 2026-09-07
+Fizetési mód Kártya
+Fizetendő 9 529 318 Ft
+Eladó:
+Mészáros Dávid e.v.
+Adószám: 76591480-2-
+42
+Bankszámla:
+12002229-04508225
+1216 Budapest,
+Bajcsy-Zsilinszky út 17.
+Vevő:
+Mátra Konyha Kft.
+1079 Budapest,
+Vörösmarty tér 102. 2/25.
+Adószám: 33068413-2-43
+Megnevezés Menny. Egység Nettó egységár ÁFA Nettó ÁFA összeg Bruttó
+Pénzügyi
+tanácsadás 1 óra 35 300 27% 35 300 9 531 44 831
+Üzleti terv
+készítése 12 db 605 800 27% 7 269 600 1 962 792 9 232 392
+Jogi
+tanácsadás 1 óra 50 500 27% 50 500 13 635 64 135
+Adóbevallás
+elkészítése 4 db 37 000 27% 148 000 39 960 187 960
+Nettó összesen 7 503 400 Ft
+ÁFA összesen 2 025 918 Ft
+Fizetendő 9 529 318 Ft

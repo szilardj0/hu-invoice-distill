@@ -1,0 +1,35 @@
+Szabó Andrea e.v.                   2500 Esztergom,
+Adószám: 63798072-2-31              Széchenyi tér 86.
+Bankszámla: 10779387-
+40583695
+
+
+
+ELŐLEGSZÁMLA
+
+
+  Számla sorszáma             SZ-2024/04747          Hegyalja Szállítmányozó Bt.
+  Kelt                        2024.03.03.            9700 Szombathely,
+  Teljesítés                  2024.03.03.            Deák Ferenc tér 89.
+  Fizetési határidő           2024.03.03.            Adószám: 14089035-2-18
+
+  Fizetési mód                Bankkártya
+  Fizetendő                   397129 Ft
+
+
+
+
+  Megnevezés          Menny.      Egység       Nettó          ÁFA       Nettó        ÁFA         Bruttó
+                                               egységár                              összeg
+
+
+  Előleg a
+  megrendelés         1           alkalom      312700         27%       312700       84429       397129
+  alapján
+
+
+                                                                Nettó összesen                312700 Ft
+
+                                                                ÁFA összesen                   84429 Ft
+
+                                                                Fizetendő                     397129 Ft

@@ -67,7 +67,7 @@ def fill_items(
             ctx = card_context(item_id, inv, item["notes"], style)
             make_pdf(kind, template, ctx, paths.root / "work", pdf, export)
             report["exported"] += 1
-        clean = extract_text(pdf)
+        _write(paths.source_text(item_id), extract_text(pdf, layout=False))
         scanned = is_scanned(cfg, item_id)
         auto: dict[str, Any] = {
             "template": spec.template,
@@ -79,11 +79,11 @@ def fill_items(
             "label": label_fingerprint(item["invoice"]),
         }
         if not scanned:
-            _write(paths.text(item_id), clean)
-            paths.source_text(item_id).unlink(missing_ok=True)
+            _write(paths.text(item_id), extract_text(pdf))
+            paths.layout_text(item_id).unlink(missing_ok=True)
             auto["scan_params"] = None
         else:
-            _write(paths.source_text(item_id), clean)
+            _write(paths.layout_text(item_id), extract_text(pdf))
             stale = force or not same or read_text(paths, item_id) is None
             if stale and ocr is None:
                 paths.text(item_id).unlink(missing_ok=True)
