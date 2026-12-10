@@ -15,7 +15,7 @@ from hu_invoice.generator.io import write_jsonl
 from hu_invoice.handmade.cards import cards_document, make_cards
 from hu_invoice.handmade.fill import tools
 from hu_invoice.handmade.pipeline import build_rows, fill_items, sample_spot_checks
-from hu_invoice.handmade.scan import scan_and_ocr
+from hu_invoice.handmade.scan import has_language, scan_and_ocr
 from hu_invoice.handmade.server import serve
 from hu_invoice.handmade.store import (
     Paths,
@@ -129,14 +129,17 @@ def fill(
     cfg = _config(config, seed)
     paths = Paths(root)
     ocr = None
-    if cfg.tesseract_path.exists():
+    if has_language(cfg.tesseract_path, "hun"):
         tesseract = cfg.tesseract_path
 
         def ocr(pdf: Path, rng: random.Random) -> tuple[str, dict[str, Any]]:
             text, params = scan_and_ocr(pdf, rng, tesseract)
             return text, asdict(params)
     else:
-        typer.echo(f"Tesseract not found at {cfg.tesseract_path}: scanned items wait for OCR.")
+        typer.echo(
+            f"Tesseract with Hungarian (hun) not found at {cfg.tesseract_path}: "
+            "scanned items wait for OCR."
+        )
     with tools(cfg.edge_path) as export:
         report = fill_items(paths, cfg, export, ocr, set(only) if only else None, force)
     typer.echo(f"Done: {dict(sorted(report.items()))}")

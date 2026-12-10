@@ -1,0 +1,45 @@
+ Balaton Szállítmányozó Kft.                                    HELYESBÍTŐ SZÁMLA
+ 7400 Kaposvár,
+ Petőfi Sándor utca 62. 3/19.
+ Adószám: 35864576-2-14                                                             SZÁMLASZÁM: ABC/2024/0728
+ Bankszámla: 10784910-64246174-73026301                                                         KELTE: 2024.10.09.
+
+
+ VEVŐ:                                                        TELJESÍTÉS ÉS FIZETÉS:
+ Fekete Ágnes                                                 Teljesítés: 2024.10.01.
+ 8000 Székesfehérvár,                                         Fizetési határidő: 2024.11.08.
+ Rózsa utca 102. 6/18.                                        Fizetési mód: Átutalás
+                                                              Pénznem: USD
+
+
+
+ MEGJEGYZÉSEK:
+ Az eredeti számla sorszáma: ABC/2024/0556
+ Az áthárított adó forintban: -37 175 Ft (MNB árfolyam: 1 USD = 366,26 Ft)
+
+
+
+
+
+    MENNYISÉG                                MEGNEVEZÉS                               EGYSÉGÁR          ÖSSZESEN
+
+                        Rakodási díj                                                                        -383,25
+      -12,5 óra         ÁFA 27%: -103,48                                                     30,66          bruttó -
+                                                                                                             486,73
+
+    1 raklaphely        Raktározás                                                            7,34             7,34
+                        ÁFA 27%: 1,98                                                                    bruttó 9,32
+
+                                                                               NETTÓ ÖSSZESEN               -375,91
+                                                                                                               USD
+
+                                                                                                ÁFA         -101,50
+                                                                                                               USD
+
+                                                                          FIZETENDŐ ÖSSZESEN                -477,41
+                                                                                                               USD
+
+
+
+
+                                           KÖSZÖNJÜK A VÁSÁRLÁST!

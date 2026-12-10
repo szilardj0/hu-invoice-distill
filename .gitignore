@@ -46,3 +46,7 @@ Thumbs.db
 data/handmade/work/
 # Auto-filled card PDFs (rebuilt by `make handmade-fill`; the extracted texts are committed)
 data/handmade/exports/hm-*.pdf
+# Office gallery templates (original.* and the adapted template.*) may not be redistributed;
+# their SOURCE.md and scripts/adapt_office_templates.py are committed instead
+templates_external/**/*.docx
+templates_external/**/*.xlsx

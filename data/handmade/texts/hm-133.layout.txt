@@ -1,0 +1,71 @@
+       SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      KELTE                                SZÁMLASZÁM                          ELADÓ
+      2025. december 28.                   INV-2025-0050                       Papp Menedzsment Kft.
+                                                                               2400 Dunaújváros,
+                                                                               Petőfi Sándor utca 99.
+                                                                               Adószám: 26954239-2-07
+                                                                               Közösségi adószám:
+                                                                               HU26954239
+                                                                               Bankszámla: 10384486-
+                                                                               93831844
+      VEVŐ
+      Vadrózsa Logisztikai Zrt.
+      1046 Budapest,
+      Kölcsey utca 31. 6/22.
+      Adószám: 10610662-2-41
+      Közösségi adószám:
+      HU10610662
+
+      TELJESÍTÉS                   FIZETÉSI MÓD                 PÉNZNEM                         HATÁRIDŐ
+      2025. december 28.           Kártya                       Ft
+
+      MENNYISÉG                LEÍRÁS                                EGYSÉGÁR                NETTÓ ÖSSZEG
+
+
+      4 fő                     Bérszámfejtés                         3 070                   12 280
+                               ÁFA 27%: 3 316                                                bruttó 15 596
+      1 db                     Adóbevallás elkészítése               28 100                  28 100
+                               ÁFA 27%: 7 587                                                bruttó 35 687
+      1 óra                    Jogi tanácsadás                       48 400                  48 400
+                               ÁFA 27%: 13 068                                               bruttó 61 468
+      1 db                     Üzleti terv készítése                 834 200                 834 200
+                               ÁFA 27%: 225 234                                              bruttó 1 059 434
+      1 óra                    Pénzügyi tanácsadás                   26 700                  26 700
+                               ÁFA 27%: 7 209                                                bruttó 33 909
+      1 hó                     Könyvelési díj                        123 600                 123 600
+                               ÁFA 27%: 33 372                                               bruttó 156 972
+
+
+
+ 1 m2                        Kerámia burkolólap                        5 260                     5 260
+                             ÁFA 27%: 1 420                                                      bruttó 6 680
+ 4 óra                       Teremhasználat                            15 000                    60 000
+                             ÁFA 27%: 16 200                                                     bruttó 76 200
+ 1 óra                       Villanyszerelési munka                    8 080                     8 080
+                             ÁFA 27%: 2 182                                                      bruttó 10 262
+ 1 alkalom                   Konténeres sittszállítás                  86 000                    86 000
+                             ÁFA 27%: 23 220                                                     bruttó 109 220
+                                                                            Nettó összesen              1 232 620 Ft
+                                                                                         ÁFA               332 808 Ft
+                                                                                  Fizetendő             1 565 428 Ft

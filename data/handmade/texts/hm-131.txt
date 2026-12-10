@@ -1,0 +1,52 @@
+       SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      KELTE                            SZÁMLASZÁM                        ELADÓ
+      2025. július 4.                  INV-2025-1031                     Csillag Menedzsment és
+                                                                         Szolgáltató Zrt.
+                                                                         8900 Zalaegerszeg,
+                                                                         Rákóczi út 76.
+                                                                         Adószám: 19177823-2-20
+                                                                         Bankszámla:
+                                                                         HU23107636365850254900000000
+      VEVŐ
+      Somogyi Kisker Kft.
+      1135 Budapest,
+      Táncsics Mihály utca 78.
+      Adószám: 23008016-2-41
+
+
+
+      TELJESÍTÉS               FIZETÉSI MÓD                 PÉNZNEM                         HATÁRIDŐ
+
+      2025. július 4.          Átutalás                     Ft                              2025. július 12.
+
+      MENNYISÉG                LEÍRÁS                               EGYSÉGÁR                NETTÓ ÖSSZEG
+
+
+      10 db                    Adóbevallás elkészítése              54 900                  549 000
+                               ÁFA 27%: 148 230                                             bruttó 697 230
+      10 hó                    Könyvelési díj                       31 600                  316 000
+                               ÁFA 27%: 85 320                                              bruttó 401 320
+                                                                         Nettó összesen             865 000 Ft
+                                                                                     ÁFA            233 550 Ft
+                                                                               Fizetendő          1 098 550 Ft

@@ -59,6 +59,7 @@ select = [
 [tool.ruff.lint.per-file-ignores]
 # HTML template bodies kept as written (tabs, long lines, "×" as printed on the invoice).
 "scripts/adapt_html_templates.py" = ["E501", "E101", "W191", "RUF001"]
+"scripts/adapt_office_templates.py" = ["RUF001"]
 
 [tool.ruff.format]
 quote-style = "double"

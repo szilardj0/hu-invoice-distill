@@ -13,6 +13,7 @@ automation on Windows). PDF text extraction then yields the test input, as for a
 """
 
 import copy
+import math
 import random
 import shutil
 import subprocess
@@ -131,14 +132,18 @@ def find_template(templates_dir: Path, template_id: str) -> tuple[str, Path]:
 # ---------------------------------------------------------------- filling
 
 
-def _jinja(searchpath: Path | None = None, autoescape: bool = False) -> jinja2.Environment:
+def _jinja(
+    searchpath: Path | None = None, autoescape: bool = False, trim: bool = True
+) -> jinja2.Environment:
+    """trim=False for spreadsheet cells, where a line break right after a block tag
+    ("{% if x %}\\nAdószám: ...") is meant to be printed."""
     loader = jinja2.FileSystemLoader(searchpath) if searchpath else None
     return jinja2.Environment(
         loader=loader,
         autoescape=autoescape,
         undefined=jinja2.StrictUndefined,
-        trim_blocks=True,
-        lstrip_blocks=True,
+        trim_blocks=trim,
+        lstrip_blocks=trim,
         keep_trailing_newline=True,
     )
 
@@ -174,7 +179,7 @@ def _item_row(ws: Worksheet) -> int | None:
 
 def fill_xlsx(template: Path, ctx: dict[str, Any], out: Path) -> Path:
     """Cells hold Jinja expressions; the one row that mentions `item.` repeats per line item."""
-    env = _jinja()
+    env = _jinja(trim=False)
     wb = load_workbook(template)
     for ws in wb.worksheets:
         row = _item_row(ws)
@@ -190,6 +195,7 @@ def fill_xlsx(template: Path, ctx: dict[str, Any], out: Path) -> Path:
             if len(items) > 1:
                 ws.insert_rows(row + 1, len(items) - 1)
                 _shift_merged(ws, row, len(items) - 1)
+                _shift_row_heights(ws, row, len(items) - 1)
             for i, item in enumerate(items):
                 for col, value, style in source:
                     target: Any = ws.cell(row + i, col)
@@ -207,8 +213,56 @@ def fill_xlsx(template: Path, ctx: dict[str, Any], out: Path) -> Path:
                     continue
                 any_cell: Any = cell
                 any_cell.value = _render_cell(env, any_cell.value, ctx)
+        _fit_row_heights(ws)
     wb.save(out)
     return out
+
+
+def _cell_width(ws: Worksheet, cell: Any) -> float:
+    """Width in Excel's character units, over the whole merged range the cell starts."""
+    cols = [cell.column]
+    for rng in ws.merged_cells.ranges:
+        if rng.min_row == cell.row and rng.min_col == cell.column:
+            cols = list(range(rng.min_col, rng.max_col + 1))
+    return sum(_column_width(ws, c) for c in cols)
+
+
+def _column_width(ws: Worksheet, col: int) -> float:
+    """Read-only: indexing ws.column_dimensions would add an entry, and a saved default-width
+    entry splits a column group ("D:E" sharing one width) apart."""
+    for dim in ws.column_dimensions.values():
+        if dim.min is not None and dim.max is not None and dim.min <= col <= dim.max:
+            return float(dim.width) if dim.width else 8.43
+    return 8.43
+
+
+def _fit_row_heights(ws: Worksheet) -> None:
+    """Excel keeps a row's stored height when it opens a file: give rows whose wrapped cells
+    now need more lines (line breaks, or text longer than the cell is wide) the room for them
+    (never shrinking a row). An estimate: column widths count characters of an 11-point font."""
+    for cells in ws.iter_rows():
+        need = 0.0
+        for c in cells:
+            if isinstance(c, MergedCell) or not isinstance(c.value, str) or not c.value:
+                continue
+            if c.alignment is None or not c.alignment.wrap_text:
+                continue
+            size = float(c.font.sz or 11) if c.font is not None and c.font.sz else 11.0
+            per_line = max(1.0, _cell_width(ws, c) * 11 / size * 1.1)
+            lines = sum(max(1, math.ceil(len(part) / per_line)) for part in c.value.split("\n"))
+            if lines > 1:
+                need = max(need, lines * size * 1.55 + 4)
+        if need:
+            dim = ws.row_dimensions[int(cells[0].row or 0)]
+            if dim.height is None or dim.height < need:
+                dim.height = round(need, 1)
+
+
+def _shift_row_heights(ws: Worksheet, row: int, extra: int) -> None:
+    """insert_rows does not move row heights either: rows below the item row keep theirs."""
+    for r in range(max([ws.max_row, *ws.row_dimensions.keys()]), row, -1):
+        if r - extra > row:
+            ws.row_dimensions[r].height = ws.row_dimensions[r - extra].height
 
 
 def _shift_merged(ws: Worksheet, row: int, extra: int) -> None:

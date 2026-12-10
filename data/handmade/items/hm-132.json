@@ -114,5 +114,14 @@
     "total_gross": 452066
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "word1",
+    "kind": "docx",
+    "number_style": "space_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": null,
+    "label": "7e54d2158d7c37af"
+  }
 }

@@ -1,0 +1,66 @@
+       SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      KELTE                                SZÁMLASZÁM                            ELADÓ
+      2026. április 3.                     INV-2026-4758                         Pásztor Tamás e.v.
+                                                                                 8900 Zalaegerszeg,
+                                                                                 Kölcsey utca 78.
+                                                                                 Adószám: 82870522-2-40
+                                                                                 Bankszámla: 12027356-
+                                                                                 89069400
+      VEVŐ
+      Szalai Balázs e.v.
+      4400 Nyíregyháza,
+      Rákóczi út 34.
+      Adószám: 63385780-2-35
+
+
+
+      TELJESÍTÉS                 FIZETÉSI MÓD                 PÉNZNEM                          HATÁRIDŐ
+      2026. március 27.          Banki átutalás               Ft                               2026. május 3.
+
+      MENNYISÉG                LEÍRÁS                                 EGYSÉGÁR                 NETTÓ ÖSSZEG
+
+
+      57 km                    Belföldi fuvardíj                      322                      18 354
+                               ÁFA 27%: 4 956                                                  bruttó 23 310
+      1 csomag                 Futárszolgálat                         1 990                    1 990
+                               ÁFA 27%: 537                                                    bruttó 2 527
+      6 alkalom                Kiszállítás                            32 000                   192 000
+                               ÁFA 27%: 51 840                                                 bruttó 243 840
+      1 óra                    Rakodási díj                           10 600                   10 600
+                               ÁFA 27%: 2 862                                                  bruttó 13 462
+      1 db                     Raklap                                 3 660                    3 660
+                               ÁFA 27%: 988                                                    bruttó 4 648
+      20 raklaphely            Raktározás                             2 650                    53 000
+                               ÁFA 27%: 14 310                                                 bruttó 67 310
+      182 db                   Napilap                                494                      89 908
+                               ÁFA 0%: 0                                                       bruttó 89 908
+
+
+
+
+ 4 pár                       Munkavédelmi kesztyű                      1 390                     5 560
+                             ÁFA 27%: 1 501                                                      bruttó 7 061
+                                                                            Nettó összesen                375 072 Ft
+                                                                                         ÁFA                76 994 Ft
+                                                                                  Fizetendő               452 066 Ft

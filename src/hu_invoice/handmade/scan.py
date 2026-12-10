@@ -55,6 +55,17 @@ def degrade(page: Image.Image, params: ScanParams, seed: int) -> Image.Image:
     return Image.open(io.BytesIO(buf.getvalue()))
 
 
+def has_language(tesseract: Path, lang: str = "hun") -> bool:
+    """Whether this Tesseract install has the language data (the installer makes it optional)."""
+    if not tesseract.exists():
+        return False
+    done = subprocess.run(
+        [str(tesseract), "--list-langs"], capture_output=True, check=False, timeout=60
+    )
+    listed = (done.stdout + done.stderr).decode("utf-8", "replace").split()
+    return lang in listed
+
+
 def ocr(image: Image.Image, tesseract: Path, lang: str = "hun") -> str:
     buf = io.BytesIO()
     image.save(buf, "PNG")

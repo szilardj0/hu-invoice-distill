@@ -46,5 +46,14 @@
     "total_gross": 290.83
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "excel2",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "38b58f739e8c115f"
+  }
 }

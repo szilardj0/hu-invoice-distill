@@ -1,0 +1,64 @@
+       ÉRVÉNYTELENÍTŐ
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       SZÁMLA
+       (SZTORNÓ)
+
+      KELTE                                       SZÁMLASZÁM                       ELADÓ
+      2024. február 5.                            E-ABC-2024-9943                  Somló Szoftver Kft.
+                                                                                   1058 Budapest,
+                                                                                   Mártírok útja 12.
+                                                                                   Adószám: 31545662-2-43
+                                                                                   Bankszámla: 10395747-
+                                                                                   23246715
+      VEVŐ
+      Török Judit
+      6500 Baja,
+      Kölcsey utca 23.
+
+
+
+
+      TELJESÍTÉS               FIZETÉSI MÓD                PÉNZNEM                         HATÁRIDŐ
+      2024. február 2.         Átutalás                    Ft                              2024. március 6.
+
+      MENNYISÉG                LEÍRÁS                               EGYSÉGÁR                NETTÓ ÖSSZEG
+
+
+      -2,5 óra                 Informatikai tanácsadás              15 700                  -39 250
+                               ÁFA 27%: -10 598                                             bruttó -49 848
+      -1 óra                   Szoftverfejlesztés                   16 800                  -16 800
+                               ÁFA 27%: -4 536                                              bruttó -21 336
+      -20 db                   Hálózati switch                      88 400                  -1 768 000
+                               ÁFA 27%: -477 360                                            bruttó -2 245 360
+      -1 db                    Monitor 27"                          75 800                  -75 800
+                               ÁFA 27%: -20 466                                             bruttó -96 266
+      -8 db                    Irodai szoftverlicenc                88 900                  -711 200
+                               ÁFA 27%: -192 024                                            bruttó -903 224
+      -3 hó                    Adatmentés felhőben                  49 900                  -149 700
+                               ÁFA 27%: -40 419                                             bruttó -190 119
+
+
+
+                                                                          Nettó összesen             -2 760 750 Ft
+                                                                                       ÁFA             -745 403 Ft
+                                                                                Fizetendő            -3 506 153 Ft
+Az eredeti számla sorszáma: E-ABC-2024-9928

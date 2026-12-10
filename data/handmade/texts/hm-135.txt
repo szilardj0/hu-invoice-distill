@@ -1,0 +1,63 @@
+       SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      KELTE                              SZÁMLASZÁM                       ELADÓ
+      2025. november 26.                 2025-001483                      Zöldmező Tetőfedő Kft.
+                                                                          1201 Budapest,
+                                                                          Jókai Mór utca 46.
+                                                                          Adószám: 38810679-2-41
+                                                                          Közösségi adószám: HU38810679
+                                                                          Bankszámla:
+                                                                          HU44120180422646160100000000
+      VEVŐ
+      Tisza Könyvelő és
+      Szolgáltató Kft.
+      3100 Salgótarján,
+      Rózsa utca 111. 7/16.
+      Adószám: 15000611-2-12
+
+      TELJESÍTÉS                 FIZETÉSI MÓD              PÉNZNEM                       HATÁRIDŐ
+
+      2025. november 19.         Átutalás                  Ft                            2025. december 26.
+
+      MENNYISÉG                LEÍRÁS                                EGYSÉGÁR                NETTÓ ÖSSZEG
+
+
+      4 zsák                   Cement 25 kg                          2 360                   9 440
+                               ÁFA 27%: 2 549                                                bruttó 11 989
+      5 óra                    Villanyszerelési munka                13 700                  68 500
+                               ÁFA 27%: 18 495                                               bruttó 86 995
+      4 m2                     Kerámia burkolólap                    14 600                  58 400
+                               ÁFA 27%: 15 768                                               bruttó 74 168
+      6 m2                     Burkolás                              13 900                  83 400
+                               ÁFA 27%: 22 518                                               bruttó 105 918
+      7,5 m2                   Festés, mázolás                       2 240                   16 800
+                               ÁFA 27%: 4 536                                                bruttó 21 336
+      1 nap                    Állványbérlés                         9 480                   9 480
+                               ÁFA 27%: 2 560                                                bruttó 12 040
+                                                                          Nettó összesen             246 020 Ft
+                                                                                      ÁFA              66 426 Ft
+
+
+
+                                                                            Nettó összesen                  246 020 Ft
+                                                                                   Fizetendő                312 446 Ft

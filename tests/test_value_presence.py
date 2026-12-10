@@ -228,6 +228,21 @@ def test_payment_word_must_follow_a_payment_label(invoice_data: dict[str, Any]) 
     assert "payment_method" not in missing_values(_inv(invoice_data), text)
 
 
+def test_payment_word_under_a_payment_column_header(invoice_data: dict[str, Any]) -> None:
+    body = TEXT.replace("Fizetési mód: átutalás", "")
+    table = (
+        "Teljesítés          Fizetési mód        Pénznem\n"
+        "2026. 03. 02.       Banki átutalás      Ft\n"
+    )
+    assert "payment_method" not in missing_values(_inv(invoice_data), body + table)
+    # A header cell wrapping onto a second line does not hide the value below it.
+    wrapped = "Fizetési mód        Fizetési\n                    határidő\nÁtutalás\n"
+    assert "payment_method" not in missing_values(_inv(invoice_data), body + wrapped)
+    # The payment word in another column does not count.
+    shifted = "Fizetési mód        Pénznem\nLásd lent           átutalás\n"
+    assert "payment_method" in missing_values(_inv(invoice_data), body + shifted)
+
+
 def test_normal_invoice_must_not_claim_another_type(invoice_data: dict[str, Any]) -> None:
     assert "invoice_type" in missing_values(_inv(invoice_data), "SZTORNÓ " + TEXT)
 

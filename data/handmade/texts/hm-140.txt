@@ -1,0 +1,49 @@
+      SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     KELTE                            SZÁMLASZÁM                       ELADÓ
+     2025. június 17.                 INV-2025-2454                    Tavasz Kereskedelmi Zrt.
+                                                                       2500 Esztergom,
+                                                                       Ady Endre utca 158. 6/24.
+                                                                       Adószám: 19537368-1-11
+                                                                       Bankszámla:
+                                                                       HU95104514450412739600000000
+     VEVŐ
+     Deák és Társa Kft.
+     1202 Budapest,
+     Kazinczy utca 33. 2/5.
+     Adószám: 21307333-2-43
+     Közösségi adószám:
+     HU21307333
+
+     TELJESÍTÉS               FIZETÉSI MÓD                PÉNZNEM                        HATÁRIDŐ
+     2025. június 12.         Kompenzáció                 Ft                             2025. július 17.
+
+     MENNYISÉG                LEÍRÁS                              EGYSÉGÁR               NETTÓ ÖSSZEG
+
+
+     64 kg                    Kenyér                              839                    53 696
+                              ÁFA AAM: 0                                                 bruttó 53 696
+                                                                       Nettó összesen              53 696 Ft
+                                                                                  ÁFA                    0 Ft
+                                                                            Fizetendő              53 696 Ft
+    Alanyi adómentes.

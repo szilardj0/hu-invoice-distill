@@ -10,6 +10,7 @@ from typing import Any
 import pytest
 from docx import Document
 from openpyxl import Workbook, load_workbook
+from openpyxl.styles import Alignment
 from PIL import Image
 
 from hu_invoice.config import HandmadeConfig, LayoutConfig, load_config
@@ -24,7 +25,7 @@ from hu_invoice.handmade.fill import (
     find_template,
     make_pdf,
 )
-from hu_invoice.handmade.scan import degrade, rasterize, scan_params
+from hu_invoice.handmade.scan import degrade, has_language, rasterize, scan_params
 from hu_invoice.handmade.store import (
     Paths,
     add_check,
@@ -160,6 +161,51 @@ def test_fill_xlsx_repeats_item_row(
     assert values[totals_row][:2] == ["Összesen", "90" + chr(0xA0) + "600"]
     if n_items > 1:
         assert [str(r) for r in ws.merged_cells.ranges] == [f"C{totals_row + 1}:D{totals_row + 1}"]
+
+
+def test_fill_xlsx_keeps_row_heights_and_line_breaks(
+    tmp_path: Path, invoice_data: dict[str, Any]
+) -> None:
+    base = _templates(tmp_path)
+    wb = load_workbook(base / "excel" / "template.xlsx")
+    ws = wb.active
+    assert ws is not None
+    ws.row_dimensions[3].height = 20
+    ws.row_dimensions[4].height = 40  # the totals row below the item row
+    ws["A5"] = (
+        "{{ seller.name }}{% if seller.tax_number %}\nAdószám: {{ seller.tax_number }}{% endif %}"
+    )
+    ws["A5"].alignment = Alignment(wrap_text=True)
+    wb.save(base / "excel" / "template.xlsx")
+    ctx = card_context("hm-001", _invoice(invoice_data), [], STYLE)
+    ctx["items"] = [ctx["items"][0]] * 3
+    out = load_workbook(fill_xlsx(base / "excel" / "template.xlsx", ctx, tmp_path / "x.xlsx"))
+    ws = out.active
+    assert ws is not None
+    assert [ws.row_dimensions[r].height for r in (3, 4, 5, 6)] == [20, 20, 20, 40]
+    # A line break right after a block tag is printed, and the row grows to show both lines.
+    assert ws["A7"].value == f"{ctx['seller']['name']}\nAdószám: {ctx['seller']['tax_number']}"
+    assert (ws.row_dimensions[7].height or 0) >= 2 * 11
+
+
+def test_fill_xlsx_keeps_grouped_column_widths(
+    tmp_path: Path, invoice_data: dict[str, Any]
+) -> None:
+    base = _templates(tmp_path)
+    wb = load_workbook(base / "excel" / "template.xlsx")
+    ws = wb.active
+    assert ws is not None
+    ws.column_dimensions.group("B", "C", hidden=False)  # one <col> entry for B:C
+    ws.column_dimensions["B"].width = 30
+    ws["C5"] = "{{ seller.name }}\n{{ buyer.name }}"
+    ws["C5"].alignment = Alignment(wrap_text=True)
+    wb.save(base / "excel" / "template.xlsx")
+    ctx = card_context("hm-001", _invoice(invoice_data), [], STYLE)
+    out = load_workbook(fill_xlsx(base / "excel" / "template.xlsx", ctx, tmp_path / "x.xlsx"))
+    ws = out.active
+    assert ws is not None
+    dims = {k: (d.min, d.max, d.width) for k, d in ws.column_dimensions.items()}
+    assert dims == {"B": (2, 3, 30)}
 
 
 class _FakeExport:
@@ -367,7 +413,11 @@ def test_real_export_roundtrip(tmp_path: Path, invoice_data: dict[str, Any], tem
     assert pages and pages[0].mode == "L"
 
 
-@pytest.mark.skipif(not TESSERACT.exists(), reason="Tesseract not installed")
+def test_has_language_without_tesseract(tmp_path: Path) -> None:
+    assert not has_language(tmp_path / "tesseract.exe", "hun")
+
+
+@pytest.mark.skipif(not has_language(TESSERACT, "hun"), reason="Tesseract with hun not installed")
 def test_real_ocr(tmp_path: Path) -> None:
     from hu_invoice.handmade.scan import ocr
 

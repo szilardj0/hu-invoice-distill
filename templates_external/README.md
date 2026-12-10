@@ -19,6 +19,11 @@ exports work offline and stay reproducible. Templates whose license does not all
 redistribution (e.g. Office gallery templates) are kept locally and git-ignored; their
 SOURCE.md is committed so the set can be rebuilt.
 
+Office gallery templates (`word*`, `excel*`): save the gallery template unfilled as
+`<id>/original.docx|xlsx`, then run `uv run python scripts/adapt_office_templates.py
+templates_external` (Windows with Word and Excel) to write each `template.*` and SOURCE.md.
+`word4` and `excel3` were saved but are not used (too close to `word2` and `excel4`).
+
 Context (all values are display strings, already formatted; `None` = leave the field off):
 
 | Name | Content |

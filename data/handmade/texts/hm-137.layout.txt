@@ -1,0 +1,50 @@
+       SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+     KELTE                               SZÁMLASZÁM                          ELADÓ
+     2025. október 28.                   INV-2025-9168                       Vadrózsa Kereskedelmi Kft.
+                                                                             Adószám: 13675488-2-43
+                                                                             Bankszámla: 12003471-
+                                                                             80122218
+     VEVŐ
+     Kis Judit
+     6721 Szeged,
+     Hunyadi János utca 89.
+
+
+
+
+      TELJESÍTÉS              FIZETÉSI MÓD              PÉNZNEM                       HATÁRIDŐ
+      2025. október 28.       Banki átutalás            Ft                            2025. november 12.
+
+      MENNYISÉG               LEÍRÁS                               EGYSÉGÁR                NETTÓ ÖSSZEG
+
+
+      1                       Fénymásolópapír A4                   9 350                   9 350
+                              ÁFA 27%: 2 525                                               bruttó 11 875
+      8                       Vényköteles gyógyszer                24 100                  192 800
+                              ÁFA 5%: 9 640                                                bruttó 202 440
+      66                      Friss tojás                          65                      4 290
+                              ÁFA 5%: 215                                                  bruttó 4 505
+                                                                        Nettó összesen             206 440 Ft
+                                                                                    ÁFA             12 380 Ft
+                                                                              Fizetendő            218 820 Ft

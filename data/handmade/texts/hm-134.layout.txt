@@ -1,0 +1,71 @@
+       SZTORNÓ
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+       SZÁMLA
+      KELTE                                SZÁMLASZÁM                           ELADÓ
+      2024. február 7.                     SZ-2024/01405                        Molnár Vendéglátó Kft.
+                                                                                1222 Budapest,
+                                                                                Arany János utca 58.
+                                                                                Adószám: 38204878-2-41
+                                                                                Bankszámla: 11479774-
+                                                                                21436320-81545862
+      VEVŐ
+      Török és Társa Kft.
+      3100 Salgótarján,
+      Kölcsey utca 103.
+      Adószám: 34365940-2-12
+      Közösségi adószám:
+      HU34365940
+
+      TELJESÍTÉS                FIZETÉSI MÓD                PÉNZNEM                         HATÁRIDŐ
+      2024. február 5.          Átutalás                    Ft                              2024. március 8.
+
+      MENNYISÉG                LEÍRÁS                                EGYSÉGÁR                 NETTÓ ÖSSZEG
+
+
+      -2 üveg                  Bor 0,75 l                            8 100                    -16 200
+                               ÁFA 27%: -4 374                                                bruttó -20 574
+      -2 adag                  Helyben fogyasztott menü              4 690                    -9 380
+                               ÁFA 5%: -469                                                   bruttó -9 849
+      -124 db                  Kávé                                  865                      -107 260
+                               ÁFA 5%: -5 363                                                 bruttó -112 623
+      -5 fő                    Rendezvény catering                   11 500                   -57 500
+                               ÁFA 5%: -2 875                                                 bruttó -60 375
+      -1 éj                    Szállás                               37 200                   -37 200
+                               ÁFA 18%: -6 696                                                bruttó -43 896
+      -179 db                  Sör 0,5 l                             1 050                    -187 950
+                               ÁFA 27%: -50 747                                               bruttó -238 697
+      -172 db                  Üdítőital                             710                      -122 120
+
+
+
+                             ÁFA 5%: -6 106                                                      bruttó -128 226
+
+ -20 óra                     Teremhasználat                           50 800                     -1 016 000
+                             ÁFA 27%: -274 320                                                   bruttó -1 290 320
+ -3 hó                       Webtárhely-szolgáltatás                  7 190                      -21 570
+                             ÁFA 27%: -5 824                                                     bruttó -27 394
+ -4 zsák                     Cement 25 kg                             3 530                      -14 120
+                             ÁFA 27%: -3 812                                                     bruttó -17 932
+                                                                           Nettó összesen              -1 589 300 Ft
+                                                                                         ÁFA             -360 586 Ft
+                                                                                  Fizetendő            -1 949 886 Ft
+Az eredeti számla sorszáma: SZ-2024/01297

@@ -34,7 +34,14 @@ layouts:
   L11: {template: invoiceninja-modern, number_style: space_comma, date_style: dotted}
   L12: {template: invoiceninja-plain, number_style: plain_comma, date_style: spaced}
   L13: {template: invoiceninja-playful, number_style: space_comma, date_style: iso}
-  # L14-L20: Word/Excel templates from the Office gallery (kept locally, see SOURCE.md)
+  # L14-L20: Office gallery templates, kept locally (see their SOURCE.md); exported by Word/Excel
+  L14: {template: word1, number_style: space_comma, date_style: long}
+  L15: {template: word2, number_style: dot_comma, date_style: dotted}
+  L16: {template: word3, number_style: plain_dot, date_style: spaced}
+  L17: {template: word5, number_style: space_comma, date_style: dotted}
+  L18: {template: excel1, number_style: plain_comma, date_style: iso}
+  L19: {template: excel2, number_style: space_comma, date_style: spaced}
+  L20: {template: excel4, number_style: dot_comma, date_style: dotted}
 scan_rate: 0.3          # share of filled invoices that go through simulated scan + Tesseract OCR
 spot_check_size: 40     # random auto-accepted invoices reviewed by hand; the error rate is reported
 edge_path: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"

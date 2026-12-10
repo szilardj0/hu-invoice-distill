@@ -1,0 +1,54 @@
+       SZÁMLA
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      KELTE                               SZÁMLASZÁM                          ELADÓ
+      2025. november 8.                   E-PRM-2025-3166                     Bodnár Trans és Szolgáltató
+                                                                              Kft.
+                                                                              2500 Esztergom,
+                                                                              Kölcsey utca 152.
+                                                                              Adószám: 34367863-2-11
+                                                                              Bankszámla: 11602297-
+                                                                              15082488
+      VEVŐ
+      Orsós Judit e.v.
+      1235 Budapest,
+      Kossuth Lajos utca 102. 2/20.
+      Adószám: 69774456-2-41
+
+
+
+      TELJESÍTÉS               FIZETÉSI MÓD               PÉNZNEM                      HATÁRIDŐ
+
+      2025. november 8.        Átutalás                   Ft                           2025. november 23.
+
+      MENNYISÉG                LEÍRÁS                               EGYSÉGÁR                NETTÓ ÖSSZEG
+
+
+      134 km                   Belföldi fuvardíj                    346                     46 364
+                               ÁFA 27%: 12 518                                              bruttó 58 882
+      20 óra                   Rakodási díj                         6 490                   129 800
+                               ÁFA 27%: 35 046                                              bruttó 164 846
+      1 raklaphely             Raktározás                           3 670                   3 670
+                               ÁFA 27%: 991                                                 bruttó 4 661
+                                                                        Nettó összesen              179 834 Ft
+                                                                                     ÁFA             48 555 Ft
+                                                                               Fizetendő            228 389 Ft

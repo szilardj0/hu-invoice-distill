@@ -46,5 +46,14 @@
     "total_gross": 2210
   },
   "checks": [],
-  "comment": ""
+  "comment": "",
+  "auto": {
+    "template": "word3",
+    "kind": "docx",
+    "number_style": "plain_dot",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": null,
+    "label": "d57435f6b57c6841"
+  }
 }

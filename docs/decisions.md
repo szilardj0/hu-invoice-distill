@@ -150,3 +150,12 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   "word-\nword" rejoined; numbers and dates use no-break spaces as invoicing software prints them.
   Items still failing (5 of 130 on the first run: mid-word wraps, a clipped footer) are left out,
   which slightly favours easy layouts; the keep rate is in MANIFEST.json.
+- **7 Office gallery templates, kept local (2026-12-10).** Layouts L14-L20 are Word (4) and
+  Excel (3) gallery invoices, chosen from 9 saved so that no two share a design. Their license
+  forbids redistribution, so `original.*` and the adapted `template.*` are git-ignored; the
+  adapter (`scripts/adapt_office_templates.py`) and each SOURCE.md are committed, and so are the
+  extracted texts, so the test set itself is reproducible from the repo. Two changes beyond
+  relabelling: kerning off in one Word template (with it, Word writes "á" as "a" plus a separate
+  accent and no PDF reader recovers the values) and its invisible title recoloured. The checker
+  now also accepts a payment method printed under a "Fizetési mód" column header (left-aligned
+  table cells keep their column in layout text). 194 of 200 filled items pass; 6 are left out.

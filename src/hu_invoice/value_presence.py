@@ -59,6 +59,11 @@ _PAYMENT_WORDS = {
 # The payment word must follow a payment label, so e.g. the NAM note "Egyéb nemzetközi ..."
 # does not count as payment method "other".
 _PAYMENT_LABEL = r"fizet(?:ési|és)?\s*(?:mód(?:ja)?)?\s*[:;|]?\s*(?:\w+\s+)?"
+# A table column headed "Fizetési mód": layout text keeps the column's start, so the payment
+# word is in the cell below that starts where the header does.
+_PAYMENT_HEADER = re.compile(r"fizetési\s+mód(?:ja)?")
+_CELL = re.compile(r"\S+(?: \S+)*")  # text runs; two or more spaces part cells
+_COLUMN_SLACK = 2
 _CURRENCY_WORDS = {
     "HUF": ("huf", "ft", "forint"),
     "EUR": ("eur", "€", "euró", "euro"),
@@ -240,6 +245,23 @@ def _introduced_by_other_role(lines: list[str], name: str, other_role: str) -> b
     return False
 
 
+def _payment_in_column(text: str, words: str) -> bool:
+    """True if a "Fizetési mód" column header has the payment word (an alternation of
+    `words`) in the first cell below it that starts in the same column."""
+    lines = unicodedata.normalize("NFC", _ODD_SPACES.sub(" ", text)).lower().splitlines()
+    for k, line in enumerate(lines):
+        for m in _PAYMENT_HEADER.finditer(line):
+            for below in lines[k + 1 : k + 4]:
+                cells = [
+                    c for c in _CELL.finditer(below) if abs(c.start() - m.start()) <= _COLUMN_SLACK
+                ]
+                if cells:
+                    if re.search(rf"(?<!\w)(?:{words})", cells[0].group()):
+                        return True
+                    break
+    return False
+
+
 def _party_values(party: Party, prefix: str) -> Iterator[tuple[str, str, str]]:
     yield f"{prefix}.name", "text", party.name
     for key in ("tax_number", "eu_vat_number", "bank_account"):
@@ -282,7 +304,8 @@ def missing_values(inv: Invoice, text: str) -> list[str]:
             groups[("date", d)].append(key)
     if inv.payment_method is not None:
         words = "|".join(re.escape(w) for w in _PAYMENT_WORDS[inv.payment_method])
-        need("payment_method", re.search(rf"{_PAYMENT_LABEL}(?<!\w)(?:{words})", t) is not None)
+        labelled = re.search(rf"{_PAYMENT_LABEL}(?<!\w)(?:{words})", t) is not None
+        need("payment_method", labelled or _payment_in_column(text, words))
     need("currency", any(_has_word(t, w) for w in _CURRENCY_WORDS[inv.currency]))
 
     for prefix, party, other in (("seller", inv.seller, "buyer"), ("buyer", inv.buyer, "seller")):

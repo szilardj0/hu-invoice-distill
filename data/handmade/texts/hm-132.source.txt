@@ -1,0 +1,67 @@
+SZÁMLA
+
+
+KELTE
+2026. április 3.
+SZÁMLASZÁM
+INV-2026-4758
+ELADÓ
+Pásztor Tamás e.v.
+8900 Zalaegerszeg,
+Kölcsey utca 78.
+Adószám: 82870522-2-40
+Bankszámla: 12027356-
+89069400
+VEVŐ
+Szalai Balázs e.v.
+4400 Nyíregyháza,
+Rákóczi út 34.
+Adószám: 63385780-2-35
+
+
+TELJESÍTÉS FIZETÉSI MÓD PÉNZNEM HATÁRIDŐ
+2026. március 27. Banki átutalás Ft 2026. május 3.
+
+MENNYISÉG LEÍRÁS EGYSÉGÁR NETTÓ ÖSSZEG
+
+
+57 km Belföldi fuvardíj
+ÁFA 27%: 4 956
+322 18 354
+bruttó 23 310
+1 csomag Futárszolgálat
+ÁFA 27%: 537
+1 990 1 990
+bruttó 2 527
+6 alkalom Kiszállítás
+ÁFA 27%: 51 840
+32 000 192 000
+bruttó 243 840
+1 óra Rakodási díj
+ÁFA 27%: 2 862
+10 600 10 600
+bruttó 13 462
+1 db Raklap
+ÁFA 27%: 988
+3 660 3 660
+bruttó 4 648
+20 raklaphely Raktározás
+ÁFA 27%: 14 310
+2 650 53 000
+bruttó 67 310
+182 db Napilap
+ÁFA 0%: 0
+494 89 908
+bruttó 89 908
+
+
+
+
+
+4 pár Munkavédelmi kesztyű
+ÁFA 27%: 1 501
+1 390 5 560
+bruttó 7 061
+Nettó összesen 375 072 Ft
+ÁFA 76 994 Ft
+Fizetendő 452 066 Ft

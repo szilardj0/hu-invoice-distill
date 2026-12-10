@@ -1,0 +1,68 @@
+SZÁMLA
+  Kelte: 2025. 02. 19.
+SZÁMLA SORSZÁMA: INV-2025-
+5714
+ Vevő: Török Consulting Bt.
+8800 Nagykanizsa,
+Szabadság tér 125.
+Adószám: 23022221-2-20
+Bankszámla: 16210435-
+69981669
+Teljesítés Fizetési mód Pénznem Fizetési határidő
+2025. 02. 19. Banki átutalás Ft 2025. 03. 21.
+Mennyiség Leírás Egységár Nettó összeg
+6
+raklaphely
+Raktározás
+ÁFA 27%: 6286
+3880 23280
+bruttó 29566
+1 alkalom Kiszállítás
+ÁFA 27%: 8613
+31900 31900
+bruttó 40513
+53 km Belföldi fuvardíj
+ÁFA 27%: 7284
+509 26977
+bruttó 34261
+2 óra Rakodási díj
+ÁFA 27%: 3413
+6320 12640
+bruttó 16053
+4 db Raklap
+ÁFA 27%: 3780
+3500 14000
+bruttó 17780
+3 csomag Futárszolgálat
+ÁFA 27%: 3305
+4080 12240
+bruttó 15545
+3 hó Webtárhely-szolgáltatás
+ÁFA 27%: 21060
+26000 78000
+bruttó 99060
+181 db Friss tojás
+ÁFA 5%: 842
+93 16833
+bruttó 17675
+2 óra Teremhasználat
+ÁFA 27%: 31158
+57700 115400
+bruttó
+146558
+1 db Hálózati switch
+ÁFA 27%: 22437
+83100 83100
+bruttó
+105537
+  Nettó
+összesen
+414370 Ft
+  ÁFA 108178 Ft
+  Összesen 522548 Ft
+Köszönjük a vásárlást!
+
+2
+
+Pannon Trans Kft. | 9700 Szombathely, Kazinczy utca 69. | Adószám: 15446068-2-18
+Közösségi adószám: HU15446068 | Bankszámla: 11615172-13697897
