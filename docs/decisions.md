@@ -118,3 +118,7 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   mislabeled; it is slower per token (~20 vs ~40 tok/s, MoE experts partly in RAM) but needs no
   reasoning tokens (~28 s per call). Qwen4 (Dec 2026) does not fit 12 GB VRAM + 32 GB RAM at a
   usable quantization. gpt-oss's config stays in configs/teacher/render_local_gptoss.yaml.
+- **Render throughput is CPU-bound, so concurrency helps little.** 8 fresh prompts per setup on the
+  RTX 3060 + i7-7700: 1 slot 23.5 s/call; 4 parallel slots 18.8 s/call (x1.25); moving more MoE
+  experts to the GPU (--n-cpu-moe 20 or 16) fills the 12 GB and got slower (21.9, 34.9 s/call).
+  Kept setting: --n-cpu-moe 24, 4 slots, client concurrency 4; output order stays deterministic.

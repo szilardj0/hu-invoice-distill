@@ -140,3 +140,19 @@ def test_declining_the_estimate_aborts(
     assert result.exit_code == 1
     assert "Estimated billed cost: $0.00" in result.output
     assert seen == []
+
+
+def test_concurrent_run_matches_sequential(
+    setup: dict[str, Path], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    outputs = []
+    for workers in (1, 4):
+        data = yaml.safe_load(setup["config"].read_text(encoding="utf-8"))
+        data |= {"concurrency": workers, "cache_dir": str(tmp_path / f"cache{workers}")}
+        setup["config"].write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
+        seen = _use_handler(monkeypatch, _facts_or_junk)
+        setup["out"] = tmp_path / f"out{workers}"
+        assert _invoke(setup, "-n", "20").exit_code == 0
+        outputs.append((setup["out"] / "renders.jsonl").read_text(encoding="utf-8"))
+        assert seen
+    assert outputs[0] == outputs[1]

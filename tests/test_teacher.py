@@ -208,3 +208,37 @@ def test_throttles_to_requests_per_minute(tmp_path: Path) -> None:
 def test_shipped_teacher_configs_load(name: str) -> None:
     cfg = load_config(Path(f"configs/teacher/{name}.yaml"), TeacherConfig)
     assert cfg.billed_price == Price()  # the project must cost nothing (docs/decisions.md)
+
+
+def test_concurrent_calls_each_get_cached_and_logged(tmp_path: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    cfg = _cfg(tmp_path)
+    teacher = Teacher(
+        cfg,
+        client=httpx.Client(transport=httpx.MockTransport(lambda r: _ok())),
+        sleep=lambda _: None,
+    )
+    prompts = [[{"role": "user", "content": f"számla {i}"}] for i in range(40)]
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(teacher.complete, prompts))
+    assert not any(r.cached for r in results)
+    assert all(teacher.is_cached(p) for p in prompts)
+    lines = cfg.cost_log.read_text(encoding="utf-8").splitlines()
+    assert sorted(json.loads(s)["cache_key"] for s in lines) == sorted(r.cache_key for r in results)
+    assert not list(cfg.cache_dir.rglob("*.tmp"))
+
+
+def test_throttle_reserves_slots_across_callers(tmp_path: Path) -> None:
+    sleeps: list[float] = []
+    handler = Recorder(_ok("a"), _ok("b"), _ok("c"))
+    client = httpx.Client(transport=httpx.MockTransport(handler))
+    teacher = Teacher(
+        _cfg(tmp_path, requests_per_minute=30),
+        client=client,
+        sleep=sleeps.append,
+        clock=lambda: 0.0,
+    )
+    for i in range(3):  # three callers arriving at the same moment
+        teacher.complete([{"role": "user", "content": str(i)}])
+    assert sleeps == [pytest.approx(2.0), pytest.approx(4.0)]

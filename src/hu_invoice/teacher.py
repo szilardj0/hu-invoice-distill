@@ -8,6 +8,7 @@ and a job stopped by a rate limit resumes where it left off. Each uncached call 
 import hashlib
 import json
 import os
+import threading
 import time
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -65,7 +66,7 @@ def _retry_after(response: httpx.Response) -> float | None:
 
 
 class Teacher:
-    """Sequential client; inject `client`, `sleep` and `clock` in tests."""
+    """Thread-safe client: calls may run concurrently. Inject client, sleep, clock in tests."""
 
     def __init__(
         self,
@@ -86,7 +87,8 @@ class Teacher:
         self._headers = headers
         self._sleep = sleep
         self._clock = clock
-        self._last_request: float | None = None
+        self._lock = threading.Lock()
+        self._next_slot: float | None = None  # earliest start of the next request
 
     # ------------------------------------------------------------ cache
 
@@ -136,26 +138,29 @@ class Teacher:
             "messages": list(messages),
         }
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
+        tmp = path.with_suffix(f".{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
         tmp.replace(path)  # atomic: an interrupted write never leaves a half cache entry
         self._log_cost(key, prompt_tokens, completion_tokens)
         return Completion(text, finish_reason, prompt_tokens, completion_tokens, False, key)
 
     def _throttle(self) -> None:
+        """Space request starts 60/rpm s apart, also across threads (each reserves a slot)."""
         rpm = self.cfg.requests_per_minute
-        if rpm is None or self._last_request is None:
+        if rpm is None:
             return
-        wait = 60.0 / rpm - (self._clock() - self._last_request)
-        if wait > 0:
-            self._sleep(wait)
+        with self._lock:
+            now = self._clock()
+            start = now if self._next_slot is None else max(now, self._next_slot)
+            self._next_slot = start + 60.0 / rpm
+        if start > now:
+            self._sleep(start - now)
 
     def _post(self, payload: dict[str, Any]) -> dict[str, Any]:
         url = self.cfg.base_url.rstrip("/") + "/chat/completions"
         problem = ""
         for attempt in range(self.cfg.max_retries + 1):
             self._throttle()
-            self._last_request = self._clock()
             wait: float | None = None
             try:
                 response = self._client.post(url, json=payload, headers=self._headers)
@@ -187,5 +192,5 @@ class Teacher:
             "billed_usd": float(cost),
         }
         self.cfg.cost_log.parent.mkdir(parents=True, exist_ok=True)
-        with self.cfg.cost_log.open("a", encoding="utf-8", newline="\n") as fh:
+        with self._lock, self.cfg.cost_log.open("a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps(entry, ensure_ascii=False) + "\n")

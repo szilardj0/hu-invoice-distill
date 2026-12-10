@@ -90,6 +90,8 @@ class TeacherConfig(_Config):
     # What the endpoint bills: 0 for a local server or a free tier.
     billed_price: Price = Price()
     requests_per_minute: float | None = Field(default=None, gt=0)
+    # Records rendered at once; a local llama-server serves as many as it has slots (-np).
+    concurrency: int = Field(default=1, ge=1)
     timeout_s: float = Field(default=300, gt=0)
     max_retries: int = Field(default=5, ge=0)
     # A 429 asking to wait longer than this means a daily limit: stop, rerun later.

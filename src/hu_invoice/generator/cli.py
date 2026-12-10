@@ -6,6 +6,7 @@ import random
 import re
 from collections import Counter
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -221,39 +222,57 @@ def teacher_render(
     max_tokens = int(cfg.params.get("max_tokens", 2000))
     confirm_spend(cfg, len(uncached), prompt_chars, max_tokens, yes)
 
+    def render_one(k: int) -> list[tuple[dict[str, Any], list[str]]]:
+        """All attempts for one record, stopping at the first that passes."""
+        record = chosen[k]
+        tries = []
+        for attempt in range(attempts):
+            req = first[k] if attempt == 0 else build_request(record, cfg.seed, attempt)
+            result = teacher.complete(req.messages)
+            text = clean_text(result.text)
+            problems = check_render(record.invoice, text, req.notes, result.finish_reason)
+            row = {
+                "id": record.record_id,
+                "attempt": attempt,
+                "style": req.style,
+                "number_style": req.number_style,
+                "date_style": req.date_style,
+                "text": text,
+            }
+            tries.append((row, problems))
+            if not problems:
+                break
+        return tries
+
     accepted: list[dict[str, Any]] = []
     rejected: list[dict[str, Any]] = []
     stats: dict[str, Counter[str]] = {k: Counter() for k in ("tried", "kept")}
     reasons: Counter[str] = Counter()
     stopped = ""
-    try:
-        for k, record in enumerate(chosen, 1):
+    # Records run concurrently (cfg.concurrency); results are collected in record order, so the
+    # output does not depend on timing.
+    with ThreadPoolExecutor(max_workers=cfg.concurrency) as executor:
+        futures = [executor.submit(render_one, k) for k in range(len(chosen))]
+        for k, future in enumerate(futures):
+            try:
+                tries = future.result()
+            except TeacherError as exc:
+                stopped = str(exc)
+                executor.shutdown(cancel_futures=True)
+                break
+            record = chosen[k]
             bucket = f"lines {_line_bucket(len(record.invoice.line_items))}"
-            for attempt in range(attempts):
-                req = first[k - 1] if attempt == 0 else build_request(record, cfg.seed, attempt)
-                result = teacher.complete(req.messages)
-                text = clean_text(result.text)
-                problems = check_render(record.invoice, text, req.notes, result.finish_reason)
-                row = {
-                    "id": record.record_id,
-                    "attempt": attempt,
-                    "style": req.style,
-                    "number_style": req.number_style,
-                    "date_style": req.date_style,
-                    "text": text,
-                }
-                for key in (bucket, f"style {req.style}", f"type {record.invoice.invoice_type}"):
+            for row, problems in tries:
+                for key in (bucket, f"style {row['style']}", f"type {record.invoice.invoice_type}"):
                     stats["tried"][key] += 1
                     stats["kept"][key] += not problems
-                if not problems:
+                if problems:
+                    reasons.update(_reason_kind(p) for p in problems)
+                    rejected.append({**row, "problems": problems})
+                else:
                     accepted.append(row)
-                    break
-                reasons.update(_reason_kind(p) for p in problems)
-                rejected.append({**row, "problems": problems})
-            if k % 25 == 0:
-                typer.echo(f"{k}/{len(chosen)} records, {len(accepted)} kept")
-    except TeacherError as exc:
-        stopped = str(exc)
+            if (k + 1) % 25 == 0:
+                typer.echo(f"{k + 1}/{len(chosen)} records, {len(accepted)} kept")
 
     write_jsonl(out / "renders.jsonl", accepted)
     write_jsonl(out / "rejects.jsonl", rejected)

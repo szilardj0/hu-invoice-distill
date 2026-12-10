@@ -1,6 +1,8 @@
 # Render teacher: Qwen3.6-35B-A3B (MoE, ~3B active, Apache 2.0) on the local
 # llama-server (Q4_K_M GGUF from ggml-org). Non-thinking mode with the model card's sampling,
 # except presence_penalty 0: copying values means repeating the same digits on purpose.
+# Server: llama-server -m Qwen3.6-35B-A3B-Q4_K_M.gguf --port 8080 -ngl 99 --n-cpu-moe 24
+#         -np 4 -c 24576 --jinja -fa on   (benchmark in docs/decisions.md)
 name: render_local
 base_url: http://127.0.0.1:8080/v1
 model: qwen3.6-35b-a3b
@@ -15,5 +17,6 @@ params:
   chat_template_kwargs: {enable_thinking: false}
 billed_price: {input: 0, output: 0}
 requests_per_minute: null
+concurrency: 4
 timeout_s: 600
 max_retries: 3
