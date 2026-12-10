@@ -143,5 +143,6 @@
     "scan": false,
     "scan_params": null,
     "label": "eecbc556090fa164"
-  }
+  },
+  "spot_check": true
 }

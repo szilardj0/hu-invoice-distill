@@ -146,5 +146,6 @@
     "scan": false,
     "scan_params": null,
     "label": "d7a5d62addd779de"
-  }
+  },
+  "spot_check": true
 }

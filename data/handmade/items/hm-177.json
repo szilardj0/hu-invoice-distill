@@ -55,5 +55,6 @@
     "scan": false,
     "scan_params": null,
     "label": "67998d3880336165"
-  }
+  },
+  "spot_check": true
 }

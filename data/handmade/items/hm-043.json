@@ -83,5 +83,6 @@
     "scan": false,
     "scan_params": null,
     "label": "b21ac3b7e36a7304"
-  }
+  },
+  "spot_check": true
 }
