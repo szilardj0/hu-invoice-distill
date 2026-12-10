@@ -83,7 +83,13 @@
     "number_style": "space_comma",
     "date_style": "dotted",
     "scan": true,
-    "scan_params": null,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 1.1879379176964209,
+      "blur": 0.5393729692689174,
+      "noise": 0.099972961602628,
+      "jpeg_quality": 53
+    },
     "label": "287890e5f9c9f42e"
   }
 }

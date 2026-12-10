@@ -131,7 +131,13 @@
     "number_style": "space_comma",
     "date_style": "iso",
     "scan": true,
-    "scan_params": null,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.2176510014338593,
+      "blur": 0.36212431708790904,
+      "noise": 0.06229518157384477,
+      "jpeg_quality": 43
+    },
     "label": "7b4b96afd62cf1cb"
   }
 }

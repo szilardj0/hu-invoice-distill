@@ -16,7 +16,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline train eval bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline train eval bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -48,6 +48,11 @@ teacher-render:  ## Free-form renders by the local render teacher (Qwen3.6 on ll
 
 handmade-cards:  ## Printable data cards for the hand-made test set (data/handmade/)
 	$(RUN) python -m hu_invoice.handmade.cli cards --config configs/handmade.yaml
+
+tessdata:  ## Fetch Hungarian OCR data (tessdata_fast, Apache-2.0) into .cache/tessdata, verified
+	mkdir -p .cache/tessdata
+	curl -sSL -o .cache/tessdata/hun.traineddata https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/hun.traineddata
+	test "$$(git hash-object .cache/tessdata/hun.traineddata)" = 5d24fa8e922d6b57853dcb0cc490060c76643cab
 
 handmade-fill:  ## Fill cards into templates_external/, export PDFs (Edge/Word/Excel), OCR a share
 	$(RUN) python -m hu_invoice.handmade.cli fill --config configs/handmade.yaml

@@ -159,3 +159,10 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   accent and no PDF reader recovers the values) and its invisible title recoloured. The checker
   now also accepts a payment method printed under a "Fizetési mód" column header (left-aligned
   table cells keep their column in layout text). 194 of 200 filled items pass; 6 are left out.
+- **OCR slice is hard, and its ceiling is reported (2026-12-10).** Tesseract 5.5 with
+  tessdata_fast `hun` (fetched by `make tessdata`, checksum-pinned) read the 64 simulated scans
+  (200-300 dpi, blur, noise, JPEG 35-75). Headers come through; small table text does not
+  ("1892,11" -> "189211", "27%" -> "2796"): about 26% of label values are not literally in the
+  OCR text, mostly line-item numbers and VAT rates. Labels stay the record (the invoice says
+  what it says), so no model can reach 100% on this slice; it is reported separately, next to
+  the share of values present in its input as an upper bound.

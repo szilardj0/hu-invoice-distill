@@ -46,3 +46,6 @@ scan_rate: 0.3          # share of filled invoices that go through simulated sca
 spot_check_size: 40     # random auto-accepted invoices reviewed by hand; the error rate is reported
 edge_path: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
 tesseract_path: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+# hun.traineddata from github.com/tesseract-ocr/tessdata_fast (Apache-2.0, git blob
+# 5d24fa8e922d6b57853dcb0cc490060c76643cab), the variant the Windows installer ships.
+tessdata_dir: .cache/tessdata

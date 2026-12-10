@@ -93,7 +93,13 @@
     "number_style": "plain_dot",
     "date_style": "dotted",
     "scan": true,
-    "scan_params": null,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 0.809469323643234,
+      "blur": 0.5065966571037748,
+      "noise": 0.05359968695097324,
+      "jpeg_quality": 42
+    },
     "label": "4e1da7b007746725"
   }
 }

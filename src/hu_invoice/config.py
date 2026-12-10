@@ -150,6 +150,8 @@ class HandmadeConfig(_Config):
     spot_check_size: int = Field(default=40, ge=0)  # random auto-accepted items reviewed by hand
     edge_path: Path = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
     tesseract_path: Path = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
+    # Language data outside the install (None: Tesseract's own tessdata folder).
+    tessdata_dir: Path | None = None
 
 
 C = TypeVar("C", bound=BaseModel)

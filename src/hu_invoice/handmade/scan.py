@@ -55,22 +55,31 @@ def degrade(page: Image.Image, params: ScanParams, seed: int) -> Image.Image:
     return Image.open(io.BytesIO(buf.getvalue()))
 
 
-def has_language(tesseract: Path, lang: str = "hun") -> bool:
-    """Whether this Tesseract install has the language data (the installer makes it optional)."""
+def _data_args(tessdata_dir: Path | None) -> list[str]:
+    return ["--tessdata-dir", str(tessdata_dir)] if tessdata_dir is not None else []
+
+
+def has_language(tesseract: Path, lang: str = "hun", tessdata_dir: Path | None = None) -> bool:
+    """Whether Tesseract has the language data (the installer makes it optional)."""
     if not tesseract.exists():
         return False
     done = subprocess.run(
-        [str(tesseract), "--list-langs"], capture_output=True, check=False, timeout=60
+        [str(tesseract), *_data_args(tessdata_dir), "--list-langs"],
+        capture_output=True,
+        check=False,
+        timeout=60,
     )
     listed = (done.stdout + done.stderr).decode("utf-8", "replace").split()
     return lang in listed
 
 
-def ocr(image: Image.Image, tesseract: Path, lang: str = "hun") -> str:
+def ocr(
+    image: Image.Image, tesseract: Path, lang: str = "hun", tessdata_dir: Path | None = None
+) -> str:
     buf = io.BytesIO()
     image.save(buf, "PNG")
     done = subprocess.run(
-        [str(tesseract), "stdin", "stdout", "-l", lang, "--psm", "4"],
+        [str(tesseract), *_data_args(tessdata_dir), "stdin", "stdout", "-l", lang, "--psm", "4"],
         input=buf.getvalue(),
         capture_output=True,
         check=True,
@@ -79,9 +88,11 @@ def ocr(image: Image.Image, tesseract: Path, lang: str = "hun") -> str:
     return done.stdout.decode("utf-8")
 
 
-def scan_and_ocr(pdf: Path, rng: random.Random, tesseract: Path) -> tuple[str, ScanParams]:
+def scan_and_ocr(
+    pdf: Path, rng: random.Random, tesseract: Path, tessdata_dir: Path | None = None
+) -> tuple[str, ScanParams]:
     params = scan_params(rng)
     pages = [degrade(p, params, rng.randrange(2**32)) for p in rasterize(pdf, params.dpi)]
-    text = "\n".join(ocr(p, tesseract) for p in pages)
+    text = "\n".join(ocr(p, tesseract, tessdata_dir=tessdata_dir) for p in pages)
     lines = [line.rstrip() for line in text.replace("\f", "\n").split("\n")]
     return "\n".join(lines).strip("\n") + "\n", params

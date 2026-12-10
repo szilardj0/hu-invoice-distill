@@ -129,11 +129,11 @@ def fill(
     cfg = _config(config, seed)
     paths = Paths(root)
     ocr = None
-    if has_language(cfg.tesseract_path, "hun"):
-        tesseract = cfg.tesseract_path
+    if has_language(cfg.tesseract_path, "hun", cfg.tessdata_dir):
+        tesseract, tessdata = cfg.tesseract_path, cfg.tessdata_dir
 
         def ocr(pdf: Path, rng: random.Random) -> tuple[str, dict[str, Any]]:
-            text, params = scan_and_ocr(pdf, rng, tesseract)
+            text, params = scan_and_ocr(pdf, rng, tesseract, tessdata)
             return text, asdict(params)
     else:
         typer.echo(

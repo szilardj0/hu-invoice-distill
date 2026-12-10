@@ -14,7 +14,8 @@ the training data. The hand-made `own-NNN` invoices are the slice without that c
 
 1. `make handmade-cards`: data cards (`cards.html`) and one item file per card.
 2. `make handmade-fill`: fill each card into its layout's template, export, extract, OCR.
-   Rerunning reuses existing PDFs; after installing Tesseract it adds the missing OCR texts.
+   Rerunning reuses existing PDFs; it adds missing OCR texts once Tesseract and its Hungarian
+   data are there (`make tessdata` fetches the data into `.cache/tessdata/`).
 3. `make handmade-sample`: pick 40 random auto-accepted invoices for the spot check.
 4. `make handmade-review`: local review page (http://127.0.0.1:8765):
    - spot-check items: compare label and invoice, fix the label if needed, press

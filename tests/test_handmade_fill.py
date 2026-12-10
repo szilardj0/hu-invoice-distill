@@ -387,7 +387,9 @@ def test_scan_degradation_is_seeded() -> None:
 # ---------------------------------------------------------------- real tools (local only)
 
 EDGE = load_config(ROOT / "configs/handmade.yaml", HandmadeConfig).edge_path
-TESSERACT = load_config(ROOT / "configs/handmade.yaml", HandmadeConfig).tesseract_path
+_CFG = load_config(ROOT / "configs/handmade.yaml", HandmadeConfig)
+TESSERACT = _CFG.tesseract_path
+TESSDATA = ROOT / _CFG.tessdata_dir if _CFG.tessdata_dir else None
 needs_windows_tools = pytest.mark.skipif(
     sys.platform != "win32" or not EDGE.exists(), reason="needs Edge and Office on Windows"
 )
@@ -417,7 +419,9 @@ def test_has_language_without_tesseract(tmp_path: Path) -> None:
     assert not has_language(tmp_path / "tesseract.exe", "hun")
 
 
-@pytest.mark.skipif(not has_language(TESSERACT, "hun"), reason="Tesseract with hun not installed")
+@pytest.mark.skipif(
+    not has_language(TESSERACT, "hun", TESSDATA), reason="Tesseract with hun not installed"
+)
 def test_real_ocr(tmp_path: Path) -> None:
     from hu_invoice.handmade.scan import ocr
 
@@ -425,4 +429,4 @@ def test_real_ocr(tmp_path: Path) -> None:
     from PIL import ImageDraw, ImageFont
 
     ImageDraw.Draw(img).text((20, 30), "SZAMLA 2026/00042", fill=0, font=ImageFont.load_default(48))
-    assert "2026" in ocr(img, TESSERACT)
+    assert "2026" in ocr(img, TESSERACT, tessdata_dir=TESSDATA)
