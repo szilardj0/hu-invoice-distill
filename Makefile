@@ -16,7 +16,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards handmade-extract handmade-review handmade-build gen-data check-leakage baseline train eval bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline train eval bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -49,13 +49,19 @@ teacher-render:  ## Free-form renders by the local render teacher (Qwen3.6 on ll
 handmade-cards:  ## Printable data cards for the hand-made test set (data/handmade/)
 	$(RUN) python -m hu_invoice.handmade.cli cards --config configs/handmade.yaml
 
+handmade-fill:  ## Fill cards into templates_external/, export PDFs (Edge/Word/Excel), OCR a share
+	$(RUN) python -m hu_invoice.handmade.cli fill --config configs/handmade.yaml
+
+handmade-sample:  ## Pick the random spot-check sample of auto-filled invoices
+	$(RUN) python -m hu_invoice.handmade.cli sample --config configs/handmade.yaml
+
 handmade-extract:  ## Extract text from data/handmade/exports/ (PDF or TXT)
 	$(RUN) python -m hu_invoice.handmade.cli extract
 
 handmade-review:  ## Open the local review/labeling page (http://127.0.0.1:8765)
 	$(RUN) python -m hu_invoice.handmade.cli review
 
-handmade-build:  ## Write data/handmade/test_handmade.jsonl from items checked twice
+handmade-build:  ## Write data/handmade/test_handmade.jsonl from finished items
 	$(RUN) python -m hu_invoice.handmade.cli build
 
 gen-data:  ## Render records into train/val/test JSONL

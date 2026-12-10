@@ -1,9 +1,10 @@
-"""Hand-made test set CLI: `python -m hu_invoice.handmade.cli cards|extract|review|build`."""
+"""Test set CLI: `python -m hu_invoice.handmade.cli cards|fill|sample|extract|review|build`."""
 
 import csv
 import json
+import random
 import webbrowser
-from collections import Counter
+from dataclasses import asdict
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -12,19 +13,16 @@ import typer
 from hu_invoice.config import GenerationConfig, HandmadeConfig, load_config
 from hu_invoice.generator.io import write_jsonl
 from hu_invoice.handmade.cards import cards_document, make_cards
+from hu_invoice.handmade.fill import tools
+from hu_invoice.handmade.pipeline import build_rows, fill_items, sample_spot_checks
+from hu_invoice.handmade.scan import scan_and_ocr
 from hu_invoice.handmade.server import serve
 from hu_invoice.handmade.store import (
     Paths,
-    check_item,
     extract_all,
-    item_ids,
-    load_item,
     new_item,
-    read_text,
     save_item,
-    valid_checks,
 )
-from hu_invoice.schema import Invoice
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -120,36 +118,53 @@ def _tools(paths: Paths) -> dict[str, str]:
 
 
 @app.command()
-def build(root: RootOpt = DEFAULT_ROOT) -> None:
-    """Write test_handmade.jsonl from every item checked twice; report the rest."""
+def fill(
+    config: ConfigOpt = DEFAULT_CONFIG,
+    seed: Annotated[int | None, typer.Option(help="Override the config's seed.")] = None,
+    root: RootOpt = DEFAULT_ROOT,
+    only: Annotated[list[str] | None, typer.Option(help="Only these ids (repeatable).")] = None,
+    force: Annotated[bool, typer.Option(help="Re-export even if a PDF exists.")] = False,
+) -> None:
+    """Fill cards into their layout's template, export to PDF, extract text, scan + OCR a share."""
+    cfg = _config(config, seed)
     paths = Paths(root)
-    tools = _tools(paths)
-    rows: list[dict[str, Any]] = []
-    states: Counter[str] = Counter()
-    for item_id in item_ids(paths):
-        item = load_item(paths, item_id)
-        text = read_text(paths, item_id)
-        if valid_checks(item, text) < 2:
-            states[check_item(item, text).status] += 1
-            continue
-        states["done"] += 1
-        rows.append(
-            {
-                "id": item_id,
-                "source": item["source"],
-                "layout": item["layout"],
-                "tool": tools.get(item["layout"] or "", ""),
-                "category": item["category"],
-                "text": text,
-                "invoice": Invoice.model_validate(item["invoice"]).model_dump(mode="json"),
-            }
-        )
+    ocr = None
+    if cfg.tesseract_path.exists():
+        tesseract = cfg.tesseract_path
+
+        def ocr(pdf: Path, rng: random.Random) -> tuple[str, dict[str, Any]]:
+            text, params = scan_and_ocr(pdf, rng, tesseract)
+            return text, asdict(params)
+    else:
+        typer.echo(f"Tesseract not found at {cfg.tesseract_path}: scanned items wait for OCR.")
+    with tools(cfg.edge_path) as export:
+        report = fill_items(paths, cfg, export, ocr, set(only) if only else None, force)
+    typer.echo(f"Done: {dict(sorted(report.items()))}")
+
+
+@app.command()
+def sample(
+    config: ConfigOpt = DEFAULT_CONFIG,
+    seed: Annotated[int | None, typer.Option(help="Override the config's seed.")] = None,
+    root: RootOpt = DEFAULT_ROOT,
+) -> None:
+    """Pick the random spot-check sample (tops up to spot_check_size; picks stay picked)."""
+    cfg = _config(config, seed)
+    chosen = sample_spot_checks(Paths(root), cfg.spot_check_size, cfg.seed)
+    typer.echo(f"Spot-check sample: {len(chosen)} items: {', '.join(chosen)}")
+
+
+@app.command()
+def build(root: RootOpt = DEFAULT_ROOT) -> None:
+    """Write test_handmade.jsonl from every finished item; report the rest."""
+    paths = Paths(root)
+    rows, manifest = build_rows(paths, _tools(paths))
     write_jsonl(paths.test_set, rows)
-    manifest = {"items": len(rows), "by_state": dict(sorted(states.items()))}
     (root / "MANIFEST.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
-    typer.echo(f"Wrote {len(rows)} reviewed invoices to {paths.test_set}; states: {dict(states)}")
+    typer.echo(f"Wrote {len(rows)} invoices to {paths.test_set}")
+    typer.echo(json.dumps(manifest, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

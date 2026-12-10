@@ -41,3 +41,6 @@ Thumbs.db
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Filled documents before export (rebuilt by `make handmade-fill`)
+data/handmade/work/

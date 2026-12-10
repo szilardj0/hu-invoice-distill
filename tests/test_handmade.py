@@ -150,6 +150,7 @@ def test_extract_all_names_and_new_own_items(tmp_path: Path, invoice_data: dict[
         "new_own": ["own-001"],
         "bad_name": ["szamla.pdf"],
         "unknown": ["hm-999.txt"],
+        "auto": [],
     }
     assert paths.text("own-001").read_text(encoding="utf-8") == "saját\n"
     assert paths.item("own-001").exists()
@@ -215,7 +216,15 @@ def test_review_server_flow(server: Any, invoice_data: dict[str, Any]) -> None:
     base, _ = server
     assert "Kézi teszthalmaz" in httpx.get(base + "/").text
     assert httpx.get(base + "/api/items").json() == [
-        {"id": "hm-001", "source": "card", "layout": "L01", "status": "ok", "checks": 0}
+        {
+            "id": "hm-001",
+            "source": "card",
+            "layout": "L01",
+            "status": "ok",
+            "checks": 0,
+            "required": 2,
+            "done": False,
+        }
     ]
     detail = httpx.get(base + "/api/items/hm-001").json()
     assert detail["text"] == GOOD_EMAIL and detail["check"]["status"] == "ok"

@@ -64,7 +64,12 @@ class Paths:
         return self.items / f"{item_id}.json"
 
     def text(self, item_id: str) -> Path:
+        """The model input: PDF text, or OCR text for a scanned item."""
         return self.texts / f"{item_id}.txt"
+
+    def source_text(self, item_id: str) -> Path:
+        """For a scanned item: the clean PDF text the checker reads (OCR errors are wanted)."""
+        return self.texts / f"{item_id}.source.txt"
 
 
 # ---------------------------------------------------------------- items
@@ -81,6 +86,9 @@ def new_item(item_id: str, source: str, layout: str | None = None) -> dict[str, 
         "invoice": None,  # the label; None until an "own" invoice is labeled
         "checks": [],  # [{"step": 1|2, "date": ..., "fingerprint": ...}]
         "comment": "",
+        "auto": None,  # how the card was filled automatically (template, scan, label fingerprint)
+        "spot_check": False,  # in the random sample of auto items reviewed by hand
+        "excluded": False,  # the reviewer threw it out (e.g. a template garbled it)
     }
 
 
@@ -107,6 +115,25 @@ def item_ids(paths: Paths) -> list[str]:
 def read_text(paths: Paths, item_id: str) -> str | None:
     path = paths.text(item_id)
     return path.read_text(encoding="utf-8") if path.exists() else None
+
+
+def read_check_text(paths: Paths, item_id: str) -> str | None:
+    """The text the checker compares the label with."""
+    path = paths.source_text(item_id)
+    return path.read_text(encoding="utf-8") if path.exists() else read_text(paths, item_id)
+
+
+def label_fingerprint(invoice: Any) -> str:
+    blob = json.dumps(invoice, sort_keys=True, ensure_ascii=False)
+    return hashlib.sha256(blob.encode("utf-8")).hexdigest()[:16]
+
+
+def required_checks(item: dict[str, Any]) -> int:
+    """Two reviews for anything labeled or typed by hand, one for the spot-check sample, none
+    for other automatically filled cards (the checker alone decides those)."""
+    if not item.get("auto"):
+        return 2
+    return 1 if item.get("spot_check") else 0
 
 
 def fingerprint(item: dict[str, Any], text: str | None) -> str:
@@ -153,8 +180,17 @@ def extract_text(path: Path) -> str:
 
 
 def extract_all(paths: Paths) -> dict[str, list[str]]:
-    """(Re)extract every export; create an empty item for a new own-NNN export."""
-    report: dict[str, list[str]] = {"extracted": [], "new_own": [], "bad_name": [], "unknown": []}
+    """(Re)extract every export made by hand; create an empty item for a new own-NNN export.
+
+    Exports of automatically filled cards are skipped: `handmade fill` owns their texts.
+    """
+    report: dict[str, list[str]] = {
+        "extracted": [],
+        "new_own": [],
+        "bad_name": [],
+        "unknown": [],
+        "auto": [],
+    }
     paths.texts.mkdir(parents=True, exist_ok=True)
     for path in sorted(paths.exports.glob("*")) if paths.exports.exists() else []:
         if path.suffix.lower() not in EXPORT_SUFFIXES or not ID_PATTERN.match(path.stem):
@@ -168,6 +204,9 @@ def extract_all(paths: Paths) -> dict[str, list[str]]:
             else:
                 report["unknown"].append(path.name)
                 continue
+        elif load_item(paths, item_id).get("auto"):
+            report["auto"].append(item_id)
+            continue
         paths.text(item_id).write_text(extract_text(path), encoding="utf-8", newline="\n")
         report["extracted"].append(item_id)
     return report
@@ -234,3 +273,27 @@ def check_item(item: dict[str, Any], text: str | None) -> CheckResult:
     warnings += [{"field": i.field, "message": i.message} for i in validate_invoice(inv)]
     status = "problems" if problems else "warnings" if warnings else "ok"
     return CheckResult(status, problems, warnings)
+
+
+@dataclass(frozen=True)
+class ItemState:
+    """Where an item stands; `done` items go into the test set."""
+
+    status: str  # CheckResult.status, or "excluded"
+    checks: int
+    required: int
+    done: bool
+
+
+def item_state(paths: Paths, item: dict[str, Any]) -> ItemState:
+    text = read_text(paths, item["id"])
+    checks, required = valid_checks(item, text), required_checks(item)
+    if item.get("excluded"):
+        return ItemState("excluded", checks, required, False)
+    status = check_item(item, read_check_text(paths, item["id"])).status
+    if text is None:
+        status = "no_text"
+    # Unreviewed auto items need a clean check; reviewed ones may keep accepted warnings.
+    accepted = ("ok",) if required == 0 else ("ok", "warnings")
+    done = status in accepted and checks >= required
+    return ItemState(status, checks, required, done)

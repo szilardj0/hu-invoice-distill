@@ -13,7 +13,7 @@
   .badge { font-size: 11px; padding: 0 5px; border-radius: 8px; color: #fff; }
   .no_text { background: #aaa; } .needs_label { background: #888; } .problems { background: #c62828; }
   .warnings { background: #ef8f00; } .ok { background: #2e7d32; } .done1 { background: #1565c0; }
-  .done2 { background: #004d40; }
+  .done2 { background: #004d40; } .excluded { background: #555; }
   #textpane { width: 42%; overflow: auto; border-right: 1px solid #ccc; padding: 8px; }
   #textpane pre { font-family: Consolas, monospace; font-size: 12px; white-space: pre; margin: 0; }
   mark { background: #ffeb3b; }
@@ -35,7 +35,8 @@
 <body>
 <div id="list"><div class="filter"><select id="filter">
   <option value="">Mind</option><option value="todo">Teendő</option><option value="problems">Hibás</option>
-  <option value="no_text">Nincs szöveg</option><option value="done">Kész</option></select>
+  <option value="no_text">Nincs szöveg</option><option value="spot">Szúrópróba</option>
+  <option value="done">Kész</option><option value="excluded">Kizárva</option></select>
   <div id="counts"></div></div><div id="rows"></div></div>
 <div id="textpane"><pre id="text">Válassz egy számlát a bal oldali listából.</pre></div>
 <div id="form"></div>
@@ -50,12 +51,14 @@ const PARTY = [["name", "Név", "wide"], ["address", "Cím", "wide"], ["tax_numb
 const ITEM = [["description", "Megnevezés", "mid"], ["quantity", "Menny.", "num"], ["unit", "Egység", "num"],
               ["unit_price_net", "Nettó egységár", "num"], ["vat_rate", "ÁFA", "rate"], ["net_amount", "Nettó", "num"],
               ["vat_amount", "ÁFA összeg", "num"], ["gross_amount", "Bruttó", "num"]];
-let items = [], current = null, text = "";
+let items = [], current = null, current_item = null, text = "", excluded = false;
 
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-const statusClass = it => it.checks === 2 ? "done2" : it.checks === 1 ? "done1" : it.status;
-const statusText = it => it.checks === 2 ? "2/2" : it.checks === 1 ? "1/2" :
+const statusClass = it => it.status === "excluded" ? "excluded" : it.done ? "done2" : it.checks ? "done1" : it.status;
+const statusText = it => it.status === "excluded" ? "kizárva" : it.done ? (it.required ? "kész ✓" : "kész (auto)") :
+  it.checks ? `${it.checks}/${it.required}` :
   ({no_text: "nincs szöveg", needs_label: "címkézendő", problems: "hiba", warnings: "nézd meg", ok: "ellenőrizendő"})[it.status];
+const todo = it => !it.done && !["no_text", "excluded"].includes(it.status);
 
 async function api(method, url, body) {
   const r = await fetch(url, {method, headers: {"Content-Type": "application/json"}, body: body && JSON.stringify(body)});
@@ -67,12 +70,12 @@ async function api(method, url, body) {
 async function loadList() {
   items = await api("GET", "/api/items");
   const f = document.getElementById("filter").value;
-  const show = items.filter(it => !f || (f === "todo" ? it.checks < 2 && it.status !== "no_text" :
-    f === "done" ? it.checks === 2 : it.status === f && it.checks < 2));
+  const show = items.filter(it => !f || (f === "todo" ? todo(it) : f === "done" ? it.done :
+    f === "spot" ? it.required === 1 : it.status === f && !it.done));
   document.getElementById("rows").innerHTML = show.map(it =>
     `<div class="row ${current === it.id ? "active" : ""}" onclick="openItem('${it.id}')">
      <span>${it.id}</span><span class="badge ${statusClass(it)}">${statusText(it)}</span></div>`).join("");
-  const done = items.filter(it => it.checks === 2).length;
+  const done = items.filter(it => it.done).length;
   const texts = items.filter(it => it.status !== "no_text").length;
   document.getElementById("counts").innerHTML = `Kész: ${done} / ${items.length}<br>Szöveg van: ${texts}`;
 }
@@ -94,9 +97,12 @@ function renderForm(d) {
   const rows = (inv.line_items || []).map((li, i) => `<tr>${ITEM.map(([k, , c]) => `<td>${input(`line_items.${i}.${k}`, li[k], c)}</td>`).join("")}
      <td><button onclick="removeRow(${i})" title="Sor törlése">✕</button></td></tr>`).join("");
   document.getElementById("form").innerHTML = `
-    <div class="bar"><b>${it.id}</b> · ${it.source === "card" ? "adatlap" : "saját"} · ellenőrzés: ${d.checks}/2
+    <div class="bar"><b>${it.id}</b> · ${it.source === "card" ? "adatlap" : "saját"}
+      ${it.auto ? `· sablon: ${esc(it.auto.template)}${it.auto.scan ? " · szkennelt (OCR)" : ""}` : ""}
+      · ellenőrzés: ${d.checks}/${d.required}${it.excluded ? " · <b>KIZÁRVA</b>" : ""}
       <br><button class="main" onclick="save()">Mentés (Ctrl+S)</button>
       <button onclick="check()">Ellenőriztem ✓</button>
+      <button onclick="toggleExclude(${!it.excluded})">${it.excluded ? "Visszaveszem" : "Kizárom ✕"}</button>
       ${field("layout", "Elrendezés", it.layout, "num")}
       <div id="msgs"></div></div>
     <fieldset><legend>Számla</legend>
@@ -121,6 +127,7 @@ function showMessages(c) {
   if (c.status === "no_text") lines.push(["w", "Még nincs szöveg: tedd az exportot az exports mappába, és futtasd: make handmade-extract"]);
   if (c.status === "needs_label") lines.push(["w", "Töltsd ki a címkét a szöveg alapján, majd ments."]);
   if (c.status === "ok") lines.push(["i", "Minden érték megvan a szövegben. Nézd át, és nyomd meg: Ellenőriztem ✓"]);
+  if (current_item?.auto?.scan) lines.push(["i", "Szkennelt számla: a bal oldali szöveg OCR-hibás, ez szándékos. Azt nézd, hogy a címke a számlát írja-e le."]);
   c.problems.forEach(p => lines.push(["p", `Hiba – ${p.field}: ${p.message}`]));
   c.warnings.forEach(w => lines.push(["w", `Nézd meg – ${w.field ? w.field + ": " : ""}${w.message}`]));
   document.getElementById("msgs").innerHTML = lines.map(([k, t]) => `<div class="${k}">${esc(t)}</div>`).join("");
@@ -155,13 +162,14 @@ function collect() {
     }
     obj[keys[keys.length - 1]] = value;
   });
-  return {invoice: inv, layout, comment};
+  return {invoice: inv, layout, comment, excluded};
 }
 
 async function openItem(id) {
   current = id;
   const d = await api("GET", `/api/items/${id}`);
   text = d.text ?? "(még nincs szöveg)";
+  current_item = d.item; excluded = !!d.item.excluded;
   document.getElementById("text").textContent = text;
   renderForm(d);
   loadList();
@@ -169,6 +177,7 @@ async function openItem(id) {
 
 async function save() {
   const d = await api("PUT", `/api/items/${current}`, collect());
+  current_item = d.item;
   renderForm(d);
   loadList();
 }
@@ -179,9 +188,14 @@ async function check() {
     const d = await api("POST", `/api/items/${current}/check`);
     renderForm(d);
     await loadList();
-    const next = items.find(it => it.checks < 2 && it.status !== "no_text" && it.id !== current);
+    const next = items.find(it => todo(it) && it.required > 0 && it.id !== current);
     if (next) openItem(next.id);
   } catch (e) { alert(e.message); }
+}
+
+async function toggleExclude(value) {
+  excluded = value;
+  await save();
 }
 
 async function addRow() {

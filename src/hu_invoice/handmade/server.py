@@ -1,7 +1,8 @@
 """A local review page for the hand-made test set: text on the left, label form on the right.
 
 Standard library only; it listens on 127.0.0.1 and reads/writes the files described in
-store.py. Saving re-runs the checker; "Ellenőriztem" records a review step (two are needed).
+store.py. Saving re-runs the checker; "Ellenőriztem" records a review step (see
+store.required_checks for how many an item needs).
 """
 
 import json
@@ -19,34 +20,39 @@ from hu_invoice.handmade.store import (
     add_check,
     check_item,
     item_ids,
+    item_state,
     load_item,
+    read_check_text,
     read_text,
     save_item,
-    valid_checks,
 )
 from hu_invoice.schema import Invoice
 
 
 def summary(paths: Paths, item_id: str) -> dict[str, Any]:
     item = load_item(paths, item_id)
-    text = read_text(paths, item_id)
+    state = item_state(paths, item)
     return {
         "id": item_id,
         "source": item["source"],
         "layout": item["layout"],
-        "status": check_item(item, text).status,
-        "checks": valid_checks(item, text),
+        "status": state.status,
+        "checks": state.checks,
+        "required": state.required,
+        "done": state.done,
     }
 
 
 def detail(paths: Paths, item_id: str) -> dict[str, Any]:
     item = load_item(paths, item_id)
-    text = read_text(paths, item_id)
+    state = item_state(paths, item)
     return {
         "item": item,
-        "text": text,
-        "check": check_item(item, text).to_json(),
-        "checks": valid_checks(item, text),
+        "text": read_text(paths, item_id),
+        "check": check_item(item, read_check_text(paths, item_id)).to_json(),
+        "checks": state.checks,
+        "required": state.required,
+        "done": state.done,
     }
 
 
@@ -60,16 +66,16 @@ def update(paths: Paths, item_id: str, body: dict[str, Any]) -> dict[str, Any]:
         item["invoice"] = invoice  # keep the user's work; the checker lists what is wrong
     item["layout"] = body.get("layout") or item["layout"]
     item["comment"] = body.get("comment", item["comment"])
+    item["excluded"] = bool(body.get("excluded", item.get("excluded", False)))
     save_item(paths, item)
     return detail(paths, item_id)
 
 
 def mark_checked(paths: Paths, item_id: str, today: date) -> dict[str, Any] | None:
     item = load_item(paths, item_id)
-    text = read_text(paths, item_id)
-    if check_item(item, text).status not in ("ok", "warnings"):
+    if check_item(item, read_check_text(paths, item_id)).status not in ("ok", "warnings"):
         return None
-    add_check(item, text, today)
+    add_check(item, read_text(paths, item_id), today)
     save_item(paths, item)
     return detail(paths, item_id)
 

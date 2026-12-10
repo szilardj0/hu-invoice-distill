@@ -126,6 +126,12 @@ HandmadeCategory = Literal[
 ]
 
 
+class LayoutConfig(_Config):
+    template: str
+    number_style: Literal["space_comma", "dot_comma", "plain_comma", "plain_dot"]
+    date_style: Literal["dotted", "spaced", "long", "iso"]
+
+
 class HandmadeConfig(_Config):
     """The hand-made test set (SPEC §5.3): which held-out records become data cards."""
 
@@ -137,6 +143,13 @@ class HandmadeConfig(_Config):
     cards_per_layout: int = Field(ge=1)
     # Cards per category, filled rarest first; the total is the number of cards.
     quotas: dict[HandmadeCategory, int]
+    # Automatic filling (handmade/fill.py): layout id -> third-party template and its styles.
+    templates_dir: Path = Path("templates_external")
+    layouts: dict[str, LayoutConfig] = Field(default_factory=dict)
+    scan_rate: float = Field(default=0.3, ge=0, le=1)  # share of filled cards scanned + OCR'd
+    spot_check_size: int = Field(default=40, ge=0)  # random auto-accepted items reviewed by hand
+    edge_path: Path = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
+    tesseract_path: Path = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
 
 
 C = TypeVar("C", bound=BaseModel)

@@ -135,3 +135,10 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   two "checked" steps on the exact same label and text (a content fingerprint), so any edit resets
   them. Own invoices (own-NNN) are labeled in the same local page; the teacher never drafts labels,
   so the test set cannot favour the teacher's mistakes.
+- **Automated instead of typed (2026-12-10).** Typing 200 cards by hand (~25-35 h) was not
+  sustainable. Cards are now filled into third-party templates by script and exported to PDF by
+  Word/Excel/Edge; a share goes through a simulated scan + Tesseract OCR. What stays manual: a
+  random 40-item spot check (its error rate is reported) and 10-20 fully hand-made own invoices.
+  Weakness kept visible in the README: only the layout is unseen, the contents share the
+  generator's distribution. Test-only templates live under `templates_external/` and are never
+  read by the training renderers (enforced by a test).

@@ -1,41 +1,41 @@
-# Hand-made test set
+# External-template test set
 
-The primary test set (SPEC §5.3): invoices typed into **real tools** from data cards, exported,
-and reviewed twice. Everything here is synthetic. Generated with `make handmade-cards`
-(`configs/handmade.yaml`); card records use indices ≥ 1,000,000, which `gen-records` never
-reaches, so no card invoice can be in train/val.
+The headline test set (SPEC §5.3). Everything here is synthetic. 200 held-out records
+(`configs/handmade.yaml`; indices ≥ 1,000,000, which `gen-records` never reaches) are filled
+automatically into ~20 **third-party templates** (`templates_external/`) that the training
+generator never uses, exported to PDF by real tools (Edge, Word, Excel) and read back by PDF text
+extraction. About 30% also go through a simulated scan and real OCR (Tesseract): their input is
+the OCR text, while the checker reads the clean PDF text.
 
-## Workflow
+Caveat: the layouts are new to the model, but the field contents come from the same generator as
+the training data. The hand-made `own-NNN` invoices are the slice without that caveat.
 
-1. **Print / open `cards.html`.** Each card (`hm-001` … `hm-200`) lists one invoice and its
-   layout id (`L01` … `L20`, 10 cards each). Values marked *"nincs, ne írd rá"* must not appear
-   on the invoice. Notes under *Megjegyzés* must be copied word for word.
-2. **One tool per layout.** Pick a different template or tool for each layout id (Word,
-   LibreOffice, Excel, Google Docs/Sheets, a no-signup online invoice generator, an e-mail body)
-   and note it in `layouts.csv`. Do **not** use a real Hungarian invoicing service in live
-   mode: they report every issued invoice to NAV.
-3. **Type the card in and export** to `exports/<card id>.pdf` (or `.txt` for an e-mail). When
-   printing to PDF from a browser, turn off headers and footers.
-4. **Own invoices (optional):** make up an invoice yourself, export it as `exports/own-001.pdf`,
-   `own-002.pdf`, …; you label it in step 6.
-5. **`make handmade-extract`** extracts the text of every export into `texts/`.
-6. **`make handmade-review`** opens a local page (http://127.0.0.1:8765). For each invoice it
-   shows the text, the label form, and the checker's findings:
-   - *Hiba* (red): a label value is not in the text, or the label is invalid: fix the label
-     (if the tool changed a value, e.g. rounding) or the export.
-   - *Nézd meg* (orange): text the label does not contain, or arithmetic that does not add up:
-     look, then accept or fix.
-   - Press **Ellenőriztem ✓** after reviewing. Each invoice needs two reviews, ideally on
-     different days; editing the label or re-exporting resets them.
-7. **`make handmade-build`** writes `test_handmade.jsonl` from every invoice reviewed twice.
+## Pipeline
+
+1. `make handmade-cards`: data cards (`cards.html`) and one item file per card.
+2. `make handmade-fill`: fill each card into its layout's template, export, extract, OCR.
+   Rerunning reuses existing PDFs; after installing Tesseract it adds the missing OCR texts.
+3. `make handmade-sample`: pick 40 random auto-accepted invoices for the spot check.
+4. `make handmade-review`: local review page (http://127.0.0.1:8765):
+   - spot-check items: compare label and invoice, fix the label if needed, press
+     **Ellenőriztem ✓** (one review); **Kizárom ✕** removes a garbled one;
+   - own invoices (`exports/own-001.pdf`, … then `make handmade-extract`): label them in the
+     form, review twice on different days.
+5. `make handmade-build`: `test_handmade.jsonl` and `MANIFEST.json` (keep rate, spot-check
+   outcome: how many labels the reviewer had to change).
+
+An item is in the test set when it is not excluded and:
+- auto-filled, not sampled: the checker finds every label value in the PDF text and nothing extra;
+- spot-check sample: one review;
+- own invoice (or a card typed by hand): two reviews.
 
 ## Files
 
 | Path | What |
 |---|---|
-| `cards.html` | printable data cards |
-| `layouts.csv` | layout id → tool used |
-| `exports/` | your PDF/TXT exports |
-| `texts/` | extracted text (model input) |
-| `items/<id>.json` | label, review steps, comment |
+| `cards.html` | data cards (also usable for typing invoices by hand) |
+| `exports/` | PDFs (auto-filled) and hand-made exports |
+| `work/` | the filled HTML/DOCX/XLSX before export (debugging) |
+| `texts/<id>.txt` | model input; `<id>.source.txt` = clean PDF text of a scanned item |
+| `items/<id>.json` | label, fill details, review steps |
 | `test_handmade.jsonl` | the finished test set |

@@ -107,7 +107,7 @@ Each record becomes input text in several ways:
 ### 5.3 Splits
 - **Template-disjoint splits:** a subset of templates (~20%) is reserved for `test/` only, so the test measures generalization to unseen layouts.
 - Sizes: train up to 10k, val 500, synthetic test 500.
-- **Hand-verified test set:** 200–300 additional invoices made manually in real tools (Word, Excel, free invoicing software, an invoice-generating website) with fake data, then exported to text. Labels are created and double-checked by hand. This is the headline test set. Report results on both test sets separately.
+- **External-template test set** (`data/handmade/`, the headline test set): 200 held-out records filled automatically into ~20 **third-party templates** (Word and Excel templates, permissively licensed HTML invoice templates) that the training generator never uses, exported to PDF by the real tools (Word, Excel, Edge) and turned back into text by PDF text extraction; a share also goes through a simulated scan and real OCR (Tesseract). The record is the label; an automatic checker drops items whose text lost a value, and a random sample of 40 is reviewed by hand (the error rate found is reported). Plus 10–20 invoices made up and labeled entirely by hand, checked twice, reported as their own slice. Caveat, stated in the README: layouts are new to the model but field contents come from the same generator as the training data. Report results on both test sets separately.
 - **Leakage check (`make check-leakage`):** MinHash or n-gram Jaccard similarity between every test item and train/val; fail if any pair exceeds a threshold (start at 0.8).
 
 ## 6. Teacher

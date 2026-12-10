@@ -1,5 +1,5 @@
-# Hand-made test set (SPEC §5.3). Data cards come from held-out records that the user types into
-# real tools (Word, Excel, online generators); see data/handmade/README.md.
+# External-template test set (SPEC §5.3). Data cards come from held-out records and are filled
+# automatically into third-party templates (templates_external/); see data/handmade/README.md.
 seed: 20261210
 generation_config: configs/generation.yaml
 index_offset: 1000000
@@ -16,3 +16,12 @@ quotas:                  # filled in this order (rarest first); sums to 200
   missing_optional: 20
   private_buyer: 15
   domestic_normal: 58
+
+# Automatic filling: layout id -> template in templates_external/<template>/ and value styles.
+# Layouts without an entry are skipped by `handmade fill`.
+templates_dir: templates_external
+layouts: {}
+scan_rate: 0.3          # share of filled invoices that go through simulated scan + Tesseract OCR
+spot_check_size: 40     # random auto-accepted invoices reviewed by hand; the error rate is reported
+edge_path: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+tesseract_path: "C:/Program Files/Tesseract-OCR/tesseract.exe"
