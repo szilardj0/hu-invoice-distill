@@ -1,0 +1,100 @@
+{
+  "id": "hm-136",
+  "source": "card",
+  "layout": "L14",
+  "category": "storno",
+  "record_id": "rec-1000179",
+  "notes": [
+    "Az eredeti számla sorszáma: E-ABC-2024-9928"
+  ],
+  "invoice": {
+    "invoice_number": "E-ABC-2024-9943",
+    "invoice_type": "storno",
+    "issue_date": "2024-02-05",
+    "delivery_date": "2024-02-02",
+    "due_date": "2024-03-06",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Somló Szoftver Kft.",
+      "tax_number": "31545662-2-43",
+      "eu_vat_number": null,
+      "address": "1058 Budapest, Mártírok útja 12.",
+      "bank_account": "10395747-23246715"
+    },
+    "buyer": {
+      "name": "Török Judit",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6500 Baja, Kölcsey utca 23.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": -2.5,
+        "unit": "óra",
+        "unit_price_net": 15700,
+        "vat_rate": "27",
+        "net_amount": -39250,
+        "vat_amount": -10598,
+        "gross_amount": -49848
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": -1,
+        "unit": "óra",
+        "unit_price_net": 16800,
+        "vat_rate": "27",
+        "net_amount": -16800,
+        "vat_amount": -4536,
+        "gross_amount": -21336
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": -20,
+        "unit": "db",
+        "unit_price_net": 88400,
+        "vat_rate": "27",
+        "net_amount": -1768000,
+        "vat_amount": -477360,
+        "gross_amount": -2245360
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 75800,
+        "vat_rate": "27",
+        "net_amount": -75800,
+        "vat_amount": -20466,
+        "gross_amount": -96266
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": -8,
+        "unit": "db",
+        "unit_price_net": 88900,
+        "vat_rate": "27",
+        "net_amount": -711200,
+        "vat_amount": -192024,
+        "gross_amount": -903224
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": -3,
+        "unit": "hó",
+        "unit_price_net": 49900,
+        "vat_rate": "27",
+        "net_amount": -149700,
+        "vat_amount": -40419,
+        "gross_amount": -190119
+      }
+    ],
+    "total_net": -2760750,
+    "total_vat": -745403,
+    "total_gross": -3506153
+  },
+  "checks": [],
+  "comment": ""
+}

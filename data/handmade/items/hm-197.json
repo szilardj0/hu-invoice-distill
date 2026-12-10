@@ -1,0 +1,60 @@
+{
+  "id": "hm-197",
+  "source": "card",
+  "layout": "L20",
+  "category": "foreign_currency",
+  "record_id": "rec-1000126",
+  "notes": [
+    "Az áthárított adó forintban: 354 798 Ft (MNB árfolyam: 1 EUR = 405,28 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "2024-003975",
+    "invoice_type": "normal",
+    "issue_date": "2024-10-07",
+    "delivery_date": "2024-10-05",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "EUR",
+    "seller": {
+      "name": "Hegyalja Könyvelő és Szolgáltató Kft.",
+      "tax_number": "30926660-2-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Táncsics Mihály utca 137.",
+      "bank_account": "12071812-35545617-43221084"
+    },
+    "buyer": {
+      "name": "Mátra Informatikai Kft.",
+      "tax_number": "28207007-2-07",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Széchenyi tér 49.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 141.21,
+        "vat_rate": "27",
+        "net_amount": 2824.2,
+        "vat_amount": 762.53,
+        "gross_amount": 3586.73
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 83.64,
+        "vat_rate": "27",
+        "net_amount": 418.2,
+        "vat_amount": 112.91,
+        "gross_amount": 531.11
+      }
+    ],
+    "total_net": 3242.4,
+    "total_vat": 875.44,
+    "total_gross": 4117.84
+  },
+  "checks": [],
+  "comment": ""
+}

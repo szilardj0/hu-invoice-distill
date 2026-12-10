@@ -1,0 +1,88 @@
+{
+  "id": "hm-084",
+  "source": "card",
+  "layout": "L09",
+  "category": "missing_optional",
+  "record_id": "rec-1000146",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2025/00519",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-02",
+    "delivery_date": "2025-05-30",
+    "due_date": null,
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bakony Építőipari Kft.",
+      "tax_number": "27403231-2-41",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Pannon Catering Kft.",
+      "tax_number": "30154982-2-05",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kőműves munka",
+        "quantity": 3,
+        "unit": null,
+        "unit_price_net": 10500,
+        "vat_rate": "27",
+        "net_amount": 31500,
+        "vat_amount": 8505,
+        "gross_amount": 40005
+      },
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 6,
+        "unit": null,
+        "unit_price_net": 35000,
+        "vat_rate": "27",
+        "net_amount": 210000,
+        "vat_amount": 56700,
+        "gross_amount": 266700
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 2.5,
+        "unit": null,
+        "unit_price_net": 12600,
+        "vat_rate": "27",
+        "net_amount": 31500,
+        "vat_amount": 8505,
+        "gross_amount": 40005
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 3030,
+        "vat_rate": "27",
+        "net_amount": 3030,
+        "vat_amount": 818,
+        "gross_amount": 3848
+      },
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 21100,
+        "vat_rate": "27",
+        "net_amount": 21100,
+        "vat_amount": 5697,
+        "gross_amount": 26797
+      }
+    ],
+    "total_net": 297130,
+    "total_vat": 80225,
+    "total_gross": 377355
+  },
+  "checks": [],
+  "comment": ""
+}

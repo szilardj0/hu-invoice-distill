@@ -1,0 +1,110 @@
+{
+  "id": "hm-091",
+  "source": "card",
+  "layout": "L10",
+  "category": "domestic_normal",
+  "record_id": "rec-1000090",
+  "notes": [
+    "Az Áfa tv. tárgyi hatályán kívüli tétel."
+  ],
+  "invoice": {
+    "invoice_number": "E-MTX-2026-1480",
+    "invoice_type": "normal",
+    "issue_date": "2026-02-04",
+    "delivery_date": "2026-01-30",
+    "due_date": "2026-04-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kőris Futár Kft.",
+      "tax_number": "17739203-2-07",
+      "eu_vat_number": "HU17739203",
+      "address": "8019 Székesfehérvár, Zrínyi Miklós utca 1.",
+      "bank_account": "12093379-77862820-04701354"
+    },
+    "buyer": {
+      "name": "Orosz és Társa Kft.",
+      "tax_number": "12510788-2-41",
+      "eu_vat_number": null,
+      "address": "1157 Budapest, Kossuth Lajos utca 85.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 6,
+        "unit": "csomag",
+        "unit_price_net": 4310,
+        "vat_rate": "27",
+        "net_amount": 25860,
+        "vat_amount": 6982,
+        "gross_amount": 32842
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 4,
+        "unit": "alkalom",
+        "unit_price_net": 12600,
+        "vat_rate": "27",
+        "net_amount": 50400,
+        "vat_amount": 13608,
+        "gross_amount": 64008
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 175,
+        "unit": "km",
+        "unit_price_net": 414,
+        "vat_rate": "27",
+        "net_amount": 72450,
+        "vat_amount": 19562,
+        "gross_amount": 92012
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 0.5,
+        "unit": "óra",
+        "unit_price_net": 10800,
+        "vat_rate": "27",
+        "net_amount": 5400,
+        "vat_amount": 1458,
+        "gross_amount": 6858
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 3,
+        "unit": "raklaphely",
+        "unit_price_net": 4320,
+        "vat_rate": "27",
+        "net_amount": 12960,
+        "vat_amount": 3499,
+        "gross_amount": 16459
+      },
+      {
+        "description": "Raklap",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 3040,
+        "vat_rate": "27",
+        "net_amount": 36480,
+        "vat_amount": 9850,
+        "gross_amount": 46330
+      },
+      {
+        "description": "Késedelmi kötbér",
+        "quantity": 6,
+        "unit": "alkalom",
+        "unit_price_net": 61900,
+        "vat_rate": "ATK",
+        "net_amount": 371400,
+        "vat_amount": 0,
+        "gross_amount": 371400
+      }
+    ],
+    "total_net": 574950,
+    "total_vat": 54959,
+    "total_gross": 629909
+  },
+  "checks": [],
+  "comment": ""
+}

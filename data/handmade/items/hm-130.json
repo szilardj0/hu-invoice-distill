@@ -1,0 +1,70 @@
+{
+  "id": "hm-130",
+  "source": "card",
+  "layout": "L13",
+  "category": "storno",
+  "record_id": "rec-1000197",
+  "notes": [
+    "Az eredeti számla sorszáma: ABC/2026/2351"
+  ],
+  "invoice": {
+    "invoice_number": "ABC/2026/2452",
+    "invoice_type": "storno",
+    "issue_date": "2026-06-14",
+    "delivery_date": "2026-06-14",
+    "due_date": "2026-06-22",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Vörös Ildikó e.v.",
+      "tax_number": "93647443-2-41",
+      "eu_vat_number": null,
+      "address": "1041 Budapest, Petőfi Sándor utca 115.",
+      "bank_account": "11481988-79367177-78008512"
+    },
+    "buyer": {
+      "name": "Pannon Rendszerház Kft.",
+      "tax_number": "19231969-2-03",
+      "eu_vat_number": null,
+      "address": "6001 Kecskemét, Madách Imre utca 97.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Sör 0,5 l",
+        "quantity": -177,
+        "unit": "db",
+        "unit_price_net": 870,
+        "vat_rate": "27",
+        "net_amount": -153990,
+        "vat_amount": -41577,
+        "gross_amount": -195567
+      },
+      {
+        "description": "Szállás",
+        "quantity": -8,
+        "unit": "éj",
+        "unit_price_net": 53700,
+        "vat_rate": "18",
+        "net_amount": -429600,
+        "vat_amount": -77328,
+        "gross_amount": -506928
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": -5,
+        "unit": "fő",
+        "unit_price_net": 12200,
+        "vat_rate": "5",
+        "net_amount": -61000,
+        "vat_amount": -3050,
+        "gross_amount": -64050
+      }
+    ],
+    "total_net": -644590,
+    "total_vat": -121955,
+    "total_gross": -766545
+  },
+  "checks": [],
+  "comment": ""
+}

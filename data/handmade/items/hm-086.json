@@ -1,0 +1,120 @@
+{
+  "id": "hm-086",
+  "source": "card",
+  "layout": "L09",
+  "category": "long",
+  "record_id": "rec-1000047",
+  "notes": [
+    "Az Áfa tv. tárgyi hatályán kívüli tétel."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-9347",
+    "invoice_type": "normal",
+    "issue_date": "2025-01-02",
+    "delivery_date": "2024-12-31",
+    "due_date": "2025-01-17",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Vadrózsa Bisztró és Szolgáltató Kft.",
+      "tax_number": "33466732-2-43",
+      "eu_vat_number": null,
+      "address": "1223 Budapest, Vörösmarty tér 103. 7/2.",
+      "bank_account": "10826276-28313133"
+    },
+    "buyer": {
+      "name": "Vincze Zoltán",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Vörösmarty tér 141. 6/22.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kávé",
+        "quantity": 153,
+        "unit": "db",
+        "unit_price_net": 566,
+        "vat_rate": "5",
+        "net_amount": 86598,
+        "vat_amount": 4330,
+        "gross_amount": 90928
+      },
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 82,
+        "unit": "db",
+        "unit_price_net": 955,
+        "vat_rate": "27",
+        "net_amount": 78310,
+        "vat_amount": 21144,
+        "gross_amount": 99454
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 42,
+        "unit": "db",
+        "unit_price_net": 987,
+        "vat_rate": "5",
+        "net_amount": 41454,
+        "vat_amount": 2073,
+        "gross_amount": 43527
+      },
+      {
+        "description": "Szállás",
+        "quantity": 1,
+        "unit": "éj",
+        "unit_price_net": 64800,
+        "vat_rate": "18",
+        "net_amount": 64800,
+        "vat_amount": 11664,
+        "gross_amount": 76464
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 14300,
+        "vat_rate": "5",
+        "net_amount": 14300,
+        "vat_amount": 715,
+        "gross_amount": 15015
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 28700,
+        "vat_rate": "27",
+        "net_amount": 28700,
+        "vat_amount": 7749,
+        "gross_amount": 36449
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 12,
+        "unit": "adag",
+        "unit_price_net": 3520,
+        "vat_rate": "5",
+        "net_amount": 42240,
+        "vat_amount": 2112,
+        "gross_amount": 44352
+      },
+      {
+        "description": "Kártérítés",
+        "quantity": 8,
+        "unit": "alkalom",
+        "unit_price_net": 108100,
+        "vat_rate": "ATK",
+        "net_amount": 864800,
+        "vat_amount": 0,
+        "gross_amount": 864800
+      }
+    ],
+    "total_net": 1221202,
+    "total_vat": 49787,
+    "total_gross": 1270989
+  },
+  "checks": [],
+  "comment": ""
+}

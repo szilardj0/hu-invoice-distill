@@ -1,0 +1,130 @@
+{
+  "id": "hm-115",
+  "source": "card",
+  "layout": "L12",
+  "category": "vat_exempt",
+  "record_id": "rec-1000043",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "2026-006943",
+    "invoice_type": "normal",
+    "issue_date": "2026-08-06",
+    "delivery_date": "2026-07-30",
+    "due_date": "2026-09-05",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kőris Áruház és Szolgáltató Kft.",
+      "tax_number": "38315208-1-17",
+      "eu_vat_number": null,
+      "address": "7100 Szekszárd, Rákóczi út 39. 4/28.",
+      "bank_account": "11793825-45918763-20614642"
+    },
+    "buyer": {
+      "name": "Tölgy Tetőfedő és Szolgáltató Zrt.",
+      "tax_number": "12228753-2-44",
+      "eu_vat_number": null,
+      "address": "7100 Szekszárd, Arany János utca 9.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kenyér",
+        "quantity": 185,
+        "unit": "kg",
+        "unit_price_net": 734,
+        "vat_rate": "AAM",
+        "net_amount": 135790,
+        "vat_amount": 0,
+        "gross_amount": 135790
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 1,
+        "unit": "doboz",
+        "unit_price_net": 13600,
+        "vat_rate": "AAM",
+        "net_amount": 13600,
+        "vat_amount": 0,
+        "gross_amount": 13600
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 1,
+        "unit": "l",
+        "unit_price_net": 3380,
+        "vat_rate": "AAM",
+        "net_amount": 3380,
+        "vat_amount": 0,
+        "gross_amount": 3380
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 17000,
+        "vat_rate": "AAM",
+        "net_amount": 340000,
+        "vat_amount": 0,
+        "gross_amount": 340000
+      },
+      {
+        "description": "Napilap",
+        "quantity": 59,
+        "unit": "db",
+        "unit_price_net": 440,
+        "vat_rate": "AAM",
+        "net_amount": 25960,
+        "vat_amount": 0,
+        "gross_amount": 25960
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 13400,
+        "vat_rate": "AAM",
+        "net_amount": 107200,
+        "vat_amount": 0,
+        "gross_amount": 107200
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 68,
+        "unit": "db",
+        "unit_price_net": 60,
+        "vat_rate": "AAM",
+        "net_amount": 4080,
+        "vat_amount": 0,
+        "gross_amount": 4080
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 3,
+        "unit": "pár",
+        "unit_price_net": 1500,
+        "vat_rate": "AAM",
+        "net_amount": 4500,
+        "vat_amount": 0,
+        "gross_amount": 4500
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 1,
+        "unit": "kg",
+        "unit_price_net": 2840,
+        "vat_rate": "AAM",
+        "net_amount": 2840,
+        "vat_amount": 0,
+        "gross_amount": 2840
+      }
+    ],
+    "total_net": 637350,
+    "total_vat": 0,
+    "total_gross": 637350
+  },
+  "checks": [],
+  "comment": ""
+}

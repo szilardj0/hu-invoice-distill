@@ -1,0 +1,70 @@
+{
+  "id": "hm-159",
+  "source": "card",
+  "layout": "L16",
+  "category": "missing_optional",
+  "record_id": "rec-1000282",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-KSZ-2024-2214",
+    "invoice_type": "normal",
+    "issue_date": "2024-03-04",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Németh Tibor e.v.",
+      "tax_number": "87257108-2-28",
+      "eu_vat_number": null,
+      "address": "9400 Sopron, Damjanich utca 45. 3/17.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Biró Menedzsment Kft.",
+      "tax_number": "25913473-2-17",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fogorvosi kezelés",
+        "quantity": 12,
+        "unit": "alkalom",
+        "unit_price_net": 53100,
+        "vat_rate": "TAM",
+        "net_amount": 637200,
+        "vat_amount": 0,
+        "gross_amount": 637200
+      },
+      {
+        "description": "Felnőttképzési tanfolyam",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 224200,
+        "vat_rate": "TAM",
+        "net_amount": 224200,
+        "vat_amount": 0,
+        "gross_amount": 224200
+      },
+      {
+        "description": "Nyelvóra",
+        "quantity": 10,
+        "unit": "óra",
+        "unit_price_net": 6400,
+        "vat_rate": "TAM",
+        "net_amount": 64000,
+        "vat_amount": 0,
+        "gross_amount": 64000
+      }
+    ],
+    "total_net": 925400,
+    "total_vat": 0,
+    "total_gross": 925400
+  },
+  "checks": [],
+  "comment": ""
+}

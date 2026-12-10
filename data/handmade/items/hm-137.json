@@ -1,0 +1,68 @@
+{
+  "id": "hm-137",
+  "source": "card",
+  "layout": "L14",
+  "category": "missing_optional",
+  "record_id": "rec-1000124",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2025-9168",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-28",
+    "delivery_date": "2025-10-28",
+    "due_date": "2025-11-12",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Vadrózsa Kereskedelmi Kft.",
+      "tax_number": "13675488-2-43",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "12003471-80122218"
+    },
+    "buyer": {
+      "name": "Kis Judit",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6721 Szeged, Hunyadi János utca 89.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 9350,
+        "vat_rate": "27",
+        "net_amount": 9350,
+        "vat_amount": 2525,
+        "gross_amount": 11875
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 8,
+        "unit": null,
+        "unit_price_net": 24100,
+        "vat_rate": "5",
+        "net_amount": 192800,
+        "vat_amount": 9640,
+        "gross_amount": 202440
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 66,
+        "unit": null,
+        "unit_price_net": 65,
+        "vat_rate": "5",
+        "net_amount": 4290,
+        "vat_amount": 215,
+        "gross_amount": 4505
+      }
+    ],
+    "total_net": 206440,
+    "total_vat": 12380,
+    "total_gross": 218820
+  },
+  "checks": [],
+  "comment": ""
+}

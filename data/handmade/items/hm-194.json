@@ -1,0 +1,68 @@
+{
+  "id": "hm-194",
+  "source": "card",
+  "layout": "L20",
+  "category": "domestic_normal",
+  "record_id": "rec-1000037",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-006421",
+    "invoice_type": "normal",
+    "issue_date": "2026-11-16",
+    "delivery_date": "2026-11-11",
+    "due_date": "2027-01-15",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Rácz Nóra e.v.",
+      "tax_number": "74461916-2-34",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Hunyadi János utca 106.",
+      "bank_account": "10173619-96220229"
+    },
+    "buyer": {
+      "name": "Kőris Tanácsadó Bt.",
+      "tax_number": "17944775-2-10",
+      "eu_vat_number": null,
+      "address": "3300 Eger, Rózsa utca 18.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 5,
+        "unit": "adag",
+        "unit_price_net": 2580,
+        "vat_rate": "5",
+        "net_amount": 12900,
+        "vat_amount": 645,
+        "gross_amount": 13545
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 26000,
+        "vat_rate": "27",
+        "net_amount": 52000,
+        "vat_amount": 14040,
+        "gross_amount": 66040
+      },
+      {
+        "description": "Kávé",
+        "quantity": 122,
+        "unit": "db",
+        "unit_price_net": 1170,
+        "vat_rate": "5",
+        "net_amount": 142740,
+        "vat_amount": 7137,
+        "gross_amount": 149877
+      }
+    ],
+    "total_net": 207640,
+    "total_vat": 21822,
+    "total_gross": 229462
+  },
+  "checks": [],
+  "comment": ""
+}

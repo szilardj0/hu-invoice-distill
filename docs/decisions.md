@@ -122,3 +122,16 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   RTX 3060 + i7-7700: 1 slot 23.5 s/call; 4 parallel slots 18.8 s/call (x1.25); moving more MoE
   experts to the GPU (--n-cpu-moe 20 or 16) fills the 12 GB and got slower (21.9, 34.9 s/call).
   Kept setting: --n-cpu-moe 24, 4 slots, client concurrency 4; output order stays deterministic.
+
+## Phase 4: hand-made test set
+
+- **Labels come from held-out generated records, not from typing.** The user types 200 data cards
+  into real tools (20 layouts x 10) and exports them; the record is the gold label, so labels start
+  exact and only tool-induced differences (rounding, dropped fields) need fixing. Card records use
+  indices >= 1,000,000 (never produced by gen-records). Category quotas oversample rare cases
+  (storno, modifying, advance, foreign currency/buyer, exemptions, long invoices).
+- **Checker plus two review steps.** value_presence, invented-value and mislabel checks, and the
+  arithmetic validators run on every text/label pair; an invoice enters the test set only after
+  two "checked" steps on the exact same label and text (a content fingerprint), so any edit resets
+  them. Own invoices (own-NNN) are labeled in the same local page; the teacher never drafts labels,
+  so the test set cannot favour the teacher's mistakes.

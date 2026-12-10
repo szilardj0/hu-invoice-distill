@@ -1,0 +1,50 @@
+{
+  "id": "hm-040",
+  "source": "card",
+  "layout": "L04",
+  "category": "modifying",
+  "record_id": "rec-1000199",
+  "notes": [
+    "Az eredeti számla sorszáma: 2024-007906"
+  ],
+  "invoice": {
+    "invoice_number": "2024-008079",
+    "invoice_type": "modifying",
+    "issue_date": "2024-09-05",
+    "delivery_date": "2024-09-04",
+    "due_date": "2024-09-05",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kiss Erzsébet e.v.",
+      "tax_number": "73491941-2-34",
+      "eu_vat_number": "HU73491941",
+      "address": "7400 Kaposvár, Deák Ferenc tér 59.",
+      "bank_account": "16211223-58077449"
+    },
+    "buyer": {
+      "name": "Vass Szállítmányozó Kft.",
+      "tax_number": "11125262-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Szabadság tér 109.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": -960,
+        "vat_rate": "27",
+        "net_amount": -960,
+        "vat_amount": -259,
+        "gross_amount": -1219
+      }
+    ],
+    "total_net": -960,
+    "total_vat": -259,
+    "total_gross": -1219
+  },
+  "checks": [],
+  "comment": ""
+}

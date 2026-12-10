@@ -1,0 +1,58 @@
+{
+  "id": "hm-036",
+  "source": "card",
+  "layout": "L04",
+  "category": "domestic_normal",
+  "record_id": "rec-1000101",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-MTX-2024-8770",
+    "invoice_type": "normal",
+    "issue_date": "2024-11-23",
+    "delivery_date": "2024-11-20",
+    "due_date": "2024-12-08",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Őrség Adatkezelő Kft.",
+      "tax_number": "39946050-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Ipari park 156.",
+      "bank_account": "10101607-12615024-42134616"
+    },
+    "buyer": {
+      "name": "Szilágyi és Társa Kft.",
+      "tax_number": "15724337-2-41",
+      "eu_vat_number": null,
+      "address": "1029 Budapest, Madách Imre utca 143.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 14200,
+        "vat_rate": "27",
+        "net_amount": 71000,
+        "vat_amount": 19170,
+        "gross_amount": 90170
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 81700,
+        "vat_rate": "27",
+        "net_amount": 163400,
+        "vat_amount": 44118,
+        "gross_amount": 207518
+      }
+    ],
+    "total_net": 234400,
+    "total_vat": 63288,
+    "total_gross": 297688
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,58 @@
+{
+  "id": "hm-147",
+  "source": "card",
+  "layout": "L15",
+  "category": "domestic_normal",
+  "record_id": "rec-1000094",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2025-5892",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-30",
+    "delivery_date": "2025-03-25",
+    "due_date": "2025-03-30",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Illés Péter e.v.",
+      "tax_number": "99591515-2-40",
+      "eu_vat_number": null,
+      "address": "8900 Zalaegerszeg, Fő utca 35.",
+      "bank_account": "11453718-00863931"
+    },
+    "buyer": {
+      "name": "Pásztor Futár és Szolgáltató Kft.",
+      "tax_number": "11774103-2-05",
+      "eu_vat_number": null,
+      "address": "3534 Miskolc, Szabadság tér 106.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kávé",
+        "quantity": 57,
+        "unit": "db",
+        "unit_price_net": 1190,
+        "vat_rate": "5",
+        "net_amount": 67830,
+        "vat_amount": 3392,
+        "gross_amount": 71222
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 4.5,
+        "unit": "óra",
+        "unit_price_net": 19400,
+        "vat_rate": "27",
+        "net_amount": 87300,
+        "vat_amount": 23571,
+        "gross_amount": 110871
+      }
+    ],
+    "total_net": 155130,
+    "total_vat": 26963,
+    "total_gross": 182093
+  },
+  "checks": [],
+  "comment": ""
+}

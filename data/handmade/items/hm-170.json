@@ -1,0 +1,60 @@
+{
+  "id": "hm-170",
+  "source": "card",
+  "layout": "L17",
+  "category": "foreign_currency",
+  "record_id": "rec-1000092",
+  "notes": [
+    "Az áthárított adó forintban: 20 879 Ft (MNB árfolyam: 1 EUR = 381,00 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "2024-002775",
+    "invoice_type": "normal",
+    "issue_date": "2024-01-28",
+    "delivery_date": "2024-01-26",
+    "due_date": "2024-01-28",
+    "payment_method": "cash",
+    "currency": "EUR",
+    "seller": {
+      "name": "Tölgy Kisker Kft.",
+      "tax_number": "20395834-2-15",
+      "eu_vat_number": "HU20395834",
+      "address": "4400 Nyíregyháza, Széchenyi tér 110. 7/28.",
+      "bank_account": "10943199-20151210-47769029"
+    },
+    "buyer": {
+      "name": "Pannon Rendszerház Zrt.",
+      "tax_number": "30603833-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Dózsa György út 119.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kávéfőző",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 202.98,
+        "vat_rate": "27",
+        "net_amount": 202.98,
+        "vat_amount": 54.8,
+        "gross_amount": 257.78
+      },
+      {
+        "description": "Napilap",
+        "quantity": 175,
+        "unit": "db",
+        "unit_price_net": 0.95,
+        "vat_rate": "0",
+        "net_amount": 166.25,
+        "vat_amount": 0,
+        "gross_amount": 166.25
+      }
+    ],
+    "total_net": 369.23,
+    "total_vat": 54.8,
+    "total_gross": 424.03
+  },
+  "checks": [],
+  "comment": ""
+}

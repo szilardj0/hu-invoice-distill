@@ -1,0 +1,98 @@
+{
+  "id": "hm-117",
+  "source": "card",
+  "layout": "L12",
+  "category": "domestic_normal",
+  "record_id": "rec-1000089",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "VSZ/2025/1700",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-30",
+    "delivery_date": "2025-10-23",
+    "due_date": "2025-11-14",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Csillag Logisztikai Zrt.",
+      "tax_number": "20942742-2-13",
+      "eu_vat_number": "HU20942742",
+      "address": "2000 Szentendre, Szent István körút 93. 5/26.",
+      "bank_account": "10865068-53992691"
+    },
+    "buyer": {
+      "name": "Juhász Építőipari Kft.",
+      "tax_number": "19787549-2-03",
+      "eu_vat_number": "HU19787549",
+      "address": "6000 Kecskemét, Ady Endre utca 131. 2/29.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 8,
+        "unit": "csomag",
+        "unit_price_net": 3610,
+        "vat_rate": "27",
+        "net_amount": 28880,
+        "vat_amount": 7798,
+        "gross_amount": 36678
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 11000,
+        "vat_rate": "27",
+        "net_amount": 220000,
+        "vat_amount": 59400,
+        "gross_amount": 279400
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 62,
+        "unit": "km",
+        "unit_price_net": 496,
+        "vat_rate": "27",
+        "net_amount": 30752,
+        "vat_amount": 8303,
+        "gross_amount": 39055
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 12,
+        "unit": "raklaphely",
+        "unit_price_net": 2790,
+        "vat_rate": "27",
+        "net_amount": 33480,
+        "vat_amount": 9040,
+        "gross_amount": 42520
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 20000,
+        "vat_rate": "27",
+        "net_amount": 20000,
+        "vat_amount": 5400,
+        "gross_amount": 25400
+      },
+      {
+        "description": "Raklap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 4080,
+        "vat_rate": "27",
+        "net_amount": 8160,
+        "vat_amount": 2203,
+        "gross_amount": 10363
+      }
+    ],
+    "total_net": 341272,
+    "total_vat": 92144,
+    "total_gross": 433416
+  },
+  "checks": [],
+  "comment": ""
+}

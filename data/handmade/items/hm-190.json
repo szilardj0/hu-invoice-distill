@@ -1,0 +1,48 @@
+{
+  "id": "hm-190",
+  "source": "card",
+  "layout": "L19",
+  "category": "domestic_normal",
+  "record_id": "rec-1000027",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "MTX202602020",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-23",
+    "delivery_date": "2026-06-23",
+    "due_date": "2026-06-23",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Rába Generálkivitelező Bt.",
+      "tax_number": "17806970-2-17",
+      "eu_vat_number": "HU17806970",
+      "address": "7100 Szekszárd, Liget sor 15.",
+      "bank_account": "12004070-05370885-85990692"
+    },
+    "buyer": {
+      "name": "Katona és Társa Kft.",
+      "tax_number": "38910834-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Liget sor 149.",
+      "bank_account": "16252141-95774383-20887841"
+    },
+    "line_items": [
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 3540,
+        "vat_rate": "27",
+        "net_amount": 3540,
+        "vat_amount": 956,
+        "gross_amount": 4496
+      }
+    ],
+    "total_net": 3540,
+    "total_vat": 956,
+    "total_gross": 4496
+  },
+  "checks": [],
+  "comment": ""
+}

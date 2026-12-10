@@ -1,0 +1,68 @@
+{
+  "id": "hm-139",
+  "source": "card",
+  "layout": "L14",
+  "category": "domestic_normal",
+  "record_id": "rec-1000116",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-PRM-2025-3166",
+    "invoice_type": "normal",
+    "issue_date": "2025-11-08",
+    "delivery_date": "2025-11-08",
+    "due_date": "2025-11-23",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bodnár Trans és Szolgáltató Kft.",
+      "tax_number": "34367863-2-11",
+      "eu_vat_number": null,
+      "address": "2500 Esztergom, Kölcsey utca 152.",
+      "bank_account": "11602297-15082488"
+    },
+    "buyer": {
+      "name": "Orsós Judit e.v.",
+      "tax_number": "69774456-2-41",
+      "eu_vat_number": null,
+      "address": "1235 Budapest, Kossuth Lajos utca 102. 2/20.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 134,
+        "unit": "km",
+        "unit_price_net": 346,
+        "vat_rate": "27",
+        "net_amount": 46364,
+        "vat_amount": 12518,
+        "gross_amount": 58882
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 6490,
+        "vat_rate": "27",
+        "net_amount": 129800,
+        "vat_amount": 35046,
+        "gross_amount": 164846
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 1,
+        "unit": "raklaphely",
+        "unit_price_net": 3670,
+        "vat_rate": "27",
+        "net_amount": 3670,
+        "vat_amount": 991,
+        "gross_amount": 4661
+      }
+    ],
+    "total_net": 179834,
+    "total_vat": 48555,
+    "total_gross": 228389
+  },
+  "checks": [],
+  "comment": ""
+}

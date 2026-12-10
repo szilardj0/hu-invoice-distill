@@ -1,0 +1,78 @@
+{
+  "id": "hm-112",
+  "source": "card",
+  "layout": "L12",
+  "category": "domestic_normal",
+  "record_id": "rec-1000100",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-006268",
+    "invoice_type": "normal",
+    "issue_date": "2025-07-26",
+    "delivery_date": "2025-07-26",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Horváth Trans Kft.",
+      "tax_number": "22136998-2-15",
+      "eu_vat_number": null,
+      "address": "4400 Nyíregyháza, Vörösmarty tér 99.",
+      "bank_account": "11440204-74430712"
+    },
+    "buyer": {
+      "name": "Tisza Menedzsment Kft.",
+      "tax_number": "34204041-2-07",
+      "eu_vat_number": null,
+      "address": "8000 Székesfehérvár, Damjanich utca 138.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 1,
+        "unit": "raklaphely",
+        "unit_price_net": 3270,
+        "vat_rate": "27",
+        "net_amount": 3270,
+        "vat_amount": 883,
+        "gross_amount": 4153
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 16,
+        "unit": "km",
+        "unit_price_net": 281,
+        "vat_rate": "27",
+        "net_amount": 4496,
+        "vat_amount": 1214,
+        "gross_amount": 5710
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 6390,
+        "vat_rate": "27",
+        "net_amount": 6390,
+        "vat_amount": 1725,
+        "gross_amount": 8115
+      },
+      {
+        "description": "Raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 2650,
+        "vat_rate": "27",
+        "net_amount": 2650,
+        "vat_amount": 716,
+        "gross_amount": 3366
+      }
+    ],
+    "total_net": 16806,
+    "total_vat": 4538,
+    "total_gross": 21344
+  },
+  "checks": [],
+  "comment": ""
+}

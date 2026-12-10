@@ -1,0 +1,60 @@
+{
+  "id": "hm-020",
+  "source": "card",
+  "layout": "L02",
+  "category": "foreign_currency",
+  "record_id": "rec-1000096",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/07845",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-07",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "EUR",
+    "seller": {
+      "name": "Pannon Szaküzlet Kft.",
+      "tax_number": "18332146-2-42",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Lakeshore Supply LLC",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2200 Lakeview Ave, Chicago, IL 60614, USA",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 53.02,
+        "vat_rate": "HO",
+        "net_amount": 106.04,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 8,
+        "unit": "alkalom",
+        "unit_price_net": 2051.96,
+        "vat_rate": "HO",
+        "net_amount": 16415.68,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 16521.72,
+    "total_vat": 0,
+    "total_gross": 16521.72
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,60 @@
+{
+  "id": "hm-188",
+  "source": "card",
+  "layout": "L19",
+  "category": "foreign_currency",
+  "record_id": "rec-1000159",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-KSZ-2024-3707",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-29",
+    "delivery_date": "2024-05-24",
+    "due_date": "2024-06-28",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Délibáb Szaküzlet Kft.",
+      "tax_number": "15334431-2-07",
+      "eu_vat_number": "HU15334431",
+      "address": "2400 Dunaújváros, Vörösmarty tér 133.",
+      "bank_account": "10840230-22880285-35893609"
+    },
+    "buyer": {
+      "name": "Alpenblick Handels GmbH",
+      "tax_number": null,
+      "eu_vat_number": "ATU32921090",
+      "address": "Mariahilfer Straße 112, 1070 Wien, Ausztria",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Elektronikai modul",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 381.63,
+        "vat_rate": "KBAET",
+        "net_amount": 3816.3,
+        "vat_amount": 0,
+        "gross_amount": 3816.3
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 87,
+        "unit": "kg",
+        "unit_price_net": 2.5,
+        "vat_rate": "KBAET",
+        "net_amount": 217.5,
+        "vat_amount": 0,
+        "gross_amount": 217.5
+      }
+    ],
+    "total_net": 4033.8,
+    "total_vat": 0,
+    "total_gross": 4033.8
+  },
+  "checks": [],
+  "comment": ""
+}

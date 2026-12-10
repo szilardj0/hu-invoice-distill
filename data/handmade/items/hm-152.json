@@ -1,0 +1,138 @@
+{
+  "id": "hm-152",
+  "source": "card",
+  "layout": "L16",
+  "category": "long",
+  "record_id": "rec-1000057",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2025-5714",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-19",
+    "delivery_date": "2025-02-19",
+    "due_date": "2025-03-21",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pannon Trans Kft.",
+      "tax_number": "15446068-2-18",
+      "eu_vat_number": "HU15446068",
+      "address": "9700 Szombathely, Kazinczy utca 69.",
+      "bank_account": "11615172-13697897"
+    },
+    "buyer": {
+      "name": "Török Consulting Bt.",
+      "tax_number": "23022221-2-20",
+      "eu_vat_number": null,
+      "address": "8800 Nagykanizsa, Szabadság tér 125.",
+      "bank_account": "16210435-69981669"
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 6,
+        "unit": "raklaphely",
+        "unit_price_net": 3880,
+        "vat_rate": "27",
+        "net_amount": 23280,
+        "vat_amount": 6286,
+        "gross_amount": 29566
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 31900,
+        "vat_rate": "27",
+        "net_amount": 31900,
+        "vat_amount": 8613,
+        "gross_amount": 40513
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 53,
+        "unit": "km",
+        "unit_price_net": 509,
+        "vat_rate": "27",
+        "net_amount": 26977,
+        "vat_amount": 7284,
+        "gross_amount": 34261
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 6320,
+        "vat_rate": "27",
+        "net_amount": 12640,
+        "vat_amount": 3413,
+        "gross_amount": 16053
+      },
+      {
+        "description": "Raklap",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 3500,
+        "vat_rate": "27",
+        "net_amount": 14000,
+        "vat_amount": 3780,
+        "gross_amount": 17780
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 3,
+        "unit": "csomag",
+        "unit_price_net": 4080,
+        "vat_rate": "27",
+        "net_amount": 12240,
+        "vat_amount": 3305,
+        "gross_amount": 15545
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 3,
+        "unit": "hó",
+        "unit_price_net": 26000,
+        "vat_rate": "27",
+        "net_amount": 78000,
+        "vat_amount": 21060,
+        "gross_amount": 99060
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 181,
+        "unit": "db",
+        "unit_price_net": 93,
+        "vat_rate": "5",
+        "net_amount": 16833,
+        "vat_amount": 842,
+        "gross_amount": 17675
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 57700,
+        "vat_rate": "27",
+        "net_amount": 115400,
+        "vat_amount": 31158,
+        "gross_amount": 146558
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 83100,
+        "vat_rate": "27",
+        "net_amount": 83100,
+        "vat_amount": 22437,
+        "gross_amount": 105537
+      }
+    ],
+    "total_net": 414370,
+    "total_vat": 108178,
+    "total_gross": 522548
+  },
+  "checks": [],
+  "comment": ""
+}

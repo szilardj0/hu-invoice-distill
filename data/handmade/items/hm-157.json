@@ -1,0 +1,60 @@
+{
+  "id": "hm-157",
+  "source": "card",
+  "layout": "L16",
+  "category": "domestic_normal",
+  "record_id": "rec-1000109",
+  "notes": [
+    "Fordított adózás (Áfa tv. 142. §), az adót a vevő fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "ABC202401802",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-27",
+    "delivery_date": "2024-07-27",
+    "due_date": "2024-08-26",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Biró Tetőfedő Kft.",
+      "tax_number": "27204063-2-14",
+      "eu_vat_number": "HU27204063",
+      "address": "7400 Kaposvár, Mártírok útja 99. 6/18.",
+      "bank_account": "10854006-33698871-79259674"
+    },
+    "buyer": {
+      "name": "Papp László e.v.",
+      "tax_number": "87787193-2-39",
+      "eu_vat_number": null,
+      "address": "8200 Veszprém, Ipari park 4. 1/7.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kőműves munka",
+        "quantity": 1.5,
+        "unit": "óra",
+        "unit_price_net": 10200,
+        "vat_rate": "FAD",
+        "net_amount": 15300,
+        "vat_amount": 0,
+        "gross_amount": 15300
+      },
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 1,
+        "unit": "m2",
+        "unit_price_net": 10200,
+        "vat_rate": "27",
+        "net_amount": 10200,
+        "vat_amount": 2754,
+        "gross_amount": 12954
+      }
+    ],
+    "total_net": 25500,
+    "total_vat": 2754,
+    "total_gross": 28254
+  },
+  "checks": [],
+  "comment": ""
+}

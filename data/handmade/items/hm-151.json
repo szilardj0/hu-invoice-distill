@@ -1,0 +1,48 @@
+{
+  "id": "hm-151",
+  "source": "card",
+  "layout": "L16",
+  "category": "domestic_normal",
+  "record_id": "rec-1000050",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "VSZ202409415",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-05",
+    "delivery_date": "2024-07-04",
+    "due_date": "2024-07-13",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Lukács Szoftver Bt.",
+      "tax_number": "36146945-2-13",
+      "eu_vat_number": "HU36146945",
+      "address": "2100 Gödöllő, Kossuth Lajos utca 39.",
+      "bank_account": "HU86109512203241553690342580"
+    },
+    "buyer": {
+      "name": "Vass Norbert e.v.",
+      "tax_number": "68265412-2-34",
+      "eu_vat_number": "HU68265412",
+      "address": "8600 Siófok, Kazinczy utca 93. 4/7.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Laptop",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 634200,
+        "vat_rate": "27",
+        "net_amount": 3171000,
+        "vat_amount": 856170,
+        "gross_amount": 4027170
+      }
+    ],
+    "total_net": 3171000,
+    "total_vat": 856170,
+    "total_gross": 4027170
+  },
+  "checks": [],
+  "comment": ""
+}

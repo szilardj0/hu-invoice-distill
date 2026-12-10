@@ -1,0 +1,60 @@
+{
+  "id": "hm-127",
+  "source": "card",
+  "layout": "L13",
+  "category": "modifying",
+  "record_id": "rec-1000262",
+  "notes": [
+    "Az eredeti számla sorszáma: 2025-005299"
+  ],
+  "invoice": {
+    "invoice_number": "2025-005459",
+    "invoice_type": "modifying",
+    "issue_date": "2025-05-27",
+    "delivery_date": "2025-05-27",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Mátra Szállítmányozó Kft.",
+      "tax_number": "12508196-2-42",
+      "eu_vat_number": "HU12508196",
+      "address": "1096 Budapest, Kölcsey utca 97. 8/10.",
+      "bank_account": "11634571-47843536"
+    },
+    "buyer": {
+      "name": "Hegedűs Bisztró Kft.",
+      "tax_number": "37776064-2-20",
+      "eu_vat_number": null,
+      "address": "8900 Zalaegerszeg, Liget sor 83. 6/29.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": -10,
+        "unit": "raklaphely",
+        "unit_price_net": 5250,
+        "vat_rate": "27",
+        "net_amount": -52500,
+        "vat_amount": -14175,
+        "gross_amount": -66675
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 12,
+        "unit": "csomag",
+        "unit_price_net": 1830,
+        "vat_rate": "27",
+        "net_amount": 21960,
+        "vat_amount": 5929,
+        "gross_amount": 27889
+      }
+    ],
+    "total_net": -30540,
+    "total_vat": -8246,
+    "total_gross": -38786
+  },
+  "checks": [],
+  "comment": ""
+}

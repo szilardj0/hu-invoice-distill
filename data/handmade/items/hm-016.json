@@ -1,0 +1,48 @@
+{
+  "id": "hm-016",
+  "source": "card",
+  "layout": "L02",
+  "category": "private_buyer",
+  "record_id": "rec-1000015",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-HSZ-2026-5829",
+    "invoice_type": "normal",
+    "issue_date": "2026-01-21",
+    "delivery_date": "2026-01-13",
+    "due_date": "2026-03-07",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Juhász Szoftver Kft.",
+      "tax_number": "31090911-2-05",
+      "eu_vat_number": null,
+      "address": "3534 Miskolc, Dózsa György út 152. 7/15.",
+      "bank_account": "HU65162730859475958703454468"
+    },
+    "buyer": {
+      "name": "Orosz Anna",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1017 Budapest, Batthyány utca 147.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Laptop",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 486000,
+        "vat_rate": "27",
+        "net_amount": 1458000,
+        "vat_amount": 393660,
+        "gross_amount": 1851660
+      }
+    ],
+    "total_net": 1458000,
+    "total_vat": 393660,
+    "total_gross": 1851660
+  },
+  "checks": [],
+  "comment": ""
+}

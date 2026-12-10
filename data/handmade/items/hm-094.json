@@ -1,0 +1,50 @@
+{
+  "id": "hm-094",
+  "source": "card",
+  "layout": "L10",
+  "category": "missing_optional",
+  "record_id": "rec-1000260",
+  "notes": [
+    "Fordított adózás (Áfa tv. 142. §), az adót a vevő fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "2025-002374",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-08",
+    "delivery_date": "2025-10-08",
+    "due_date": "2025-10-08",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Kristály Burkoló Kft.",
+      "tax_number": "37055183-2-18",
+      "eu_vat_number": "HU37055183",
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Katona Digitál Kft.",
+      "tax_number": "22091529-2-41",
+      "eu_vat_number": null,
+      "address": "1132 Budapest, Szabadság tér 24.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Burkolás",
+        "quantity": 3,
+        "unit": null,
+        "unit_price_net": 14000,
+        "vat_rate": "FAD",
+        "net_amount": 42000,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 42000,
+    "total_vat": 0,
+    "total_gross": 42000
+  },
+  "checks": [],
+  "comment": ""
+}

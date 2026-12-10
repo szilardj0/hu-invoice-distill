@@ -1,0 +1,128 @@
+{
+  "id": "hm-128",
+  "source": "card",
+  "layout": "L13",
+  "category": "long",
+  "record_id": "rec-1000133",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-HSZ-2026-6192",
+    "invoice_type": "normal",
+    "issue_date": "2026-09-25",
+    "delivery_date": "2026-09-25",
+    "due_date": "2026-10-25",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Boros Gábor e.v.",
+      "tax_number": "64936585-2-33",
+      "eu_vat_number": "HU64936585",
+      "address": "2030 Érd, Madách Imre utca 41.",
+      "bank_account": "10818815-58277034"
+    },
+    "buyer": {
+      "name": "Somogyi Tamás",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1142 Budapest, Kölcsey utca 143.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 49400,
+        "vat_rate": "27",
+        "net_amount": 247000,
+        "vat_amount": 66690,
+        "gross_amount": 313690
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 0.5,
+        "unit": "óra",
+        "unit_price_net": 40300,
+        "vat_rate": "27",
+        "net_amount": 20150,
+        "vat_amount": 5441,
+        "gross_amount": 25591
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 745300,
+        "vat_rate": "27",
+        "net_amount": 8943600,
+        "vat_amount": 2414772,
+        "gross_amount": 11358372
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 111800,
+        "vat_rate": "27",
+        "net_amount": 1118000,
+        "vat_amount": 301860,
+        "gross_amount": 1419860
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 3,
+        "unit": "fő",
+        "unit_price_net": 4360,
+        "vat_rate": "27",
+        "net_amount": 13080,
+        "vat_amount": 3532,
+        "gross_amount": 16612
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 247200,
+        "vat_rate": "27",
+        "net_amount": 247200,
+        "vat_amount": 66744,
+        "gross_amount": 313944
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 20,
+        "unit": "m2",
+        "unit_price_net": 8760,
+        "vat_rate": "27",
+        "net_amount": 175200,
+        "vat_amount": 47304,
+        "gross_amount": 222504
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 31900,
+        "vat_rate": "27",
+        "net_amount": 31900,
+        "vat_amount": 8613,
+        "gross_amount": 40513
+      },
+      {
+        "description": "Raklap",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 5180,
+        "vat_rate": "27",
+        "net_amount": 51800,
+        "vat_amount": 13986,
+        "gross_amount": 65786
+      }
+    ],
+    "total_net": 10847930,
+    "total_vat": 2928942,
+    "total_gross": 13776872
+  },
+  "checks": [],
+  "comment": ""
+}

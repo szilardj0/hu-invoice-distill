@@ -1,0 +1,140 @@
+{
+  "id": "hm-134",
+  "source": "card",
+  "layout": "L14",
+  "category": "storno",
+  "record_id": "rec-1000377",
+  "notes": [
+    "Az eredeti számla sorszáma: SZ-2024/01297"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/01405",
+    "invoice_type": "storno",
+    "issue_date": "2024-02-07",
+    "delivery_date": "2024-02-05",
+    "due_date": "2024-03-08",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Molnár Vendéglátó Kft.",
+      "tax_number": "38204878-2-41",
+      "eu_vat_number": null,
+      "address": "1222 Budapest, Arany János utca 58.",
+      "bank_account": "11479774-21436320-81545862"
+    },
+    "buyer": {
+      "name": "Török és Társa Kft.",
+      "tax_number": "34365940-2-12",
+      "eu_vat_number": "HU34365940",
+      "address": "3100 Salgótarján, Kölcsey utca 103.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bor 0,75 l",
+        "quantity": -2,
+        "unit": "üveg",
+        "unit_price_net": 8100,
+        "vat_rate": "27",
+        "net_amount": -16200,
+        "vat_amount": -4374,
+        "gross_amount": -20574
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": -2,
+        "unit": "adag",
+        "unit_price_net": 4690,
+        "vat_rate": "5",
+        "net_amount": -9380,
+        "vat_amount": -469,
+        "gross_amount": -9849
+      },
+      {
+        "description": "Kávé",
+        "quantity": -124,
+        "unit": "db",
+        "unit_price_net": 865,
+        "vat_rate": "5",
+        "net_amount": -107260,
+        "vat_amount": -5363,
+        "gross_amount": -112623
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": -5,
+        "unit": "fő",
+        "unit_price_net": 11500,
+        "vat_rate": "5",
+        "net_amount": -57500,
+        "vat_amount": -2875,
+        "gross_amount": -60375
+      },
+      {
+        "description": "Szállás",
+        "quantity": -1,
+        "unit": "éj",
+        "unit_price_net": 37200,
+        "vat_rate": "18",
+        "net_amount": -37200,
+        "vat_amount": -6696,
+        "gross_amount": -43896
+      },
+      {
+        "description": "Sör 0,5 l",
+        "quantity": -179,
+        "unit": "db",
+        "unit_price_net": 1050,
+        "vat_rate": "27",
+        "net_amount": -187950,
+        "vat_amount": -50747,
+        "gross_amount": -238697
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": -172,
+        "unit": "db",
+        "unit_price_net": 710,
+        "vat_rate": "5",
+        "net_amount": -122120,
+        "vat_amount": -6106,
+        "gross_amount": -128226
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": -20,
+        "unit": "óra",
+        "unit_price_net": 50800,
+        "vat_rate": "27",
+        "net_amount": -1016000,
+        "vat_amount": -274320,
+        "gross_amount": -1290320
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": -3,
+        "unit": "hó",
+        "unit_price_net": 7190,
+        "vat_rate": "27",
+        "net_amount": -21570,
+        "vat_amount": -5824,
+        "gross_amount": -27394
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": -4,
+        "unit": "zsák",
+        "unit_price_net": 3530,
+        "vat_rate": "27",
+        "net_amount": -14120,
+        "vat_amount": -3812,
+        "gross_amount": -17932
+      }
+    ],
+    "total_net": -1589300,
+    "total_vat": -360586,
+    "total_gross": -1949886
+  },
+  "checks": [],
+  "comment": ""
+}

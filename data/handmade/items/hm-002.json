@@ -1,0 +1,128 @@
+{
+  "id": "hm-002",
+  "source": "card",
+  "layout": "L01",
+  "category": "long",
+  "record_id": "rec-1000091",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-HSZ-2026-1910",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-27",
+    "delivery_date": "2026-04-20",
+    "due_date": "2026-05-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Horváth Logisztikai Kft.",
+      "tax_number": "13607487-2-18",
+      "eu_vat_number": "HU13607487",
+      "address": "9700 Szombathely, Liget sor 147.",
+      "bank_account": "10824360-15666541"
+    },
+    "buyer": {
+      "name": "Sipos Építő Bt.",
+      "tax_number": "37472973-2-07",
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Hunyadi János utca 120.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 2,
+        "unit": "raklaphely",
+        "unit_price_net": 3470,
+        "vat_rate": "27",
+        "net_amount": 6940,
+        "vat_amount": 1874,
+        "gross_amount": 8814
+      },
+      {
+        "description": "Raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 3440,
+        "vat_rate": "27",
+        "net_amount": 3440,
+        "vat_amount": 929,
+        "gross_amount": 4369
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 7.5,
+        "unit": "óra",
+        "unit_price_net": 6690,
+        "vat_rate": "27",
+        "net_amount": 50175,
+        "vat_amount": 13547,
+        "gross_amount": 63722
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 12.5,
+        "unit": "km",
+        "unit_price_net": 295,
+        "vat_rate": "27",
+        "net_amount": 3688,
+        "vat_amount": 996,
+        "gross_amount": 4684
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 10,
+        "unit": "csomag",
+        "unit_price_net": 2800,
+        "vat_rate": "27",
+        "net_amount": 28000,
+        "vat_amount": 7560,
+        "gross_amount": 35560
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 12700,
+        "vat_rate": "27",
+        "net_amount": 12700,
+        "vat_amount": 3429,
+        "gross_amount": 16129
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 426400,
+        "vat_rate": "27",
+        "net_amount": 2132000,
+        "vat_amount": 575640,
+        "gross_amount": 2707640
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 3380,
+        "vat_rate": "27",
+        "net_amount": 6760,
+        "vat_amount": 1825,
+        "gross_amount": 8585
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 8,
+        "unit": "kg",
+        "unit_price_net": 3820,
+        "vat_rate": "5",
+        "net_amount": 30560,
+        "vat_amount": 1528,
+        "gross_amount": 32088
+      }
+    ],
+    "total_net": 2274263,
+    "total_vat": 607328,
+    "total_gross": 2881591
+  },
+  "checks": [],
+  "comment": ""
+}

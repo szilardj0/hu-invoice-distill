@@ -1,0 +1,60 @@
+{
+  "id": "hm-103",
+  "source": "card",
+  "layout": "L11",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000309",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-3338",
+    "invoice_type": "normal",
+    "issue_date": "2024-12-16",
+    "delivery_date": "2024-12-08",
+    "due_date": "2025-02-14",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Horváth és Társa Kft.",
+      "tax_number": "15602000-2-43",
+      "eu_vat_number": "HU15602000",
+      "address": "1149 Budapest, Dózsa György út 9.",
+      "bank_account": "10496714-37531004-28299182"
+    },
+    "buyer": {
+      "name": "Vltava Strojírny s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "CZ16565728",
+      "address": "Vinohradská 60, 120 00 Praha, Csehország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 32.2,
+        "vat_rate": "KBAET",
+        "net_amount": 257.6,
+        "vat_amount": 0,
+        "gross_amount": 257.6
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 91,
+        "unit": "kg",
+        "unit_price_net": 1.92,
+        "vat_rate": "KBAET",
+        "net_amount": 174.72,
+        "vat_amount": 0,
+        "gross_amount": 174.72
+      }
+    ],
+    "total_net": 432.32,
+    "total_vat": 0,
+    "total_gross": 432.32
+  },
+  "checks": [],
+  "comment": ""
+}

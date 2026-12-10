@@ -1,0 +1,70 @@
+{
+  "id": "hm-174",
+  "source": "card",
+  "layout": "L18",
+  "category": "foreign_currency",
+  "record_id": "rec-1000016",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-VSZ-2024-6998",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-23",
+    "delivery_date": "2024-09-16",
+    "due_date": "2024-10-08",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Balaton Pénzügyi és Szolgáltató Kft.",
+      "tax_number": "29136580-2-42",
+      "eu_vat_number": "HU29136580",
+      "address": "1089 Budapest, Bem József utca 137. 2/2.",
+      "bank_account": "HU84109150914058104202691510"
+    },
+    "buyer": {
+      "name": "Tatranský Obchod s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "SK2930138834",
+      "address": "Hlavná 18, 040 01 Košice, Szlovákia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 1,
+        "unit": "tekercs",
+        "unit_price_net": 17.45,
+        "vat_rate": "KBAET",
+        "net_amount": 17.45,
+        "vat_amount": 0,
+        "gross_amount": 17.45
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 82.27,
+        "vat_rate": "KBAET",
+        "net_amount": 82.27,
+        "vat_amount": 0,
+        "gross_amount": 82.27
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 7.63,
+        "vat_rate": "KBAET",
+        "net_amount": 30.52,
+        "vat_amount": 0,
+        "gross_amount": 30.52
+      }
+    ],
+    "total_net": 130.24,
+    "total_vat": 0,
+    "total_gross": 130.24
+  },
+  "checks": [],
+  "comment": ""
+}

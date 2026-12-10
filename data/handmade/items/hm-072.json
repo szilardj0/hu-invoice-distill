@@ -1,0 +1,68 @@
+{
+  "id": "hm-072",
+  "source": "card",
+  "layout": "L08",
+  "category": "domestic_normal",
+  "record_id": "rec-1000020",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC202405514",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-10",
+    "delivery_date": "2024-07-10",
+    "due_date": "2024-07-25",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fazekas László e.v.",
+      "tax_number": "96408106-2-42",
+      "eu_vat_number": null,
+      "address": "1193 Budapest, Bajcsy-Zsilinszky út 58.",
+      "bank_account": "12098037-34789878"
+    },
+    "buyer": {
+      "name": "Somló Bisztró Kft.",
+      "tax_number": "39204819-2-10",
+      "eu_vat_number": null,
+      "address": "3300 Eger, Zrínyi Miklós utca 43.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 78,
+        "unit": "km",
+        "unit_price_net": 433,
+        "vat_rate": "27",
+        "net_amount": 33774,
+        "vat_amount": 9119,
+        "gross_amount": 42893
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 1,
+        "unit": "raklaphely",
+        "unit_price_net": 3560,
+        "vat_rate": "27",
+        "net_amount": 3560,
+        "vat_amount": 961,
+        "gross_amount": 4521
+      },
+      {
+        "description": "Raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 2570,
+        "vat_rate": "27",
+        "net_amount": 2570,
+        "vat_amount": 694,
+        "gross_amount": 3264
+      }
+    ],
+    "total_net": 39904,
+    "total_vat": 10774,
+    "total_gross": 50678
+  },
+  "checks": [],
+  "comment": ""
+}

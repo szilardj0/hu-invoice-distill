@@ -1,0 +1,90 @@
+{
+  "id": "hm-166",
+  "source": "card",
+  "layout": "L17",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000105",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "2024-002165",
+    "invoice_type": "normal",
+    "issue_date": "2024-08-25",
+    "delivery_date": "2024-08-18",
+    "due_date": "2024-10-09",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pilis Szoftver Kft.",
+      "tax_number": "36981760-2-13",
+      "eu_vat_number": "HU36981760",
+      "address": "2100 Gödöllő, Kossuth Lajos utca 120.",
+      "bank_account": "11446224-74526572"
+    },
+    "buyer": {
+      "name": "Alpenblick Handels GmbH",
+      "tax_number": null,
+      "eu_vat_number": "ATU31984222",
+      "address": "Mariahilfer Straße 112, 1070 Wien, Ausztria",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 1,
+        "unit": "tekercs",
+        "unit_price_net": 3740,
+        "vat_rate": "KBAET",
+        "net_amount": 3740,
+        "vat_amount": 0,
+        "gross_amount": 3740
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 3620,
+        "vat_rate": "KBAET",
+        "net_amount": 3620,
+        "vat_amount": 0,
+        "gross_amount": 3620
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 77700,
+        "vat_rate": "KBAET",
+        "net_amount": 77700,
+        "vat_amount": 0,
+        "gross_amount": 77700
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 76400,
+        "vat_rate": "KBAET",
+        "net_amount": 458400,
+        "vat_amount": 0,
+        "gross_amount": 458400
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 26,
+        "unit": "kg",
+        "unit_price_net": 604,
+        "vat_rate": "KBAET",
+        "net_amount": 15704,
+        "vat_amount": 0,
+        "gross_amount": 15704
+      }
+    ],
+    "total_net": 559164,
+    "total_vat": 0,
+    "total_gross": 559164
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,48 @@
+{
+  "id": "hm-178",
+  "source": "card",
+  "layout": "L18",
+  "category": "missing_optional",
+  "record_id": "rec-1000014",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "BKS/2024/0151",
+    "invoice_type": "normal",
+    "issue_date": "2024-11-10",
+    "delivery_date": "2024-11-10",
+    "due_date": "2024-11-10",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Németh Digitál és Szolgáltató Kft.",
+      "tax_number": "19053037-2-42",
+      "eu_vat_number": null,
+      "address": "1113 Budapest, Szabadság tér 17.",
+      "bank_account": "11649104-56240278"
+    },
+    "buyer": {
+      "name": "Szivárvány Rendszerház és Szolgáltató Bt.",
+      "tax_number": "22586623-2-41",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 8,
+        "unit": "hó",
+        "unit_price_net": 260800,
+        "vat_rate": "27",
+        "net_amount": 2086400,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 2086400,
+    "total_vat": 563328,
+    "total_gross": 2649728
+  },
+  "checks": [],
+  "comment": ""
+}

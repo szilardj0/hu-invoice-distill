@@ -1,0 +1,48 @@
+{
+  "id": "hm-149",
+  "source": "card",
+  "layout": "L15",
+  "category": "advance",
+  "record_id": "rec-1000324",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-PRM-2024-9655",
+    "invoice_type": "advance",
+    "issue_date": "2024-03-28",
+    "delivery_date": "2024-03-20",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehér és Társa Kft.",
+      "tax_number": "27925212-2-41",
+      "eu_vat_number": null,
+      "address": "1041 Budapest, Liget sor 1.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Sárga Rigó Szállítmányozó Kft.",
+      "tax_number": "33995977-2-05",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 1280400,
+        "vat_rate": "27",
+        "net_amount": 1280400,
+        "vat_amount": 345708,
+        "gross_amount": 1626108
+      }
+    ],
+    "total_net": 1280400,
+    "total_vat": 345708,
+    "total_gross": 1626108
+  },
+  "checks": [],
+  "comment": ""
+}

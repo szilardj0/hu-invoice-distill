@@ -1,0 +1,118 @@
+{
+  "id": "hm-154",
+  "source": "card",
+  "layout": "L16",
+  "category": "long",
+  "record_id": "rec-1000102",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "BKS/2026/7169",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-12",
+    "delivery_date": "2026-06-09",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kovács Krisztina e.v.",
+      "tax_number": "83989434-2-42",
+      "eu_vat_number": null,
+      "address": "1193 Budapest, Liget sor 120.",
+      "bank_account": "11489890-83015774-26201686"
+    },
+    "buyer": {
+      "name": "Szilágyi és Társa Kft.",
+      "tax_number": "35107576-2-13",
+      "eu_vat_number": null,
+      "address": "2600 Vác, Petőfi Sándor utca 34.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szállás",
+        "quantity": 2,
+        "unit": "éj",
+        "unit_price_net": 29100,
+        "vat_rate": "18",
+        "net_amount": 58200,
+        "vat_amount": 10476,
+        "gross_amount": 68676
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 3,
+        "unit": "fő",
+        "unit_price_net": 16400,
+        "vat_rate": "5",
+        "net_amount": 49200,
+        "vat_amount": 2460,
+        "gross_amount": 51660
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 55,
+        "unit": "db",
+        "unit_price_net": 507,
+        "vat_rate": "5",
+        "net_amount": 27885,
+        "vat_amount": 1394,
+        "gross_amount": 29279
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 1,
+        "unit": "adag",
+        "unit_price_net": 3000,
+        "vat_rate": "5",
+        "net_amount": 3000,
+        "vat_amount": 150,
+        "gross_amount": 3150
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 3,
+        "unit": "üveg",
+        "unit_price_net": 9020,
+        "vat_rate": "27",
+        "net_amount": 27060,
+        "vat_amount": 7306,
+        "gross_amount": 34366
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 34500,
+        "vat_rate": "27",
+        "net_amount": 34500,
+        "vat_amount": 9315,
+        "gross_amount": 43815
+      },
+      {
+        "description": "Kávé",
+        "quantity": 97,
+        "unit": "db",
+        "unit_price_net": 792,
+        "vat_rate": "5",
+        "net_amount": 76824,
+        "vat_amount": 3841,
+        "gross_amount": 80665
+      },
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 47,
+        "unit": "db",
+        "unit_price_net": 1370,
+        "vat_rate": "27",
+        "net_amount": 64390,
+        "vat_amount": 17385,
+        "gross_amount": 81775
+      }
+    ],
+    "total_net": 341059,
+    "total_vat": 52327,
+    "total_gross": 393386
+  },
+  "checks": [],
+  "comment": ""
+}

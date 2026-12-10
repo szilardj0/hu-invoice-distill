@@ -1,0 +1,138 @@
+{
+  "id": "hm-125",
+  "source": "card",
+  "layout": "L13",
+  "category": "long",
+  "record_id": "rec-1000041",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "PRM202500866",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-03",
+    "delivery_date": "2025-01-31",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bakony Kisker Kft.",
+      "tax_number": "17840891-2-42",
+      "eu_vat_number": "HU17840891",
+      "address": "1226 Budapest, Batthyány utca 154.",
+      "bank_account": "11785615-23883569"
+    },
+    "buyer": {
+      "name": "Pál és Társa Kft.",
+      "tax_number": "11442615-2-43",
+      "eu_vat_number": null,
+      "address": "1133 Budapest, Hunyadi János utca 85. 6/21.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kenyér",
+        "quantity": 86,
+        "unit": "kg",
+        "unit_price_net": 1200,
+        "vat_rate": "18",
+        "net_amount": 103200,
+        "vat_amount": 18576,
+        "gross_amount": 121776
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 120600,
+        "vat_rate": "27",
+        "net_amount": 120600,
+        "vat_amount": 32562,
+        "gross_amount": 153162
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 16900,
+        "vat_rate": "5",
+        "net_amount": 101400,
+        "vat_amount": 5070,
+        "gross_amount": 106470
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 44,
+        "unit": "db",
+        "unit_price_net": 110,
+        "vat_rate": "5",
+        "net_amount": 4840,
+        "vat_amount": 242,
+        "gross_amount": 5082
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 10,
+        "unit": "csomag",
+        "unit_price_net": 22200,
+        "vat_rate": "27",
+        "net_amount": 222000,
+        "vat_amount": 59940,
+        "gross_amount": 281940
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 5020,
+        "vat_rate": "5",
+        "net_amount": 60240,
+        "vat_amount": 3012,
+        "gross_amount": 63252
+      },
+      {
+        "description": "Napilap",
+        "quantity": 185,
+        "unit": "db",
+        "unit_price_net": 495,
+        "vat_rate": "0",
+        "net_amount": 91575,
+        "vat_amount": 0,
+        "gross_amount": 91575
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 10,
+        "unit": "l",
+        "unit_price_net": 2370,
+        "vat_rate": "27",
+        "net_amount": 23700,
+        "vat_amount": 6399,
+        "gross_amount": 30099
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 5,
+        "unit": "doboz",
+        "unit_price_net": 15500,
+        "vat_rate": "27",
+        "net_amount": 77500,
+        "vat_amount": 20925,
+        "gross_amount": 98425
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 20,
+        "unit": "pár",
+        "unit_price_net": 2100,
+        "vat_rate": "27",
+        "net_amount": 42000,
+        "vat_amount": 11340,
+        "gross_amount": 53340
+      }
+    ],
+    "total_net": 847055,
+    "total_vat": 158066,
+    "total_gross": 1005121
+  },
+  "checks": [],
+  "comment": ""
+}

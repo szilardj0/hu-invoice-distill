@@ -1,0 +1,110 @@
+{
+  "id": "hm-063",
+  "source": "card",
+  "layout": "L07",
+  "category": "modifying",
+  "record_id": "rec-1000114",
+  "notes": [
+    "Az eredeti számla sorszáma: HSZ202505143"
+  ],
+  "invoice": {
+    "invoice_number": "HSZ202505241",
+    "invoice_type": "modifying",
+    "issue_date": "2025-07-02",
+    "delivery_date": "2025-07-02",
+    "due_date": "2025-08-01",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehér Áruház Kft.",
+      "tax_number": "32137866-2-11",
+      "eu_vat_number": "HU32137866",
+      "address": "2500 Esztergom, Rózsa utca 87.",
+      "bank_account": "10402403-28105472-52594929"
+    },
+    "buyer": {
+      "name": "Kristály Informatikai és Szolgáltató Zrt.",
+      "tax_number": "26733171-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Ady Endre utca 101. 2/11.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Napilap",
+        "quantity": -91,
+        "unit": "db",
+        "unit_price_net": 514,
+        "vat_rate": "0",
+        "net_amount": -46774,
+        "vat_amount": 0,
+        "gross_amount": -46774
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": -4,
+        "unit": "db",
+        "unit_price_net": 4500,
+        "vat_rate": "5",
+        "net_amount": -18000,
+        "vat_amount": -900,
+        "gross_amount": -18900
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": -8,
+        "unit": "db",
+        "unit_price_net": 79700,
+        "vat_rate": "27",
+        "net_amount": -637600,
+        "vat_amount": -172152,
+        "gross_amount": -809752
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": -1,
+        "unit": "doboz",
+        "unit_price_net": 11500,
+        "vat_rate": "27",
+        "net_amount": -11500,
+        "vat_amount": -3105,
+        "gross_amount": -14605
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 3660,
+        "vat_rate": "5",
+        "net_amount": 10980,
+        "vat_amount": 549,
+        "gross_amount": 11529
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 5,
+        "unit": "pár",
+        "unit_price_net": 1580,
+        "vat_rate": "27",
+        "net_amount": 7900,
+        "vat_amount": 2133,
+        "gross_amount": 10033
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 20100,
+        "vat_rate": "27",
+        "net_amount": 20100,
+        "vat_amount": 5427,
+        "gross_amount": 25527
+      }
+    ],
+    "total_net": -674894,
+    "total_vat": -168048,
+    "total_gross": -842942
+  },
+  "checks": [],
+  "comment": ""
+}

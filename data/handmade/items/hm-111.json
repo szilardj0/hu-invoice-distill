@@ -1,0 +1,80 @@
+{
+  "id": "hm-111",
+  "source": "card",
+  "layout": "L12",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000182",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "BKS/2025/5107",
+    "invoice_type": "normal",
+    "issue_date": "2025-12-26",
+    "delivery_date": "2025-12-18",
+    "due_date": "2025-12-26",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sárga Rigó Catering Kft.",
+      "tax_number": "24686671-2-41",
+      "eu_vat_number": "HU24686671",
+      "address": "1087 Budapest, Ady Endre utca 22.",
+      "bank_account": "16267286-73725084"
+    },
+    "buyer": {
+      "name": "Jadranska Trgovina d.o.o.",
+      "tax_number": null,
+      "eu_vat_number": "HR22229786702",
+      "address": "Ilica 145, 10000 Zagreb, Horvátország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 30200,
+        "vat_rate": "EUFAD37",
+        "net_amount": 241600,
+        "vat_amount": 0,
+        "gross_amount": 241600
+      },
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 35800,
+        "vat_rate": "EUFAD37",
+        "net_amount": 35800,
+        "vat_amount": 0,
+        "gross_amount": 35800
+      },
+      {
+        "description": "Fordítás",
+        "quantity": 6,
+        "unit": "oldal",
+        "unit_price_net": 8480,
+        "vat_rate": "EUFAD37",
+        "net_amount": 50880,
+        "vat_amount": 0,
+        "gross_amount": 50880
+      },
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 19600,
+        "vat_rate": "EUFAD37",
+        "net_amount": 39200,
+        "vat_amount": 0,
+        "gross_amount": 39200
+      }
+    ],
+    "total_net": 367480,
+    "total_vat": 0,
+    "total_gross": 367480
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,51 @@
+{
+  "id": "hm-030",
+  "source": "card",
+  "layout": "L03",
+  "category": "storno",
+  "record_id": "rec-1000373",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §).",
+    "Az eredeti számla sorszáma: SZ-2025/09145"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2025/09169",
+    "invoice_type": "storno",
+    "issue_date": "2025-10-15",
+    "delivery_date": "2025-10-14",
+    "due_date": "2025-12-14",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Bogdán Rendszerház Bt.",
+      "tax_number": "15146029-2-13",
+      "eu_vat_number": "HU15146029",
+      "address": "2600 Vác, Ady Endre utca 15.",
+      "bank_account": "10975260-20792279"
+    },
+    "buyer": {
+      "name": "Nordlicht Medien GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE375130293",
+      "address": "Speicherstraße 21, 20457 Hamburg, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Csomagolóanyag",
+        "quantity": -1,
+        "unit": "tekercs",
+        "unit_price_net": 26.89,
+        "vat_rate": "KBAET",
+        "net_amount": -26.89,
+        "vat_amount": 0,
+        "gross_amount": -26.89
+      }
+    ],
+    "total_net": -26.89,
+    "total_vat": 0,
+    "total_gross": -26.89
+  },
+  "checks": [],
+  "comment": ""
+}

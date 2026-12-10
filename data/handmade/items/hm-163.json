@@ -1,0 +1,80 @@
+{
+  "id": "hm-163",
+  "source": "card",
+  "layout": "L17",
+  "category": "storno",
+  "record_id": "rec-1000087",
+  "notes": [
+    "Az eredeti számla sorszáma: SZ-2026/01050"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2026/01191",
+    "invoice_type": "storno",
+    "issue_date": "2026-06-17",
+    "delivery_date": "2026-06-12",
+    "due_date": "2026-06-25",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kiss és Társa Bt.",
+      "tax_number": "39119641-2-07",
+      "eu_vat_number": "HU39119641",
+      "address": "2400 Dunaújváros, Ipari park 62.",
+      "bank_account": "11732710-08305343-01030523"
+    },
+    "buyer": {
+      "name": "Hegyalja Digitál Kft.",
+      "tax_number": "19054430-2-03",
+      "eu_vat_number": null,
+      "address": "6500 Baja, Rákóczi út 7.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Sör 0,5 l",
+        "quantity": -117,
+        "unit": "db",
+        "unit_price_net": 993,
+        "vat_rate": "27",
+        "net_amount": -116181,
+        "vat_amount": -31369,
+        "gross_amount": -147550
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": -5,
+        "unit": "üveg",
+        "unit_price_net": 12100,
+        "vat_rate": "27",
+        "net_amount": -60500,
+        "vat_amount": -16335,
+        "gross_amount": -76835
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": -1,
+        "unit": "fő",
+        "unit_price_net": 17800,
+        "vat_rate": "5",
+        "net_amount": -17800,
+        "vat_amount": -890,
+        "gross_amount": -18690
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": -199,
+        "unit": "db",
+        "unit_price_net": 997,
+        "vat_rate": "5",
+        "net_amount": -198403,
+        "vat_amount": -9920,
+        "gross_amount": -208323
+      }
+    ],
+    "total_net": -392884,
+    "total_vat": -58514,
+    "total_gross": -451398
+  },
+  "checks": [],
+  "comment": ""
+}

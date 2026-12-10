@@ -1,0 +1,118 @@
+{
+  "id": "hm-065",
+  "source": "card",
+  "layout": "L07",
+  "category": "long",
+  "record_id": "rec-1000009",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2024/09247",
+    "invoice_type": "normal",
+    "issue_date": "2024-10-01",
+    "delivery_date": "2024-10-01",
+    "due_date": "2024-10-31",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Biró Consulting Kft.",
+      "tax_number": "39514077-2-06",
+      "eu_vat_number": null,
+      "address": "6724 Szeged, Béke utca 70.",
+      "bank_account": "10725687-17612414"
+    },
+    "buyer": {
+      "name": "Vadrózsa Nagykereskedelmi Kft.",
+      "tax_number": "32285873-2-42",
+      "eu_vat_number": null,
+      "address": "1202 Budapest, Rózsa utca 132.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 102100,
+        "vat_rate": "27",
+        "net_amount": 1225200,
+        "vat_amount": 330804,
+        "gross_amount": 1556004
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 12,
+        "unit": "hó",
+        "unit_price_net": 143000,
+        "vat_rate": "27",
+        "net_amount": 1716000,
+        "vat_amount": 463320,
+        "gross_amount": 2179320
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 6,
+        "unit": "fő",
+        "unit_price_net": 7320,
+        "vat_rate": "27",
+        "net_amount": 43920,
+        "vat_amount": 11858,
+        "gross_amount": 55778
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 521000,
+        "vat_rate": "27",
+        "net_amount": 521000,
+        "vat_amount": 140670,
+        "gross_amount": 661670
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 29900,
+        "vat_rate": "27",
+        "net_amount": 239200,
+        "vat_amount": 64584,
+        "gross_amount": 303784
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 4,
+        "unit": "óra",
+        "unit_price_net": 54400,
+        "vat_rate": "27",
+        "net_amount": 217600,
+        "vat_amount": 58752,
+        "gross_amount": 276352
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 6,
+        "unit": "hó",
+        "unit_price_net": 24200,
+        "vat_rate": "27",
+        "net_amount": 145200,
+        "vat_amount": 39204,
+        "gross_amount": 184404
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 12600,
+        "vat_rate": "5",
+        "net_amount": 75600,
+        "vat_amount": 3780,
+        "gross_amount": 79380
+      }
+    ],
+    "total_net": 4183720,
+    "total_vat": 1112972,
+    "total_gross": 5296692
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,70 @@
+{
+  "id": "hm-081",
+  "source": "card",
+  "layout": "L09",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000071",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-BKS-2026-2628",
+    "invoice_type": "normal",
+    "issue_date": "2026-11-24",
+    "delivery_date": "2026-11-16",
+    "due_date": "2026-12-02",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Papp Vendéglátó és Szolgáltató Zrt.",
+      "tax_number": "10697551-2-13",
+      "eu_vat_number": "HU10697551",
+      "address": "2600 Vác, Arany János utca 116.",
+      "bank_account": "10322404-29999882"
+    },
+    "buyer": {
+      "name": "Nordlicht Medien GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE150488323",
+      "address": "Speicherstraße 21, 20457 Hamburg, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Acélprofil",
+        "quantity": 103,
+        "unit": "kg",
+        "unit_price_net": 587,
+        "vat_rate": "KBAET",
+        "net_amount": 60461,
+        "vat_amount": 0,
+        "gross_amount": 60461
+      },
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 8,
+        "unit": "tekercs",
+        "unit_price_net": 5150,
+        "vat_rate": "KBAET",
+        "net_amount": 41200,
+        "vat_amount": 0,
+        "gross_amount": 41200
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 55900,
+        "vat_rate": "KBAET",
+        "net_amount": 335400,
+        "vat_amount": 0,
+        "gross_amount": 335400
+      }
+    ],
+    "total_net": 437061,
+    "total_vat": 0,
+    "total_gross": 437061
+  },
+  "checks": [],
+  "comment": ""
+}

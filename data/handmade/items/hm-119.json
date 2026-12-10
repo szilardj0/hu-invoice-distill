@@ -1,0 +1,141 @@
+{
+  "id": "hm-119",
+  "source": "card",
+  "layout": "L12",
+  "category": "storno",
+  "record_id": "rec-1000011",
+  "notes": [
+    "Alanyi adómentes.",
+    "Az eredeti számla sorszáma: E-HSZ-2024-9472"
+  ],
+  "invoice": {
+    "invoice_number": "E-HSZ-2024-9488",
+    "invoice_type": "storno",
+    "issue_date": "2024-01-31",
+    "delivery_date": "2024-01-31",
+    "due_date": "2024-02-08",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kiss István e.v.",
+      "tax_number": "92877403-1-33",
+      "eu_vat_number": null,
+      "address": "2000 Szentendre, Zrínyi Miklós utca 51.",
+      "bank_account": "10198973-48372822"
+    },
+    "buyer": {
+      "name": "Fazekas Nóra e.v.",
+      "tax_number": "95098285-2-31",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Béke utca 140.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": -1,
+        "unit": "raklaphely",
+        "unit_price_net": 3330,
+        "vat_rate": "AAM",
+        "net_amount": -3330,
+        "vat_amount": 0,
+        "gross_amount": -3330
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": -10,
+        "unit": "alkalom",
+        "unit_price_net": 32600,
+        "vat_rate": "AAM",
+        "net_amount": -326000,
+        "vat_amount": 0,
+        "gross_amount": -326000
+      },
+      {
+        "description": "Raklap",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 3410,
+        "vat_rate": "AAM",
+        "net_amount": -3410,
+        "vat_amount": 0,
+        "gross_amount": -3410
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": -12,
+        "unit": "csomag",
+        "unit_price_net": 4220,
+        "vat_rate": "AAM",
+        "net_amount": -50640,
+        "vat_amount": 0,
+        "gross_amount": -50640
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": -100,
+        "unit": "km",
+        "unit_price_net": 323,
+        "vat_rate": "AAM",
+        "net_amount": -32300,
+        "vat_amount": 0,
+        "gross_amount": -32300
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": -2.5,
+        "unit": "óra",
+        "unit_price_net": 8050,
+        "vat_rate": "AAM",
+        "net_amount": -20125,
+        "vat_amount": 0,
+        "gross_amount": -20125
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": -1,
+        "unit": "nap",
+        "unit_price_net": 11300,
+        "vat_rate": "AAM",
+        "net_amount": -11300,
+        "vat_amount": 0,
+        "gross_amount": -11300
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": -10,
+        "unit": "db",
+        "unit_price_net": 7600,
+        "vat_rate": "AAM",
+        "net_amount": -76000,
+        "vat_amount": 0,
+        "gross_amount": -76000
+      },
+      {
+        "description": "Kőműves munka",
+        "quantity": -1,
+        "unit": "óra",
+        "unit_price_net": 6320,
+        "vat_rate": "AAM",
+        "net_amount": -6320,
+        "vat_amount": 0,
+        "gross_amount": -6320
+      },
+      {
+        "description": "Napilap",
+        "quantity": -141,
+        "unit": "db",
+        "unit_price_net": 297,
+        "vat_rate": "AAM",
+        "net_amount": -41877,
+        "vat_amount": 0,
+        "gross_amount": -41877
+      }
+    ],
+    "total_net": -571302,
+    "total_vat": 0,
+    "total_gross": -571302
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,50 @@
+{
+  "id": "hm-044",
+  "source": "card",
+  "layout": "L05",
+  "category": "foreign_currency",
+  "record_id": "rec-1000131",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "2026-003176",
+    "invoice_type": "normal",
+    "issue_date": "2026-08-24",
+    "delivery_date": "2026-08-23",
+    "due_date": "2026-09-08",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kárpát Futár és Szolgáltató Kft.",
+      "tax_number": "10680861-2-17",
+      "eu_vat_number": "HU10680861",
+      "address": "7100 Szekszárd, Batthyány utca 65.",
+      "bank_account": "11427863-11991432"
+    },
+    "buyer": {
+      "name": "Tatranský Obchod s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "SK7354474037",
+      "address": "Hlavná 18, 040 01 Košice, Szlovákia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 48.32,
+        "vat_rate": "EUFAD37",
+        "net_amount": 241.6,
+        "vat_amount": 0,
+        "gross_amount": 241.6
+      }
+    ],
+    "total_net": 241.6,
+    "total_vat": 0,
+    "total_gross": 241.6
+  },
+  "checks": [],
+  "comment": ""
+}

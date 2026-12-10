@@ -1,0 +1,130 @@
+{
+  "id": "hm-073",
+  "source": "card",
+  "layout": "L08",
+  "category": "vat_exempt",
+  "record_id": "rec-1000012",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/02070",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-28",
+    "delivery_date": "2024-04-20",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Alföld Trans Kft.",
+      "tax_number": "16123595-1-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Széchenyi tér 112.",
+      "bank_account": "10705294-04670461"
+    },
+    "buyer": {
+      "name": "Kiss József",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1081 Budapest, Madách Imre utca 119. 6/2.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 4,
+        "unit": "raklaphely",
+        "unit_price_net": 5160,
+        "vat_rate": "AAM",
+        "net_amount": 20640,
+        "vat_amount": 0,
+        "gross_amount": 20640
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 3,
+        "unit": "csomag",
+        "unit_price_net": 2320,
+        "vat_rate": "AAM",
+        "net_amount": 6960,
+        "vat_amount": 0,
+        "gross_amount": 6960
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 12,
+        "unit": "óra",
+        "unit_price_net": 8400,
+        "vat_rate": "AAM",
+        "net_amount": 100800,
+        "vat_amount": 0,
+        "gross_amount": 100800
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 132,
+        "unit": "km",
+        "unit_price_net": 394,
+        "vat_rate": "AAM",
+        "net_amount": 52008,
+        "vat_amount": 0,
+        "gross_amount": 52008
+      },
+      {
+        "description": "Raklap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 3890,
+        "vat_rate": "AAM",
+        "net_amount": 7780,
+        "vat_amount": 0,
+        "gross_amount": 7780
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 24200,
+        "vat_rate": "AAM",
+        "net_amount": 24200,
+        "vat_amount": 0,
+        "gross_amount": 24200
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 23000,
+        "vat_rate": "AAM",
+        "net_amount": 460000,
+        "vat_amount": 0,
+        "gross_amount": 460000
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 511700,
+        "vat_rate": "AAM",
+        "net_amount": 2046800,
+        "vat_amount": 0,
+        "gross_amount": 2046800
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": 1,
+        "unit": "zsák",
+        "unit_price_net": 2800,
+        "vat_rate": "AAM",
+        "net_amount": 2800,
+        "vat_amount": 0,
+        "gross_amount": 2800
+      }
+    ],
+    "total_net": 2721988,
+    "total_vat": 0,
+    "total_gross": 2721988
+  },
+  "checks": [],
+  "comment": ""
+}

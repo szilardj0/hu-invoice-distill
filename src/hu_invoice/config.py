@@ -112,6 +112,33 @@ class NoiseConfig(_Config):
     stray_text_rate: float = Rate
 
 
+HandmadeCategory = Literal[
+    "storno",
+    "modifying",
+    "advance",
+    "foreign_currency",
+    "foreign_buyer",
+    "vat_exempt",
+    "long",
+    "missing_optional",
+    "private_buyer",
+    "domestic_normal",
+]
+
+
+class HandmadeConfig(_Config):
+    """The hand-made test set (SPEC §5.3): which held-out records become data cards."""
+
+    seed: int
+    generation_config: Path
+    # Card records use indices from here on; gen-records uses 0..N-1, so they never overlap.
+    index_offset: int = Field(ge=1_000_000)
+    max_line_items: int = Field(ge=1)
+    cards_per_layout: int = Field(ge=1)
+    # Cards per category, filled rarest first; the total is the number of cards.
+    quotas: dict[HandmadeCategory, int]
+
+
 C = TypeVar("C", bound=BaseModel)
 
 

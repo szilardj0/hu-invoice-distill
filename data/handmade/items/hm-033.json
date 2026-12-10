@@ -1,0 +1,50 @@
+{
+  "id": "hm-033",
+  "source": "card",
+  "layout": "L04",
+  "category": "foreign_currency",
+  "record_id": "rec-1000248",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-5026",
+    "invoice_type": "normal",
+    "issue_date": "2025-05-09",
+    "delivery_date": "2025-05-09",
+    "due_date": "2025-06-08",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Balázs és Társa Bt.",
+      "tax_number": "23986459-2-13",
+      "eu_vat_number": "HU23986459",
+      "address": "2600 Vác, Kölcsey utca 78. 7/25.",
+      "bank_account": "HU21120144190165394800000000"
+    },
+    "buyer": {
+      "name": "Rheinkiesel Logistik GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE788343741",
+      "address": "Hafenstraße 7, 68159 Mannheim, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 36.59,
+        "vat_rate": "EUFAD37",
+        "net_amount": 292.72,
+        "vat_amount": 0,
+        "gross_amount": 292.72
+      }
+    ],
+    "total_net": 292.72,
+    "total_vat": 0,
+    "total_gross": 292.72
+  },
+  "checks": [],
+  "comment": ""
+}

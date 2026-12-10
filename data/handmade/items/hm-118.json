@@ -1,0 +1,58 @@
+{
+  "id": "hm-118",
+  "source": "card",
+  "layout": "L12",
+  "category": "domestic_normal",
+  "record_id": "rec-1000085",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC/2024/2714",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-27",
+    "delivery_date": "2024-04-19",
+    "due_date": "2024-06-11",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Papp Katalin e.v.",
+      "tax_number": "62647571-2-40",
+      "eu_vat_number": null,
+      "address": "8900 Zalaegerszeg, Petőfi Sándor utca 56.",
+      "bank_account": "10418934-93116369-48650090"
+    },
+    "buyer": {
+      "name": "Magyar Szállítmányozó Kft.",
+      "tax_number": "13319841-2-10",
+      "eu_vat_number": null,
+      "address": "3300 Eger, Szabadság tér 56.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Cement 25 kg",
+        "quantity": 4,
+        "unit": "zsák",
+        "unit_price_net": 2980,
+        "vat_rate": "27",
+        "net_amount": 11920,
+        "vat_amount": 3218,
+        "gross_amount": 15138
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 2,
+        "unit": "m2",
+        "unit_price_net": 13500,
+        "vat_rate": "27",
+        "net_amount": 27000,
+        "vat_amount": 7290,
+        "gross_amount": 34290
+      }
+    ],
+    "total_net": 38920,
+    "total_vat": 10508,
+    "total_gross": 49428
+  },
+  "checks": [],
+  "comment": ""
+}

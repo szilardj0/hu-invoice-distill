@@ -1,0 +1,78 @@
+{
+  "id": "hm-088",
+  "source": "card",
+  "layout": "L09",
+  "category": "private_buyer",
+  "record_id": "rec-1000113",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK/2025/8782",
+    "invoice_type": "normal",
+    "issue_date": "2025-08-31",
+    "delivery_date": "2025-08-31",
+    "due_date": "2025-09-15",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Csillag Pénzügyi és Szolgáltató Kft.",
+      "tax_number": "11308618-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Zrínyi Miklós utca 7.",
+      "bank_account": "HU36101950597824783300000000"
+    },
+    "buyer": {
+      "name": "Pásztor Edit",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Dózsa György út 1.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Könyvelési díj",
+        "quantity": 10,
+        "unit": "hó",
+        "unit_price_net": 105900,
+        "vat_rate": "27",
+        "net_amount": 1059000,
+        "vat_amount": 285930,
+        "gross_amount": 1344930
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 27700,
+        "vat_rate": "27",
+        "net_amount": 138500,
+        "vat_amount": 37395,
+        "gross_amount": 175895
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 55400,
+        "vat_rate": "27",
+        "net_amount": 1108000,
+        "vat_amount": 299160,
+        "gross_amount": 1407160
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 116500,
+        "vat_rate": "27",
+        "net_amount": 1398000,
+        "vat_amount": 377460,
+        "gross_amount": 1775460
+      }
+    ],
+    "total_net": 3703500,
+    "total_vat": 999945,
+    "total_gross": 4703445
+  },
+  "checks": [],
+  "comment": ""
+}

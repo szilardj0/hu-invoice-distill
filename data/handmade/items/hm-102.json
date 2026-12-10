@@ -1,0 +1,80 @@
+{
+  "id": "hm-102",
+  "source": "card",
+  "layout": "L11",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000314",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2026-3613",
+    "invoice_type": "normal",
+    "issue_date": "2026-08-05",
+    "delivery_date": "2026-08-03",
+    "due_date": "2026-08-13",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Napfény Nagykereskedelmi Bt.",
+      "tax_number": "22361145-2-11",
+      "eu_vat_number": "HU22361145",
+      "address": "2800 Tatabánya, Vörösmarty tér 131. 8/15.",
+      "bank_account": "HU88108206418767639667766693"
+    },
+    "buyer": {
+      "name": "Vltava Strojírny s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "CZ46191753",
+      "address": "Vinohradská 60, 120 00 Praha, Csehország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fordítás",
+        "quantity": 5,
+        "unit": "oldal",
+        "unit_price_net": 20.59,
+        "vat_rate": "EUFAD37",
+        "net_amount": 102.95,
+        "vat_amount": 0,
+        "gross_amount": 102.95
+      },
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 36.4,
+        "vat_rate": "EUFAD37",
+        "net_amount": 182,
+        "vat_amount": 0,
+        "gross_amount": 182
+      },
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 77.94,
+        "vat_rate": "EUFAD37",
+        "net_amount": 623.52,
+        "vat_amount": 0,
+        "gross_amount": 623.52
+      },
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 48.63,
+        "vat_rate": "EUFAD37",
+        "net_amount": 972.6,
+        "vat_amount": 0,
+        "gross_amount": 972.6
+      }
+    ],
+    "total_net": 1881.07,
+    "total_vat": 0,
+    "total_gross": 1881.07
+  },
+  "checks": [],
+  "comment": ""
+}

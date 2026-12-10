@@ -1,0 +1,98 @@
+{
+  "id": "hm-179",
+  "source": "card",
+  "layout": "L18",
+  "category": "missing_optional",
+  "record_id": "rec-1000173",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-BKS-2024-2241",
+    "invoice_type": "normal",
+    "issue_date": "2024-08-23",
+    "delivery_date": null,
+    "due_date": "2024-09-07",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Duna Konyha Kft.",
+      "tax_number": "24345082-2-10",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Bogdán László e.v.",
+      "tax_number": "99755861-2-26",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üdítőital",
+        "quantity": 114,
+        "unit": "db",
+        "unit_price_net": 1060,
+        "vat_rate": "5",
+        "net_amount": 120840,
+        "vat_amount": 6042,
+        "gross_amount": 126882
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 4,
+        "unit": "fő",
+        "unit_price_net": 16800,
+        "vat_rate": "5",
+        "net_amount": 67200,
+        "vat_amount": 3360,
+        "gross_amount": 70560
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 39700,
+        "vat_rate": "27",
+        "net_amount": 39700,
+        "vat_amount": 10719,
+        "gross_amount": 50419
+      },
+      {
+        "description": "Kávé",
+        "quantity": 194,
+        "unit": "db",
+        "unit_price_net": 785,
+        "vat_rate": "5",
+        "net_amount": 152290,
+        "vat_amount": 7615,
+        "gross_amount": 159905
+      },
+      {
+        "description": "Szállás",
+        "quantity": 12,
+        "unit": "éj",
+        "unit_price_net": 54900,
+        "vat_rate": "18",
+        "net_amount": 658800,
+        "vat_amount": 118584,
+        "gross_amount": 777384
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 1,
+        "unit": "üveg",
+        "unit_price_net": 6470,
+        "vat_rate": "27",
+        "net_amount": 6470,
+        "vat_amount": 1747,
+        "gross_amount": 8217
+      }
+    ],
+    "total_net": 1045300,
+    "total_vat": 148067,
+    "total_gross": 1193367
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,68 @@
+{
+  "id": "hm-035",
+  "source": "card",
+  "layout": "L04",
+  "category": "domestic_normal",
+  "record_id": "rec-1000079",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-005209",
+    "invoice_type": "normal",
+    "issue_date": "2025-05-15",
+    "delivery_date": "2025-05-10",
+    "due_date": "2025-05-15",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Jakab Szaküzlet Zrt.",
+      "tax_number": "17209720-2-20",
+      "eu_vat_number": null,
+      "address": "8800 Nagykanizsa, Széchenyi tér 18. 3/10.",
+      "bank_account": "10748475-02834209"
+    },
+    "buyer": {
+      "name": "Balog és Társa Kft.",
+      "tax_number": "13879527-2-10",
+      "eu_vat_number": "HU13879527",
+      "address": "3300 Eger, Vasút utca 107.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Tisztítószer",
+        "quantity": 1,
+        "unit": "l",
+        "unit_price_net": 1270,
+        "vat_rate": "27",
+        "net_amount": 1270,
+        "vat_amount": 343,
+        "gross_amount": 1613
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 5,
+        "unit": "kg",
+        "unit_price_net": 3550,
+        "vat_rate": "5",
+        "net_amount": 17750,
+        "vat_amount": 888,
+        "gross_amount": 18638
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 105,
+        "unit": "db",
+        "unit_price_net": 108,
+        "vat_rate": "5",
+        "net_amount": 11340,
+        "vat_amount": 567,
+        "gross_amount": 11907
+      }
+    ],
+    "total_net": 30360,
+    "total_vat": 1798,
+    "total_gross": 32158
+  },
+  "checks": [],
+  "comment": ""
+}

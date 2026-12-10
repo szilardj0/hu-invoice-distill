@@ -1,0 +1,80 @@
+{
+  "id": "hm-104",
+  "source": "card",
+  "layout": "L11",
+  "category": "vat_exempt",
+  "record_id": "rec-1000171",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "E-ABC-2024-2455",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-16",
+    "delivery_date": "2024-07-11",
+    "due_date": "2024-09-14",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Oláh Ágnes e.v.",
+      "tax_number": "67181007-1-41",
+      "eu_vat_number": null,
+      "address": "1097 Budapest, Hunyadi János utca 25.",
+      "bank_account": "10406407-52986033"
+    },
+    "buyer": {
+      "name": "Hajnal Trans Kft.",
+      "tax_number": "39835084-2-13",
+      "eu_vat_number": "HU39835084",
+      "address": "2000 Szentendre, Bajcsy-Zsilinszky út 152. 5/9.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Monitor 27\"",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 114500,
+        "vat_rate": "AAM",
+        "net_amount": 229000,
+        "vat_amount": 0,
+        "gross_amount": 229000
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 17500,
+        "vat_rate": "AAM",
+        "net_amount": 35000,
+        "vat_amount": 0,
+        "gross_amount": 35000
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 25100,
+        "vat_rate": "AAM",
+        "net_amount": 25100,
+        "vat_amount": 0,
+        "gross_amount": 25100
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 14200,
+        "vat_rate": "AAM",
+        "net_amount": 14200,
+        "vat_amount": 0,
+        "gross_amount": 14200
+      }
+    ],
+    "total_net": 303300,
+    "total_vat": 0,
+    "total_gross": 303300
+  },
+  "checks": [],
+  "comment": ""
+}

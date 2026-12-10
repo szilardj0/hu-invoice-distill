@@ -1,0 +1,68 @@
+{
+  "id": "hm-004",
+  "source": "card",
+  "layout": "L01",
+  "category": "domestic_normal",
+  "record_id": "rec-1000066",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK202507597",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-26",
+    "delivery_date": "2025-03-18",
+    "due_date": "2025-04-10",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehér és Társa Kft.",
+      "tax_number": "39693233-2-41",
+      "eu_vat_number": "HU39693233",
+      "address": "1152 Budapest, Damjanich utca 99.",
+      "bank_account": "10112793-45205813-13477970"
+    },
+    "buyer": {
+      "name": "Nagy Balázs e.v.",
+      "tax_number": "62259062-2-43",
+      "eu_vat_number": null,
+      "address": "1163 Budapest, Béke utca 50. 5/28.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 3840,
+        "vat_rate": "27",
+        "net_amount": 3840,
+        "vat_amount": 1037,
+        "gross_amount": 4877
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 10,
+        "unit": "raklaphely",
+        "unit_price_net": 3020,
+        "vat_rate": "27",
+        "net_amount": 30200,
+        "vat_amount": 8154,
+        "gross_amount": 38354
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 3200,
+        "vat_rate": "27",
+        "net_amount": 3200,
+        "vat_amount": 864,
+        "gross_amount": 4064
+      }
+    ],
+    "total_net": 37240,
+    "total_vat": 10055,
+    "total_gross": 47295
+  },
+  "checks": [],
+  "comment": ""
+}

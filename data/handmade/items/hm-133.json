@@ -1,0 +1,138 @@
+{
+  "id": "hm-133",
+  "source": "card",
+  "layout": "L14",
+  "category": "long",
+  "record_id": "rec-1000032",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2025-0050",
+    "invoice_type": "normal",
+    "issue_date": "2025-12-28",
+    "delivery_date": "2025-12-28",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Papp Menedzsment Kft.",
+      "tax_number": "26954239-2-07",
+      "eu_vat_number": "HU26954239",
+      "address": "2400 Dunaújváros, Petőfi Sándor utca 99.",
+      "bank_account": "10384486-93831844"
+    },
+    "buyer": {
+      "name": "Vadrózsa Logisztikai Zrt.",
+      "tax_number": "10610662-2-41",
+      "eu_vat_number": "HU10610662",
+      "address": "1046 Budapest, Kölcsey utca 31. 6/22.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 4,
+        "unit": "fő",
+        "unit_price_net": 3070,
+        "vat_rate": "27",
+        "net_amount": 12280,
+        "vat_amount": 3316,
+        "gross_amount": 15596
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 28100,
+        "vat_rate": "27",
+        "net_amount": 28100,
+        "vat_amount": 7587,
+        "gross_amount": 35687
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 48400,
+        "vat_rate": "27",
+        "net_amount": 48400,
+        "vat_amount": 13068,
+        "gross_amount": 61468
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 834200,
+        "vat_rate": "27",
+        "net_amount": 834200,
+        "vat_amount": 225234,
+        "gross_amount": 1059434
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 26700,
+        "vat_rate": "27",
+        "net_amount": 26700,
+        "vat_amount": 7209,
+        "gross_amount": 33909
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 123600,
+        "vat_rate": "27",
+        "net_amount": 123600,
+        "vat_amount": 33372,
+        "gross_amount": 156972
+      },
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 1,
+        "unit": "m2",
+        "unit_price_net": 5260,
+        "vat_rate": "27",
+        "net_amount": 5260,
+        "vat_amount": 1420,
+        "gross_amount": 6680
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 4,
+        "unit": "óra",
+        "unit_price_net": 15000,
+        "vat_rate": "27",
+        "net_amount": 60000,
+        "vat_amount": 16200,
+        "gross_amount": 76200
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 8080,
+        "vat_rate": "27",
+        "net_amount": 8080,
+        "vat_amount": 2182,
+        "gross_amount": 10262
+      },
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 86000,
+        "vat_rate": "27",
+        "net_amount": 86000,
+        "vat_amount": 23220,
+        "gross_amount": 109220
+      }
+    ],
+    "total_net": 1232620,
+    "total_vat": 332808,
+    "total_gross": 1565428
+  },
+  "checks": [],
+  "comment": ""
+}

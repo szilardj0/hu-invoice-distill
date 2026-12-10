@@ -1,0 +1,50 @@
+{
+  "id": "hm-071",
+  "source": "card",
+  "layout": "L08",
+  "category": "foreign_currency",
+  "record_id": "rec-1000251",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "KSZ/2025/1628",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-06",
+    "delivery_date": "2025-06-06",
+    "due_date": "2025-06-14",
+    "payment_method": "other",
+    "currency": "USD",
+    "seller": {
+      "name": "Balázs Építő Kft.",
+      "tax_number": "26661605-2-18",
+      "eu_vat_number": "HU26661605",
+      "address": "9700 Szombathely, Széchenyi tér 86. 7/17.",
+      "bank_account": "HU30114843697410179719681478"
+    },
+    "buyer": {
+      "name": "Beogradska Razmena d.o.o.",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Knez Mihailova 30, 11000 Beograd, Szerbia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 5,
+        "unit": "alkalom",
+        "unit_price_net": 1136.59,
+        "vat_rate": "HO",
+        "net_amount": 5682.95,
+        "vat_amount": 0,
+        "gross_amount": 5682.95
+      }
+    ],
+    "total_net": 5682.95,
+    "total_vat": 0,
+    "total_gross": 5682.95
+  },
+  "checks": [],
+  "comment": ""
+}

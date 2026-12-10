@@ -1,0 +1,48 @@
+{
+  "id": "hm-039",
+  "source": "card",
+  "layout": "L04",
+  "category": "private_buyer",
+  "record_id": "rec-1000093",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2024/00605",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-28",
+    "delivery_date": "2024-09-28",
+    "due_date": "2024-11-27",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pintér Adatkezelő Kft.",
+      "tax_number": "23377174-2-13",
+      "eu_vat_number": null,
+      "address": "2600 Vác, Szent István körút 59. 4/16.",
+      "bank_account": "11445670-57226121"
+    },
+    "buyer": {
+      "name": "Szilágyi Éva",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Madách Imre utca 155.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 17000,
+        "vat_rate": "27",
+        "net_amount": 17000,
+        "vat_amount": 4590,
+        "gross_amount": 21590
+      }
+    ],
+    "total_net": 17000,
+    "total_vat": 4590,
+    "total_gross": 21590
+  },
+  "checks": [],
+  "comment": ""
+}

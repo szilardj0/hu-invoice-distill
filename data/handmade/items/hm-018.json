@@ -1,0 +1,48 @@
+{
+  "id": "hm-018",
+  "source": "card",
+  "layout": "L02",
+  "category": "domestic_normal",
+  "record_id": "rec-1000056",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-MTX-2026-8322",
+    "invoice_type": "normal",
+    "issue_date": "2026-11-19",
+    "delivery_date": "2026-11-19",
+    "due_date": "2026-12-04",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "László Trans Kft.",
+      "tax_number": "15492784-2-19",
+      "eu_vat_number": null,
+      "address": "8200 Veszprém, Deák Ferenc tér 72. 7/5.",
+      "bank_account": "HU34103579940737673300000000"
+    },
+    "buyer": {
+      "name": "Szabó Consulting Kft.",
+      "tax_number": "15287951-2-42",
+      "eu_vat_number": "HU15287951",
+      "address": "1192 Budapest, Rózsa utca 97.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 3,
+        "unit": "raklaphely",
+        "unit_price_net": 3020,
+        "vat_rate": "27",
+        "net_amount": 9060,
+        "vat_amount": 2446,
+        "gross_amount": 11506
+      }
+    ],
+    "total_net": 9060,
+    "total_vat": 2446,
+    "total_gross": 11506
+  },
+  "checks": [],
+  "comment": ""
+}

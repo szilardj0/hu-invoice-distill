@@ -1,0 +1,58 @@
+{
+  "id": "hm-199",
+  "source": "card",
+  "layout": "L20",
+  "category": "domestic_normal",
+  "record_id": "rec-1000082",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "VSZ202409338",
+    "invoice_type": "normal",
+    "issue_date": "2024-01-29",
+    "delivery_date": "2024-01-29",
+    "due_date": "2024-02-06",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bodnár Nagykereskedelmi Kft.",
+      "tax_number": "22592226-2-43",
+      "eu_vat_number": null,
+      "address": "1027 Budapest, Dózsa György út 17.",
+      "bank_account": "11755728-34280592-90888291"
+    },
+    "buyer": {
+      "name": "Illés József e.v.",
+      "tax_number": "82275446-2-35",
+      "eu_vat_number": null,
+      "address": "4400 Nyíregyháza, Batthyány utca 55.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szakkönyv",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 12500,
+        "vat_rate": "5",
+        "net_amount": 25000,
+        "vat_amount": 1250,
+        "gross_amount": 26250
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 27800,
+        "vat_rate": "27",
+        "net_amount": 55600,
+        "vat_amount": 15012,
+        "gross_amount": 70612
+      }
+    ],
+    "total_net": 80600,
+    "total_vat": 16262,
+    "total_gross": 96862
+  },
+  "checks": [],
+  "comment": ""
+}

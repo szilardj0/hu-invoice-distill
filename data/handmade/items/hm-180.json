@@ -1,0 +1,60 @@
+{
+  "id": "hm-180",
+  "source": "card",
+  "layout": "L18",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000293",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "2024-003944",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-19",
+    "delivery_date": "2024-04-14",
+    "due_date": null,
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Antal Zsófia e.v.",
+      "tax_number": "68539355-2-43",
+      "eu_vat_number": null,
+      "address": "1203 Budapest, Deák Ferenc tér 106.",
+      "bank_account": "16268287-72100309"
+    },
+    "buyer": {
+      "name": "Beogradska Razmena d.o.o.",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Knez Mihailova 30, 11000 Beograd, Szerbia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 2,
+        "unit": "alkalom",
+        "unit_price_net": 817500,
+        "vat_rate": "HO",
+        "net_amount": 1635000,
+        "vat_amount": 0,
+        "gross_amount": 1635000
+      },
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 21200,
+        "vat_rate": "HO",
+        "net_amount": 21200,
+        "vat_amount": 0,
+        "gross_amount": 21200
+      }
+    ],
+    "total_net": 1656200,
+    "total_vat": 0,
+    "total_gross": 1656200
+  },
+  "checks": [],
+  "comment": ""
+}

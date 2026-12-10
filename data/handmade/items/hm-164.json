@@ -1,0 +1,50 @@
+{
+  "id": "hm-164",
+  "source": "card",
+  "layout": "L17",
+  "category": "missing_optional",
+  "record_id": "rec-1000232",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2025/04885",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-14",
+    "delivery_date": "2025-03-09",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Vörös és Társa Kft.",
+      "tax_number": "39630047-1-43",
+      "eu_vat_number": null,
+      "address": "1089 Budapest, Zrínyi Miklós utca 86.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Pilis Digitál Zrt.",
+      "tax_number": "28581815-2-04",
+      "eu_vat_number": "HU28581815",
+      "address": "5600 Békéscsaba, Béke utca 22.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Napilap",
+        "quantity": 114,
+        "unit": "db",
+        "unit_price_net": 472,
+        "vat_rate": "AAM",
+        "net_amount": 53808,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 53808,
+    "total_vat": 0,
+    "total_gross": 53808
+  },
+  "checks": [],
+  "comment": ""
+}

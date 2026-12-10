@@ -1,0 +1,68 @@
+{
+  "id": "hm-038",
+  "source": "card",
+  "layout": "L04",
+  "category": "domestic_normal",
+  "record_id": "rec-1000039",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-VSZ-2024-1631",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-10",
+    "delivery_date": "2024-04-10",
+    "due_date": "2024-04-25",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Alföld Kereskedelmi Kft.",
+      "tax_number": "36016240-2-43",
+      "eu_vat_number": null,
+      "address": "1142 Budapest, Rózsa utca 108.",
+      "bank_account": "11457121-49569188"
+    },
+    "buyer": {
+      "name": "Tavasz Adatkezelő Kft.",
+      "tax_number": "39895370-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Batthyány utca 81.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Napilap",
+        "quantity": 118,
+        "unit": "db",
+        "unit_price_net": 416,
+        "vat_rate": "0",
+        "net_amount": 49088,
+        "vat_amount": 0,
+        "gross_amount": 49088
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 1,
+        "unit": "doboz",
+        "unit_price_net": 15200,
+        "vat_rate": "27",
+        "net_amount": 15200,
+        "vat_amount": 4104,
+        "gross_amount": 19304
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 14300,
+        "vat_rate": "5",
+        "net_amount": 286000,
+        "vat_amount": 14300,
+        "gross_amount": 300300
+      }
+    ],
+    "total_net": 350288,
+    "total_vat": 18404,
+    "total_gross": 368692
+  },
+  "checks": [],
+  "comment": ""
+}

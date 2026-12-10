@@ -1,0 +1,58 @@
+{
+  "id": "hm-067",
+  "source": "card",
+  "layout": "L07",
+  "category": "domestic_normal",
+  "record_id": "rec-1000122",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "PRM/2024/2561",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-22",
+    "delivery_date": "2024-09-17",
+    "due_date": "2024-09-22",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Vincze Futár Bt.",
+      "tax_number": "20648613-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Deák Ferenc tér 49.",
+      "bank_account": "11685481-51920377"
+    },
+    "buyer": {
+      "name": "Zöldmező Könyvelő és Szolgáltató Kft.",
+      "tax_number": "14377080-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Táncsics Mihály utca 46.",
+      "bank_account": "10317802-64177098"
+    },
+    "line_items": [
+      {
+        "description": "Kiszállítás",
+        "quantity": 3,
+        "unit": "alkalom",
+        "unit_price_net": 14700,
+        "vat_rate": "27",
+        "net_amount": 44100,
+        "vat_amount": 11907,
+        "gross_amount": 56007
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 8610,
+        "vat_rate": "27",
+        "net_amount": 17220,
+        "vat_amount": 4649,
+        "gross_amount": 21869
+      }
+    ],
+    "total_net": 61320,
+    "total_vat": 16556,
+    "total_gross": 77876
+  },
+  "checks": [],
+  "comment": ""
+}

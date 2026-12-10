@@ -1,0 +1,58 @@
+{
+  "id": "hm-068",
+  "source": "card",
+  "layout": "L07",
+  "category": "domestic_normal",
+  "record_id": "rec-1000005",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-BKS-2025-7399",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-04",
+    "delivery_date": "2025-06-01",
+    "due_date": "2025-06-04",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Galamb Konyha Zrt.",
+      "tax_number": "10562208-2-13",
+      "eu_vat_number": null,
+      "address": "2100 Gödöllő, Szabadság tér 55. 8/12.",
+      "bank_account": "10466511-50781380-72700262"
+    },
+    "buyer": {
+      "name": "Király Dávid e.v.",
+      "tax_number": "85470183-2-42",
+      "eu_vat_number": null,
+      "address": "1085 Budapest, Széchenyi tér 46.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 10,
+        "unit": "adag",
+        "unit_price_net": 3670,
+        "vat_rate": "5",
+        "net_amount": 36700,
+        "vat_amount": 1835,
+        "gross_amount": 38535
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 12,
+        "unit": "fő",
+        "unit_price_net": 13500,
+        "vat_rate": "5",
+        "net_amount": 162000,
+        "vat_amount": 8100,
+        "gross_amount": 170100
+      }
+    ],
+    "total_net": 198700,
+    "total_vat": 9935,
+    "total_gross": 208635
+  },
+  "checks": [],
+  "comment": ""
+}

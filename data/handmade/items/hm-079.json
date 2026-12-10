@@ -1,0 +1,50 @@
+{
+  "id": "hm-079",
+  "source": "card",
+  "layout": "L08",
+  "category": "storno",
+  "record_id": "rec-1000196",
+  "notes": [
+    "Az eredeti számla sorszáma: SZ-2026/03397"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2026/03455",
+    "invoice_type": "storno",
+    "issue_date": "2026-02-18",
+    "delivery_date": "2026-02-13",
+    "due_date": "2026-04-04",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Orosz és Társa Kft.",
+      "tax_number": "35719964-2-43",
+      "eu_vat_number": null,
+      "address": "1173 Budapest, Petőfi Sándor utca 17.",
+      "bank_account": "10949762-96395155-81261605"
+    },
+    "buyer": {
+      "name": "Vass és Társa Kft.",
+      "tax_number": "29783072-2-18",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Damjanich utca 128.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": -4,
+        "unit": "óra",
+        "unit_price_net": 13200,
+        "vat_rate": "27",
+        "net_amount": -52800,
+        "vat_amount": -14256,
+        "gross_amount": -67056
+      }
+    ],
+    "total_net": -52800,
+    "total_vat": -14256,
+    "total_gross": -67056
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,48 @@
+{
+  "id": "hm-058",
+  "source": "card",
+  "layout": "L06",
+  "category": "domestic_normal",
+  "record_id": "rec-1000019",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC/2026/0702",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-17",
+    "delivery_date": "2026-03-15",
+    "due_date": "2026-03-25",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Somló Vendéglátó Kft.",
+      "tax_number": "13338824-2-43",
+      "eu_vat_number": null,
+      "address": "1105 Budapest, Vasút utca 70.",
+      "bank_account": "16231362-69774752-53842678"
+    },
+    "buyer": {
+      "name": "Horváth Catering Bt.",
+      "tax_number": "35886734-2-43",
+      "eu_vat_number": null,
+      "address": "1192 Budapest, Vasút utca 45.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szállás",
+        "quantity": 12,
+        "unit": "éj",
+        "unit_price_net": 44400,
+        "vat_rate": "18",
+        "net_amount": 532800,
+        "vat_amount": 95904,
+        "gross_amount": 628704
+      }
+    ],
+    "total_net": 532800,
+    "total_vat": 95904,
+    "total_gross": 628704
+  },
+  "checks": [],
+  "comment": ""
+}

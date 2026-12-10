@@ -1,0 +1,88 @@
+{
+  "id": "hm-059",
+  "source": "card",
+  "layout": "L06",
+  "category": "domestic_normal",
+  "record_id": "rec-1000024",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-MTX-2024-2440",
+    "invoice_type": "normal",
+    "issue_date": "2024-03-18",
+    "delivery_date": "2024-03-10",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Balog Katalin e.v.",
+      "tax_number": "88747042-2-41",
+      "eu_vat_number": null,
+      "address": "1212 Budapest, Vasút utca 143.",
+      "bank_account": "10793839-04046217"
+    },
+    "buyer": {
+      "name": "Őrség Web és Szolgáltató Kft.",
+      "tax_number": "34081321-2-43",
+      "eu_vat_number": null,
+      "address": "1036 Budapest, Madách Imre utca 8. 8/9.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 15500,
+        "vat_rate": "27",
+        "net_amount": 31000,
+        "vat_amount": 8370,
+        "gross_amount": 39370
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 37300,
+        "vat_rate": "27",
+        "net_amount": 298400,
+        "vat_amount": 80568,
+        "gross_amount": 378968
+      },
+      {
+        "description": "Laptop",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 331500,
+        "vat_rate": "27",
+        "net_amount": 6630000,
+        "vat_amount": 1790100,
+        "gross_amount": 8420100
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 11700,
+        "vat_rate": "5",
+        "net_amount": 11700,
+        "vat_amount": 585,
+        "gross_amount": 12285
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 12,
+        "unit": "hó",
+        "unit_price_net": 21500,
+        "vat_rate": "27",
+        "net_amount": 258000,
+        "vat_amount": 69660,
+        "gross_amount": 327660
+      }
+    ],
+    "total_net": 7229100,
+    "total_vat": 1949283,
+    "total_gross": 9178383
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -22,6 +22,7 @@ htmlcov/
 data/**
 !data/**/
 !data/samples/**
+!data/handmade/**
 !data/**/MANIFEST*.json
 !data/**/.gitkeep
 

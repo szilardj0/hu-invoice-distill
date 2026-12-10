@@ -1,0 +1,58 @@
+{
+  "id": "hm-045",
+  "source": "card",
+  "layout": "L05",
+  "category": "missing_optional",
+  "record_id": "rec-1000054",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-MTX-2024-9543",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-27",
+    "delivery_date": null,
+    "due_date": "2024-06-11",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Balaton Kisker Nyrt.",
+      "tax_number": "23009031-2-14",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Varga Szaküzlet Kft.",
+      "tax_number": "22822963-2-05",
+      "eu_vat_number": null,
+      "address": "3525 Miskolc, Rózsa utca 139.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 12,
+        "unit": "doboz",
+        "unit_price_net": 13600,
+        "vat_rate": "27",
+        "net_amount": 163200,
+        "vat_amount": 44064,
+        "gross_amount": 207264
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 121,
+        "unit": "db",
+        "unit_price_net": 84,
+        "vat_rate": "5",
+        "net_amount": 10164,
+        "vat_amount": 508,
+        "gross_amount": 10672
+      }
+    ],
+    "total_net": 173364,
+    "total_vat": 44572,
+    "total_gross": 217936
+  },
+  "checks": [],
+  "comment": ""
+}

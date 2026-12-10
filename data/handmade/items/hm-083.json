@@ -1,0 +1,50 @@
+{
+  "id": "hm-083",
+  "source": "card",
+  "layout": "L09",
+  "category": "modifying",
+  "record_id": "rec-1000137",
+  "notes": [
+    "Az eredeti számla sorszáma: SZ-2024/00386"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/00442",
+    "invoice_type": "modifying",
+    "issue_date": "2024-04-20",
+    "delivery_date": "2024-04-20",
+    "due_date": "2024-05-20",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Török Tímea e.v.",
+      "tax_number": "84762452-2-42",
+      "eu_vat_number": "HU84762452",
+      "address": "1231 Budapest, Ady Endre utca 160.",
+      "bank_account": "10981258-27834189"
+    },
+    "buyer": {
+      "name": "Rába Pénzügyi Kft.",
+      "tax_number": "22535579-2-05",
+      "eu_vat_number": null,
+      "address": "3530 Miskolc, Zrínyi Miklós utca 49.",
+      "bank_account": "11771382-12776357-00995379"
+    },
+    "line_items": [
+      {
+        "description": "Monitor 27\"",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": -10740,
+        "vat_rate": "27",
+        "net_amount": -10740,
+        "vat_amount": -2900,
+        "gross_amount": -13640
+      }
+    ],
+    "total_net": -10740,
+    "total_vat": -2900,
+    "total_gross": -13640
+  },
+  "checks": [],
+  "comment": ""
+}

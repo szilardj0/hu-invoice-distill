@@ -1,0 +1,50 @@
+{
+  "id": "hm-090",
+  "source": "card",
+  "layout": "L09",
+  "category": "foreign_currency",
+  "record_id": "rec-1000192",
+  "notes": [
+    "Az áthárított adó forintban: 1 432 Ft (MNB árfolyam: 1 EUR = 384,02 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "E-MTX-2026-4909",
+    "invoice_type": "normal",
+    "issue_date": "2026-02-26",
+    "delivery_date": "2026-02-26",
+    "due_date": "2026-02-26",
+    "payment_method": "cash",
+    "currency": "EUR",
+    "seller": {
+      "name": "Horváth és Társa Kft.",
+      "tax_number": "12824964-2-06",
+      "eu_vat_number": null,
+      "address": "6726 Szeged, Vasút utca 42.",
+      "bank_account": "HU26114885524223908600000000"
+    },
+    "buyer": {
+      "name": "Budai és Társa Kft.",
+      "tax_number": "39474737-2-43",
+      "eu_vat_number": "HU39474737",
+      "address": "1194 Budapest, Dózsa György út 22. 8/25.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 13.8,
+        "vat_rate": "27",
+        "net_amount": 13.8,
+        "vat_amount": 3.73,
+        "gross_amount": 17.53
+      }
+    ],
+    "total_net": 13.8,
+    "total_vat": 3.73,
+    "total_gross": 17.53
+  },
+  "checks": [],
+  "comment": ""
+}

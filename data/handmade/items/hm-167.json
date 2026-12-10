@@ -1,0 +1,48 @@
+{
+  "id": "hm-167",
+  "source": "card",
+  "layout": "L17",
+  "category": "domestic_normal",
+  "record_id": "rec-1000001",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-PRM-2025-3781",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-18",
+    "delivery_date": "2025-10-18",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Alföld Kereskedelmi Zrt.",
+      "tax_number": "10375945-2-05",
+      "eu_vat_number": null,
+      "address": "3527 Miskolc, Kazinczy utca 60.",
+      "bank_account": "11672898-79746713"
+    },
+    "buyer": {
+      "name": "Kék Madár Digitál Nyrt.",
+      "tax_number": "24926630-2-07",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Rózsa utca 97.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Tisztítószer",
+        "quantity": 3,
+        "unit": "l",
+        "unit_price_net": 1180,
+        "vat_rate": "27",
+        "net_amount": 3540,
+        "vat_amount": 956,
+        "gross_amount": 4496
+      }
+    ],
+    "total_net": 3540,
+    "total_vat": 956,
+    "total_gross": 4496
+  },
+  "checks": [],
+  "comment": ""
+}

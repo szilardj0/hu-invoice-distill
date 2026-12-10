@@ -1,0 +1,78 @@
+{
+  "id": "hm-066",
+  "source": "card",
+  "layout": "L07",
+  "category": "domestic_normal",
+  "record_id": "rec-1000049",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-DTK-2025-6928",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-13",
+    "delivery_date": "2025-06-12",
+    "due_date": "2025-08-12",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Duna Bisztró és Szolgáltató Bt.",
+      "tax_number": "13572567-2-08",
+      "eu_vat_number": null,
+      "address": "9027 Győr, Szent István körút 55.",
+      "bank_account": "11744450-91467843"
+    },
+    "buyer": {
+      "name": "Tóth Gábor e.v.",
+      "tax_number": "95906883-2-27",
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Vasút utca 57.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Teremhasználat",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 20400,
+        "vat_rate": "27",
+        "net_amount": 61200,
+        "vat_amount": 16524,
+        "gross_amount": 77724
+      },
+      {
+        "description": "Kávé",
+        "quantity": 70,
+        "unit": "db",
+        "unit_price_net": 1040,
+        "vat_rate": "5",
+        "net_amount": 72800,
+        "vat_amount": 3640,
+        "gross_amount": 76440
+      },
+      {
+        "description": "Szállás",
+        "quantity": 8,
+        "unit": "éj",
+        "unit_price_net": 34600,
+        "vat_rate": "18",
+        "net_amount": 276800,
+        "vat_amount": 49824,
+        "gross_amount": 326624
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 4,
+        "unit": "üveg",
+        "unit_price_net": 9810,
+        "vat_rate": "27",
+        "net_amount": 39240,
+        "vat_amount": 10595,
+        "gross_amount": 49835
+      }
+    ],
+    "total_net": 450040,
+    "total_vat": 80583,
+    "total_gross": 530623
+  },
+  "checks": [],
+  "comment": ""
+}

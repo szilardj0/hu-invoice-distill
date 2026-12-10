@@ -1,0 +1,48 @@
+{
+  "id": "hm-156",
+  "source": "card",
+  "layout": "L16",
+  "category": "advance",
+  "record_id": "rec-1000008",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2025/05826",
+    "invoice_type": "advance",
+    "issue_date": "2025-02-06",
+    "delivery_date": "2025-02-06",
+    "due_date": "2025-02-06",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Mátra Futár és Szolgáltató Kft.",
+      "tax_number": "17854416-2-13",
+      "eu_vat_number": null,
+      "address": "2030 Érd, Liget sor 38. 4/18.",
+      "bank_account": "10191749-53511300-19641751"
+    },
+    "buyer": {
+      "name": "Simon Kereskedelmi Kft.",
+      "tax_number": "11887511-2-13",
+      "eu_vat_number": null,
+      "address": "2030 Érd, Mártírok útja 83.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 651200,
+        "vat_rate": "27",
+        "net_amount": 651200,
+        "vat_amount": 175824,
+        "gross_amount": 827024
+      }
+    ],
+    "total_net": 651200,
+    "total_vat": 175824,
+    "total_gross": 827024
+  },
+  "checks": [],
+  "comment": ""
+}

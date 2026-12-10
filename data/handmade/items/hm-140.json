@@ -1,0 +1,50 @@
+{
+  "id": "hm-140",
+  "source": "card",
+  "layout": "L14",
+  "category": "vat_exempt",
+  "record_id": "rec-1000174",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-2454",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-17",
+    "delivery_date": "2025-06-12",
+    "due_date": "2025-07-17",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Tavasz Kereskedelmi Zrt.",
+      "tax_number": "19537368-1-11",
+      "eu_vat_number": null,
+      "address": "2500 Esztergom, Ady Endre utca 158. 6/24.",
+      "bank_account": "HU95104514450412739600000000"
+    },
+    "buyer": {
+      "name": "Deák és Társa Kft.",
+      "tax_number": "21307333-2-43",
+      "eu_vat_number": "HU21307333",
+      "address": "1202 Budapest, Kazinczy utca 33. 2/5.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kenyér",
+        "quantity": 64,
+        "unit": "kg",
+        "unit_price_net": 839,
+        "vat_rate": "AAM",
+        "net_amount": 53696,
+        "vat_amount": 0,
+        "gross_amount": 53696
+      }
+    ],
+    "total_net": 53696,
+    "total_vat": 0,
+    "total_gross": 53696
+  },
+  "checks": [],
+  "comment": ""
+}

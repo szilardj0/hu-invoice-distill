@@ -1,0 +1,98 @@
+{
+  "id": "hm-062",
+  "source": "card",
+  "layout": "L07",
+  "category": "domestic_normal",
+  "record_id": "rec-1000083",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK202602353",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-06",
+    "delivery_date": "2026-05-30",
+    "due_date": "2026-06-21",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Őrség Digitál és Szolgáltató Kft.",
+      "tax_number": "13793247-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Vörösmarty tér 78.",
+      "bank_account": "16253245-90932609"
+    },
+    "buyer": {
+      "name": "Tisza Adatkezelő Kft.",
+      "tax_number": "22446613-2-09",
+      "eu_vat_number": null,
+      "address": "4024 Debrecen, Szent István körút 113. 8/8.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Laptop",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 483500,
+        "vat_rate": "27",
+        "net_amount": 4835000,
+        "vat_amount": 1305450,
+        "gross_amount": 6140450
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 185500,
+        "vat_rate": "27",
+        "net_amount": 3710000,
+        "vat_amount": 1001700,
+        "gross_amount": 4711700
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 132000,
+        "vat_rate": "27",
+        "net_amount": 2640000,
+        "vat_amount": 712800,
+        "gross_amount": 3352800
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 15100,
+        "vat_rate": "27",
+        "net_amount": 15100,
+        "vat_amount": 4077,
+        "gross_amount": 19177
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 19900,
+        "vat_rate": "5",
+        "net_amount": 39800,
+        "vat_amount": 1990,
+        "gross_amount": 41790
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 200900,
+        "vat_rate": "27",
+        "net_amount": 200900,
+        "vat_amount": 54243,
+        "gross_amount": 255143
+      }
+    ],
+    "total_net": 11440800,
+    "total_vat": 3080260,
+    "total_gross": 14521060
+  },
+  "checks": [],
+  "comment": ""
+}

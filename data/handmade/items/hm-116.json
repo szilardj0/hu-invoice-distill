@@ -1,0 +1,130 @@
+{
+  "id": "hm-116",
+  "source": "card",
+  "layout": "L12",
+  "category": "foreign_currency",
+  "record_id": "rec-1000208",
+  "notes": [
+    "Az áthárított adó forintban: 153 676 Ft (MNB árfolyam: 1 EUR = 414,77 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2026/09271",
+    "invoice_type": "normal",
+    "issue_date": "2026-05-31",
+    "delivery_date": "2026-05-30",
+    "due_date": "2026-06-08",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Platán Szaküzlet Kft.",
+      "tax_number": "13922553-2-13",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "10304563-59049928"
+    },
+    "buyer": {
+      "name": "Hajnal Építőipari Kft.",
+      "tax_number": "15163086-2-41",
+      "eu_vat_number": "HU15163086",
+      "address": "1222 Budapest, Madách Imre utca 40. 3/12.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 8,
+        "unit": null,
+        "unit_price_net": 20.67,
+        "vat_rate": "27",
+        "net_amount": 165.36,
+        "vat_amount": 44.65,
+        "gross_amount": 210.01
+      },
+      {
+        "description": "Kenyér",
+        "quantity": 105,
+        "unit": null,
+        "unit_price_net": 3.76,
+        "vat_rate": "18",
+        "net_amount": 394.8,
+        "vat_amount": 71.06,
+        "gross_amount": 465.86
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 34.8,
+        "vat_rate": "27",
+        "net_amount": 69.6,
+        "vat_amount": 18.79,
+        "gross_amount": 88.39
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 43,
+        "unit": null,
+        "unit_price_net": 0.15,
+        "vat_rate": "5",
+        "net_amount": 6.45,
+        "vat_amount": 0.32,
+        "gross_amount": 6.77
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 3.86,
+        "vat_rate": "27",
+        "net_amount": 3.86,
+        "vat_amount": 1.04,
+        "gross_amount": 4.9
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": 6,
+        "unit": null,
+        "unit_price_net": 143.3,
+        "vat_rate": "27",
+        "net_amount": 859.8,
+        "vat_amount": 232.15,
+        "gross_amount": 1091.95
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 5,
+        "unit": null,
+        "unit_price_net": 7.6,
+        "vat_rate": "5",
+        "net_amount": 38,
+        "vat_amount": 1.9,
+        "gross_amount": 39.9
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 12.04,
+        "vat_rate": "5",
+        "net_amount": 12.04,
+        "vat_amount": 0.6,
+        "gross_amount": 12.64
+      },
+      {
+        "description": "Napilap",
+        "quantity": 85,
+        "unit": null,
+        "unit_price_net": 1.26,
+        "vat_rate": "0",
+        "net_amount": 107.1,
+        "vat_amount": 0,
+        "gross_amount": 107.1
+      }
+    ],
+    "total_net": 1657.01,
+    "total_vat": 370.51,
+    "total_gross": 2027.52
+  },
+  "checks": [],
+  "comment": ""
+}

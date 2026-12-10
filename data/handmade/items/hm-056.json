@@ -1,0 +1,90 @@
+{
+  "id": "hm-056",
+  "source": "card",
+  "layout": "L06",
+  "category": "missing_optional",
+  "record_id": "rec-1000256",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "ABC202600190",
+    "invoice_type": "normal",
+    "issue_date": "2026-10-25",
+    "delivery_date": null,
+    "due_date": "2026-10-25",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Rácz Zsófia e.v.",
+      "tax_number": "65404333-1-42",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Győri Ildikó e.v.",
+      "tax_number": "62190574-2-33",
+      "eu_vat_number": null,
+      "address": "2600 Vác, Zrínyi Miklós utca 42.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Teremhasználat",
+        "quantity": 20,
+        "unit": null,
+        "unit_price_net": 51500,
+        "vat_rate": "AAM",
+        "net_amount": 1030000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Kávé",
+        "quantity": 82,
+        "unit": null,
+        "unit_price_net": 847,
+        "vat_rate": "AAM",
+        "net_amount": 69454,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 83,
+        "unit": null,
+        "unit_price_net": 468,
+        "vat_rate": "AAM",
+        "net_amount": 38844,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 12,
+        "unit": null,
+        "unit_price_net": 7460,
+        "vat_rate": "AAM",
+        "net_amount": 89520,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 13400,
+        "vat_rate": "AAM",
+        "net_amount": 26800,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 1254618,
+    "total_vat": 0,
+    "total_gross": 1254618
+  },
+  "checks": [],
+  "comment": ""
+}

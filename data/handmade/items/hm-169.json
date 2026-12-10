@@ -1,0 +1,70 @@
+{
+  "id": "hm-169",
+  "source": "card",
+  "layout": "L17",
+  "category": "foreign_currency",
+  "record_id": "rec-1000104",
+  "notes": [
+    "Az áthárított adó forintban: 93 231 Ft (MNB árfolyam: 1 USD = 370,42 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "ABC/2025/8042",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-06",
+    "delivery_date": "2025-06-06",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "USD",
+    "seller": {
+      "name": "Csillag Könyvelő Zrt.",
+      "tax_number": "36084863-2-18",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Arany János utca 118. 4/15.",
+      "bank_account": "HU54162540958061207000000000"
+    },
+    "buyer": {
+      "name": "Zemplén Trans Kft.",
+      "tax_number": "12152393-2-43",
+      "eu_vat_number": null,
+      "address": "1076 Budapest, Jókai Mór utca 137.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 264.39,
+        "vat_rate": "27",
+        "net_amount": 264.39,
+        "vat_amount": 71.39,
+        "gross_amount": 335.78
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 10,
+        "unit": "óra",
+        "unit_price_net": 56.05,
+        "vat_rate": "27",
+        "net_amount": 560.5,
+        "vat_amount": 151.34,
+        "gross_amount": 711.84
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 107.27,
+        "vat_rate": "27",
+        "net_amount": 107.27,
+        "vat_amount": 28.96,
+        "gross_amount": 136.23
+      }
+    ],
+    "total_net": 932.16,
+    "total_vat": 251.69,
+    "total_gross": 1183.85
+  },
+  "checks": [],
+  "comment": ""
+}

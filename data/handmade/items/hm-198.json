@@ -1,0 +1,58 @@
+{
+  "id": "hm-198",
+  "source": "card",
+  "layout": "L20",
+  "category": "domestic_normal",
+  "record_id": "rec-1000129",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-DTK-2025-4947",
+    "invoice_type": "normal",
+    "issue_date": "2025-04-17",
+    "delivery_date": "2025-04-12",
+    "due_date": "2025-06-16",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Szivárvány Generálkivitelező Kft.",
+      "tax_number": "10382219-2-41",
+      "eu_vat_number": "HU10382219",
+      "address": "1072 Budapest, Ipari park 156.",
+      "bank_account": "10343324-21555835"
+    },
+    "buyer": {
+      "name": "Orsós László e.v.",
+      "tax_number": "64398558-2-26",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Bajcsy-Zsilinszky út 30. 1/18.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Burkolás",
+        "quantity": 1.5,
+        "unit": "m2",
+        "unit_price_net": 12800,
+        "vat_rate": "27",
+        "net_amount": 19200,
+        "vat_amount": 5184,
+        "gross_amount": 24384
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 1,
+        "unit": "nap",
+        "unit_price_net": 10200,
+        "vat_rate": "27",
+        "net_amount": 10200,
+        "vat_amount": 2754,
+        "gross_amount": 12954
+      }
+    ],
+    "total_net": 29400,
+    "total_vat": 7938,
+    "total_gross": 37338
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,58 @@
+{
+  "id": "hm-008",
+  "source": "card",
+  "layout": "L01",
+  "category": "domestic_normal",
+  "record_id": "rec-1000046",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2025/06318",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-05",
+    "delivery_date": "2025-09-28",
+    "due_date": "2025-10-05",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fekete Menedzsment Kft.",
+      "tax_number": "10588374-2-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Bajcsy-Zsilinszky út 69.",
+      "bank_account": "11682268-04011906-67441438"
+    },
+    "buyer": {
+      "name": "Hegyalja Trans Bt.",
+      "tax_number": "25173842-2-04",
+      "eu_vat_number": null,
+      "address": "5623 Békéscsaba, Liget sor 52.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 2,
+        "unit": "fő",
+        "unit_price_net": 5680,
+        "vat_rate": "27",
+        "net_amount": 11360,
+        "vat_amount": 3067,
+        "gross_amount": 14427
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 312000,
+        "vat_rate": "27",
+        "net_amount": 312000,
+        "vat_amount": 84240,
+        "gross_amount": 396240
+      }
+    ],
+    "total_net": 323360,
+    "total_vat": 87307,
+    "total_gross": 410667
+  },
+  "checks": [],
+  "comment": ""
+}

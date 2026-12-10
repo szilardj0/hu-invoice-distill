@@ -1,0 +1,90 @@
+{
+  "id": "hm-184",
+  "source": "card",
+  "layout": "L19",
+  "category": "foreign_currency",
+  "record_id": "rec-1000241",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-1658",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-15",
+    "delivery_date": null,
+    "due_date": "2025-10-23",
+    "payment_method": null,
+    "currency": "USD",
+    "seller": {
+      "name": "Veres Tetőfedő és Szolgáltató Kft.",
+      "tax_number": "35132224-2-43",
+      "eu_vat_number": "HU35132224",
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Tatranský Obchod s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "SK2746976862",
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 20,
+        "unit": "tekercs",
+        "unit_price_net": 39.18,
+        "vat_rate": "KBAET",
+        "net_amount": 783.6,
+        "vat_amount": 0,
+        "gross_amount": 783.6
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 141,
+        "unit": "kg",
+        "unit_price_net": 1.3,
+        "vat_rate": "KBAET",
+        "net_amount": 183.3,
+        "vat_amount": 0,
+        "gross_amount": 183.3
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 82.65,
+        "vat_rate": "KBAET",
+        "net_amount": 991.8,
+        "vat_amount": 0,
+        "gross_amount": 991.8
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 295.31,
+        "vat_rate": "KBAET",
+        "net_amount": 1181.24,
+        "vat_amount": 0,
+        "gross_amount": 1181.24
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 11.49,
+        "vat_rate": "KBAET",
+        "net_amount": 11.49,
+        "vat_amount": 0,
+        "gross_amount": 11.49
+      }
+    ],
+    "total_net": 3151.43,
+    "total_vat": 0,
+    "total_gross": 3151.43
+  },
+  "checks": [],
+  "comment": ""
+}

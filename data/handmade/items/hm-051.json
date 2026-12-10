@@ -1,0 +1,90 @@
+{
+  "id": "hm-051",
+  "source": "card",
+  "layout": "L06",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000269",
+  "notes": [
+    "Adómentes termékexport (Áfa tv. 98. §)."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-9267",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-09",
+    "delivery_date": "2025-06-08",
+    "due_date": "2025-06-09",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pintér Csaba e.v.",
+      "tax_number": "86107385-2-23",
+      "eu_vat_number": null,
+      "address": "6500 Baja, Batthyány utca 44. 4/5.",
+      "bank_account": "10158180-87447608"
+    },
+    "buyer": {
+      "name": "Beogradska Razmena d.o.o.",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Knez Mihailova 30, 11000 Beograd, Szerbia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 1,
+        "unit": "tekercs",
+        "unit_price_net": 13900,
+        "vat_rate": "EAM",
+        "net_amount": 13900,
+        "vat_amount": 0,
+        "gross_amount": 13900
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 53900,
+        "vat_rate": "EAM",
+        "net_amount": 646800,
+        "vat_amount": 0,
+        "gross_amount": 646800
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 5090,
+        "vat_rate": "EAM",
+        "net_amount": 25450,
+        "vat_amount": 0,
+        "gross_amount": 25450
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 12.5,
+        "unit": "kg",
+        "unit_price_net": 1050,
+        "vat_rate": "EAM",
+        "net_amount": 13125,
+        "vat_amount": 0,
+        "gross_amount": 13125
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 70700,
+        "vat_rate": "EAM",
+        "net_amount": 848400,
+        "vat_amount": 0,
+        "gross_amount": 848400
+      }
+    ],
+    "total_net": 1547675,
+    "total_vat": 0,
+    "total_gross": 1547675
+  },
+  "checks": [],
+  "comment": ""
+}

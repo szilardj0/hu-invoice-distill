@@ -1,0 +1,90 @@
+{
+  "id": "hm-021",
+  "source": "card",
+  "layout": "L03",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000283",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "2024-002986",
+    "invoice_type": "normal",
+    "issue_date": "2024-10-28",
+    "delivery_date": "2024-10-25",
+    "due_date": "2024-12-27",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Bodnár Szaküzlet Kft.",
+      "tax_number": "32102462-2-13",
+      "eu_vat_number": "HU32102462",
+      "address": "2600 Vác, Zrínyi Miklós utca 121.",
+      "bank_account": "HU97101788728438192500000000"
+    },
+    "buyer": {
+      "name": "Carpatica Comerț S.R.L.",
+      "tax_number": null,
+      "eu_vat_number": "RO19715824",
+      "address": "Strada Memorandumului 9, 400114 Cluj-Napoca, Románia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Acélprofil",
+        "quantity": 153,
+        "unit": "kg",
+        "unit_price_net": 2.67,
+        "vat_rate": "KBAET",
+        "net_amount": 408.51,
+        "vat_amount": 0,
+        "gross_amount": 408.51
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 183.03,
+        "vat_rate": "KBAET",
+        "net_amount": 1464.24,
+        "vat_amount": 0,
+        "gross_amount": 1464.24
+      },
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 5,
+        "unit": "tekercs",
+        "unit_price_net": 18.18,
+        "vat_rate": "KBAET",
+        "net_amount": 90.9,
+        "vat_amount": 0,
+        "gross_amount": 90.9
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 112.01,
+        "vat_rate": "KBAET",
+        "net_amount": 112.01,
+        "vat_amount": 0,
+        "gross_amount": 112.01
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 9.17,
+        "vat_rate": "KBAET",
+        "net_amount": 18.34,
+        "vat_amount": 0,
+        "gross_amount": 18.34
+      }
+    ],
+    "total_net": 2094,
+    "total_vat": 0,
+    "total_gross": 2094
+  },
+  "checks": [],
+  "comment": ""
+}

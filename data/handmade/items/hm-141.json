@@ -1,0 +1,58 @@
+{
+  "id": "hm-141",
+  "source": "card",
+  "layout": "L15",
+  "category": "domestic_normal",
+  "record_id": "rec-1000106",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-004121",
+    "invoice_type": "normal",
+    "issue_date": "2025-05-02",
+    "delivery_date": "2025-04-30",
+    "due_date": "2025-05-17",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Napfény Könyvelő Kft.",
+      "tax_number": "36501942-2-07",
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Batthyány utca 157.",
+      "bank_account": "10405640-15535742"
+    },
+    "buyer": {
+      "name": "Platán Kisker Zrt.",
+      "tax_number": "11518604-2-42",
+      "eu_vat_number": null,
+      "address": "1111 Budapest, Rózsa utca 93.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 578600,
+        "vat_rate": "27",
+        "net_amount": 578600,
+        "vat_amount": 156222,
+        "gross_amount": 734822
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 37200,
+        "vat_rate": "27",
+        "net_amount": 223200,
+        "vat_amount": 60264,
+        "gross_amount": 283464
+      }
+    ],
+    "total_net": 801800,
+    "total_vat": 216486,
+    "total_gross": 1018286
+  },
+  "checks": [],
+  "comment": ""
+}

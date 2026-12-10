@@ -16,7 +16,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render gen-data check-leakage baseline train eval bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards handmade-extract handmade-review handmade-build gen-data check-leakage baseline train eval bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -45,6 +45,18 @@ render-samples:  ## Render 20 varied template samples to data/samples/ for revie
 
 teacher-render:  ## Free-form renders by the local render teacher (Qwen3.6 on llama-server :8080)
 	$(RUN) python -m hu_invoice.generator.cli teacher-render --config configs/teacher/render_local.yaml -n $(N_RENDERS)
+
+handmade-cards:  ## Printable data cards for the hand-made test set (data/handmade/)
+	$(RUN) python -m hu_invoice.handmade.cli cards --config configs/handmade.yaml
+
+handmade-extract:  ## Extract text from data/handmade/exports/ (PDF or TXT)
+	$(RUN) python -m hu_invoice.handmade.cli extract
+
+handmade-review:  ## Open the local review/labeling page (http://127.0.0.1:8765)
+	$(RUN) python -m hu_invoice.handmade.cli review
+
+handmade-build:  ## Write data/handmade/test_handmade.jsonl from items checked twice
+	$(RUN) python -m hu_invoice.handmade.cli build
 
 gen-data:  ## Render records into train/val/test JSONL
 	$(call not_implemented,Phases 3-4)

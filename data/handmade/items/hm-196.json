@@ -1,0 +1,78 @@
+{
+  "id": "hm-196",
+  "source": "card",
+  "layout": "L20",
+  "category": "domestic_normal",
+  "record_id": "rec-1000064",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "KSZ/2026/3890",
+    "invoice_type": "normal",
+    "issue_date": "2026-08-14",
+    "delivery_date": "2026-08-07",
+    "due_date": "2026-08-29",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bakony Trans Bt.",
+      "tax_number": "33602903-2-41",
+      "eu_vat_number": null,
+      "address": "1046 Budapest, Dózsa György út 49.",
+      "bank_account": "10329779-75523266"
+    },
+    "buyer": {
+      "name": "Szilágyi és Társa Kft.",
+      "tax_number": "36987931-2-09",
+      "eu_vat_number": "HU36987931",
+      "address": "4026 Debrecen, Liget sor 44. 1/24.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 5,
+        "unit": "csomag",
+        "unit_price_net": 2680,
+        "vat_rate": "27",
+        "net_amount": 13400,
+        "vat_amount": 3618,
+        "gross_amount": 17018
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 62,
+        "unit": "km",
+        "unit_price_net": 468,
+        "vat_rate": "27",
+        "net_amount": 29016,
+        "vat_amount": 7834,
+        "gross_amount": 36850
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 5,
+        "unit": "raklaphely",
+        "unit_price_net": 5930,
+        "vat_rate": "27",
+        "net_amount": 29650,
+        "vat_amount": 8006,
+        "gross_amount": 37656
+      },
+      {
+        "description": "Raklap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 2840,
+        "vat_rate": "27",
+        "net_amount": 5680,
+        "vat_amount": 1534,
+        "gross_amount": 7214
+      }
+    ],
+    "total_net": 77746,
+    "total_vat": 20992,
+    "total_gross": 98738
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,48 @@
+{
+  "id": "hm-185",
+  "source": "card",
+  "layout": "L19",
+  "category": "missing_optional",
+  "record_id": "rec-1000206",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2026-6729",
+    "invoice_type": "normal",
+    "issue_date": "2026-02-13",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Kőris Adatkezelő Kft.",
+      "tax_number": "39156345-2-42",
+      "eu_vat_number": null,
+      "address": "1229 Budapest, Liget sor 48. 5/12.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Napfény Építő Kft.",
+      "tax_number": "35043155-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Jókai Mór utca 83. 5/30.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 10,
+        "unit": "hó",
+        "unit_price_net": 26100,
+        "vat_rate": "27",
+        "net_amount": 261000,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 261000,
+    "total_vat": 70470,
+    "total_gross": 331470
+  },
+  "checks": [],
+  "comment": ""
+}

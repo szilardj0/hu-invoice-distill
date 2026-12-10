@@ -1,0 +1,130 @@
+{
+  "id": "hm-031",
+  "source": "card",
+  "layout": "L04",
+  "category": "storno",
+  "record_id": "rec-1000022",
+  "notes": [
+    "Az eredeti számla sorszáma: PRM/2026/5798"
+  ],
+  "invoice": {
+    "invoice_number": "PRM/2026/5944",
+    "invoice_type": "storno",
+    "issue_date": "2026-09-20",
+    "delivery_date": "2026-09-19",
+    "due_date": "2026-11-19",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pál és Társa Bt.",
+      "tax_number": "27503403-2-43",
+      "eu_vat_number": null,
+      "address": "1024 Budapest, Fő utca 60.",
+      "bank_account": "10112456-13781508-23730752"
+    },
+    "buyer": {
+      "name": "Balázs Gábor",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "8000 Székesfehérvár, Hunyadi János utca 100. 7/11.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Irodaszer csomag",
+        "quantity": -12,
+        "unit": "csomag",
+        "unit_price_net": 17500,
+        "vat_rate": "27",
+        "net_amount": -210000,
+        "vat_amount": -56700,
+        "gross_amount": -266700
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 17800,
+        "vat_rate": "0",
+        "net_amount": -17800,
+        "vat_amount": 0,
+        "gross_amount": -17800
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": -1,
+        "unit": "doboz",
+        "unit_price_net": 13600,
+        "vat_rate": "27",
+        "net_amount": -13600,
+        "vat_amount": -3672,
+        "gross_amount": -17272
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": -10,
+        "unit": "kg",
+        "unit_price_net": 2690,
+        "vat_rate": "5",
+        "net_amount": -26900,
+        "vat_amount": -1345,
+        "gross_amount": -28245
+      },
+      {
+        "description": "Kenyér",
+        "quantity": -168,
+        "unit": "kg",
+        "unit_price_net": 1140,
+        "vat_rate": "18",
+        "net_amount": -191520,
+        "vat_amount": -34474,
+        "gross_amount": -225994
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": -10,
+        "unit": "l",
+        "unit_price_net": 1250,
+        "vat_rate": "27",
+        "net_amount": -12500,
+        "vat_amount": -3375,
+        "gross_amount": -15875
+      },
+      {
+        "description": "Napilap",
+        "quantity": -16,
+        "unit": "db",
+        "unit_price_net": 411,
+        "vat_rate": "0",
+        "net_amount": -6576,
+        "vat_amount": 0,
+        "gross_amount": -6576
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": -104,
+        "unit": "db",
+        "unit_price_net": 73,
+        "vat_rate": "5",
+        "net_amount": -7592,
+        "vat_amount": -380,
+        "gross_amount": -7972
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": -10,
+        "unit": "pár",
+        "unit_price_net": 2400,
+        "vat_rate": "27",
+        "net_amount": -24000,
+        "vat_amount": -6480,
+        "gross_amount": -30480
+      }
+    ],
+    "total_net": -510488,
+    "total_vat": -106426,
+    "total_gross": -616914
+  },
+  "checks": [],
+  "comment": ""
+}

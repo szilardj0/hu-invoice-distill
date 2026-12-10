@@ -1,0 +1,18 @@
+# Hand-made test set (SPEC §5.3). Data cards come from held-out records that the user types into
+# real tools (Word, Excel, online generators); see data/handmade/README.md.
+seed: 20261210
+generation_config: configs/generation.yaml
+index_offset: 1000000
+max_line_items: 10       # keeps typing time per card reasonable
+cards_per_layout: 10     # 200 cards -> 20 layouts
+quotas:                  # filled in this order (rarest first); sums to 200
+  storno: 12
+  modifying: 10
+  advance: 10
+  foreign_currency: 25
+  foreign_buyer: 20
+  vat_exempt: 15
+  long: 15
+  missing_optional: 20
+  private_buyer: 15
+  domestic_normal: 58

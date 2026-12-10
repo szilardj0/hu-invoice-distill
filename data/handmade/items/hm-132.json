@@ -1,0 +1,118 @@
+{
+  "id": "hm-132",
+  "source": "card",
+  "layout": "L14",
+  "category": "long",
+  "record_id": "rec-1000036",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2026-4758",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-03",
+    "delivery_date": "2026-03-27",
+    "due_date": "2026-05-03",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pásztor Tamás e.v.",
+      "tax_number": "82870522-2-40",
+      "eu_vat_number": null,
+      "address": "8900 Zalaegerszeg, Kölcsey utca 78.",
+      "bank_account": "12027356-89069400"
+    },
+    "buyer": {
+      "name": "Szalai Balázs e.v.",
+      "tax_number": "63385780-2-35",
+      "eu_vat_number": null,
+      "address": "4400 Nyíregyháza, Rákóczi út 34.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 57,
+        "unit": "km",
+        "unit_price_net": 322,
+        "vat_rate": "27",
+        "net_amount": 18354,
+        "vat_amount": 4956,
+        "gross_amount": 23310
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 1990,
+        "vat_rate": "27",
+        "net_amount": 1990,
+        "vat_amount": 537,
+        "gross_amount": 2527
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 6,
+        "unit": "alkalom",
+        "unit_price_net": 32000,
+        "vat_rate": "27",
+        "net_amount": 192000,
+        "vat_amount": 51840,
+        "gross_amount": 243840
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 10600,
+        "vat_rate": "27",
+        "net_amount": 10600,
+        "vat_amount": 2862,
+        "gross_amount": 13462
+      },
+      {
+        "description": "Raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 3660,
+        "vat_rate": "27",
+        "net_amount": 3660,
+        "vat_amount": 988,
+        "gross_amount": 4648
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 20,
+        "unit": "raklaphely",
+        "unit_price_net": 2650,
+        "vat_rate": "27",
+        "net_amount": 53000,
+        "vat_amount": 14310,
+        "gross_amount": 67310
+      },
+      {
+        "description": "Napilap",
+        "quantity": 182,
+        "unit": "db",
+        "unit_price_net": 494,
+        "vat_rate": "0",
+        "net_amount": 89908,
+        "vat_amount": 0,
+        "gross_amount": 89908
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 4,
+        "unit": "pár",
+        "unit_price_net": 1390,
+        "vat_rate": "27",
+        "net_amount": 5560,
+        "vat_amount": 1501,
+        "gross_amount": 7061
+      }
+    ],
+    "total_net": 375072,
+    "total_vat": 76994,
+    "total_gross": 452066
+  },
+  "checks": [],
+  "comment": ""
+}

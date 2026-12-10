@@ -1,0 +1,118 @@
+{
+  "id": "hm-100",
+  "source": "card",
+  "layout": "L10",
+  "category": "long",
+  "record_id": "rec-1000153",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2025/07984",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-19",
+    "delivery_date": "2025-02-19",
+    "due_date": "2025-03-06",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Őrség Menedzsment Kft.",
+      "tax_number": "29899098-2-13",
+      "eu_vat_number": null,
+      "address": "2000 Szentendre, Fő utca 114.",
+      "bank_account": "11619114-45139727"
+    },
+    "buyer": {
+      "name": "Kőris Konyha és Szolgáltató Kft.",
+      "tax_number": "38594557-2-42",
+      "eu_vat_number": null,
+      "address": "1172 Budapest, Vörösmarty tér 78.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 28800,
+        "vat_rate": "27",
+        "net_amount": 144000,
+        "vat_amount": 38880,
+        "gross_amount": 182880
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 10,
+        "unit": "fő",
+        "unit_price_net": 5050,
+        "vat_rate": "27",
+        "net_amount": 50500,
+        "vat_amount": 13635,
+        "gross_amount": 64135
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 778300,
+        "vat_rate": "27",
+        "net_amount": 4669800,
+        "vat_amount": 1260846,
+        "gross_amount": 5930646
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 12,
+        "unit": "hó",
+        "unit_price_net": 103400,
+        "vat_rate": "27",
+        "net_amount": 1240800,
+        "vat_amount": 335016,
+        "gross_amount": 1575816
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 114600,
+        "vat_rate": "27",
+        "net_amount": 114600,
+        "vat_amount": 30942,
+        "gross_amount": 145542
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 49200,
+        "vat_rate": "27",
+        "net_amount": 98400,
+        "vat_amount": 26568,
+        "gross_amount": 124968
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 88200,
+        "vat_rate": "27",
+        "net_amount": 1058400,
+        "vat_amount": 285768,
+        "gross_amount": 1344168
+      },
+      {
+        "description": "Laptop",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 255300,
+        "vat_rate": "27",
+        "net_amount": 255300,
+        "vat_amount": 68931,
+        "gross_amount": 324231
+      }
+    ],
+    "total_net": 7631800,
+    "total_vat": 2060586,
+    "total_gross": 9692386
+  },
+  "checks": [],
+  "comment": ""
+}

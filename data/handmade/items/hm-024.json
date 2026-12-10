@@ -1,0 +1,80 @@
+{
+  "id": "hm-024",
+  "source": "card",
+  "layout": "L03",
+  "category": "vat_exempt",
+  "record_id": "rec-1000023",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "2026-009544",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-21",
+    "delivery_date": "2026-06-21",
+    "due_date": "2026-08-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pintér Eszter e.v.",
+      "tax_number": "60636953-1-32",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Zrínyi Miklós utca 17. 4/16.",
+      "bank_account": "HU84104589165489230500000000"
+    },
+    "buyer": {
+      "name": "Kék Madár Nagykereskedelmi Bt.",
+      "tax_number": "21509559-2-42",
+      "eu_vat_number": null,
+      "address": "1032 Budapest, Szabadság tér 12. 5/10.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 4,
+        "unit": "óra",
+        "unit_price_net": 19500,
+        "vat_rate": "AAM",
+        "net_amount": 78000,
+        "vat_amount": 0,
+        "gross_amount": 78000
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 8,
+        "unit": "hó",
+        "unit_price_net": 152100,
+        "vat_rate": "AAM",
+        "net_amount": 1216800,
+        "vat_amount": 0,
+        "gross_amount": 1216800
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 10,
+        "unit": "fő",
+        "unit_price_net": 7490,
+        "vat_rate": "AAM",
+        "net_amount": 74900,
+        "vat_amount": 0,
+        "gross_amount": 74900
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 47800,
+        "vat_rate": "AAM",
+        "net_amount": 286800,
+        "vat_amount": 0,
+        "gross_amount": 286800
+      }
+    ],
+    "total_net": 1656500,
+    "total_vat": 0,
+    "total_gross": 1656500
+  },
+  "checks": [],
+  "comment": ""
+}

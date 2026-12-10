@@ -1,0 +1,58 @@
+{
+  "id": "hm-089",
+  "source": "card",
+  "layout": "L09",
+  "category": "domestic_normal",
+  "record_id": "rec-1000038",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "PRM/2026/4502",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-16",
+    "delivery_date": "2026-06-13",
+    "due_date": "2026-07-16",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Tóth Mária e.v.",
+      "tax_number": "94142257-2-38",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Béke utca 121. 4/10.",
+      "bank_account": "10396834-05219630-68019231"
+    },
+    "buyer": {
+      "name": "Sándor és Társa Bt.",
+      "tax_number": "33111236-2-11",
+      "eu_vat_number": null,
+      "address": "2500 Esztergom, Ady Endre utca 128.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Friss tojás",
+        "quantity": 72,
+        "unit": "db",
+        "unit_price_net": 104,
+        "vat_rate": "5",
+        "net_amount": 7488,
+        "vat_amount": 374,
+        "gross_amount": 7862
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 1,
+        "unit": "kg",
+        "unit_price_net": 3960,
+        "vat_rate": "5",
+        "net_amount": 3960,
+        "vat_amount": 198,
+        "gross_amount": 4158
+      }
+    ],
+    "total_net": 11448,
+    "total_vat": 572,
+    "total_gross": 12020
+  },
+  "checks": [],
+  "comment": ""
+}

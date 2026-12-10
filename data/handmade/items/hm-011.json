@@ -1,0 +1,68 @@
+{
+  "id": "hm-011",
+  "source": "card",
+  "layout": "L02",
+  "category": "domestic_normal",
+  "record_id": "rec-1000055",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK202602436",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-18",
+    "delivery_date": "2026-06-18",
+    "due_date": "2026-07-18",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kelemen Consulting és Szolgáltató Kft.",
+      "tax_number": "38631801-2-19",
+      "eu_vat_number": "HU38631801",
+      "address": "8200 Veszprém, Deák Ferenc tér 45.",
+      "bank_account": "10473720-46680879"
+    },
+    "buyer": {
+      "name": "Galamb Áruház és Szolgáltató Kft.",
+      "tax_number": "15069810-2-42",
+      "eu_vat_number": null,
+      "address": "1204 Budapest, Ipari park 46.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Könyvelési díj",
+        "quantity": 3,
+        "unit": "hó",
+        "unit_price_net": 123900,
+        "vat_rate": "27",
+        "net_amount": 371700,
+        "vat_amount": 100359,
+        "gross_amount": 472059
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 52600,
+        "vat_rate": "27",
+        "net_amount": 263000,
+        "vat_amount": 71010,
+        "gross_amount": 334010
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 446300,
+        "vat_rate": "27",
+        "net_amount": 5355600,
+        "vat_amount": 1446012,
+        "gross_amount": 6801612
+      }
+    ],
+    "total_net": 5990300,
+    "total_vat": 1617381,
+    "total_gross": 7607681
+  },
+  "checks": [],
+  "comment": ""
+}

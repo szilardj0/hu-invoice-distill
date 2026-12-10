@@ -1,0 +1,50 @@
+{
+  "id": "hm-075",
+  "source": "card",
+  "layout": "L08",
+  "category": "vat_exempt",
+  "record_id": "rec-1000165",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "2026-004102",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-09",
+    "delivery_date": "2026-04-04",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Mészáros Consulting Kft.",
+      "tax_number": "19842899-1-20",
+      "eu_vat_number": null,
+      "address": "8800 Nagykanizsa, Kossuth Lajos utca 115.",
+      "bank_account": "10189126-93772033"
+    },
+    "buyer": {
+      "name": "Tölgy Consulting és Szolgáltató Kft.",
+      "tax_number": "21235001-2-42",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 4,
+        "unit": null,
+        "unit_price_net": 61400,
+        "vat_rate": "AAM",
+        "net_amount": 245600,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 245600,
+    "total_vat": 0,
+    "total_gross": 245600
+  },
+  "checks": [],
+  "comment": ""
+}

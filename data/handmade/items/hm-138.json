@@ -1,0 +1,50 @@
+{
+  "id": "hm-138",
+  "source": "card",
+  "layout": "L14",
+  "category": "advance",
+  "record_id": "rec-1000200",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "MTX/2025/6138",
+    "invoice_type": "advance",
+    "issue_date": "2025-02-25",
+    "delivery_date": "2025-02-24",
+    "due_date": "2025-03-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Németh és Társa Bt.",
+      "tax_number": "34446373-2-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Madách Imre utca 119. 2/1.",
+      "bank_account": "10915338-44228460"
+    },
+    "buyer": {
+      "name": "Boros Ágnes e.v.",
+      "tax_number": "62002145-2-41",
+      "eu_vat_number": null,
+      "address": "1095 Budapest, Rózsa utca 143. 7/1.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 236000,
+        "vat_rate": "TAM",
+        "net_amount": 236000,
+        "vat_amount": 0,
+        "gross_amount": 236000
+      }
+    ],
+    "total_net": 236000,
+    "total_vat": 0,
+    "total_gross": 236000
+  },
+  "checks": [],
+  "comment": ""
+}

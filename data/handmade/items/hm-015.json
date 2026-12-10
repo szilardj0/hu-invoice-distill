@@ -1,0 +1,50 @@
+{
+  "id": "hm-015",
+  "source": "card",
+  "layout": "L02",
+  "category": "foreign_currency",
+  "record_id": "rec-1000078",
+  "notes": [
+    "Az áthárított adó forintban: 13 197 Ft (MNB árfolyam: 1 EUR = 393,81 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "PRM/2024/1697",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-23",
+    "delivery_date": "2024-05-20",
+    "due_date": "2024-06-22",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Zemplén Építőipari Bt.",
+      "tax_number": "28296674-2-08",
+      "eu_vat_number": "HU28296674",
+      "address": "9022 Győr, Vasút utca 38.",
+      "bank_account": "HU43117903275632885900000000"
+    },
+    "buyer": {
+      "name": "Zöldmező Digitál Kft.",
+      "tax_number": "25563274-2-42",
+      "eu_vat_number": null,
+      "address": "1062 Budapest, Jókai Mór utca 2. 2/4.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 124.11,
+        "vat_rate": "27",
+        "net_amount": 124.11,
+        "vat_amount": 33.51,
+        "gross_amount": 157.62
+      }
+    ],
+    "total_net": 124.11,
+    "total_vat": 33.51,
+    "total_gross": 157.62
+  },
+  "checks": [],
+  "comment": ""
+}

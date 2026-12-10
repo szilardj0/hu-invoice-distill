@@ -1,0 +1,50 @@
+{
+  "id": "hm-153",
+  "source": "card",
+  "layout": "L16",
+  "category": "modifying",
+  "record_id": "rec-1000185",
+  "notes": [
+    "Az eredeti számla sorszáma: E-DTK-2025-1249"
+  ],
+  "invoice": {
+    "invoice_number": "E-DTK-2025-1429",
+    "invoice_type": "modifying",
+    "issue_date": "2025-04-27",
+    "delivery_date": "2025-04-20",
+    "due_date": "2025-05-27",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Dráva Trans Bt.",
+      "tax_number": "31385097-2-41",
+      "eu_vat_number": null,
+      "address": "1229 Budapest, Petőfi Sándor utca 49.",
+      "bank_account": "11628284-06569250-94423935"
+    },
+    "buyer": {
+      "name": "Pilis Futár Kft.",
+      "tax_number": "18131086-2-18",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Ady Endre utca 112.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 1740,
+        "vat_rate": "27",
+        "net_amount": 1740,
+        "vat_amount": 470,
+        "gross_amount": 2210
+      }
+    ],
+    "total_net": 1740,
+    "total_vat": 470,
+    "total_gross": 2210
+  },
+  "checks": [],
+  "comment": ""
+}

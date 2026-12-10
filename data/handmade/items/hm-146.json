@@ -1,0 +1,60 @@
+{
+  "id": "hm-146",
+  "source": "card",
+  "layout": "L15",
+  "category": "foreign_currency",
+  "record_id": "rec-1000026",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2025/00095",
+    "invoice_type": "normal",
+    "issue_date": "2025-11-08",
+    "delivery_date": "2025-11-07",
+    "due_date": "2025-12-08",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Csillag Informatikai Zrt.",
+      "tax_number": "27872750-2-13",
+      "eu_vat_number": null,
+      "address": "2600 Vác, Táncsics Mihály utca 89. 1/19.",
+      "bank_account": "10468434-62936022"
+    },
+    "buyer": {
+      "name": "Thamesford Components Ltd",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "14 Riverside Way, Reading RG1 8AA, Egyesült Királyság",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 56.36,
+        "vat_rate": "HO",
+        "net_amount": 450.88,
+        "vat_amount": 0,
+        "gross_amount": 450.88
+      },
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 2,
+        "unit": "alkalom",
+        "unit_price_net": 1713.92,
+        "vat_rate": "HO",
+        "net_amount": 3427.84,
+        "vat_amount": 0,
+        "gross_amount": 3427.84
+      }
+    ],
+    "total_net": 3878.72,
+    "total_vat": 0,
+    "total_gross": 3878.72
+  },
+  "checks": [],
+  "comment": ""
+}

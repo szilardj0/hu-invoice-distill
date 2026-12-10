@@ -1,0 +1,78 @@
+{
+  "id": "hm-043",
+  "source": "card",
+  "layout": "L05",
+  "category": "domestic_normal",
+  "record_id": "rec-1000028",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-001411",
+    "invoice_type": "normal",
+    "issue_date": "2025-09-03",
+    "delivery_date": "2025-09-03",
+    "due_date": "2025-10-18",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "László János e.v.",
+      "tax_number": "99272012-2-23",
+      "eu_vat_number": "HU99272012",
+      "address": "6000 Kecskemét, Fő utca 68.",
+      "bank_account": "10334395-53125767"
+    },
+    "buyer": {
+      "name": "Horváth Balázs e.v.",
+      "tax_number": "78940457-2-27",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Damjanich utca 51.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 5,
+        "unit": "fő",
+        "unit_price_net": 5960,
+        "vat_rate": "27",
+        "net_amount": 29800,
+        "vat_amount": 8046,
+        "gross_amount": 37846
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 51700,
+        "vat_rate": "27",
+        "net_amount": 258500,
+        "vat_amount": 69795,
+        "gross_amount": 328295
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 159700,
+        "vat_rate": "27",
+        "net_amount": 638800,
+        "vat_amount": 172476,
+        "gross_amount": 811276
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 40600,
+        "vat_rate": "27",
+        "net_amount": 203000,
+        "vat_amount": 54810,
+        "gross_amount": 257810
+      }
+    ],
+    "total_net": 1130100,
+    "total_vat": 305127,
+    "total_gross": 1435227
+  },
+  "checks": [],
+  "comment": ""
+}

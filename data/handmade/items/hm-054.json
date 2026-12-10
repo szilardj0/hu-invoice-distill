@@ -1,0 +1,98 @@
+{
+  "id": "hm-054",
+  "source": "card",
+  "layout": "L06",
+  "category": "domestic_normal",
+  "record_id": "rec-1000048",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-ABC-2024-3006",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-01",
+    "delivery_date": "2024-07-01",
+    "due_date": "2024-07-16",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kárpát Rendszerház Kft.",
+      "tax_number": "11297817-2-19",
+      "eu_vat_number": null,
+      "address": "8200 Veszprém, Batthyány utca 68.",
+      "bank_account": "16221181-28377973"
+    },
+    "buyer": {
+      "name": "Alföld Építő Kft.",
+      "tax_number": "11760708-2-43",
+      "eu_vat_number": null,
+      "address": "1125 Budapest, Széchenyi tér 81.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 18200,
+        "vat_rate": "27",
+        "net_amount": 364000,
+        "vat_amount": 98280,
+        "gross_amount": 462280
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 27400,
+        "vat_rate": "27",
+        "net_amount": 27400,
+        "vat_amount": 7398,
+        "gross_amount": 34798
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 132100,
+        "vat_rate": "27",
+        "net_amount": 396300,
+        "vat_amount": 107001,
+        "gross_amount": 503301
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 6,
+        "unit": "hó",
+        "unit_price_net": 12000,
+        "vat_rate": "27",
+        "net_amount": 72000,
+        "vat_amount": 19440,
+        "gross_amount": 91440
+      },
+      {
+        "description": "Laptop",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 408700,
+        "vat_rate": "27",
+        "net_amount": 2452200,
+        "vat_amount": 662094,
+        "gross_amount": 3114294
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 5,
+        "unit": "hó",
+        "unit_price_net": 217900,
+        "vat_rate": "27",
+        "net_amount": 1089500,
+        "vat_amount": 294165,
+        "gross_amount": 1383665
+      }
+    ],
+    "total_net": 4401400,
+    "total_vat": 1188378,
+    "total_gross": 5589778
+  },
+  "checks": [],
+  "comment": ""
+}

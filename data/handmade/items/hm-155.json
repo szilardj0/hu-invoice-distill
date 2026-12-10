@@ -1,0 +1,48 @@
+{
+  "id": "hm-155",
+  "source": "card",
+  "layout": "L16",
+  "category": "domestic_normal",
+  "record_id": "rec-1000095",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC/2024/2316",
+    "invoice_type": "normal",
+    "issue_date": "2024-01-06",
+    "delivery_date": "2024-01-01",
+    "due_date": "2024-01-14",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kristály Nagykereskedelmi Kft.",
+      "tax_number": "26522847-2-42",
+      "eu_vat_number": null,
+      "address": "1083 Budapest, Vörösmarty tér 128.",
+      "bank_account": "11452449-93199270-57893738"
+    },
+    "buyer": {
+      "name": "Kárpát Könyvelő Kft.",
+      "tax_number": "35143420-2-43",
+      "eu_vat_number": null,
+      "address": "1116 Budapest, Bajcsy-Zsilinszky út 113.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Napilap",
+        "quantity": 70,
+        "unit": "db",
+        "unit_price_net": 425,
+        "vat_rate": "0",
+        "net_amount": 29750,
+        "vat_amount": 0,
+        "gross_amount": 29750
+      }
+    ],
+    "total_net": 29750,
+    "total_vat": 0,
+    "total_gross": 29750
+  },
+  "checks": [],
+  "comment": ""
+}

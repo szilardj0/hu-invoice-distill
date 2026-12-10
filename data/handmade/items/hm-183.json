@@ -1,0 +1,138 @@
+{
+  "id": "hm-183",
+  "source": "card",
+  "layout": "L19",
+  "category": "missing_optional",
+  "record_id": "rec-1000263",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-BKS-2024-1334",
+    "invoice_type": "normal",
+    "issue_date": "2024-11-27",
+    "delivery_date": null,
+    "due_date": "2024-12-12",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Fazekas Edit e.v.",
+      "tax_number": "81177840-2-38",
+      "eu_vat_number": "HU81177840",
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Illés Edit",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rendezvény catering",
+        "quantity": 3,
+        "unit": null,
+        "unit_price_net": 15000,
+        "vat_rate": "5",
+        "net_amount": 45000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 135,
+        "unit": null,
+        "unit_price_net": 952,
+        "vat_rate": "5",
+        "net_amount": 128520,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 3540,
+        "vat_rate": "5",
+        "net_amount": 7080,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Kávé",
+        "quantity": 6,
+        "unit": null,
+        "unit_price_net": 985,
+        "vat_rate": "5",
+        "net_amount": 5910,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 40,
+        "unit": null,
+        "unit_price_net": 1080,
+        "vat_rate": "27",
+        "net_amount": 43200,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 10,
+        "unit": null,
+        "unit_price_net": 12500,
+        "vat_rate": "27",
+        "net_amount": 125000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 49900,
+        "vat_rate": "27",
+        "net_amount": 49900,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Szállás",
+        "quantity": 5,
+        "unit": null,
+        "unit_price_net": 29600,
+        "vat_rate": "18",
+        "net_amount": 148000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 14300,
+        "vat_rate": "5",
+        "net_amount": 28600,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Laptop",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 644000,
+        "vat_rate": "27",
+        "net_amount": 644000,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 1225210,
+    "total_vat": 270163,
+    "total_gross": 1495373
+  },
+  "checks": [],
+  "comment": ""
+}

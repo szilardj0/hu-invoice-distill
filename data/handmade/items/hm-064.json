@@ -1,0 +1,70 @@
+{
+  "id": "hm-064",
+  "source": "card",
+  "layout": "L07",
+  "category": "foreign_currency",
+  "record_id": "rec-1000144",
+  "notes": [
+    "Az áthárított adó forintban: 35 972 Ft (MNB árfolyam: 1 USD = 376,04 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "DTK/2025/2866",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-13",
+    "delivery_date": "2025-02-12",
+    "due_date": "2025-02-21",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Rácz és Társa Bt.",
+      "tax_number": "35871833-2-16",
+      "eu_vat_number": null,
+      "address": "5000 Szolnok, Ady Endre utca 119.",
+      "bank_account": "11493501-00184326"
+    },
+    "buyer": {
+      "name": "Dráva Web Kft.",
+      "tax_number": "38263864-2-07",
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Ady Endre utca 27.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Állványbérlés",
+        "quantity": 1,
+        "unit": "nap",
+        "unit_price_net": 44.86,
+        "vat_rate": "27",
+        "net_amount": 44.86,
+        "vat_amount": 12.11,
+        "gross_amount": 56.97
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 10,
+        "unit": "m2",
+        "unit_price_net": 29.55,
+        "vat_rate": "27",
+        "net_amount": 295.5,
+        "vat_amount": 79.79,
+        "gross_amount": 375.29
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 13.92,
+        "vat_rate": "27",
+        "net_amount": 13.92,
+        "vat_amount": 3.76,
+        "gross_amount": 17.68
+      }
+    ],
+    "total_net": 354.28,
+    "total_vat": 95.66,
+    "total_gross": 449.94
+  },
+  "checks": [],
+  "comment": ""
+}

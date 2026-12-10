@@ -1,0 +1,58 @@
+{
+  "id": "hm-047",
+  "source": "card",
+  "layout": "L05",
+  "category": "domestic_normal",
+  "record_id": "rec-1000040",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "BKS202602728",
+    "invoice_type": "normal",
+    "issue_date": "2026-05-24",
+    "delivery_date": "2026-05-19",
+    "due_date": "2026-06-23",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Hegyalja Szaküzlet Bt.",
+      "tax_number": "27412875-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Deák Ferenc tér 41.",
+      "bank_account": "10124976-57928641"
+    },
+    "buyer": {
+      "name": "Hajnal Étterem Kft.",
+      "tax_number": "20377175-2-16",
+      "eu_vat_number": null,
+      "address": "5000 Szolnok, Kossuth Lajos utca 33. 2/11.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Friss tojás",
+        "quantity": 116,
+        "unit": "db",
+        "unit_price_net": 86,
+        "vat_rate": "5",
+        "net_amount": 9976,
+        "vat_amount": 499,
+        "gross_amount": 10475
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 20,
+        "unit": "kg",
+        "unit_price_net": 3720,
+        "vat_rate": "5",
+        "net_amount": 74400,
+        "vat_amount": 3720,
+        "gross_amount": 78120
+      }
+    ],
+    "total_net": 84376,
+    "total_vat": 4219,
+    "total_gross": 88595
+  },
+  "checks": [],
+  "comment": ""
+}

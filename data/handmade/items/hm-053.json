@@ -1,0 +1,48 @@
+{
+  "id": "hm-053",
+  "source": "card",
+  "layout": "L06",
+  "category": "advance",
+  "record_id": "rec-1000296",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2024/04747",
+    "invoice_type": "advance",
+    "issue_date": "2024-03-03",
+    "delivery_date": "2024-03-03",
+    "due_date": "2024-03-03",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Szabó Andrea e.v.",
+      "tax_number": "63798072-2-31",
+      "eu_vat_number": null,
+      "address": "2500 Esztergom, Széchenyi tér 86.",
+      "bank_account": "10779387-40583695"
+    },
+    "buyer": {
+      "name": "Hegyalja Szállítmányozó Bt.",
+      "tax_number": "14089035-2-18",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Deák Ferenc tér 89.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 312700,
+        "vat_rate": "27",
+        "net_amount": 312700,
+        "vat_amount": 84429,
+        "gross_amount": 397129
+      }
+    ],
+    "total_net": 312700,
+    "total_vat": 84429,
+    "total_gross": 397129
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,80 @@
+{
+  "id": "hm-013",
+  "source": "card",
+  "layout": "L02",
+  "category": "foreign_currency",
+  "record_id": "rec-1000120",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "2026-004177",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-04",
+    "delivery_date": "2026-04-04",
+    "due_date": "2026-04-19",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Fehér és Társa Bt.",
+      "tax_number": "28434854-2-13",
+      "eu_vat_number": "HU28434854",
+      "address": "2000 Szentendre, Kölcsey utca 144.",
+      "bank_account": "HU37109678239530704000000000"
+    },
+    "buyer": {
+      "name": "Nordlicht Medien GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE009714462",
+      "address": "Speicherstraße 21, 20457 Hamburg, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 12,
+        "unit": "óra",
+        "unit_price_net": 100.86,
+        "vat_rate": "EUFAD37",
+        "net_amount": 1210.32,
+        "vat_amount": 0,
+        "gross_amount": 1210.32
+      },
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 12.5,
+        "unit": "óra",
+        "unit_price_net": 84.78,
+        "vat_rate": "EUFAD37",
+        "net_amount": 1059.75,
+        "vat_amount": 0,
+        "gross_amount": 1059.75
+      },
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 67.42,
+        "vat_rate": "EUFAD37",
+        "net_amount": 202.26,
+        "vat_amount": 0,
+        "gross_amount": 202.26
+      },
+      {
+        "description": "Fordítás",
+        "quantity": 12,
+        "unit": "oldal",
+        "unit_price_net": 14.63,
+        "vat_rate": "EUFAD37",
+        "net_amount": 175.56,
+        "vat_amount": 0,
+        "gross_amount": 175.56
+      }
+    ],
+    "total_net": 2647.89,
+    "total_vat": 0,
+    "total_gross": 2647.89
+  },
+  "checks": [],
+  "comment": ""
+}

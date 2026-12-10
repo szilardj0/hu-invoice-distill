@@ -1,0 +1,50 @@
+{
+  "id": "hm-003",
+  "source": "card",
+  "layout": "L01",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000272",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "ABC/2025/3379",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-04",
+    "delivery_date": "2025-05-30",
+    "due_date": "2025-06-19",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Takács Burkoló Kft.",
+      "tax_number": "25509685-2-15",
+      "eu_vat_number": "HU25509685",
+      "address": "4400 Nyíregyháza, Széchenyi tér 24.",
+      "bank_account": "10805837-06617525"
+    },
+    "buyer": {
+      "name": "Carpatica Comerț S.R.L.",
+      "tax_number": null,
+      "eu_vat_number": "RO22388140",
+      "address": "Strada Memorandumului 9, 400114 Cluj-Napoca, Románia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 113.19,
+        "vat_rate": "KBAET",
+        "net_amount": 113.19,
+        "vat_amount": 0,
+        "gross_amount": 113.19
+      }
+    ],
+    "total_net": 113.19,
+    "total_vat": 0,
+    "total_gross": 113.19
+  },
+  "checks": [],
+  "comment": ""
+}

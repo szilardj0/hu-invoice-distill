@@ -1,0 +1,60 @@
+{
+  "id": "hm-042",
+  "source": "card",
+  "layout": "L05",
+  "category": "foreign_currency",
+  "record_id": "rec-1000223",
+  "notes": [
+    "Az áthárított adó forintban: 451 578 Ft (MNB árfolyam: 1 EUR = 405,57 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-3342",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-24",
+    "delivery_date": "2024-05-23",
+    "due_date": "2024-07-08",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Tavasz Pénzügyi Bt.",
+      "tax_number": "26482198-2-43",
+      "eu_vat_number": "HU26482198",
+      "address": "1036 Budapest, Szent István körút 46.",
+      "bank_account": "16229691-88773708"
+    },
+    "buyer": {
+      "name": "Balaton Logisztikai Kft.",
+      "tax_number": "12396232-2-17",
+      "eu_vat_number": null,
+      "address": "7100 Szekszárd, Madách Imre utca 18.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 142.14,
+        "vat_rate": "27",
+        "net_amount": 142.14,
+        "vat_amount": 38.38,
+        "gross_amount": 180.52
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 10,
+        "unit": "hó",
+        "unit_price_net": 398.17,
+        "vat_rate": "27",
+        "net_amount": 3981.7,
+        "vat_amount": 1075.06,
+        "gross_amount": 5056.76
+      }
+    ],
+    "total_net": 4123.84,
+    "total_vat": 1113.44,
+    "total_gross": 5237.28
+  },
+  "checks": [],
+  "comment": ""
+}

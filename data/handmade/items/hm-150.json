@@ -1,0 +1,80 @@
+{
+  "id": "hm-150",
+  "source": "card",
+  "layout": "L15",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000029",
+  "notes": [
+    "Fordított adózás, a teljesítés helye más tagállam."
+  ],
+  "invoice": {
+    "invoice_number": "E-KSZ-2025-1066",
+    "invoice_type": "normal",
+    "issue_date": "2025-07-22",
+    "delivery_date": "2025-07-21",
+    "due_date": "2025-09-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Németh és Társa Bt.",
+      "tax_number": "23674495-2-42",
+      "eu_vat_number": "HU23674495",
+      "address": "1076 Budapest, Kölcsey utca 23. 1/1.",
+      "bank_account": "10155503-86383096-12878388"
+    },
+    "buyer": {
+      "name": "Jadranska Trgovina d.o.o.",
+      "tax_number": null,
+      "eu_vat_number": "HR59574165619",
+      "address": "Ilica 145, 10000 Zagreb, Horvátország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fordítás",
+        "quantity": 1,
+        "unit": "oldal",
+        "unit_price_net": 4270,
+        "vat_rate": "EUFADE",
+        "net_amount": 4270,
+        "vat_amount": 0,
+        "gross_amount": 4270
+      },
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 28900,
+        "vat_rate": "EUFADE",
+        "net_amount": 86700,
+        "vat_amount": 0,
+        "gross_amount": 86700
+      },
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 4,
+        "unit": "óra",
+        "unit_price_net": 23100,
+        "vat_rate": "EUFADE",
+        "net_amount": 92400,
+        "vat_amount": 0,
+        "gross_amount": 92400
+      },
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 36200,
+        "vat_rate": "EUFADE",
+        "net_amount": 36200,
+        "vat_amount": 0,
+        "gross_amount": 36200
+      }
+    ],
+    "total_net": 219570,
+    "total_vat": 0,
+    "total_gross": 219570
+  },
+  "checks": [],
+  "comment": ""
+}

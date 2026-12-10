@@ -1,0 +1,70 @@
+{
+  "id": "hm-175",
+  "source": "card",
+  "layout": "L18",
+  "category": "missing_optional",
+  "record_id": "rec-1000226",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "2024-008117",
+    "invoice_type": "normal",
+    "issue_date": "2024-01-02",
+    "delivery_date": "2024-01-01",
+    "due_date": "2024-01-02",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pásztor Andrea e.v.",
+      "tax_number": "65850435-2-41",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Pilis Burkoló Kft.",
+      "tax_number": "13368728-2-02",
+      "eu_vat_number": null,
+      "address": "7623 Pécs, Zrínyi Miklós utca 143.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fogorvosi kezelés",
+        "quantity": 8,
+        "unit": "alkalom",
+        "unit_price_net": 82400,
+        "vat_rate": "TAM",
+        "net_amount": 659200,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Felnőttképzési tanfolyam",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 71200,
+        "vat_rate": "TAM",
+        "net_amount": 71200,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Nyelvóra",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 7740,
+        "vat_rate": "TAM",
+        "net_amount": 7740,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 738140,
+    "total_vat": 0,
+    "total_gross": 738140
+  },
+  "checks": [],
+  "comment": ""
+}

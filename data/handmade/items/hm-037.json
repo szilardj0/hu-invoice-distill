@@ -1,0 +1,48 @@
+{
+  "id": "hm-037",
+  "source": "card",
+  "layout": "L04",
+  "category": "advance",
+  "record_id": "rec-1000035",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-PRM-2024-3039",
+    "invoice_type": "advance",
+    "issue_date": "2024-03-08",
+    "delivery_date": "2024-03-07",
+    "due_date": "2024-03-23",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Dráva Vendéglátó Kft.",
+      "tax_number": "12017890-2-02",
+      "eu_vat_number": "HU12017890",
+      "address": "7630 Pécs, Ady Endre utca 141.",
+      "bank_account": "10139059-57560531"
+    },
+    "buyer": {
+      "name": "Tavasz Fuvarozó Kft.",
+      "tax_number": "22310015-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Szabadság tér 53.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 54200,
+        "vat_rate": "27",
+        "net_amount": 54200,
+        "vat_amount": 14634,
+        "gross_amount": 68834
+      }
+    ],
+    "total_net": 54200,
+    "total_vat": 14634,
+    "total_gross": 68834
+  },
+  "checks": [],
+  "comment": ""
+}

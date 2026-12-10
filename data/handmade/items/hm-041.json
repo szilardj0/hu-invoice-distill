@@ -1,0 +1,48 @@
+{
+  "id": "hm-041",
+  "source": "card",
+  "layout": "L05",
+  "category": "missing_optional",
+  "record_id": "rec-1000186",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC202605329",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-05",
+    "delivery_date": "2026-03-05",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Orosz és Társa Kft.",
+      "tax_number": "22655048-2-42",
+      "eu_vat_number": "HU22655048",
+      "address": "1185 Budapest, Fő utca 35.",
+      "bank_account": "10180914-55996646"
+    },
+    "buyer": {
+      "name": "Arany Építőipari Kft.",
+      "tax_number": "17900627-2-13",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Burkolás",
+        "quantity": 20,
+        "unit": null,
+        "unit_price_net": 12000,
+        "vat_rate": "27",
+        "net_amount": 240000,
+        "vat_amount": 64800,
+        "gross_amount": 304800
+      }
+    ],
+    "total_net": 240000,
+    "total_vat": 64800,
+    "total_gross": 304800
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,98 @@
+{
+  "id": "hm-135",
+  "source": "card",
+  "layout": "L14",
+  "category": "domestic_normal",
+  "record_id": "rec-1000045",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-001483",
+    "invoice_type": "normal",
+    "issue_date": "2025-11-26",
+    "delivery_date": "2025-11-19",
+    "due_date": "2025-12-26",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Zöldmező Tetőfedő Kft.",
+      "tax_number": "38810679-2-41",
+      "eu_vat_number": "HU38810679",
+      "address": "1201 Budapest, Jókai Mór utca 46.",
+      "bank_account": "HU44120180422646160100000000"
+    },
+    "buyer": {
+      "name": "Tisza Könyvelő és Szolgáltató Kft.",
+      "tax_number": "15000611-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Rózsa utca 111. 7/16.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Cement 25 kg",
+        "quantity": 4,
+        "unit": "zsák",
+        "unit_price_net": 2360,
+        "vat_rate": "27",
+        "net_amount": 9440,
+        "vat_amount": 2549,
+        "gross_amount": 11989
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 13700,
+        "vat_rate": "27",
+        "net_amount": 68500,
+        "vat_amount": 18495,
+        "gross_amount": 86995
+      },
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 4,
+        "unit": "m2",
+        "unit_price_net": 14600,
+        "vat_rate": "27",
+        "net_amount": 58400,
+        "vat_amount": 15768,
+        "gross_amount": 74168
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 6,
+        "unit": "m2",
+        "unit_price_net": 13900,
+        "vat_rate": "27",
+        "net_amount": 83400,
+        "vat_amount": 22518,
+        "gross_amount": 105918
+      },
+      {
+        "description": "Festés, mázolás",
+        "quantity": 7.5,
+        "unit": "m2",
+        "unit_price_net": 2240,
+        "vat_rate": "27",
+        "net_amount": 16800,
+        "vat_amount": 4536,
+        "gross_amount": 21336
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 1,
+        "unit": "nap",
+        "unit_price_net": 9480,
+        "vat_rate": "27",
+        "net_amount": 9480,
+        "vat_amount": 2560,
+        "gross_amount": 12040
+      }
+    ],
+    "total_net": 246020,
+    "total_vat": 66426,
+    "total_gross": 312446
+  },
+  "checks": [],
+  "comment": ""
+}

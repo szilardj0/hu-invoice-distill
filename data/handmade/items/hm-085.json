@@ -1,0 +1,78 @@
+{
+  "id": "hm-085",
+  "source": "card",
+  "layout": "L09",
+  "category": "missing_optional",
+  "record_id": "rec-1000202",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-000606",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-26",
+    "delivery_date": null,
+    "due_date": "2026-04-03",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kék Madár Fuvarozó és Szolgáltató Kft.",
+      "tax_number": "26080693-2-16",
+      "eu_vat_number": null,
+      "address": "5000 Szolnok, Jókai Mór utca 8.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Hajnal Bisztró és Szolgáltató Kft.",
+      "tax_number": "38535671-2-41",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "10455205-69071629"
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 4970,
+        "vat_rate": "27",
+        "net_amount": 4970,
+        "vat_amount": 1342,
+        "gross_amount": 6312
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 3.25,
+        "unit": null,
+        "unit_price_net": 10900,
+        "vat_rate": "27",
+        "net_amount": 35425,
+        "vat_amount": 9565,
+        "gross_amount": 44990
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 200,
+        "unit": null,
+        "unit_price_net": 514,
+        "vat_rate": "27",
+        "net_amount": 102800,
+        "vat_amount": 27756,
+        "gross_amount": 130556
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 12,
+        "unit": null,
+        "unit_price_net": 21600,
+        "vat_rate": "27",
+        "net_amount": 259200,
+        "vat_amount": 69984,
+        "gross_amount": 329184
+      }
+    ],
+    "total_net": 402395,
+    "total_vat": 108647,
+    "total_gross": 511042
+  },
+  "checks": [],
+  "comment": ""
+}

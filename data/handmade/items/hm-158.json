@@ -1,0 +1,50 @@
+{
+  "id": "hm-158",
+  "source": "card",
+  "layout": "L16",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000273",
+  "notes": [
+    "Új közlekedési eszköz adómentes Közösségen belüli értékesítése."
+  ],
+  "invoice": {
+    "invoice_number": "E-BKS-2026-3479",
+    "invoice_type": "normal",
+    "issue_date": "2026-08-25",
+    "delivery_date": "2026-08-20",
+    "due_date": "2026-08-25",
+    "payment_method": "cash",
+    "currency": "USD",
+    "seller": {
+      "name": "Zöldmező Étterem Bt.",
+      "tax_number": "39195333-2-12",
+      "eu_vat_number": "HU39195333",
+      "address": "3100 Salgótarján, Vörösmarty tér 157.",
+      "bank_account": "HU43104762664310161600000000"
+    },
+    "buyer": {
+      "name": "Steirerwerk Technik GmbH",
+      "tax_number": null,
+      "eu_vat_number": "ATU85706411",
+      "address": "Annenstraße 34, 8020 Graz, Ausztria",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Új személygépkocsi",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 25026.38,
+        "vat_rate": "KBAUK",
+        "net_amount": 25026.38,
+        "vat_amount": 0,
+        "gross_amount": 25026.38
+      }
+    ],
+    "total_net": 25026.38,
+    "total_vat": 0,
+    "total_gross": 25026.38
+  },
+  "checks": [],
+  "comment": ""
+}

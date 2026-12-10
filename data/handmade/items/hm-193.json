@@ -1,0 +1,98 @@
+{
+  "id": "hm-193",
+  "source": "card",
+  "layout": "L20",
+  "category": "private_buyer",
+  "record_id": "rec-1000112",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "BKS202607886",
+    "invoice_type": "normal",
+    "issue_date": "2026-01-10",
+    "delivery_date": "2026-01-10",
+    "due_date": "2026-02-24",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Győri Menedzsment és Szolgáltató Kft.",
+      "tax_number": "25996588-2-41",
+      "eu_vat_number": null,
+      "address": "1184 Budapest, Szent István körút 160. 5/6.",
+      "bank_account": "11650324-33213461-92503963"
+    },
+    "buyer": {
+      "name": "Fekete Tibor",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1051 Budapest, Jókai Mór utca 31.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 38900,
+        "vat_rate": "27",
+        "net_amount": 38900,
+        "vat_amount": 10503,
+        "gross_amount": 49403
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 3,
+        "unit": "hó",
+        "unit_price_net": 178500,
+        "vat_rate": "27",
+        "net_amount": 535500,
+        "vat_amount": 144585,
+        "gross_amount": 680085
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 12,
+        "unit": "fő",
+        "unit_price_net": 6030,
+        "vat_rate": "27",
+        "net_amount": 72360,
+        "vat_amount": 19537,
+        "gross_amount": 91897
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 40500,
+        "vat_rate": "27",
+        "net_amount": 243000,
+        "vat_amount": 65610,
+        "gross_amount": 308610
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 812100,
+        "vat_rate": "27",
+        "net_amount": 9745200,
+        "vat_amount": 2631204,
+        "gross_amount": 12376404
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 92900,
+        "vat_rate": "27",
+        "net_amount": 464500,
+        "vat_amount": 125415,
+        "gross_amount": 589915
+      }
+    ],
+    "total_net": 11099460,
+    "total_vat": 2996854,
+    "total_gross": 14096314
+  },
+  "checks": [],
+  "comment": ""
+}

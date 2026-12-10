@@ -1,0 +1,50 @@
+{
+  "id": "hm-012",
+  "source": "card",
+  "layout": "L02",
+  "category": "advance",
+  "record_id": "rec-1000135",
+  "notes": [
+    "Adómentes termékexport (Áfa tv. 98. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-PRM-2026-170",
+    "invoice_type": "advance",
+    "issue_date": "2026-01-19",
+    "delivery_date": "2026-01-18",
+    "due_date": "2026-02-18",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Dráva Fuvarozó Kft.",
+      "tax_number": "30960330-2-42",
+      "eu_vat_number": "HU30960330",
+      "address": "1018 Budapest, Ipari park 86.",
+      "bank_account": "10407336-35223743-41640767"
+    },
+    "buyer": {
+      "name": "Lakeshore Supply LLC",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2200 Lakeview Ave, Chicago, IL 60614, USA",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 843.42,
+        "vat_rate": "EAM",
+        "net_amount": 843.42,
+        "vat_amount": 0,
+        "gross_amount": 843.42
+      }
+    ],
+    "total_net": 843.42,
+    "total_vat": 0,
+    "total_gross": 843.42
+  },
+  "checks": [],
+  "comment": ""
+}

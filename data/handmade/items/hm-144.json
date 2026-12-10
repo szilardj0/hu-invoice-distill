@@ -1,0 +1,50 @@
+{
+  "id": "hm-144",
+  "source": "card",
+  "layout": "L15",
+  "category": "advance",
+  "record_id": "rec-1000308",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "KSZ202406824",
+    "invoice_type": "advance",
+    "issue_date": "2024-01-16",
+    "delivery_date": "2024-01-15",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Alföld Fuvarozó Bt.",
+      "tax_number": "28777500-1-41",
+      "eu_vat_number": null,
+      "address": "1145 Budapest, Széchenyi tér 117. 6/2.",
+      "bank_account": "10717587-66054601"
+    },
+    "buyer": {
+      "name": "Pilis Szállítmányozó Kft.",
+      "tax_number": "17281638-2-43",
+      "eu_vat_number": null,
+      "address": "1196 Budapest, Rákóczi út 149.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 1584900,
+        "vat_rate": "AAM",
+        "net_amount": 1584900,
+        "vat_amount": 0,
+        "gross_amount": 1584900
+      }
+    ],
+    "total_net": 1584900,
+    "total_vat": 0,
+    "total_gross": 1584900
+  },
+  "checks": [],
+  "comment": ""
+}

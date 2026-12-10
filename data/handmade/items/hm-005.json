@@ -1,0 +1,60 @@
+{
+  "id": "hm-005",
+  "source": "card",
+  "layout": "L01",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000270",
+  "notes": [
+    "A teljesítés helye más tagállam, nem fordított adózású ügylet."
+  ],
+  "invoice": {
+    "invoice_number": "BKS202402332",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-30",
+    "delivery_date": "2024-07-27",
+    "due_date": "2024-08-29",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kőris Burkoló Kft.",
+      "tax_number": "34987265-2-06",
+      "eu_vat_number": "HU34987265",
+      "address": "6800 Hódmezővásárhely, Zrínyi Miklós utca 118.",
+      "bank_account": "10831098-18458996"
+    },
+    "buyer": {
+      "name": "Tatranský Obchod s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "SK8163843359",
+      "address": "Hlavná 18, 040 01 Košice, Szlovákia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kiállítási standépítés (Bécs)",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 2287.48,
+        "vat_rate": "EUE",
+        "net_amount": 22874.8,
+        "vat_amount": 0,
+        "gross_amount": 22874.8
+      },
+      {
+        "description": "Rendezvényszervezés helyszínen (Pozsony)",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 2390.46,
+        "vat_rate": "EUE",
+        "net_amount": 2390.46,
+        "vat_amount": 0,
+        "gross_amount": 2390.46
+      }
+    ],
+    "total_net": 25265.26,
+    "total_vat": 0,
+    "total_gross": 25265.26
+  },
+  "checks": [],
+  "comment": ""
+}

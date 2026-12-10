@@ -1,0 +1,50 @@
+{
+  "id": "hm-195",
+  "source": "card",
+  "layout": "L20",
+  "category": "foreign_buyer",
+  "record_id": "rec-1000259",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-0001",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-04",
+    "delivery_date": "2024-04-04",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Tisza Építő Bt.",
+      "tax_number": "35500113-2-05",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "10725357-10447806"
+    },
+    "buyer": {
+      "name": "Limmat Präzision AG",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 936400,
+        "vat_rate": "HO",
+        "net_amount": 936400,
+        "vat_amount": 0,
+        "gross_amount": 936400
+      }
+    ],
+    "total_net": 936400,
+    "total_vat": 0,
+    "total_gross": 936400
+  },
+  "checks": [],
+  "comment": ""
+}

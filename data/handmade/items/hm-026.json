@@ -1,0 +1,68 @@
+{
+  "id": "hm-026",
+  "source": "card",
+  "layout": "L03",
+  "category": "missing_optional",
+  "record_id": "rec-1000167",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-008442",
+    "invoice_type": "normal",
+    "issue_date": "2026-02-06",
+    "delivery_date": "2026-02-06",
+    "due_date": null,
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Dráva Bisztró Kft.",
+      "tax_number": "19905020-2-09",
+      "eu_vat_number": null,
+      "address": "4024 Debrecen, Béke utca 99.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Szőke Tibor e.v.",
+      "tax_number": "89216671-2-32",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Bem József utca 138.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kávé",
+        "quantity": 43,
+        "unit": null,
+        "unit_price_net": 721,
+        "vat_rate": "5",
+        "net_amount": 31003,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 41,
+        "unit": null,
+        "unit_price_net": 900,
+        "vat_rate": "5",
+        "net_amount": 36900,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Szállás",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 61400,
+        "vat_rate": "18",
+        "net_amount": 61400,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 129303,
+    "total_vat": 14447,
+    "total_gross": 143750
+  },
+  "checks": [],
+  "comment": ""
+}

@@ -1,0 +1,50 @@
+{
+  "id": "hm-060",
+  "source": "card",
+  "layout": "L06",
+  "category": "foreign_currency",
+  "record_id": "rec-1000212",
+  "notes": [
+    "Az áthárított adó forintban: 9 251 Ft (MNB árfolyam: 1 USD = 358,57 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "E-MTX-2024-4284",
+    "invoice_type": "normal",
+    "issue_date": "2024-01-10",
+    "delivery_date": null,
+    "due_date": "2024-02-09",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Simon és Társa Kft.",
+      "tax_number": "13157061-2-02",
+      "eu_vat_number": null,
+      "address": "7621 Pécs, Arany János utca 76. 2/16.",
+      "bank_account": "HU33120101851102882800000000"
+    },
+    "buyer": {
+      "name": "Balog Ágnes e.v.",
+      "tax_number": "64064501-2-34",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Széchenyi tér 48.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szállás",
+        "quantity": 1,
+        "unit": "éj",
+        "unit_price_net": 143.31,
+        "vat_rate": "18",
+        "net_amount": 143.31,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 143.31,
+    "total_vat": 25.8,
+    "total_gross": 169.11
+  },
+  "checks": [],
+  "comment": ""
+}
