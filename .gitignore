@@ -50,3 +50,5 @@ data/handmade/exports/hm-*.pdf
 # their SOURCE.md and scripts/adapt_office_templates.py are committed instead
 templates_external/**/*.docx
 templates_external/**/*.xlsx
+# Built from the committed items and texts by `make handmade-build`
+data/handmade/test_handmade.jsonl

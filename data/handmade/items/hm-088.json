@@ -73,7 +73,13 @@
     "total_vat": 999945,
     "total_gross": 4703445
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "6461b5ae1922d468"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "invoiceninja-elegant",
@@ -90,5 +96,6 @@
     },
     "label": "7773a2a54572b833"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

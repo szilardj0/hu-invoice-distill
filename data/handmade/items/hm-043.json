@@ -73,7 +73,13 @@
     "total_vat": 305127,
     "total_gross": 1435227
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "16fac1ac43c28b79"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "anvilco",
@@ -84,5 +90,6 @@
     "scan_params": null,
     "label": "b21ac3b7e36a7304"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

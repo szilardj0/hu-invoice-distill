@@ -45,7 +45,13 @@
     "total_vat": -6415,
     "total_gross": -30175
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "3b572e053e77d1f6"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "excel1",
@@ -56,5 +62,6 @@
     "scan_params": null,
     "label": "67998d3880336165"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

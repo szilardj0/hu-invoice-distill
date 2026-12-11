@@ -55,7 +55,13 @@
     "total_vat": 0,
     "total_gross": 25265.26
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-10",
+      "fingerprint": "dc8a9016dfbbf33f"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "sparksuite",
@@ -66,5 +72,6 @@
     "scan_params": null,
     "label": "facc197a711a435a"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

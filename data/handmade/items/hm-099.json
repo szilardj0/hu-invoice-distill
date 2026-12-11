@@ -45,7 +45,13 @@
     "total_vat": 0,
     "total_gross": 106800
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "baf99275891f100d"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "invoiceninja-hipster",
@@ -62,5 +68,6 @@
     },
     "label": "3180af2554f03b59"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

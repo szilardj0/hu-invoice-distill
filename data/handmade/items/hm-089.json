@@ -53,7 +53,13 @@
     "total_vat": 572,
     "total_gross": 12020
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "eff370e71b09d339"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "invoiceninja-elegant",
@@ -70,5 +76,6 @@
     },
     "label": "8cf53a3e1186805e"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

@@ -55,7 +55,13 @@
     "total_vat": 54.8,
     "total_gross": 424.03
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "782a764b5608af5f"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "word5",
@@ -66,5 +72,6 @@
     "scan_params": null,
     "label": "56f146e897bf1b54"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

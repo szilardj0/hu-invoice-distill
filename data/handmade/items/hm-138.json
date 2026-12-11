@@ -45,7 +45,13 @@
     "total_vat": 0,
     "total_gross": 236000
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "4b6e8b70a1999963"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "word1",
@@ -56,5 +62,6 @@
     "scan_params": null,
     "label": "60bace7584f69976"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

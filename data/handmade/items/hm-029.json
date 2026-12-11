@@ -55,7 +55,13 @@
     "total_vat": 0,
     "total_gross": 589.9
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "3e3d514837a945a7"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "inambe",
@@ -66,5 +72,6 @@
     "scan_params": null,
     "label": "f64f3b2b7d7f4bd8"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

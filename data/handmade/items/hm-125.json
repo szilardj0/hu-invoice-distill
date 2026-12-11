@@ -133,7 +133,13 @@
     "total_vat": 158066,
     "total_gross": 1005121
   },
-  "checks": [],
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-11",
+      "fingerprint": "0debabc2ddaeed75"
+    }
+  ],
   "comment": "",
   "auto": {
     "template": "invoiceninja-playful",
@@ -144,5 +150,6 @@
     "scan_params": null,
     "label": "eecbc556090fa164"
   },
-  "spot_check": true
+  "spot_check": true,
+  "excluded": false
 }

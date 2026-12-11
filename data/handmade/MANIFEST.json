@@ -1,0 +1,20 @@
+{
+  "items": 193,
+  "by_source": {
+    "card": 193
+  },
+  "scanned": 60,
+  "by_state": {
+    "done": 193,
+    "excluded": 1,
+    "problems": 4,
+    "warnings": 2
+  },
+  "auto_keep_rate": 0.965,
+  "spot_check": {
+    "excluded": 1,
+    "label_changed": 0,
+    "reviewed": 39,
+    "sampled": 40
+  }
+}
