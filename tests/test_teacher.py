@@ -286,3 +286,47 @@ def test_reasoning_is_kept_in_the_cache(tmp_path: Path) -> None:
     record = json.loads((cfg.cache_dir / key[:2] / f"{key}.json").read_text(encoding="utf-8"))
     assert record["reasoning"] == "Végösszeg..."
     assert record["extra"] == {}
+
+
+def test_schema_rejected_output_is_kept_as_the_answer(tmp_path: Path) -> None:
+    rejected = httpx.Response(
+        400,
+        json={
+            "error": {
+                "message": "Generated JSON does not match the expected schema.",
+                "type": "invalid_request_error",
+                "code": "json_validate_failed",
+                "failed_generation": '{"total_vat": null}',
+            }
+        },
+    )
+    cfg = _cfg(tmp_path)
+    handler = Recorder(rejected)
+    teacher = _teacher(cfg, handler)
+    first = teacher.complete(MESSAGES)
+    assert (first.text, first.finish_reason, first.cached) == (
+        '{"total_vat": null}',
+        "schema_rejected",
+        False,
+    )
+    assert len(handler.requests) == 1  # not retried
+    assert teacher.complete(MESSAGES).cached  # and not paid for again
+
+
+@pytest.mark.parametrize(
+    "body",
+    [{"error": {"code": "other"}}, {"error": "text"}, {"no": "error"}, "not json"],
+)
+def test_other_400s_still_fail(tmp_path: Path, body: Any) -> None:
+    response = (
+        httpx.Response(400, text=body) if isinstance(body, str) else httpx.Response(400, json=body)
+    )
+    teacher = _teacher(_cfg(tmp_path), Recorder(response))
+    with pytest.raises(TeacherError):
+        teacher.complete(MESSAGES)
+
+
+def test_schema_rejection_without_generation_keeps_an_empty_answer(tmp_path: Path) -> None:
+    response = httpx.Response(400, json={"error": {"code": "json_validate_failed"}})
+    teacher = _teacher(_cfg(tmp_path), Recorder(response))
+    assert teacher.complete(MESSAGES).text == ""

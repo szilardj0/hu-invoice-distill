@@ -9,6 +9,12 @@ repos:
       - id: check-toml
       - id: check-added-large-files
         args: ["--maxkb=500"]
+        exclude: ^results/[^/]+/predictions_[^/]+\.jsonl$
+      # Raw model outputs of a run are evidence (and some cost money): allow up to 2 MB.
+      - id: check-added-large-files
+        name: check for added large files (predictions)
+        args: ["--maxkb=2000"]
+        files: ^results/[^/]+/predictions_[^/]+\.jsonl$
       - id: mixed-line-ending
         args: ["--fix=lf"]
   - repo: local

@@ -1,0 +1,37 @@
+{
+  "model": {
+    "name": "extract_groq",
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "seed": 20261209,
+    "params": {
+      "temperature": 1.0,
+      "top_p": 1.0,
+      "max_tokens": 16384,
+      "reasoning_effort": "medium",
+      "seed": 20261209
+    },
+    "billed_price": {
+      "input": "0.33",
+      "output": "0.71"
+    },
+    "requests_per_minute": 300.0,
+    "structured_output": true,
+    "concurrency": 8,
+    "timeout_s": 300.0,
+    "max_retries": 5,
+    "max_retry_wait_s": 120.0,
+    "cache_dir": ".cache\\teacher",
+    "cost_log": "results\\costs.jsonl"
+  },
+  "prompt_version": "extract-v2",
+  "data": "data/test/test.jsonl",
+  "data_sha256": "3173a4c7a1f32f04c8ed6d89b75481a35b475ea3ed7913ce5bba04eb679a0f21",
+  "items": 500,
+  "completed": 500,
+  "shots": 0,
+  "shot_ids": [],
+  "seed": 20261209,
+  "stopped_early": null
+}

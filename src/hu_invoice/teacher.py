@@ -35,6 +35,30 @@ class RateLimitedError(TeacherError):
     """The endpoint asks to wait longer than max_retry_wait_s (typically a daily quota)."""
 
 
+class SchemaRejectedError(TeacherError):
+    """The endpoint refused the model's output for not matching the requested JSON schema.
+
+    Groq does this even in strict mode, and returns the rejected text as `failed_generation`.
+    That text is the model's real answer, so it is kept as the output, not retried away.
+    """
+
+    def __init__(self, problem: str, generation: str) -> None:
+        super().__init__(problem)
+        self.generation = generation
+
+
+def _schema_rejection(response: httpx.Response) -> str | None:
+    """The rejected generation, when a 400 says the output failed the JSON schema."""
+    try:
+        error = response.json()["error"]
+    except (ValueError, KeyError, TypeError):
+        return None
+    if not isinstance(error, dict) or error.get("code") != "json_validate_failed":
+        return None
+    generation = error.get("failed_generation")
+    return generation if isinstance(generation, str) else ""
+
+
 @dataclass(frozen=True)
 class Completion:
     text: str
@@ -127,7 +151,16 @@ class Teacher:
             )
 
         payload = {"model": self.cfg.model, "messages": list(messages), **self.cfg.params}
-        body = self._post({**payload, **(extra or {})})
+        try:
+            body = self._post({**payload, **(extra or {})})
+        except SchemaRejectedError as exc:
+            # No usage is reported for a rejected output: tokens are logged as 0.
+            body = {
+                "choices": [
+                    {"message": {"content": exc.generation}, "finish_reason": "schema_rejected"}
+                ],
+                "usage": {},
+            }
         try:
             choice = body["choices"][0]
             text = choice["message"].get("content") or ""
@@ -185,6 +218,10 @@ class Teacher:
                     result: dict[str, Any] = response.json()
                     return result
                 problem = f"HTTP {response.status_code}: {response.text[:300]}"
+                if response.status_code == 400:
+                    generation = _schema_rejection(response)
+                    if generation is not None:
+                        raise SchemaRejectedError(problem, generation)
                 if response.status_code not in _RETRY_STATUSES:
                     raise TeacherError(problem)
                 wait = _retry_after(response)

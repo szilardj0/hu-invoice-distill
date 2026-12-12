@@ -240,3 +240,20 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   fields 99.8%; on 60 fresh val items (60-119), not looked at before: 83%, 99.4%, consistency
   100%, hallucination rate 1.8% (clean inputs 100% fully correct, noisy 44%). Pilot cost
   $0.43 in all. Results are in `results/pilot_val_*`.
+- **Teacher baseline on both test sets (2026-12-12): gpt-oss-120b, prompt v2, medium effort.**
+  Synthetic test (500): valid JSON 100%, fields 99.4%, line-item F1 99.5%, fully correct 86.2%
+  (clean 94.9%, noisy 55.0%; seen layouts 84.6%, unseen 88.9%), consistency 98.6%,
+  hallucination 1.7%. External-template test (193): valid 96.9%, fields 89.4%, item F1 93.9%,
+  fully correct 41.5% (PDF text 60.2%, OCR 0%). The external set is much harder: OCR loses
+  values, wrapped address lines are taken in part, and on 4 of 20 layouts, where only position
+  tells the parties apart (no "Eladó"/"Vevő" in the text, or the label lands next to the wrong
+  block), the teacher swaps seller and buyer (24 of 28 items). The test set stays as built;
+  swaps go into the error analysis (SPEC §8) instead of a breakdown made up after the fact.
+- **Groq strict mode can still reject an output** ("Generated JSON does not match the expected
+  schema", `json_validate_failed`; here a null total_vat). The rejected text (`failed_generation`)
+  is the model's answer, so it is cached and scored as invalid JSON, not retried: 5 of 193
+  external-set items. The first rejection, on a synthetic test item, stopped the run before
+  this handling existed; that item was requested once more on resume and is scored on the
+  second answer. Rejected calls report no usage, so their tokens are logged as 0.
+- **Spend: $1.52 in all** for the teacher (pilot $0.43, test runs $1.09) at Groq list price,
+  an upper bound since cached input tokens bill at half price.
