@@ -111,6 +111,7 @@ def test_predict_then_score(paths: dict[str, Path], monkeypatch: pytest.MonkeyPa
     assert m["n"] == 4
     assert m["json_validity"] == 0.75
     assert m["fully_correct"] == 0.75
+    assert m["complete"] is True
 
 
 def test_rerun_is_served_from_cache(
@@ -170,6 +171,7 @@ def test_endpoint_failure_stops_and_keeps_partial_results(
     assert _score(paths).exit_code == 0
     m = json.loads((paths["results"] / "r1" / "metrics_test.json").read_text(encoding="utf-8"))
     assert m["missing_predictions"] == 4
+    assert m["complete"] is False
 
 
 def test_score_needs_a_run_and_unchanged_data(

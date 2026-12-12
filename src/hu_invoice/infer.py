@@ -161,10 +161,19 @@ def score(
             raise typer.BadParameter(f"{data} changed since {run_id} predicted it")
         gold = read_jsonl(data)[: run["items"]]
         metrics, _ = evaluate(gold, read_jsonl(run_dir / f"predictions_{name}.jsonl"))
-        metrics = {"run_id": run_id, "set": name, "model": run["model"]["model"], **metrics}
+        # A partial run (stopped by a quota) counts missing items as failures: flag it loudly.
+        complete = run["completed"] == run["items"] and not run["stopped_early"]
+        metrics = {
+            "run_id": run_id,
+            "set": name,
+            "model": run["model"]["model"],
+            "complete": complete,
+            **metrics,
+        }
         _write_json(run_dir / f"metrics_{name}.json", metrics)
+        flag = "" if complete else f" INCOMPLETE ({run['completed']}/{run['items']}, rerun predict)"
         typer.echo(
-            f"{name}: n={metrics['n']} valid={metrics['json_validity']} "
+            f"{name}{flag}: n={metrics['n']} valid={metrics['json_validity']} "
             f"fields={metrics['field_accuracy']} items_f1={metrics['line_items']['f1']} "
             f"fully_correct={metrics['fully_correct']}"
         )
