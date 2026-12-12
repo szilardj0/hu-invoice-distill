@@ -10,7 +10,7 @@ from typing import Any
 
 from hu_invoice.schema import Invoice
 
-PROMPT_VERSION = "extract-v1"
+PROMPT_VERSION = "extract-v2"
 
 Message = dict[str, str]
 
@@ -43,6 +43,12 @@ LineItem = {"description": string, "quantity": number, "unit": string | null, \
 
 Rules:
 - Copy values as printed; never invent one. A field the invoice does not show is null.
+- Never compute a value the invoice does not print: a line's VAT amount or gross amount that \
+is not printed for that line is null, even when you could calculate it.
+- The text may come from OCR. Write what the invoice says, not the OCR mistakes: inside \
+numbers, dates, tax numbers and bank accounts read O as 0, l or I as 1, S as 5 and B as 8; \
+write Hungarian words and names with their accents even where the text lost them \
+("Rakoczi ut" -> "Rákóczi út", "fo" -> "fő").
 - Numbers are JSON numbers in plain form: "1 234 567,50 Ft" -> 1234567.5. Hungarian uses a \
 decimal comma. Amounts on storno (sztornó) and credited lines are negative when printed so.
 - tax_number is the Hungarian adószám "12345678-2-41"; eu_vat_number is e.g. "HU12345678"; \

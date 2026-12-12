@@ -1,0 +1,34 @@
+{
+  "model": {
+    "name": "extract_free",
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "openai/gpt-oss-120b",
+    "api_key_env": "GROQ_API_KEY",
+    "seed": 20261209,
+    "params": {
+      "temperature": 0,
+      "max_tokens": 4000,
+      "reasoning_effort": "low"
+    },
+    "billed_price": {
+      "input": "0",
+      "output": "0"
+    },
+    "requests_per_minute": 20.0,
+    "concurrency": 1,
+    "timeout_s": 120.0,
+    "max_retries": 5,
+    "max_retry_wait_s": 120.0,
+    "cache_dir": ".cache\\teacher",
+    "cost_log": "results\\costs.jsonl"
+  },
+  "prompt_version": "extract-v1",
+  "data": "data/handmade/test_handmade.jsonl",
+  "data_sha256": "01efd7a1ea2e95ddd740bcfdd8c731c06d812a548843aa6f9446ee7501df76aa",
+  "items": 193,
+  "completed": 0,
+  "shots": 0,
+  "shot_ids": [],
+  "seed": 20261209,
+  "stopped_early": "HTTP 429: {\"error\":{\"message\":\"Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01m9jv18zdeaetyx7gjfmvd034` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 197927, Requested 2358. Please try again in 2m3.12s. Need more tokens? Upgrade to Dev Tier today at https://co (retry after 124 s)"
+}

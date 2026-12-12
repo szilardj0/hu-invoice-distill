@@ -52,3 +52,5 @@ templates_external/**/*.docx
 templates_external/**/*.xlsx
 # Built from the committed items and texts by `make handmade-build`
 data/handmade/test_handmade.jsonl
+# Per-call token/cost ledger (~1 KB per 3 calls); spend is summarised in docs/decisions.md
+results/costs.jsonl

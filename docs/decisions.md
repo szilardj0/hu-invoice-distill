@@ -229,3 +229,14 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   shares every cache-key field with `extract_free.yaml`, so anyone can still reproduce the run
   for free, only slower. Cost estimates now show the expected cost (mean completion tokens of
   earlier calls) next to the max_tokens worst case.
+- **Teacher settings and prompt v2, chosen on val (2026-12-12).** Pilot on the first 60 val
+  items, all with strict schema decoding (100% valid JSON in every run):
+  low effort / T=1: fully correct 70%, fields 98.7%; medium / T=1: 75%, 98.8%; low / T=0:
+  72%, 98.6%. Medium was never worse item by item (3 more right, 0 fewer) at ~27% more cost
+  per call, so the teacher runs at medium effort, temperature 1. The errors common to all
+  three were systematic: computed line VAT/gross amounts that the invoice does not print, OCR
+  confusions copied into identifiers ("1O414552"), and accents not restored on accent-dropped
+  input. Prompt extract-v2 adds one rule for each. On the same 60 items: fully correct 90%,
+  fields 99.8%; on 60 fresh val items (60-119), not looked at before: 83%, 99.4%, consistency
+  100%, hallucination rate 1.8% (clean inputs 100% fully correct, noisy 44%). Pilot cost
+  $0.43 in all. Results are in `results/pilot_val_*`.
