@@ -180,3 +180,8 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   ~2 min for 693 test items x 9500 train/val. It also fails on any shared record id or identical
   gold label. Result on the real data: no pair reaches 0.5 (brute force on a sample: nearest
   train items at 0.17-0.37, even from the same template), a planted near copy scores 0.97.
+- **No hand-made own invoices in v1; the external-template set stays at 193 (2026-12-12).**
+  User decision: no manual invoice making. Phase 4's "≥200 hand-verified items" becomes "the
+  external-template set is built": 200 filled, 6 dropped by the checker, 1 excluded in the spot
+  check. The README states the caveat this leaves: every test invoice's contents come from the
+  training generator; only layouts (and OCR) are new. The own-invoice path stays in the code.

@@ -8,7 +8,8 @@ extraction. About 30% also go through a simulated scan and real OCR (Tesseract):
 the OCR text, while the checker reads the clean PDF text.
 
 Caveat: the layouts are new to the model, but the field contents come from the same generator as
-the training data. The hand-made `own-NNN` invoices are the slice without that caveat.
+the training data. Fully hand-made `own-NNN` invoices would remove that caveat; the pipeline
+supports them, but none were made for v1.
 
 ## Pipeline
 
@@ -20,8 +21,8 @@ the training data. The hand-made `own-NNN` invoices are the slice without that c
 4. `make handmade-review`: local review page (http://127.0.0.1:8765):
    - spot-check items: compare label and invoice, fix the label if needed, press
      **Ellenőriztem ✓** (one review); **Kizárom ✕** removes a garbled one;
-   - own invoices (`exports/own-001.pdf`, … then `make handmade-extract`): label them in the
-     form, review twice on different days.
+   - own invoices, optional (`exports/own-001.pdf`, … then `make handmade-extract`): label
+     them in the form, review twice on different days.
 5. `make handmade-build`: `test_handmade.jsonl` and `MANIFEST.json` (keep rate, spot-check
    outcome: how many labels the reviewer had to change).
 
