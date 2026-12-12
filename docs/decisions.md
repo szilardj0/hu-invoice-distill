@@ -207,3 +207,19 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   clean train rows from different families, the same for every input, and `build_messages`
   refuses any example not from the train split. Smoke run on 3 test items with gpt-oss-120b:
   all valid JSON, field accuracy 0.98.
+- **Pre-run review before paying for the teacher run (2026-12-12).** Settings that would force
+  a rerun were fixed first:
+  - **Schema-constrained decoding for every model.** Requests carry `response_format`
+    (json_schema, strict) derived from `schema.Invoice` (titles and `format` dropped, dates
+    described as YYYY-MM-DD). Groq runs gpt-oss-120b in strict mode (constrained decoding,
+    checked with a test call); llama-server and vLLM accept the same field, so the teacher and
+    the students decode under the same constraint. Adds ~650 prompt tokens per call.
+  - **gpt-oss sampling follows its model card** (temperature 1, top_p 1) instead of greedy:
+    one of 128 zero-shot test calls at temperature 0 looped in its reasoning until max_tokens.
+    max_tokens rises from 4000 to 16384. Reasoning text is now cached for error analysis.
+  - **Teacher settings are chosen on val, not test.** `infer predict --param KEY=VALUE` runs
+    variants (reasoning effort, temperature) on val items; the 128 test predictions made with
+    the old settings are a superseded partial run, not tuned on and not reported.
+  - **Max sequence length for training is 4096, not 2048:** 13% of train samples (system prompt
+    + invoice + answer) exceed 2048 tokens (p99 ~2.7k, max ~3.1k), and truncation would cut the
+    answers' ends.

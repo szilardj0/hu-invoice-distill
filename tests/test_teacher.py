@@ -242,3 +242,35 @@ def test_throttle_reserves_slots_across_callers(tmp_path: Path) -> None:
     for i in range(3):  # three callers arriving at the same moment
         teacher.complete([{"role": "user", "content": str(i)}])
     assert sleeps == [pytest.approx(2.0), pytest.approx(4.0)]
+
+
+def test_extra_fields_are_sent_and_part_of_the_cache_key(tmp_path: Path) -> None:
+    handler = Recorder(_ok("{}"), _ok("{}"))
+    teacher = _teacher(_cfg(tmp_path), handler)
+    extra = {"response_format": {"type": "json_object"}}
+    assert teacher.key(MESSAGES, extra) != teacher.key(MESSAGES)
+    teacher.complete(MESSAGES, extra)
+    sent = json.loads(handler.requests[0].content)
+    assert sent["response_format"] == {"type": "json_object"}
+    assert sent["temperature"] == 0.5
+    assert teacher.is_cached(MESSAGES, extra)
+    assert not teacher.is_cached(MESSAGES)
+    assert teacher.complete(MESSAGES, extra).cached
+
+
+def test_reasoning_is_kept_in_the_cache(tmp_path: Path) -> None:
+    response = httpx.Response(
+        200,
+        json={
+            "choices": [
+                {"message": {"content": "{}", "reasoning": "Végösszeg..."}, "finish_reason": "stop"}
+            ],
+            "usage": {"prompt_tokens": 1, "completion_tokens": 1},
+        },
+    )
+    cfg = _cfg(tmp_path)
+    teacher = _teacher(cfg, Recorder(response))
+    key = teacher.complete(MESSAGES).cache_key
+    record = json.loads((cfg.cache_dir / key[:2] / f"{key}.json").read_text(encoding="utf-8"))
+    assert record["reasoning"] == "Végösszeg..."
+    assert record["extra"] == {}

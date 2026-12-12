@@ -8,6 +8,8 @@ import json
 from collections.abc import Mapping, Sequence
 from typing import Any
 
+from hu_invoice.schema import Invoice
+
 PROMPT_VERSION = "extract-v1"
 
 Message = dict[str, str]
@@ -57,6 +59,43 @@ another member state, 37. §), "EUFADE" (other reverse charge in another member 
 (another member state, not reverse charge), "HO" (third country), "FAD" (belföldi fordított \
 adózás).
 """
+
+
+def _strict(node: Any) -> Any:
+    """Drop what strict JSON-schema decoding may not support: titles and string formats.
+
+    A date keeps its meaning through a description instead of `"format": "date"`.
+    """
+    if isinstance(node, dict):
+        out = {k: _strict(v) for k, v in node.items() if k != "title"}
+        if out.pop("format", None) == "date":
+            out["description"] = "ISO date, YYYY-MM-DD"
+        return out
+    if isinstance(node, list):
+        return [_strict(v) for v in node]
+    return node
+
+
+def extraction_schema() -> dict[str, Any]:
+    """The output JSON schema, derived from schema.Invoice (the single source of truth).
+
+    Every property is required and every object closed, as strict decoding demands; null
+    is allowed where the schema allows None.
+    """
+    schema: dict[str, Any] = _strict(Invoice.model_json_schema())
+    return schema
+
+
+def response_format() -> dict[str, Any]:
+    """OpenAI-style `response_format` for schema-constrained decoding.
+
+    Groq (strict mode), llama-server and vLLM all accept it, so every model decodes under the
+    same constraint.
+    """
+    return {
+        "type": "json_schema",
+        "json_schema": {"name": "invoice", "strict": True, "schema": extraction_schema()},
+    }
 
 
 def user_message(text: str) -> Message:

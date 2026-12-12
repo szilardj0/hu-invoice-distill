@@ -10,7 +10,7 @@ import json
 import os
 import threading
 import time
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from decimal import Decimal
@@ -92,19 +92,28 @@ class Teacher:
 
     # ------------------------------------------------------------ cache
 
-    def key(self, messages: Sequence[Message]) -> str:
-        return cache_key(self.cfg.model, messages, self.cfg.params)
+    def key(self, messages: Sequence[Message], extra: Mapping[str, Any] | None = None) -> str:
+        """Cache key of a call; `extra` request fields (e.g. response_format) are part of it."""
+        return cache_key(self.cfg.model, messages, {**self.cfg.params, **(extra or {})})
 
     def _cache_path(self, key: str) -> Path:
         return self.cfg.cache_dir / key[:2] / f"{key}.json"
 
-    def is_cached(self, messages: Sequence[Message]) -> bool:
-        return self._cache_path(self.key(messages)).exists()
+    def is_cached(
+        self, messages: Sequence[Message], extra: Mapping[str, Any] | None = None
+    ) -> bool:
+        return self._cache_path(self.key(messages, extra)).exists()
 
     # ------------------------------------------------------------ calls
 
-    def complete(self, messages: Sequence[Message]) -> Completion:
-        key = self.key(messages)
+    def complete(
+        self, messages: Sequence[Message], extra: Mapping[str, Any] | None = None
+    ) -> Completion:
+        """One chat completion, from the cache when the same call was made before.
+
+        `extra` adds request fields beyond the config's params (e.g. response_format).
+        """
+        key = self.key(messages, extra)
         path = self._cache_path(key)
         if path.exists():
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -117,10 +126,13 @@ class Teacher:
                 cache_key=key,
             )
 
-        body = self._post({"model": self.cfg.model, "messages": list(messages), **self.cfg.params})
+        payload = {"model": self.cfg.model, "messages": list(messages), **self.cfg.params}
+        body = self._post({**payload, **(extra or {})})
         try:
             choice = body["choices"][0]
             text = choice["message"].get("content") or ""
+            # Reasoning models (gpt-oss) return their reasoning apart; kept for error analysis.
+            reasoning = choice["message"].get("reasoning")
             finish_reason = choice.get("finish_reason")
             usage = body.get("usage") or {}
             prompt_tokens = int(usage.get("prompt_tokens", 0))
@@ -133,8 +145,10 @@ class Teacher:
             "finish_reason": finish_reason,
             "prompt_tokens": prompt_tokens,
             "completion_tokens": completion_tokens,
+            "reasoning": reasoning,
             "model": self.cfg.model,
             "params": self.cfg.params,
+            "extra": dict(extra or {}),
             "messages": list(messages),
         }
         path.parent.mkdir(parents=True, exist_ok=True)

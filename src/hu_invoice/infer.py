@@ -17,12 +17,13 @@ from pathlib import Path
 from typing import Annotated, Any
 
 import typer
+import yaml
 
 from hu_invoice.config import TeacherConfig, load_config
 from hu_invoice.evaluate import evaluate
 from hu_invoice.generator.cli import confirm_spend
 from hu_invoice.generator.io import write_jsonl
-from hu_invoice.prompts import PROMPT_VERSION, build_messages
+from hu_invoice.prompts import PROMPT_VERSION, build_messages, response_format
 from hu_invoice.teacher import Completion, Teacher, TeacherError
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
@@ -42,6 +43,17 @@ def _write_json(path: Path, data: dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def parse_params(pairs: list[str]) -> dict[str, Any]:
+    """["temperature=1", "reasoning_effort=medium"] -> {"temperature": 1, ...} (YAML values)."""
+    out: dict[str, Any] = {}
+    for pair in pairs:
+        key, sep, value = pair.partition("=")
+        if not sep or not key.strip():
+            raise typer.BadParameter(f"expected KEY=VALUE, got {pair!r}")
+        out[key.strip()] = yaml.safe_load(value)
+    return out
 
 
 def pick_shots(train: list[dict[str, Any]], k: int, seed: int) -> list[dict[str, Any]]:
@@ -75,6 +87,10 @@ def predict(
         "data/train/train.jsonl"
     ),
     limit: Annotated[int, typer.Option(min=0, help="First N items only (0: all).")] = 0,
+    param: Annotated[
+        list[str] | None,
+        typer.Option(help="Override a request param, KEY=VALUE (YAML value); repeatable."),
+    ] = None,
     seed: Annotated[int | None, typer.Option(help="Override the config's seed.")] = None,
     results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
     yes: Annotated[bool, typer.Option("--yes", help="Skip the cost confirmation.")] = False,
@@ -83,14 +99,17 @@ def predict(
     cfg = load_config(model_config, TeacherConfig)
     if seed is not None:
         cfg = cfg.model_copy(update={"seed": seed})
+    if param:
+        cfg = cfg.model_copy(update={"params": {**cfg.params, **parse_params(param)}})
     if data.resolve().parent == train.resolve().parent:
         raise typer.BadParameter("predict runs on a test or val set, not on the train split")
     rows = read_jsonl(data)[: limit or None]
     examples = pick_shots(read_jsonl(train), shots, cfg.seed) if shots else []
     requests = [build_messages(r["text"], examples) for r in rows]
 
+    extra = {"response_format": response_format()} if cfg.structured_output else None
     client = Teacher(cfg)
-    uncached = [m for m in requests if not client.is_cached(m)]
+    uncached = [m for m in requests if not client.is_cached(m, extra)]
     chars = sum(len(x["content"]) for m in uncached for x in m) / max(len(uncached), 1)
     confirm_spend(cfg, len(uncached), chars, int(cfg.params.get("max_tokens", 2000)), yes)
 
@@ -98,7 +117,7 @@ def predict(
     done: list[dict[str, Any]] = []
     stopped = ""
     with ThreadPoolExecutor(max_workers=cfg.concurrency) as pool:
-        futures = [pool.submit(client.complete, m) for m in requests]
+        futures = [pool.submit(client.complete, m, extra) for m in requests]
         for row, future in zip(rows, futures, strict=True):
             try:
                 c: Completion = future.result()

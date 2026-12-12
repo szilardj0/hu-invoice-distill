@@ -184,3 +184,30 @@ def test_score_needs_a_run_and_unchanged_data(
     result = _score(paths)
     assert result.exit_code != 0
     assert "changed" in result.output
+
+
+def test_structured_output_and_param_overrides_reach_the_request(
+    paths: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = yaml.safe_load(paths["model"].read_text(encoding="utf-8"))
+    paths["model"].write_text(yaml.safe_dump(cfg | {"structured_output": True}), encoding="utf-8")
+    seen = _use(monkeypatch, _answer)
+    result = _predict(paths, "--limit", "1", "--param", "temperature=1", "--param", "x=low")
+    assert result.exit_code == 0, result.output
+    sent = json.loads(seen[0].content)
+    assert sent["response_format"]["json_schema"]["strict"] is True
+    assert sent["temperature"] == 1
+    assert sent["x"] == "low"
+    run = json.loads((paths["results"] / "r1" / "run_test.json").read_text(encoding="utf-8"))
+    assert run["model"]["params"]["temperature"] == 1
+    assert run["model"]["structured_output"] is True
+
+
+def test_parse_params() -> None:
+    assert infer.parse_params(["a=1", "b=medium", "c=[1, 2]"]) == {
+        "a": 1,
+        "b": "medium",
+        "c": [1, 2],
+    }
+    with pytest.raises(Exception, match="KEY=VALUE"):
+        infer.parse_params(["novalue"])

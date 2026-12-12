@@ -123,7 +123,7 @@ Each record becomes input text in several ways:
 
 - **Student candidates:** 2–3 current small open-weight instruction models in the 0.5–3B range (choose the newest strong multilingual ones at project start; record the choice and reason). Pick one as the primary.
 - **Method:** QLoRA (4-bit base) via Unsloth or TRL `SFTTrainer`. Loss on the assistant response only.
-- **Starting hyperparameters** (tune on `val/` only): LoRA r=16, alpha=32, dropout 0.05, all linear projections targeted; lr 2e-4, cosine schedule, warmup 3%; 2–3 epochs; max seq length 2048; effective batch size 16.
+- **Starting hyperparameters** (tune on `val/` only): LoRA r=16, alpha=32, dropout 0.05, all linear projections targeted; lr 2e-4, cosine schedule, warmup 3%; 2–3 epochs; max seq length 4096 (prompt + invoice + answer: p99 ≈ 2.7k tokens, 13% exceed 2048); effective batch size 16.
 - **Ablations (each is a chart in the README):**
   1. Training set size: 500 / 2k / 5k / 10k
   2. Model size: e.g. 0.5B vs 1.5B vs 3B
