@@ -266,3 +266,9 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   llama-server, output constrained to the schema, greedy, thinking off. Gemma 4's chat
   template thinks by default (2-4x the tokens, and one of 8 smoke-test items ran out of
   tokens); the distilled student answers in JSON directly, so the baseline does too.
+- **Untuned student baselines on val (500), 2026-12-12:** fully correct / fields / item F1:
+  Gemma 4 E2B 40.4% / 96.6% / 94.3%, Ministral 3 3B 33.6% / 97.8% / 94.1%, Qwen3.5-2B
+  8.4% / 94.3% / 86.6% (teacher on val: 83.3% fully correct). Qwen's gap is mostly one habit:
+  it writes the exemption code "AAM" for 27% and 5% VAT (712 item fields) and leaves the seller's
+  bank account null (136 items). Habits like these are what fine-tuning removes, so the untuned
+  ranking alone does not pick the student.
