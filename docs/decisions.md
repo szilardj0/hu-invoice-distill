@@ -223,3 +223,9 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   - **Max sequence length for training is 4096, not 2048:** 13% of train samples (system prompt
     + invoice + answer) exceed 2048 tokens (p99 ~2.7k, max ~3.1k), and truncation would cut the
     answers' ends.
+- **The teacher run is paid, about $1-1.5 (user decision, 2026-12-12).** The free tier's 200k
+  tokens per day would stretch the run over ~7 days. Groq's Dev tier bills gpt-oss-120b at
+  $0.33 / $0.71 per million input / output tokens; `extract_groq.yaml` logs that price, and
+  shares every cache-key field with `extract_free.yaml`, so anyone can still reproduce the run
+  for free, only slower. Cost estimates now show the expected cost (mean completion tokens of
+  earlier calls) next to the max_tokens worst case.

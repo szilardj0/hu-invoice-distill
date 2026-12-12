@@ -207,7 +207,19 @@ def test_throttles_to_requests_per_minute(tmp_path: Path) -> None:
 @pytest.mark.parametrize("name", ["render_local", "render_local_gptoss", "extract_free"])
 def test_shipped_teacher_configs_load(name: str) -> None:
     cfg = load_config(Path(f"configs/teacher/{name}.yaml"), TeacherConfig)
-    assert cfg.billed_price == Price()  # the project must cost nothing (docs/decisions.md)
+    assert cfg.billed_price == Price()  # the free path costs nothing (docs/decisions.md)
+
+
+def test_paid_teacher_config_shares_the_free_cache() -> None:
+    free = load_config(Path("configs/teacher/extract_free.yaml"), TeacherConfig)
+    paid = load_config(Path("configs/teacher/extract_groq.yaml"), TeacherConfig)
+    # Everything in the cache key matches, so a run can switch tiers without new calls.
+    assert (paid.model, paid.params, paid.structured_output) == (
+        free.model,
+        free.params,
+        free.structured_output,
+    )
+    assert paid.billed_price == Price(input=Decimal("0.33"), output=Decimal("0.71"))
 
 
 def test_concurrent_calls_each_get_cached_and_logged(tmp_path: Path) -> None:

@@ -211,3 +211,16 @@ def test_parse_params() -> None:
     }
     with pytest.raises(Exception, match="KEY=VALUE"):
         infer.parse_params(["novalue"])
+
+
+def test_typical_completion_reads_this_models_calls(tmp_path: Path) -> None:
+    log = tmp_path / "costs.jsonl"
+    cfg = TeacherConfig.model_validate(
+        {"name": "t", "base_url": "http://x/v1", "model": "m", "seed": 1, "cost_log": log}
+    )
+    assert infer.typical_completion(cfg) is None
+    rows = [{"model": "m", "completion_tokens": 100}, {"model": "m", "completion_tokens": 301}]
+    write_jsonl(log, [*rows, {"model": "other", "completion_tokens": 9999}])
+    assert infer.typical_completion(cfg) == 200  # round(401 / 2)
+    write_jsonl(log, [{"model": "other", "completion_tokens": 1}])
+    assert infer.typical_completion(cfg) is None

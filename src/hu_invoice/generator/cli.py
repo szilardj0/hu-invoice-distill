@@ -168,18 +168,35 @@ _CHARS_PER_TOKEN = 3.0  # rough, for Hungarian text; only used for the estimate
 
 
 def confirm_spend(
-    cfg: TeacherConfig, calls: int, prompt_chars: float, completion_tokens: int, yes: bool
+    cfg: TeacherConfig,
+    calls: int,
+    prompt_chars: float,
+    completion_tokens: int,
+    yes: bool,
+    typical_completion: int | None = None,
 ) -> None:
-    """Print a cost estimate and ask for confirmation when a run makes more than 100 calls."""
+    """Print a cost estimate and ask for confirmation when a run makes more than 100 calls.
+
+    The worst case bills every call its full max_tokens; with `typical_completion` (e.g. the
+    mean of earlier calls) the expected cost is shown too.
+    """
     if calls <= _CALLS_NEEDING_CONFIRMATION:
         return
     prompt_tokens = round(prompt_chars / _CHARS_PER_TOKEN)
-    cost = call_cost(cfg.billed_price, calls * prompt_tokens, calls * completion_tokens)
-    typer.echo(
+    worst = call_cost(cfg.billed_price, calls * prompt_tokens, calls * completion_tokens)
+    line = (
         f"{calls} uncached calls to {cfg.name} ({cfg.model} at {cfg.base_url}), "
         f"~{prompt_tokens} prompt + up to {completion_tokens} completion tokens each. "
-        f"Estimated billed cost: ${cost:.2f}."
     )
+    if typical_completion is not None:
+        expected = call_cost(cfg.billed_price, calls * prompt_tokens, calls * typical_completion)
+        line += (
+            f"Expected billed cost: ${expected:.2f} at ~{typical_completion} completion tokens "
+            f"per call (worst case ${worst:.2f})."
+        )
+    else:
+        line += f"Estimated billed cost: ${worst:.2f}."
+    typer.echo(line)
     if not yes:
         typer.confirm("Proceed?", abort=True)
 

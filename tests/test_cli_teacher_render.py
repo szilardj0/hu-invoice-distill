@@ -156,3 +156,21 @@ def test_concurrent_run_matches_sequential(
         outputs.append((setup["out"] / "renders.jsonl").read_text(encoding="utf-8"))
         assert seen
     assert outputs[0] == outputs[1]
+
+
+def test_estimate_shows_expected_and_worst_case(capsys: pytest.CaptureFixture[str]) -> None:
+    cfg = TeacherConfig.model_validate(
+        {
+            "name": "paid",
+            "base_url": "http://x/v1",
+            "model": "m",
+            "seed": 1,
+            "billed_price": {"input": "1", "output": "2"},
+        }
+    )
+    # 200 calls x 1000 prompt tokens (3000 chars / 3) = 0.2M input -> $0.20;
+    # expected 200 x 500 = 0.1M output -> $0.20; worst 200 x 10000 = 2M output -> $4.00
+    cli.confirm_spend(cfg, 200, 3000.0, 10_000, yes=True, typical_completion=500)
+    line = capsys.readouterr().out
+    assert "Expected billed cost: $0.40" in line
+    assert "worst case $4.20" in line

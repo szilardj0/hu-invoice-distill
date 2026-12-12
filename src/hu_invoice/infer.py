@@ -45,6 +45,19 @@ def _write_json(path: Path, data: dict[str, Any]) -> None:
         fh.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
 
 
+def typical_completion(cfg: TeacherConfig) -> int | None:
+    """Mean completion tokens of this model's earlier calls in the cost log, if any."""
+    if not cfg.cost_log.exists():
+        return None
+    with cfg.cost_log.open(encoding="utf-8") as fh:
+        tokens = [
+            e["completion_tokens"]
+            for e in map(json.loads, filter(str.strip, fh))
+            if e.get("model") == cfg.model
+        ]
+    return round(sum(tokens) / len(tokens)) if tokens else None
+
+
 def parse_params(pairs: list[str]) -> dict[str, Any]:
     """["temperature=1", "reasoning_effort=medium"] -> {"temperature": 1, ...} (YAML values)."""
     out: dict[str, Any] = {}
@@ -111,7 +124,10 @@ def predict(
     client = Teacher(cfg)
     uncached = [m for m in requests if not client.is_cached(m, extra)]
     chars = sum(len(x["content"]) for m in uncached for x in m) / max(len(uncached), 1)
-    confirm_spend(cfg, len(uncached), chars, int(cfg.params.get("max_tokens", 2000)), yes)
+    if extra:  # the endpoint adds the schema to the prompt
+        chars += len(json.dumps(extra, ensure_ascii=False))
+    max_tokens = int(cfg.params.get("max_tokens", 2000))
+    confirm_spend(cfg, len(uncached), chars, max_tokens, yes, typical_completion(cfg))
 
     out_dir = results / run_id
     done: list[dict[str, Any]] = []

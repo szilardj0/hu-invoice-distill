@@ -1,0 +1,23 @@
+# Extraction teacher on Groq's paid Dev tier: the same model and request params as
+# extract_free.yaml (so both share the cache), with the list price billed and higher limits.
+# Price per Groq's model page, 2026-12-12: $0.33 input / $0.71 output per million tokens
+# (cached input $0.17 is not modelled, so logged costs are an upper bound).
+# Dev tier limits seen on the key: 250k tokens per minute, 500k requests per day.
+name: extract_groq
+base_url: https://api.groq.com/openai/v1
+model: openai/gpt-oss-120b
+api_key_env: GROQ_API_KEY
+seed: 20261209
+params:
+  temperature: 1.0
+  top_p: 1.0
+  max_tokens: 16384
+  reasoning_effort: low
+  seed: 20261209
+structured_output: true
+billed_price: {input: "0.33", output: "0.71"}
+requests_per_minute: 300
+concurrency: 8
+timeout_s: 300
+max_retries: 5
+max_retry_wait_s: 120
