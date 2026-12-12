@@ -178,7 +178,7 @@ def confirm_spend(
     """Print a cost estimate and ask for confirmation when a run makes more than 100 calls.
 
     The worst case bills every call its full max_tokens; with `typical_completion` (e.g. the
-    mean of earlier calls) the expected cost is shown too.
+    mean of earlier calls) the expected cost is shown too. A run that bills nothing only prints.
     """
     if calls <= _CALLS_NEEDING_CONFIRMATION:
         return
@@ -197,7 +197,7 @@ def confirm_spend(
     else:
         line += f"Estimated billed cost: ${worst:.2f}."
     typer.echo(line)
-    if not yes:
+    if not yes and worst > 0:  # a free (local) model costs nothing to run: no need to ask
         typer.confirm("Proceed?", abort=True)
 
 

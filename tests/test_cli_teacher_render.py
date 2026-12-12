@@ -119,7 +119,19 @@ def test_teacher_failure_stops_and_keeps_partial_output(
 def test_more_than_100_calls_needs_confirmation(
     setup: dict[str, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    cfg = load_config(setup["config"], TeacherConfig)
+    cfg = load_config(setup["config"], TeacherConfig).model_copy(
+        update={
+            "billed_price": TeacherConfig.model_validate(
+                {
+                    "name": "p",
+                    "base_url": "http://x/v1",
+                    "model": "m",
+                    "seed": 1,
+                    "billed_price": {"input": "1", "output": "2"},
+                }
+            ).billed_price
+        }
+    )
     asked: list[str] = []
     monkeypatch.setattr(cli.typer, "confirm", lambda text, abort: asked.append(text))
     cli.confirm_spend(cfg, 100, 3000.0, 1000, yes=False)
@@ -134,11 +146,14 @@ def test_declining_the_estimate_aborts(
     setup: dict[str, Path], monkeypatch: pytest.MonkeyPatch
 ) -> None:
     seen = _use_handler(monkeypatch, _facts_or_junk)
+    data = yaml.safe_load(setup["config"].read_text(encoding="utf-8"))
+    data["billed_price"] = {"input": "1", "output": "2"}
+    setup["config"].write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
     gen = load_config(ROOT / "configs" / "generation.yaml", GenerationConfig)
     write_jsonl(setup["records"], (generate_record(gen, i).to_json_dict() for i in range(120)))
     result = _invoke(setup, "-n", "120", input="n\n")
     assert result.exit_code == 1
-    assert "Estimated billed cost: $0.00" in result.output
+    assert "Estimated billed cost: $" in result.output
     assert seen == []
 
 
@@ -174,3 +189,34 @@ def test_estimate_shows_expected_and_worst_case(capsys: pytest.CaptureFixture[st
     line = capsys.readouterr().out
     assert "Expected billed cost: $0.40" in line
     assert "worst case $4.20" in line
+
+
+def test_free_model_runs_without_asking(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = TeacherConfig.model_validate(
+        {"name": "local", "base_url": "http://x/v1", "model": "m", "seed": 1}
+    )
+
+    def no_prompt(*args: Any, **kwargs: Any) -> None:
+        raise AssertionError("a free run must not ask for confirmation")
+
+    monkeypatch.setattr(cli.typer, "confirm", no_prompt)
+    cli.confirm_spend(cfg, 500, 3000.0, 4096, yes=False)
+    assert "Estimated billed cost: $0.00" in capsys.readouterr().out
+
+
+def test_paid_model_asks(monkeypatch: pytest.MonkeyPatch) -> None:
+    cfg = TeacherConfig.model_validate(
+        {
+            "name": "paid",
+            "base_url": "http://x/v1",
+            "model": "m",
+            "seed": 1,
+            "billed_price": {"input": "1", "output": "2"},
+        }
+    )
+    asked: list[str] = []
+    monkeypatch.setattr(cli.typer, "confirm", lambda text, abort: asked.append(text))
+    cli.confirm_spend(cfg, 500, 3000.0, 4096, yes=False)
+    assert asked == ["Proceed?"]
