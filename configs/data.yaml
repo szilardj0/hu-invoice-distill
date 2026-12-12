@@ -1,0 +1,22 @@
+# Records + renders -> data/{train,val,test}/<split>.jsonl (SPEC §5.3), then the leakage check.
+seed: 20261209
+records: data/raw_records/records.jsonl
+teacher_renders: data/teacher_renders/renders.jsonl
+noise_config: configs/noise.yaml
+val_size: 500
+test_size: 500
+# One member of each family with 3+ templates (4 of 17, ~24%): test-only layouts that still
+# look like their family, so "unseen layout" is not "unseen kind of document".
+test_only_templates:
+  - classic_footer_bank
+  - two_col_buyer_first
+  - export_fixed
+  - letter_numbered
+test_unseen_share: 0.5   # of template-rendered test samples; the rest use seen layouts
+out_dir: data
+leakage:
+  shingle_size: 5        # character 5-grams after lowercasing and collapsing whitespace
+  threshold: 0.8         # SPEC §5.3 starting value
+  report_threshold: 0.5
+  extra_test_sets:
+    - data/handmade/test_handmade.jsonl

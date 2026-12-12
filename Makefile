@@ -69,11 +69,11 @@ handmade-review:  ## Open the local review/labeling page (http://127.0.0.1:8765)
 handmade-build:  ## Write data/handmade/test_handmade.jsonl from finished items
 	$(RUN) python -m hu_invoice.handmade.cli build
 
-gen-data:  ## Render records into train/val/test JSONL
-	$(call not_implemented,Phases 3-4)
+gen-data:  ## Split records into train/val/test JSONL (template + teacher renders, noise)
+	$(RUN) python -m hu_invoice.generator.cli gen-data --config configs/data.yaml
 
-check-leakage:  ## Near-duplicate check between splits
-	$(call not_implemented,Phase 4)
+check-leakage:  ## Fail if a test item shares a record/label with train+val or is a near duplicate
+	$(RUN) python -m hu_invoice.generator.cli check-leakage --config configs/data.yaml
 
 baseline:  ## Zero-/few-shot eval of a model (MODEL=<config>)
 	$(call not_implemented,Phase 5)

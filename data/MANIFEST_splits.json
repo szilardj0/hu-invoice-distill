@@ -1,0 +1,85 @@
+{
+  "config": "configs/data.yaml",
+  "seed": 20261209,
+  "config_sha256": "82b234a8b2567a05b7fbe83ec884859aa993414d198bab30f4483a0c5e22a81a",
+  "noise_config_sha256": "5e5c3a689d5efd7a0d344466766f715f493579dd1034e6eefd998d6cd671be4b",
+  "records_sha256": "c97888cb6974d375766947e3b8a831899c0cf0d71fcd433f26ada794ae1f468a",
+  "teacher_renders_sha256": "62c9e830f3ef7912b3cba415688ec44d60f2e2f47be5bc10686aad4180214bdd",
+  "test_only_templates": [
+    "classic_footer_bank",
+    "export_fixed",
+    "letter_numbered",
+    "two_col_buyer_first"
+  ],
+  "splits": {
+    "train": {
+      "n": 9000,
+      "sha256": "e964bf14584bc2e170634ffaf7b2b9b7c9f90312cbe037c7f0172ebf9b817213",
+      "by_source": {
+        "teacher": 1728,
+        "template": 7272
+      },
+      "by_family": {
+        "classic": 2289,
+        "export": 1727,
+        "letter": 1105,
+        "receipt": 1042,
+        "teacher": 1728,
+        "two_column": 1109
+      },
+      "unseen_layout": 0,
+      "noisy": 2326,
+      "currency": {
+        "EUR": 928,
+        "HUF": 7828,
+        "USD": 244
+      }
+    },
+    "val": {
+      "n": 500,
+      "sha256": "bfc6c10027c0021dd35e8ddd6b70bd580eeb5b98741f07acd07822cb78ee83ed",
+      "by_source": {
+        "teacher": 99,
+        "template": 401
+      },
+      "by_family": {
+        "classic": 124,
+        "export": 77,
+        "letter": 57,
+        "receipt": 72,
+        "teacher": 99,
+        "two_column": 71
+      },
+      "unseen_layout": 0,
+      "noisy": 127,
+      "currency": {
+        "EUR": 55,
+        "HUF": 430,
+        "USD": 15
+      }
+    },
+    "test": {
+      "n": 500,
+      "sha256": "3173a4c7a1f32f04c8ed6d89b75481a35b475ea3ed7913ce5bba04eb679a0f21",
+      "by_source": {
+        "teacher": 96,
+        "template": 404
+      },
+      "by_family": {
+        "classic": 104,
+        "export": 107,
+        "letter": 90,
+        "receipt": 24,
+        "teacher": 96,
+        "two_column": 79
+      },
+      "unseen_layout": 189,
+      "noisy": 109,
+      "currency": {
+        "EUR": 68,
+        "HUF": 418,
+        "USD": 14
+      }
+    }
+  }
+}

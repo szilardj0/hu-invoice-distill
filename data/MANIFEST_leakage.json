@@ -1,0 +1,37 @@
+{
+  "config": "configs/data.yaml",
+  "leakage": {
+    "shingle_size": 5,
+    "threshold": 0.8,
+    "report_threshold": 0.5,
+    "extra_test_sets": [
+      "data\\handmade\\test_handmade.jsonl"
+    ]
+  },
+  "train_val_items": 9500,
+  "test_sets": {
+    "test": {
+      "path": "data/test/test.jsonl",
+      "sha256": "3173a4c7a1f32f04c8ed6d89b75481a35b475ea3ed7913ce5bba04eb679a0f21",
+      "items": 500,
+      "shared_records": [],
+      "shared_labels": [],
+      "over_threshold": 0,
+      "items_at_or_above_0.5": 0,
+      "max_similarity": null,
+      "closest": []
+    },
+    "test_handmade": {
+      "path": "data/handmade/test_handmade.jsonl",
+      "sha256": "01efd7a1ea2e95ddd740bcfdd8c731c06d812a548843aa6f9446ee7501df76aa",
+      "items": 193,
+      "shared_records": [],
+      "shared_labels": [],
+      "over_threshold": 0,
+      "items_at_or_above_0.5": 0,
+      "max_similarity": null,
+      "closest": []
+    }
+  },
+  "passed": true
+}

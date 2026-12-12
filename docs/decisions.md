@@ -166,3 +166,17 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   OCR text, mostly line-item numbers and VAT rates. Labels stay the record (the invoice says
   what it says), so no model can reach 100% on this slice; it is reported separately, next to
   the share of values present in its input as an upper bound.
+- **Splits are by record, one sample per record (2026-12-12).** 10k records -> 9000 train /
+  500 val / 500 test by a seeded shuffle of ids. A record with an accepted teacher render uses it
+  (1923 records, ~19% of each split), the others a template render; noise is decided per record
+  in every split, and noisy rows keep `clean_text` for the "without noise" ablation. One sample
+  per record keeps a label from appearing twice; train is 9k, inside the SPEC's "up to 10k".
+- **Four test-only templates, one per family with 3+ members** (classic_footer_bank,
+  two_col_buyer_first, export_fixed, letter_numbered: 4 of 17). Half of the template-rendered
+  test samples use them (189 of 500), so "seen vs unseen layout" has enough items on both sides
+  while unseen layouts stay recognisable documents of a known family.
+- **Leakage check is exact, not MinHash.** Character 5-gram Jaccard (lowercased, whitespace
+  collapsed) with prefix filtering finds every pair at or above the threshold without numpy;
+  ~2 min for 693 test items x 9500 train/val. It also fails on any shared record id or identical
+  gold label. Result on the real data: no pair reaches 0.5 (brute force on a sample: nearest
+  train items at 0.17-0.37, even from the same template), a planted near copy scores 0.97.

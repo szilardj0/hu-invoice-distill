@@ -112,6 +112,34 @@ class NoiseConfig(_Config):
     stray_text_rate: float = Rate
 
 
+class LeakageConfig(_Config):
+    """Near-duplicate check between every test item and train + val (SPEC §5.3)."""
+
+    shingle_size: int = Field(default=5, ge=1)
+    threshold: float = Field(default=0.8, gt=0, le=1)  # fail at or above this Jaccard
+    # Pairs at or above this are listed in the report, to show how far below the bar we are.
+    report_threshold: float = Field(default=0.5, gt=0, le=1)
+    # Test sets beyond the synthetic one, checked when the file exists.
+    extra_test_sets: list[Path] = Field(default_factory=list)
+
+
+class DataConfig(_Config):
+    """Records + renders -> train/val/test JSONL (SPEC §5.3)."""
+
+    seed: int
+    records: Path
+    teacher_renders: Path  # renders.jsonl from teacher-render; used for the records it covers
+    noise_config: Path
+    val_size: int = Field(ge=1)
+    test_size: int = Field(ge=1)
+    # Template ids whose layouts only the synthetic test set sees.
+    test_only_templates: list[str] = Field(min_length=1)
+    # Share of template-rendered test samples drawn from test_only_templates (rest: seen ones).
+    test_unseen_share: float = Rate
+    out_dir: Path = Path("data")
+    leakage: LeakageConfig = LeakageConfig()
+
+
 HandmadeCategory = Literal[
     "storno",
     "modifying",
