@@ -1,0 +1,21 @@
+# Student candidate, untuned: mistralai/Ministral-3-3B-Instruct-2512 (Apache 2.0), Q8_0 GGUF from mistralai/Ministral-3-3B-Instruct-2512-GGUF.
+# Served by the local llama-server (one model at a time):
+#   llama-server -m ~/llm/models/ministral-3-3b/Ministral-3-3B-Instruct-2512-Q8_0.gguf --alias ministral-3-3b --port 8080
+#                -ngl 99 -np 4 -c 32768 --jinja -fa on
+# Non-thinking, greedy: the distilled student answers in JSON without reasoning, so the
+# untuned baseline does too (docs/decisions.md). Output is constrained to the
+# invoice schema (llama.cpp turns response_format into a grammar), as for the teacher.
+name: ministral-3-3b
+base_url: http://127.0.0.1:8080/v1
+model: ministral-3-3b
+api_key_env: null
+seed: 20261209
+params:
+  temperature: 0
+  max_tokens: 4096
+  seed: 20261209
+structured_output: true
+billed_price: {input: 0, output: 0}
+concurrency: 4
+timeout_s: 600
+max_retries: 3

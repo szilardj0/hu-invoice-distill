@@ -270,12 +270,13 @@ def test_extra_fields_are_sent_and_part_of_the_cache_key(tmp_path: Path) -> None
     assert teacher.complete(MESSAGES, extra).cached
 
 
-def test_reasoning_is_kept_in_the_cache(tmp_path: Path) -> None:
+@pytest.mark.parametrize("field", ["reasoning", "reasoning_content"])
+def test_reasoning_is_kept_in_the_cache(tmp_path: Path, field: str) -> None:
     response = httpx.Response(
         200,
         json={
             "choices": [
-                {"message": {"content": "{}", "reasoning": "Végösszeg..."}, "finish_reason": "stop"}
+                {"message": {"content": "{}", field: "Végösszeg..."}, "finish_reason": "stop"}
             ],
             "usage": {"prompt_tokens": 1, "completion_tokens": 1},
         },

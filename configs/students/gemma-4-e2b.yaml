@@ -1,0 +1,22 @@
+# Student candidate, untuned: google/gemma-4-E2B-it (Apache 2.0), Q8_0 GGUF from ggml-org/gemma-4-E2B-it-GGUF.
+# Served by the local llama-server (one model at a time):
+#   llama-server -m ~/llm/models/gemma-4-e2b/gemma-4-E2B-it-Q8_0.gguf --alias gemma-4-e2b --port 8080
+#                -ngl 99 -np 4 -c 32768 --jinja -fa on
+# Non-thinking, greedy: the distilled student answers in JSON without reasoning, so the
+# untuned baseline does too (docs/decisions.md). Output is constrained to the
+# invoice schema (llama.cpp turns response_format into a grammar), as for the teacher.
+name: gemma-4-e2b
+base_url: http://127.0.0.1:8080/v1
+model: gemma-4-e2b
+api_key_env: null
+seed: 20261209
+params:
+  temperature: 0
+  max_tokens: 4096
+  seed: 20261209
+  chat_template_kwargs: {enable_thinking: false}  # its template thinks by default
+structured_output: true
+billed_price: {input: 0, output: 0}
+concurrency: 4
+timeout_s: 600
+max_retries: 3

@@ -17,7 +17,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline train eval bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline baseline-val train eval bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -79,6 +79,10 @@ check-leakage:  ## Fail if a test item shares a record/label with train+val or i
 baseline:  ## Zero-/few-shot eval on both test sets (MODEL=<config> RUN_ID=<id> [SHOTS=0])
 	$(RUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/test/test.jsonl
 	$(RUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/handmade/test_handmade.jsonl
+	$(RUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
+
+baseline-val:  ## Zero-/few-shot eval on val, for choices (MODEL=<config> RUN_ID=<id> [SHOTS=0])
+	$(RUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/val/val.jsonl
 	$(RUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
 train:  ## QLoRA fine-tuning (CONFIG=<yaml>)

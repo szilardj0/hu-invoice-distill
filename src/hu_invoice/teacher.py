@@ -164,8 +164,11 @@ class Teacher:
         try:
             choice = body["choices"][0]
             text = choice["message"].get("content") or ""
-            # Reasoning models (gpt-oss) return their reasoning apart; kept for error analysis.
-            reasoning = choice["message"].get("reasoning")
+            # Reasoning models return their reasoning apart (Groq: "reasoning", llama.cpp:
+            # "reasoning_content"); kept for error analysis.
+            reasoning = choice["message"].get("reasoning") or choice["message"].get(
+                "reasoning_content"
+            )
             finish_reason = choice.get("finish_reason")
             usage = body.get("usage") or {}
             prompt_tokens = int(usage.get("prompt_tokens", 0))

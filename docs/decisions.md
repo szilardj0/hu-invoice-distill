@@ -257,3 +257,12 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   second answer. Rejected calls report no usage, so their tokens are logged as 0.
 - **Spend: $1.52 in all** for the teacher (pilot $0.43, test runs $1.09) at Groq list price,
   an upper bound since cached input tokens bill at half price.
+- **Student candidates (2026-12-12): Qwen3.5-2B, Gemma 4 E2B, Ministral 3 3B**, all Apache 2.0,
+  multilingual, current (2025-12 to 2026-04), supported by Unsloth and llama.cpp. Qwen3.5 also
+  comes in 0.8B and 4B, for the size comparison. Left out: EuroLLM-1.7B (Hungarian, but 2024
+  and weak at following instructions), Llama 3.2 (older, custom license), models without
+  Hungarian. The main student is chosen on val, not test, from the untuned baselines.
+- **Untuned student baselines run like the student will:** zero-shot prompt v2, Q8_0 GGUF on
+  llama-server, output constrained to the schema, greedy, thinking off. Gemma 4's chat
+  template thinks by default (2-4x the tokens, and one of 8 smoke-test items ran out of
+  tokens); the distilled student answers in JSON directly, so the baseline does too.
