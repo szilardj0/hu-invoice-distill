@@ -185,3 +185,25 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   external-template set is built": 200 filled, 6 dropped by the checker, 1 excluded in the spot
   check. The README states the caveat this leaves: every test invoice's contents come from the
   training generator; only layouts (and OCR) are new. The own-invoice path stays in the code.
+
+## 2026-12-12 — Phase 5: evaluation
+
+- **Outputs are scored field by field even when they fail the schema.** One bad VAT code
+  should not zero out twenty right fields; JSON validity is its own metric. An output that is
+  not a JSON object scores nothing (gold-null fields are not "right" by accident), and a key
+  missing from a parsed object counts as null.
+- **Field comparison by kind:** money as Decimal (a numeric string counts, a bool does not),
+  dates as ISO days, enum/VAT codes exact, identifiers without spaces/hyphens and
+  case-insensitive, text NFC + case-folded + whitespace-collapsed with accents kept. So a model
+  that copies "Villanyszerelesi" from accent-dropped noisy input is wrong: gold is the invoice.
+- **Line items are paired by description similarity plus agreeing fields** (Hungarian
+  algorithm, own implementation, tested against brute force). Description alone mispairs
+  repeated or OCR-garbled descriptions. Item P/R/F1 are micro over item fields:
+  tp / (8 x predicted items), tp / (8 x gold items).
+- **Hallucination rate** covers scalar fields and the nullable fields of matched items that are
+  null in gold. **Fully correct** = every scalar field right, same item count, every item right.
+- **One prompt for every model** (`prompts.py`, PROMPT_VERSION extract-v1): field list with
+  types, Hungarian label hints, number/date rules and the NAV VAT codes. Few-shot examples are
+  clean train rows from different families, the same for every input, and `build_messages`
+  refuses any example not from the train split. Smoke run on 3 test items with gpt-oss-120b:
+  all valid JSON, field accuracy 0.98.

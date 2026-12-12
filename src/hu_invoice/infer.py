@@ -1,0 +1,174 @@
+"""Run a model over a test set and score it (SPEC §8).
+
+`predict` sends the shared extraction prompt to any OpenAI-compatible endpoint (the teacher on
+a free tier, a student on the local llama-server) and writes raw outputs; `score` turns them
+into metrics. Calls are cached on disk, so an interrupted run resumes when rerun.
+
+    results/<run_id>/predictions_<set>.jsonl   raw outputs, one per test item
+    results/<run_id>/run_<set>.json            model config, prompt version, data hash, shots
+    results/<run_id>/metrics_<set>.json        written by `score`
+"""
+
+import hashlib
+import json
+import random
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from typing import Annotated, Any
+
+import typer
+
+from hu_invoice.config import TeacherConfig, load_config
+from hu_invoice.evaluate import evaluate
+from hu_invoice.generator.cli import confirm_spend
+from hu_invoice.generator.io import write_jsonl
+from hu_invoice.prompts import PROMPT_VERSION, build_messages
+from hu_invoice.teacher import Completion, Teacher, TeacherError
+
+app = typer.Typer(no_args_is_help=True, add_completion=False)
+
+
+@app.callback()
+def main() -> None:
+    """Batch inference and scoring for any model backend."""
+
+
+def read_jsonl(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8") as fh:
+        return [json.loads(line) for line in fh if line.strip()]
+
+
+def _write_json(path: Path, data: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="\n") as fh:
+        fh.write(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
+
+
+def pick_shots(train: list[dict[str, Any]], k: int, seed: int) -> list[dict[str, Any]]:
+    """k clean training examples from different template families, the same for every input."""
+    if k == 0:
+        return []
+    clean = [r for r in train if r.get("split") == "train" and not r.get("noise_ops")]
+    random.Random(f"shots:{seed}").shuffle(clean)
+    shots: list[dict[str, Any]] = []
+    families: set[str] = set()
+    for row in clean:  # one per family first, then fill up
+        if row["family"] not in families:
+            shots.append(row)
+            families.add(row["family"])
+        if len(shots) == k:
+            return shots
+    rest = [r for r in clean if r not in shots]
+    shots += rest[: k - len(shots)]
+    if len(shots) < k:
+        raise typer.BadParameter(f"only {len(shots)} clean training examples for {k} shots")
+    return shots
+
+
+@app.command()
+def predict(
+    model_config: Annotated[Path, typer.Option(help="Model endpoint config YAML.")],
+    data: Annotated[Path, typer.Option(help="Test set JSONL (rows with id, text, invoice).")],
+    run_id: Annotated[str, typer.Option(help="Results go to results/<run_id>/.")],
+    shots: Annotated[int, typer.Option(min=0, help="Few-shot examples from train.")] = 0,
+    train: Annotated[Path, typer.Option(help="Train split, the only few-shot source.")] = Path(
+        "data/train/train.jsonl"
+    ),
+    limit: Annotated[int, typer.Option(min=0, help="First N items only (0: all).")] = 0,
+    seed: Annotated[int | None, typer.Option(help="Override the config's seed.")] = None,
+    results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
+    yes: Annotated[bool, typer.Option("--yes", help="Skip the cost confirmation.")] = False,
+) -> None:
+    """Send every test item through the shared prompt and save the raw outputs."""
+    cfg = load_config(model_config, TeacherConfig)
+    if seed is not None:
+        cfg = cfg.model_copy(update={"seed": seed})
+    if data.resolve().parent == train.resolve().parent:
+        raise typer.BadParameter("predict runs on a test or val set, not on the train split")
+    rows = read_jsonl(data)[: limit or None]
+    examples = pick_shots(read_jsonl(train), shots, cfg.seed) if shots else []
+    requests = [build_messages(r["text"], examples) for r in rows]
+
+    client = Teacher(cfg)
+    uncached = [m for m in requests if not client.is_cached(m)]
+    chars = sum(len(x["content"]) for m in uncached for x in m) / max(len(uncached), 1)
+    confirm_spend(cfg, len(uncached), chars, int(cfg.params.get("max_tokens", 2000)), yes)
+
+    out_dir = results / run_id
+    done: list[dict[str, Any]] = []
+    stopped = ""
+    with ThreadPoolExecutor(max_workers=cfg.concurrency) as pool:
+        futures = [pool.submit(client.complete, m) for m in requests]
+        for row, future in zip(rows, futures, strict=True):
+            try:
+                c: Completion = future.result()
+            except TeacherError as exc:
+                stopped = str(exc)
+                pool.shutdown(cancel_futures=True)
+                break
+            done.append(
+                {
+                    "id": row["id"],
+                    "output": c.text,
+                    "finish_reason": c.finish_reason,
+                    "prompt_tokens": c.prompt_tokens,
+                    "completion_tokens": c.completion_tokens,
+                    "cached": c.cached,
+                }
+            )
+            if len(done) % 25 == 0:
+                typer.echo(f"{len(done)}/{len(rows)}")
+
+    write_jsonl(out_dir / f"predictions_{data.stem}.jsonl", done)
+    _write_json(
+        out_dir / f"run_{data.stem}.json",
+        {
+            "model": cfg.model_dump(mode="json"),
+            "prompt_version": PROMPT_VERSION,
+            "data": data.as_posix(),
+            "data_sha256": hashlib.sha256(data.read_bytes()).hexdigest(),
+            "items": len(rows),
+            "completed": len(done),
+            "shots": shots,
+            "shot_ids": [r["id"] for r in examples],
+            "seed": cfg.seed,
+            "stopped_early": stopped or None,
+        },
+    )
+    typer.echo(f"{len(done)}/{len(rows)} predictions in {out_dir}")
+    if stopped:
+        typer.echo(f"Stopped early: {stopped}\nRerun the same command to resume.", err=True)
+        raise typer.Exit(code=1)
+
+
+@app.command()
+def score(
+    run_id: Annotated[str, typer.Option(help="Run to score: results/<run_id>/.")],
+    seed: Annotated[int | None, typer.Option(help="Unused: scoring is deterministic.")] = None,
+    results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
+) -> None:
+    """Score every predictions_<set>.jsonl of a run against the test set it was made from."""
+    del seed  # every CLI takes --seed (CLAUDE.md); nothing here is random
+    run_dir = results / run_id
+    runs = sorted(run_dir.glob("run_*.json"))
+    if not runs:
+        raise typer.BadParameter(f"no run_*.json in {run_dir}")
+    for run_file in runs:
+        name = run_file.stem.removeprefix("run_")
+        run = json.loads(run_file.read_text(encoding="utf-8"))
+        data = Path(run["data"])
+        if hashlib.sha256(data.read_bytes()).hexdigest() != run["data_sha256"]:
+            raise typer.BadParameter(f"{data} changed since {run_id} predicted it")
+        gold = read_jsonl(data)[: run["items"]]
+        metrics, _ = evaluate(gold, read_jsonl(run_dir / f"predictions_{name}.jsonl"))
+        metrics = {"run_id": run_id, "set": name, "model": run["model"]["model"], **metrics}
+        _write_json(run_dir / f"metrics_{name}.json", metrics)
+        typer.echo(
+            f"{name}: n={metrics['n']} valid={metrics['json_validity']} "
+            f"fields={metrics['field_accuracy']} items_f1={metrics['line_items']['f1']} "
+            f"fully_correct={metrics['fully_correct']}"
+        )
+
+
+if __name__ == "__main__":
+    app()

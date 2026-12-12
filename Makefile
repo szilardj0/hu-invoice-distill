@@ -10,6 +10,7 @@ N_RENDERS ?= 2000
 MODEL ?=
 CONFIG ?= configs/train/qlora_base.yaml
 RUN_ID ?=
+SHOTS ?= 0
 
 define not_implemented
 	@echo "make $@: not implemented yet ($(1)). See docs/SPEC.md § Milestones." >&2
@@ -75,14 +76,16 @@ gen-data:  ## Split records into train/val/test JSONL (template + teacher render
 check-leakage:  ## Fail if a test item shares a record/label with train+val or is a near duplicate
 	$(RUN) python -m hu_invoice.generator.cli check-leakage --config configs/data.yaml
 
-baseline:  ## Zero-/few-shot eval of a model (MODEL=<config>)
-	$(call not_implemented,Phase 5)
+baseline:  ## Zero-/few-shot eval on both test sets (MODEL=<config> RUN_ID=<id> [SHOTS=0])
+	$(RUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/test/test.jsonl
+	$(RUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/handmade/test_handmade.jsonl
+	$(RUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
 train:  ## QLoRA fine-tuning (CONFIG=<yaml>)
 	$(call not_implemented,Phase 6)
 
 eval:  ## Score a run (RUN=<run_id>)
-	$(call not_implemented,Phase 5)
+	$(RUN) python -m hu_invoice.infer score --run-id $(RUN)
 
 bench:  ## Latency / throughput / cost benchmarks
 	$(call not_implemented,Phase 7)
