@@ -9,6 +9,16 @@
     ]
   },
   "train_val_items": 9500,
+  "checked_splits": {
+    "train": {
+      "path": "data/train/train.jsonl",
+      "sha256": "e964bf14584bc2e170634ffaf7b2b9b7c9f90312cbe037c7f0172ebf9b817213"
+    },
+    "val": {
+      "path": "data/val/val.jsonl",
+      "sha256": "bfc6c10027c0021dd35e8ddd6b70bd580eeb5b98741f07acd07822cb78ee83ed"
+    }
+  },
   "test_sets": {
     "test": {
       "path": "data/test/test.jsonl",

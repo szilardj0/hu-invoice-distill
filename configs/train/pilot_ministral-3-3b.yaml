@@ -1,0 +1,17 @@
+# Pilot: unsloth/Ministral-3-3B-Instruct-2512 on a 2k-row subset for one epoch, to choose the primary student on val
+# (docs/decisions.md). Same subset (seed) and settings for every candidate.
+# QLoRA (4-bit base): the 16-bit base does not fit next to the desktop in 12 GB.
+seed: 20261209
+base_model: unsloth/Ministral-3-3B-Instruct-2512
+student_config: configs/students/ministral-3-3b.yaml
+load_in_4bit: true
+chat_template_kwargs: {}
+max_seq_length: 4096
+train_size: 2000
+epochs: 1
+lora: {r: 16, alpha: 32, dropout: 0.05}
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+per_device_batch_size: 2
+gradient_accumulation_steps: 8

@@ -451,6 +451,14 @@ def check_leakage(
         "config": config.as_posix(),
         "leakage": lk.model_dump(mode="json"),
         "train_val_items": len(seen),
+        # Training refuses a train file other than the one this check saw (train.py).
+        "checked_splits": {
+            s: {
+                "path": _split_path(cfg.out_dir, s).as_posix(),
+                "sha256": _sha256(_split_path(cfg.out_dir, s)),
+            }
+            for s in ("train", "val")
+        },
         "test_sets": {},
     }
     failed = False

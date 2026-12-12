@@ -29,6 +29,18 @@ dev = [
     "types-pywin32>=312.0.0.20261202",
     "types-pyyaml>=6.0",
 ]
+train = [
+    "bitsandbytes>=0.51.0",
+    "datasets>=4.8.5",
+    "peft>=0.22.0",
+    "torch>=2.10",
+    "torchvision>=0.29.1",
+    "transformers>=5",
+    "triton-windows>=3.9.0.post30 ; sys_platform == 'win32'",
+    "trl>=1.19.0",
+    "unsloth>=2026.12.8",
+    "unsloth-zoo>=2026.12.6",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -73,6 +85,12 @@ strict = true
 files = ["src"]
 plugins = ["pydantic.mypy"]
 
+# GPU-only training libraries (dependency group "train"): not installed in CI, and not checked.
+[[tool.mypy.overrides]]
+module = ["unsloth", "unsloth.*", "torch", "torch.*", "datasets", "datasets.*", "trl", "trl.*", "peft", "peft.*", "transformers", "transformers.*"]
+ignore_missing_imports = true
+follow_imports = "skip"
+
 [tool.pydantic-mypy]
 init_forbid_extra = true
 init_typed = true
@@ -96,3 +114,14 @@ source = ["hu_invoice"]
 fail_under = 95
 show_missing = true
 skip_covered = false
+
+# ---------------------------------------------------------------- training (GPU only)
+# Not installed by default: `uv sync --group train` on a machine with an NVIDIA GPU.
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu130" }]
+torchvision = [{ index = "pytorch-cu130" }]

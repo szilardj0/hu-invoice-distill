@@ -14,6 +14,7 @@ from hu_invoice.config import GenerationConfig, load_config
 from hu_invoice.generator.cli import app
 from hu_invoice.generator.io import write_jsonl
 from hu_invoice.generator.records import generate_records
+from hu_invoice.train import check_leakage_manifest
 
 ROOT = Path(__file__).parents[1]
 runner = CliRunner()
@@ -128,6 +129,9 @@ def test_check_leakage_passes_on_clean_splits(setup: Path) -> None:
     report = json.loads((setup.parent / "data" / "MANIFEST_leakage.json").read_text())
     assert report["passed"] is True
     assert report["test_sets"]["test"]["over_threshold"] == 0
+    # Training checks that it uses the very train file this check saw.
+    train = setup.parent / "data" / "train" / "train.jsonl"
+    assert check_leakage_manifest(setup.parent / "data" / "MANIFEST_leakage.json", train)
 
 
 def test_check_leakage_fails_on_a_copied_training_item(setup: Path) -> None:

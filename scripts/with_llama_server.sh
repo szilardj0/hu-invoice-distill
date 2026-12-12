@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Run a command while the local llama-server serves a trained run's GGUF, with the server
+# flags of configs/students/*.yaml. Usage: with_llama_server.sh results/<run_id> <command...>
+set -euo pipefail
+run_dir=$1
+shift
+run_id=$(basename "$run_dir")
+gguf=$(python -c "import json, sys; print(json.load(open(sys.argv[1]))['gguf'])" "$run_dir/export.json")
+server=${LLAMA_SERVER:-$HOME/llm/llama.cpp/llama-server}
+log="${TMPDIR:-/tmp}/llama-server-$run_id.log"
+"$server" -m "$gguf" --alias "$run_id" --port 8080 -ngl 99 -np 4 -c 32768 --jinja -fa on \
+  >"$log" 2>&1 &
+pid=$!
+trap 'kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null || true' EXIT
+for _ in $(seq 120); do
+  curl -sf http://127.0.0.1:8080/health >/dev/null && break
+  kill -0 "$pid" 2>/dev/null || { echo "llama-server exited, see $log" >&2; exit 1; }
+  sleep 2
+done
+curl -sf http://127.0.0.1:8080/health >/dev/null || { echo "llama-server not ready, see $log" >&2; exit 1; }
+"$@" </dev/null

@@ -184,6 +184,56 @@ class HandmadeConfig(_Config):
     tessdata_dir: Path | None = None
 
 
+class LoraConfig(_Config):
+    r: int = Field(default=16, ge=1)
+    alpha: int = Field(default=32, ge=1)
+    dropout: float = Field(default=0.05, ge=0, lt=1)
+    # All linear projections of the language model (SPEC §7).
+    target_modules: list[str] = Field(
+        default_factory=lambda: [
+            "q_proj",
+            "k_proj",
+            "v_proj",
+            "o_proj",
+            "gate_proj",
+            "up_proj",
+            "down_proj",
+        ]
+    )
+
+
+class TrainConfig(_Config):
+    """LoRA / QLoRA fine-tuning of a student on (invoice text, gold JSON) pairs (SPEC §7)."""
+
+    seed: int
+    base_model: str  # Hugging Face id of the instruction model
+    # Serving config of the untuned model (configs/students/); the trained one is served alike.
+    student_config: Path
+    # Unsloth loader: FastLanguageModel ("language") or FastModel ("model", e.g. Gemma 4).
+    loader: Literal["language", "model"] = "language"
+    load_in_4bit: bool  # True: QLoRA; False: LoRA on the 16-bit base
+    # Passed to the chat template, the same as at inference (e.g. enable_thinking: false).
+    chat_template_kwargs: dict[str, Any] = Field(default_factory=dict)
+    max_seq_length: int = Field(default=4096, ge=256)
+    train_data: Path = Path("data/train/train.jsonl")
+    # First N rows of a seeded shuffle (None: all): nested subsets for the size ablation.
+    train_size: int | None = Field(default=None, ge=1)
+    include_noisy: bool = True  # ablation 4: without OCR-noised samples
+    lora: LoraConfig = LoraConfig()
+    learning_rate: float = Field(default=2e-4, gt=0)
+    lr_scheduler: str = "cosine"
+    warmup_ratio: float = Field(default=0.03, ge=0, lt=1)
+    epochs: float = Field(default=2, gt=0)
+    per_device_batch_size: int = Field(default=2, ge=1)
+    gradient_accumulation_steps: int = Field(default=8, ge=1)
+    leakage_manifest: Path = Path("data/MANIFEST_leakage.json")
+    # Merged weights and GGUF files: large, so outside the repository.
+    artifacts_dir: Path = Path("~/llm/models/finetuned")
+    # llama.cpp source at the commit of the local llama-server build (convert_hf_to_gguf.py).
+    llama_cpp_src: Path = Path("~/llm/llama.cpp-src")
+    gguf_type: Literal["q8_0", "bf16", "f16"] = "q8_0"  # same quantization as the baselines
+
+
 C = TypeVar("C", bound=BaseModel)
 
 
