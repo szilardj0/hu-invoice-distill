@@ -12,7 +12,7 @@ params:
   temperature: 1.0
   top_p: 1.0
   max_tokens: 16384
-  reasoning_effort: low
+  reasoning_effort: medium  # chosen on val, docs/decisions.md
   seed: 20261209
 structured_output: true
 billed_price: {input: "0.33", output: "0.71"}
