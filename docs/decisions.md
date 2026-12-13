@@ -278,3 +278,8 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   it unconstrained, and the model repeated the JSON until max_tokens (every val reply hit 4096).
   With reasoning parsing off the same GGUF stops after one valid JSON. The flag is per run
   (`TrainConfig.server_args`, recorded in `export.json`); the untuned baseline did not need it.
+- **Gemma 4 E2B dropped from the pilots (2026-12-13).** Its QLoRA run did not fit in 12 GB
+  with 4k-token sequences (batch 2): 670 s per step, about 19 hours for one epoch on 2k rows,
+  stopped at step 13 of 115. It also had the highest memory need and, untuned, a weaker
+  footing than the others gave after training. The primary student is chosen between
+  Qwen3.5-2B and Ministral 3 3B (pilots on val: 91.8% and 94.6% fully correct, one seed each).
