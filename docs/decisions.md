@@ -272,3 +272,9 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   it writes the exemption code "AAM" for 27% and 5% VAT (712 item fields) and leaves the seller's
   bank account null (136 items). Habits like these are what fine-tuning removes, so the untuned
   ranking alone does not pick the student.
+- **Fine-tuned Ministral is served with `--reasoning-format none`.** llama.cpp has a dedicated
+  Ministral 3 chat handler (thinking blocks, schema JSON inside ```json fences). For the
+  fine-tuned model, which writes plain JSON, it put the whole reply in `reasoning_content`, left
+  it unconstrained, and the model repeated the JSON until max_tokens (every val reply hit 4096).
+  With reasoning parsing off the same GGUF stops after one valid JSON. The flag is per run
+  (`TrainConfig.server_args`, recorded in `export.json`); the untuned baseline did not need it.

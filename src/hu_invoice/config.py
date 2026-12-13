@@ -232,6 +232,9 @@ class TrainConfig(_Config):
     # llama.cpp source at the commit of the local llama-server build (convert_hf_to_gguf.py).
     llama_cpp_src: Path = Path("~/llm/llama.cpp-src")
     gguf_type: Literal["q8_0", "bf16", "f16"] = "q8_0"  # same quantization as the baselines
+    # Extra llama-server flags for the trained model (export.json; scripts/with_llama_server.sh),
+    # e.g. ["--reasoning-format", "none"] where the chat handler misreads plain JSON as reasoning.
+    server_args: list[str] = Field(default_factory=list)
 
 
 C = TypeVar("C", bound=BaseModel)

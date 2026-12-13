@@ -6,9 +6,11 @@ run_dir=$1
 shift
 run_id=$(basename "$run_dir")
 gguf=$(python -c "import json, sys; print(json.load(open(sys.argv[1]))['gguf'])" "$run_dir/export.json")
+# Extra flags of the run (TrainConfig.server_args), one per line.
+mapfile -t extra < <(python -c "import json, sys; print(*json.load(open(sys.argv[1])).get('server_args', []), sep='\\n')" "$run_dir/export.json" | tr -d '\r' | sed '/^$/d')
 server=${LLAMA_SERVER:-$HOME/llm/llama.cpp/llama-server}
 log="${TMPDIR:-/tmp}/llama-server-$run_id.log"
-"$server" -m "$gguf" --alias "$run_id" --port 8080 -ngl 99 -np 4 -c 32768 --jinja -fa on \
+"$server" -m "$gguf" --alias "$run_id" --port 8080 -ngl 99 -np 4 -c 32768 --jinja -fa on "${extra[@]}" \
   >"$log" 2>&1 &
 pid=$!
 trap 'kill "$pid" 2>/dev/null; wait "$pid" 2>/dev/null || true' EXIT

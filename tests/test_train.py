@@ -287,3 +287,4 @@ def test_export_converts_and_writes_a_serving_config(
     export = json.loads((run_dir / "export.json").read_text(encoding="utf-8"))
     assert export["gguf"].endswith("r1-Q8_0.gguf")
     assert export["sha256"] == hashlib.sha256(b"GGUF").hexdigest()
+    assert export["server_args"] == []

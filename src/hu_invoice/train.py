@@ -365,10 +365,15 @@ def export_gguf(
         fh.write(
             f"# Fine-tuned student {run_id}, served like {cfg.student_config.as_posix()}:\n"
             f"#   llama-server -m {gguf.as_posix()} --alias {run_id} --port 8080\n"
-            "#                -ngl 99 -np 4 -c 32768 --jinja -fa on\n"
+            "#                -ngl 99 -np 4 -c 32768 --jinja -fa on"
+            + "".join(f" {arg}" for arg in cfg.server_args)
+            + "\n"
         )
         yaml.safe_dump(serve_config(student, run_id), fh, allow_unicode=True, sort_keys=False)
-    _write_json(run_dir / "export.json", {"gguf": gguf.as_posix(), "sha256": _sha256(gguf)})
+    _write_json(
+        run_dir / "export.json",
+        {"gguf": gguf.as_posix(), "sha256": _sha256(gguf), "server_args": cfg.server_args},
+    )
     typer.echo(f"{gguf} and {run_dir / 'serve.yaml'}")
 
 

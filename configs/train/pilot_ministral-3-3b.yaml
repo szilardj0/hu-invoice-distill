@@ -15,3 +15,6 @@ lr_scheduler: cosine
 warmup_ratio: 0.03
 per_device_batch_size: 2
 gradient_accumulation_steps: 8
+# llama.cpp's Ministral chat handler reads the plain JSON this model is trained to write as
+# reasoning: the reply lands in reasoning_content, unconstrained, and never stops (docs/decisions.md).
+server_args: ["--reasoning-format", "none"]
