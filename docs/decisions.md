@@ -283,3 +283,38 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   stopped at step 13 of 115. Batch 1 might fit, but at several hours per try for the model
   with the highest memory need it was not worth it. The primary student is chosen between
   Qwen3.5-2B and Ministral 3 3B (pilots on val: 91.8% and 94.6% fully correct, one seed each).
+
+## 2026-12-14 — Review before the main training runs
+
+- **The pilot comparison was not fully controlled.** Unsloth packs documents by default and
+  then changes gradient accumulation to keep roughly the documents per step: Qwen ran 2 x 5
+  (17.9 documents per step, 112 steps), Ministral 2 x 4 (14.4, 139 steps), while the saved
+  configs say 2 x 8. Ministral got 24% more optimizer steps, so part of its val lead (+2.8
+  points fully correct, paired 95% interval [+0.8, +4.8], McNemar p = 0.009) may be that.
+- **Training now runs 1 x 16 without packing, and checks it.** Exactly 16 documents per step
+  (SPEC §7), no padding, the least memory, and no packed rows to trust: packing hybrid models
+  such as Qwen3.5 (linear-attention layers carry state) needs per-document handling inside the
+  library. `packing` is a config field; with false, training stops if the trainer's batch shape
+  differs, and `train_log.json` records the shape that ran. On the RTX 3060, Qwen3.5-2B LoRA
+  took 17 s per step (16 documents, peak 8.4 GB): faster per document than the packed pilot.
+- **Ablation 4 trains on the clean text of the same records.** `select_rows` dropped noisy
+  rows instead, which would have mixed "no noise" with "fewer, different invoices".
+- **The train subset has its own seed (`data_seed`),** so the 3 seeds of one ablation point vary
+  only the training randomness, and **long runs checkpoint and resume** (`checkpoint_steps`,
+  `make train RESUME=1`), for preemptible cloud GPUs.
+- **A fine-tuned student's cache key includes its GGUF hash and server flags (`cache_salt`).**
+  The model name alone let a re-exported model reuse the old one's cached answers; once, they
+  had to be deleted by hand.
+- **Every headline metric has a 95% bootstrap interval, and comparisons are paired.** The test
+  sets are samples: the teacher's 41.5% fully correct on the external set is [34.7%, 48.2%].
+  `make compare` resamples the same invoices for both models and adds McNemar's exact test;
+  claims such as "the student reaches 95% of the teacher" are made on its intervals.
+- **Qwen3.5 trains with 16-bit LoRA, not QLoRA** (SPEC §7 says QLoRA): Unsloth advises against
+  4-bit Qwen3.5 (large quantization error), and 16-bit fits (8.4 GB). Ministral and Gemma use
+  QLoRA, which their size needs on 12 GB.
+- **Rows longer than max_seq_length are left out, not cut,** since a cut answer teaches an
+  unfinished JSON; `train_log.json` lists them (none at 4096 so far).
+- **Training libraries are an optional uv group (`train`, PyTorch from its CUDA 13 index),** so
+  setup and CI stay light; `make train` adds the group.
+- **The render-teacher trials' manifests are committed** (`data/trial_*`, `teacher_renders_trial`):
+  they back the gpt-oss vs Qwen3.6 and reasoning-effort numbers above.

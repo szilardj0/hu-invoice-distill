@@ -32,6 +32,8 @@ data/**
 *.safetensors
 checkpoints/
 results/*/adapter/
+# Kernels Unsloth compiles at training time
+unsloth_compiled_cache/
 wandb/
 
 # Editors / OS

@@ -1,0 +1,59 @@
+{
+  "teacher": {
+    "name": "render_local",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model": "gpt-oss-20b",
+    "api_key_env": null,
+    "seed": 20261209,
+    "params": {
+      "temperature": 0.8,
+      "top_p": 0.95,
+      "max_tokens": 4000,
+      "seed": 20261209,
+      "chat_template_kwargs": {
+        "reasoning_effort": "low"
+      }
+    },
+    "billed_price": {
+      "input": "0",
+      "output": "0"
+    },
+    "requests_per_minute": null,
+    "timeout_s": 600.0,
+    "max_retries": 3,
+    "max_retry_wait_s": 120.0,
+    "cache_dir": ".cache\\teacher",
+    "cost_log": "results\\costs.jsonl"
+  },
+  "prompt_version": "render-v2",
+  "records": "data/raw_records/records.jsonl",
+  "records_sha256": "c97888cb6974d375766947e3b8a831899c0cf0d71fcd433f26ada794ae1f468a",
+  "records_chosen": 20,
+  "attempts_per_record": 1,
+  "calls": 20,
+  "kept": 6,
+  "keep_rate": 0.3,
+  "keep_rate_by": {
+    "lines 1": 0.1429,
+    "lines 10+": 0.0,
+    "lines 2-4": 0.0,
+    "lines 5-9": 0.5556,
+    "style email": 0.25,
+    "style freelancer": 0.375,
+    "type modifying": 1.0,
+    "type normal": 0.1765,
+    "type storno": 1.0
+  },
+  "reject_reasons": {
+    "missing:line_items[].description": 19,
+    "missing:line_items[].vat_rate": 17,
+    "mislabeled:currency": 5,
+    "missing:currency": 4,
+    "mislabeled:seller.bank_account": 2,
+    "mislabeled:buyer.tax_number": 2,
+    "missing:line_items[].unit": 1,
+    "missing:seller.address": 1,
+    "mislabeled:seller.tax_number": 1
+  },
+  "stopped_early": null
+}
