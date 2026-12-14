@@ -224,3 +224,65 @@ def test_typical_completion_reads_this_models_calls(tmp_path: Path) -> None:
     assert infer.typical_completion(cfg) == 200  # round(401 / 2)
     write_jsonl(log, [{"model": "other", "completion_tokens": 1}])
     assert infer.typical_completion(cfg) is None
+
+
+def _run_as(p: dict[str, Path], run_id: str, model: str, *extra: str) -> Any:
+    """Predict as another model (a different name, so the cache does not answer for it)."""
+    cfg = yaml.safe_load(p["model"].read_text(encoding="utf-8"))
+    config = p["model"].with_name(f"{model}.yaml")
+    config.write_text(yaml.safe_dump(cfg | {"model": model}), encoding="utf-8")
+    args = ["predict", "--model-config", str(config), "--data", str(p["test"])]
+    args += ["--run-id", run_id, "--train", str(p["train"]), "--results", str(p["results"])]
+    return runner.invoke(infer.app, [*args, *extra])
+
+
+def _compare(p: dict[str, Path], baseline: str, candidate: str) -> Any:
+    args = ["compare", "--baseline", baseline, "--candidate", candidate, "--set", "test"]
+    return runner.invoke(infer.app, [*args, "--results", str(p["results"])])
+
+
+def _all_right(request: httpx.Request) -> httpx.Response:
+    text = json.loads(request.content)["messages"][-1]["content"]
+    inv = make_invoice_data() | {"invoice_number": text.split("Sorszám: ")[1].strip()}
+    return httpx.Response(
+        200, json={"choices": [{"message": {"content": json.dumps(inv)}}], "usage": {}}
+    )
+
+
+def test_compare_two_runs_on_the_same_set(
+    paths: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _use(monkeypatch, _answer)
+    assert _run_as(paths, "teacher", "big").exit_code == 0
+    _use(monkeypatch, _all_right)
+    assert _run_as(paths, "student", "small").exit_code == 0
+    result = _compare(paths, "teacher", "student")
+    assert result.exit_code == 0, result.output
+    assert "McNemar p=1.0" in result.output
+    path = paths["results"] / "comparisons" / "student__vs__teacher__test.json"
+    cmp = json.loads(path.read_text(encoding="utf-8"))
+    assert (cmp["baseline"], cmp["candidate"], cmp["set"], cmp["n"]) == (
+        "teacher",
+        "student",
+        "test",
+        4,
+    )
+    assert cmp["a"]["fully_correct"] == 0.75 and cmp["b"]["fully_correct"] == 1.0
+    assert cmp["difference"]["fully_correct"]["estimate"] == 0.25
+    assert (cmp["fully_correct_only_a"], cmp["fully_correct_only_b"]) == (0, 1)
+
+
+def test_compare_refuses_other_data_and_partial_runs(
+    paths: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _use(monkeypatch, _answer)
+    assert _run_as(paths, "full", "m1").exit_code == 0
+    assert _run_as(paths, "short", "m2", "--limit", "2").exit_code == 0
+    result = _compare(paths, "full", "short")
+    assert result.exit_code != 0 and "different data" in result.output
+    _use(monkeypatch, lambda _: httpx.Response(400, text="bad request"))
+    assert _run_as(paths, "broken", "m3").exit_code == 1
+    result = _compare(paths, "full", "broken")
+    assert result.exit_code != 0 and "incomplete" in result.output
+    result = _compare(paths, "full", "missing")
+    assert result.exit_code != 0 and "run_test.json" in result.output

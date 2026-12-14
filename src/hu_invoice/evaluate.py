@@ -15,6 +15,7 @@ A key missing from a parsed object counts as null.
 
 import json
 import math
+import random
 import re
 from collections import defaultdict
 from collections.abc import Callable, Hashable, Iterable, Mapping, Sequence
@@ -361,6 +362,154 @@ def summarize(scores: Sequence[Score]) -> dict[str, Any]:
     }
 
 
+# ---------------------------------------------------------------- uncertainty
+
+HEADLINE = ("json_validity", "field_accuracy", "line_items_f1", "fully_correct", "consistency")
+
+
+def _counts(s: Score) -> tuple[int, ...]:
+    """The per-invoice counts whose sums give the headline metrics."""
+    return (
+        int(s.json_valid),
+        sum(s.fields.values()),
+        s.item_fields_correct,
+        s.pred_items,
+        s.gold_items,
+        int(s.fully_correct),
+        int(s.consistent),
+    )
+
+
+def _headline(totals: Sequence[int], n: int) -> dict[str, float | None]:
+    """Headline metrics from summed counts of n invoices, as `summarize` computes them."""
+    valid, fields, tp, pred, gold, fully, consistent = totals
+    slots = len(ITEM_FIELDS) * (pred + gold)
+    return {
+        "json_validity": valid / n,
+        "field_accuracy": fields / (len(SCALAR_FIELDS) * n),
+        "line_items_f1": 2 * tp / slots if slots else None,
+        "fully_correct": fully / n,
+        "consistency": consistent / n,
+    }
+
+
+def _quantile(values: Sequence[float], q: float) -> float:
+    """Linear-interpolation quantile of a non-empty sample (numpy's default method)."""
+    ordered = sorted(values)
+    pos = q * (len(ordered) - 1)
+    low = math.floor(pos)
+    high = min(low + 1, len(ordered) - 1)
+    return ordered[low] + (ordered[high] - ordered[low]) * (pos - low)
+
+
+def _interval(values: Sequence[float], level: float) -> list[float] | None:
+    if not values:
+        return None
+    tail = (1 - level) / 2
+    return [round(_quantile(values, tail), 4), round(_quantile(values, 1 - tail), 4)]
+
+
+def bootstrap_ci(
+    scores: Sequence[Score], n_boot: int = 2000, seed: int = 0, level: float = 0.95
+) -> dict[str, list[float] | None]:
+    """Percentile bootstrap intervals of the headline metrics, resampling invoices.
+
+    The test sets are samples too: 41.5% fully correct on 193 invoices is roughly +-7 points.
+    """
+    rows = [_counts(s) for s in scores]
+    if not rows:
+        return dict.fromkeys(HEADLINE)
+    rng = random.Random(f"bootstrap:{seed}")
+    draws: dict[str, list[float]] = {k: [] for k in HEADLINE}
+    for _ in range(n_boot):
+        totals = [sum(col) for col in zip(*rng.choices(rows, k=len(rows)), strict=True)]
+        for key, value in _headline(totals, len(rows)).items():
+            if value is not None:
+                draws[key].append(value)
+    return {key: _interval(values, level) for key, values in draws.items()}
+
+
+def mcnemar_exact(only_a: int, only_b: int) -> float:
+    """Two-sided exact McNemar test (binomial on the discordant pairs)."""
+    n = only_a + only_b
+    if n == 0:
+        return 1.0
+    tail = sum(math.comb(n, i) for i in range(min(only_a, only_b) + 1))
+    return min(1.0, 2 * tail / (1 << n))
+
+
+def paired_comparison(
+    a: Sequence[Score],
+    b: Sequence[Score],
+    n_boot: int = 2000,
+    seed: int = 0,
+    level: float = 0.95,
+) -> dict[str, Any]:
+    """Model b against model a on the same invoices, in the same order.
+
+    Differences (b - a) and ratios (b / a) of the headline metrics get paired bootstrap
+    intervals (the same invoices are resampled for both), so a per-invoice correlation between
+    the models does not widen them; fully-correct invoices also get McNemar's exact test.
+    """
+    if len(a) != len(b) or not a:
+        raise ValueError(f"need two non-empty score lists of one length, got {len(a)}, {len(b)}")
+    rows_a = [_counts(s) for s in a]
+    rows_b = [_counts(s) for s in b]
+    n = len(a)
+
+    def metrics(rows: Sequence[tuple[int, ...]], idx: Sequence[int]) -> dict[str, float | None]:
+        return _headline([sum(rows[i][c] for i in idx) for c in range(7)], len(idx))
+
+    def diff_ratio(
+        ma: Mapping[str, float | None], mb: Mapping[str, float | None]
+    ) -> tuple[dict[str, float | None], dict[str, float | None]]:
+        diff: dict[str, float | None] = {}
+        ratio: dict[str, float | None] = {}
+        for key in HEADLINE:
+            va, vb = ma[key], mb[key]
+            diff[key] = None if va is None or vb is None else vb - va
+            ratio[key] = None if va is None or vb is None or va == 0 else vb / va
+        return diff, ratio
+
+    everyone = range(n)
+    point_a, point_b = metrics(rows_a, everyone), metrics(rows_b, everyone)
+    point_diff, point_ratio = diff_ratio(point_a, point_b)
+    rng = random.Random(f"paired-bootstrap:{seed}")
+    diffs: dict[str, list[float]] = {k: [] for k in HEADLINE}
+    ratios: dict[str, list[float]] = {k: [] for k in HEADLINE}
+    for _ in range(n_boot):
+        idx = rng.choices(range(n), k=n)
+        d, r = diff_ratio(metrics(rows_a, idx), metrics(rows_b, idx))
+        for key in HEADLINE:
+            dv, rv = d[key], r[key]
+            if dv is not None:
+                diffs[key].append(dv)
+            if rv is not None:
+                ratios[key].append(rv)
+
+    def rounded(values: Mapping[str, float | None]) -> dict[str, float | None]:
+        return {k: None if v is None else round(v, 4) for k, v in values.items()}
+
+    only_a = sum(sa.fully_correct and not sb.fully_correct for sa, sb in zip(a, b, strict=True))
+    only_b = sum(sb.fully_correct and not sa.fully_correct for sa, sb in zip(a, b, strict=True))
+    return {
+        "n": n,
+        "a": rounded(point_a),
+        "b": rounded(point_b),
+        "difference": {
+            k: {"estimate": rounded(point_diff)[k], "ci95": _interval(diffs[k], level)}
+            for k in HEADLINE
+        },
+        "ratio": {
+            k: {"estimate": rounded(point_ratio)[k], "ci95": _interval(ratios[k], level)}
+            for k in HEADLINE
+        },
+        "fully_correct_only_a": only_a,
+        "fully_correct_only_b": only_b,
+        "mcnemar_p": round(mcnemar_exact(only_a, only_b), 6),
+    }
+
+
 def line_bucket(n: int) -> str:
     return "1" if n == 1 else "2-4" if n <= 4 else "5-9" if n <= 9 else "10+"
 
@@ -409,6 +558,7 @@ def evaluate(
         raise ValueError(f"{len(unknown)} predictions for ids not in the gold set: {unknown[:3]}")
     scores = [score_one(r["invoice"], by_id.get(r["id"])) for r in gold_rows]
     metrics = summarize(scores)
+    metrics["ci95"] = bootstrap_ci(scores)
     metrics["missing_predictions"] = sum(r["id"] not in by_id for r in gold_rows)
     metrics["breakdowns"] = breakdowns(gold_rows, scores)
     return metrics, scores

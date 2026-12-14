@@ -1,5 +1,5 @@
 {
-  "run_id": "teacher_gptoss120b_0shot",
+  "run_id": "superseded_teacher_v1_partial",
   "set": "test",
   "model": "openai/gpt-oss-120b",
   "complete": false,
@@ -47,6 +47,28 @@
     "net_amount": 0.2792,
     "vat_amount": 0.2549,
     "gross_amount": 0.2554
+  },
+  "ci95": {
+    "json_validity": [
+      0.216,
+      0.294
+    ],
+    "field_accuracy": [
+      0.2132,
+      0.2912
+    ],
+    "line_items_f1": [
+      0.3588,
+      0.4869
+    ],
+    "fully_correct": [
+      0.16,
+      0.234
+    ],
+    "consistency": [
+      0.206,
+      0.286
+    ]
   },
   "missing_predictions": 372,
   "breakdowns": {

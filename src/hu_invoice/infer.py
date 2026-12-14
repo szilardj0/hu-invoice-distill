@@ -20,7 +20,7 @@ import typer
 import yaml
 
 from hu_invoice.config import TeacherConfig, load_config
-from hu_invoice.evaluate import evaluate
+from hu_invoice.evaluate import Score, evaluate, paired_comparison
 from hu_invoice.generator.cli import confirm_spend
 from hu_invoice.generator.io import write_jsonl
 from hu_invoice.prompts import PROMPT_VERSION, build_messages, response_format
@@ -176,6 +176,24 @@ def predict(
         raise typer.Exit(code=1)
 
 
+def _scored(run_dir: Path, name: str) -> tuple[dict[str, Any], dict[str, Any], list[Score]]:
+    """A run's record, metrics and per-invoice scores on one set (run_<name>.json)."""
+    run_file = run_dir / f"run_{name}.json"
+    if not run_file.exists():
+        raise typer.BadParameter(f"no {run_file}")
+    run = json.loads(run_file.read_text(encoding="utf-8"))
+    data = Path(run["data"])
+    if hashlib.sha256(data.read_bytes()).hexdigest() != run["data_sha256"]:
+        raise typer.BadParameter(f"{data} changed since {run_dir.name} predicted it")
+    gold = read_jsonl(data)[: run["items"]]
+    metrics, scores = evaluate(gold, read_jsonl(run_dir / f"predictions_{name}.jsonl"))
+    return run, metrics, scores
+
+
+def _complete(run: dict[str, Any]) -> bool:
+    return bool(run["completed"] == run["items"] and not run["stopped_early"])
+
+
 @app.command()
 def score(
     run_id: Annotated[str, typer.Option(help="Run to score: results/<run_id>/.")],
@@ -183,21 +201,16 @@ def score(
     results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
 ) -> None:
     """Score every predictions_<set>.jsonl of a run against the test set it was made from."""
-    del seed  # every CLI takes --seed (CLAUDE.md); nothing here is random
+    del seed  # every CLI takes --seed (CLAUDE.md); bootstrap intervals use a fixed seed
     run_dir = results / run_id
     runs = sorted(run_dir.glob("run_*.json"))
     if not runs:
         raise typer.BadParameter(f"no run_*.json in {run_dir}")
     for run_file in runs:
         name = run_file.stem.removeprefix("run_")
-        run = json.loads(run_file.read_text(encoding="utf-8"))
-        data = Path(run["data"])
-        if hashlib.sha256(data.read_bytes()).hexdigest() != run["data_sha256"]:
-            raise typer.BadParameter(f"{data} changed since {run_id} predicted it")
-        gold = read_jsonl(data)[: run["items"]]
-        metrics, _ = evaluate(gold, read_jsonl(run_dir / f"predictions_{name}.jsonl"))
+        run, metrics, _ = _scored(run_dir, name)
         # A partial run (stopped by a quota) counts missing items as failures: flag it loudly.
-        complete = run["completed"] == run["items"] and not run["stopped_early"]
+        complete = _complete(run)
         metrics = {
             "run_id": run_id,
             "set": name,
@@ -212,6 +225,47 @@ def score(
             f"fields={metrics['field_accuracy']} items_f1={metrics['line_items']['f1']} "
             f"fully_correct={metrics['fully_correct']}"
         )
+
+
+@app.command()
+def compare(
+    baseline: Annotated[str, typer.Option(help="Reference run, e.g. the teacher.")],
+    candidate: Annotated[str, typer.Option(help="Run compared with it, e.g. a student.")],
+    data_set: Annotated[
+        str, typer.Option("--set", help="Set both runs predicted: test, test_handmade, val.")
+    ],
+    seed: Annotated[int | None, typer.Option(help="Bootstrap seed (default 0).")] = None,
+    results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
+) -> None:
+    """Paired comparison of two runs on one set: differences and ratios (candidate / baseline)
+    of the headline metrics with bootstrap intervals, and McNemar's test on fully-correct
+    invoices. Written to results/comparisons/."""
+    run_a, _, scores_a = _scored(results / baseline, data_set)
+    run_b, _, scores_b = _scored(results / candidate, data_set)
+    if (run_a["data_sha256"], run_a["items"]) != (run_b["data_sha256"], run_b["items"]):
+        raise typer.BadParameter(f"{baseline} and {candidate} predicted different data")
+    for run, rid in ((run_a, baseline), (run_b, candidate)):
+        if not _complete(run):
+            raise typer.BadParameter(f"{rid} is incomplete on {data_set}: rerun predict")
+    boot_seed = 0 if seed is None else seed
+    out = {
+        "baseline": baseline,
+        "candidate": candidate,
+        "set": data_set,
+        "seed": boot_seed,
+        **paired_comparison(scores_a, scores_b, seed=boot_seed),
+    }
+    _write_json(results / "comparisons" / f"{candidate}__vs__{baseline}__{data_set}.json", out)
+    for key in ("field_accuracy", "fully_correct"):
+        ratio, diff = out["ratio"][key], out["difference"][key]
+        typer.echo(
+            f"{key}: {out['b'][key]} vs {out['a'][key]}; ratio {ratio['estimate']} "
+            f"{ratio['ci95']}, difference {diff['estimate']} {diff['ci95']}"
+        )
+    typer.echo(
+        f"fully correct only in {baseline}: {out['fully_correct_only_a']}, only in "
+        f"{candidate}: {out['fully_correct_only_b']}, McNemar p={out['mcnemar_p']}"
+    )
 
 
 if __name__ == "__main__":

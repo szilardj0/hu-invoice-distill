@@ -1,0 +1,98 @@
+{
+  "baseline": "pilot_qwen3.5-2b",
+  "candidate": "pilot_ministral-3-3b",
+  "set": "val",
+  "seed": 0,
+  "n": 500,
+  "a": {
+    "json_validity": 1.0,
+    "field_accuracy": 0.9968,
+    "line_items_f1": 0.9952,
+    "fully_correct": 0.918,
+    "consistency": 0.988
+  },
+  "b": {
+    "json_validity": 1.0,
+    "field_accuracy": 0.9989,
+    "line_items_f1": 0.9969,
+    "fully_correct": 0.946,
+    "consistency": 0.99
+  },
+  "difference": {
+    "json_validity": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "field_accuracy": {
+      "estimate": 0.0021,
+      "ci95": [
+        0.0009,
+        0.0035
+      ]
+    },
+    "line_items_f1": {
+      "estimate": 0.0017,
+      "ci95": [
+        -0.0015,
+        0.0058
+      ]
+    },
+    "fully_correct": {
+      "estimate": 0.028,
+      "ci95": [
+        0.008,
+        0.048
+      ]
+    },
+    "consistency": {
+      "estimate": 0.002,
+      "ci95": [
+        -0.012,
+        0.016
+      ]
+    }
+  },
+  "ratio": {
+    "json_validity": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "field_accuracy": {
+      "estimate": 1.0021,
+      "ci95": [
+        1.0009,
+        1.0035
+      ]
+    },
+    "line_items_f1": {
+      "estimate": 1.0017,
+      "ci95": [
+        0.9985,
+        1.0059
+      ]
+    },
+    "fully_correct": {
+      "estimate": 1.0305,
+      "ci95": [
+        1.0086,
+        1.0531
+      ]
+    },
+    "consistency": {
+      "estimate": 1.002,
+      "ci95": [
+        0.988,
+        1.0163
+      ]
+    }
+  },
+  "fully_correct_only_a": 6,
+  "fully_correct_only_b": 20,
+  "mcnemar_p": 0.009355
+}

@@ -15,11 +15,18 @@ from typing import Any
 import pytest
 
 from hu_invoice.evaluate import (
+    HEADLINE,
     INVALID,
     SCALAR_FIELDS,
+    _counts,
+    _headline,
+    _quantile,
+    bootstrap_ci,
     canonical,
     evaluate,
     max_weight_assignment,
+    mcnemar_exact,
+    paired_comparison,
     parse_output,
     score_one,
     summarize,
@@ -293,3 +300,98 @@ def test_handmade_facets() -> None:
     metrics, _ = evaluate(rows, [{"id": "t-0", "output": out(gold())}])
     assert metrics["breakdowns"]["scanned"]["scanned"]["n"] == 1
     assert metrics["breakdowns"]["tool"]["word"]["n"] == 1
+
+
+# ---------------------------------------------------------------- uncertainty
+
+
+def _scores(pattern: str) -> list[Any]:
+    """One score per character: "1" a perfect prediction, "0" an unparseable one."""
+    right, wrong = score_one(gold(), out(gold())), score_one(gold(), "nem JSON")
+    return [right if c == "1" else wrong for c in pattern]
+
+
+def test_headline_counts_match_summarize() -> None:
+    wrong_total = gold() | {"total_vat": 1}
+    scores = [*_scores("10"), score_one(gold(), out(wrong_total))]
+    full = summarize(scores)
+    point = _headline([sum(col) for col in zip(*map(_counts, scores), strict=True)], 3)
+    assert point["json_validity"] == pytest.approx(full["json_validity"], abs=1e-4)
+    assert point["field_accuracy"] == pytest.approx(full["field_accuracy"], abs=1e-4)
+    assert point["line_items_f1"] == pytest.approx(full["line_items"]["f1"], abs=1e-4)
+    assert point["fully_correct"] == pytest.approx(full["fully_correct"], abs=1e-4)
+    assert point["consistency"] == pytest.approx(full["consistency"], abs=1e-4)
+
+
+def test_bootstrap_of_a_constant_is_that_constant() -> None:
+    ci = bootstrap_ci(_scores("1111"), n_boot=50)
+    assert ci["fully_correct"] == [1.0, 1.0]
+    assert ci["field_accuracy"] == [1.0, 1.0]
+    assert bootstrap_ci([], n_boot=5) == dict.fromkeys(HEADLINE)
+
+
+def test_bootstrap_brackets_the_estimate_and_is_seeded() -> None:
+    scores = _scores("1101101110")  # 7 of 10 fully correct
+    ci = bootstrap_ci(scores, n_boot=400, seed=3)
+    low, high = ci["fully_correct"] or [0.0, 0.0]
+    assert low < 0.7 < high
+    assert low >= 0.3 and high <= 1.0
+    assert bootstrap_ci(scores, n_boot=400, seed=3) == ci  # seeded: reruns give the same
+
+
+def test_quantile_interpolates_like_numpy() -> None:
+    assert _quantile([1.0, 2.0, 3.0, 4.0], 0.5) == 2.5
+    assert _quantile([5.0], 0.975) == 5.0
+    assert _quantile([0.0, 10.0], 0.25) == 2.5
+
+
+@pytest.mark.parametrize(
+    ("only_a", "only_b", "p"),
+    [
+        (0, 0, 1.0),
+        (1, 5, 2 * (1 + 6) / 64),  # 2 * P(X <= 1), X ~ Bin(6, 1/2)
+        (0, 6, 2 / 64),
+        (3, 3, 1.0),  # 2 * P(X <= 3) > 1 is capped
+        (10, 0, 2 / 1024),
+    ],
+)
+def test_mcnemar_exact_hand_computed(only_a: int, only_b: int, p: float) -> None:
+    assert mcnemar_exact(only_a, only_b) == pytest.approx(p)
+
+
+def test_paired_comparison_of_a_model_with_itself() -> None:
+    scores = _scores("1101101110")
+    result = paired_comparison(scores, scores, n_boot=100)
+    assert result["difference"]["fully_correct"] == {"estimate": 0.0, "ci95": [0.0, 0.0]}
+    assert result["ratio"]["field_accuracy"] == {"estimate": 1.0, "ci95": [1.0, 1.0]}
+    assert result["mcnemar_p"] == 1.0
+
+
+def test_paired_comparison_counts_discordant_invoices() -> None:
+    a, b = _scores("1111100000"), _scores("1111111100")
+    result = paired_comparison(a, b, n_boot=300, seed=1)
+    assert result["a"]["fully_correct"] == 0.5 and result["b"]["fully_correct"] == 0.8
+    assert result["difference"]["fully_correct"]["estimate"] == 0.3
+    assert result["ratio"]["fully_correct"]["estimate"] == 1.6
+    assert (result["fully_correct_only_a"], result["fully_correct_only_b"]) == (0, 3)
+    assert result["mcnemar_p"] == 0.25  # 2 / 2**3
+    low, high = result["difference"]["fully_correct"]["ci95"]
+    assert 0 <= low <= 0.3 <= high  # b is never worse on any invoice: no negative difference
+
+
+def test_paired_comparison_ratio_of_zero_is_undefined() -> None:
+    result = paired_comparison(_scores("00"), _scores("11"), n_boot=20)
+    assert result["ratio"]["fully_correct"] == {"estimate": None, "ci95": None}
+
+
+def test_paired_comparison_needs_matching_lists() -> None:
+    with pytest.raises(ValueError, match="one length"):
+        paired_comparison(_scores("1"), _scores("11"))
+    with pytest.raises(ValueError, match="one length"):
+        paired_comparison([], [])
+
+
+def test_evaluate_reports_intervals() -> None:
+    rows = [_row(i) for i in range(3)]
+    metrics, _ = evaluate(rows, [{"id": r["id"], "output": out(r["invoice"])} for r in rows])
+    assert metrics["ci95"]["fully_correct"] == [1.0, 1.0]

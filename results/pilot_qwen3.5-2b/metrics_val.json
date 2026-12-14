@@ -48,6 +48,28 @@
     "vat_amount": 0.9952,
     "gross_amount": 0.9952
   },
+  "ci95": {
+    "json_validity": [
+      1.0,
+      1.0
+    ],
+    "field_accuracy": [
+      0.9953,
+      0.9981
+    ],
+    "line_items_f1": [
+      0.991,
+      0.9981
+    ],
+    "fully_correct": [
+      0.894,
+      0.94
+    ],
+    "consistency": [
+      0.978,
+      0.996
+    ]
+  },
   "missing_predictions": 0,
   "breakdowns": {
     "source": {

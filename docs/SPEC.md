@@ -146,6 +146,8 @@ Run every model through `infer.py` on the same test sets, save raw predictions t
 | Consistency rate | % of outputs passing all validators in §4 |
 | Null discipline | rate of hallucinated values for fields that are null in gold |
 
+**Uncertainty:** every headline metric carries a 95% percentile-bootstrap interval over invoices; model comparisons (student vs teacher, ablations) resample the same invoices for both models and add McNemar's exact test on fully-correct invoices (`make compare`).
+
 **Breakdowns:** per field, per template family (seen vs unseen layouts), clean vs noisy, HUF vs EUR, number of line items.
 
 **Error analysis:** sample 50 failures of the best student, categorize manually (number format, date confusion, seller/buyer swap, missed line item, hallucination, broken JSON, ...), and write the table into the README.

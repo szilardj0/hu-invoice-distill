@@ -17,7 +17,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline baseline-val train finetuned-val eval bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline baseline-val train finetuned-val finetuned-test eval compare bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -85,8 +85,8 @@ baseline-val:  ## Zero-/few-shot eval on val, for choices (MODEL=<config> RUN_ID
 	$(UVRUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/val/val.jsonl
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
-train: check-leakage  ## Fine-tune a student, then export GGUF (CONFIG=<yaml> RUN_ID=<id> [SEED=])
-	$(UVRUN) --group train python -m hu_invoice.train train --config $(CONFIG) --run-id $(RUN_ID) $(if $(SEED),--seed $(SEED))
+train: check-leakage  ## Fine-tune a student, then export GGUF (CONFIG=<yaml> RUN_ID=<id> [SEED=] [RESUME=1])
+	$(UVRUN) --group train python -m hu_invoice.train train --config $(CONFIG) --run-id $(RUN_ID) $(if $(SEED),--seed $(SEED)) $(if $(RESUME),--resume)
 	$(UVRUN) --group train python -m hu_invoice.train export-gguf --run-id $(RUN_ID)
 
 finetuned-val:  ## Serve a trained run on llama-server and score it on val (RUN_ID=<id>)
@@ -94,8 +94,18 @@ finetuned-val:  ## Serve a trained run on llama-server and score it on val (RUN_
 	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/val/val.jsonl --yes
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
+finetuned-test:  ## Final eval of a trained run on both test sets (RUN_ID=<id>); never for choices
+	bash scripts/with_llama_server.sh results/$(RUN_ID) \
+	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/test/test.jsonl --yes
+	bash scripts/with_llama_server.sh results/$(RUN_ID) \
+	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/handmade/test_handmade.jsonl --yes
+	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
+
 eval:  ## Score a run (RUN=<run_id>)
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN)
+
+compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> SET=test|test_handmade|val)
+	$(UVRUN) python -m hu_invoice.infer compare --baseline $(BASE) --candidate $(CAND) --set $(SET)
 
 bench:  ## Latency / throughput / cost benchmarks
 	$(call not_implemented,Phase 7)
