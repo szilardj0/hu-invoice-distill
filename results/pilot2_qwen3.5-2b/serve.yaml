@@ -1,0 +1,23 @@
+# Fine-tuned student pilot2_qwen3.5-2b, served like configs/students/qwen3.5-2b.yaml:
+#   llama-server -m C:/Users/szilard/llm/models/finetuned/pilot2_qwen3.5-2b/pilot2_qwen3.5-2b-Q8_0.gguf --alias pilot2_qwen3.5-2b --port 8080
+#                -ngl 99 -np 4 -c 32768 --jinja -fa on
+name: pilot2_qwen3.5-2b
+base_url: http://127.0.0.1:8080/v1
+model: pilot2_qwen3.5-2b
+api_key_env: null
+seed: 20261209
+params:
+  temperature: 0
+  max_tokens: 4096
+  seed: 20261209
+  chat_template_kwargs:
+    enable_thinking: false
+structured_output: true
+billed_price:
+  input: 0
+  output: 0
+concurrency: 4
+timeout_s: 600
+max_retries: 3
+cache_salt: gguf=c640f98adadb9d28ad187fcdf58f2f0b5dfadb2ff3696d98ba1e1db388de0f7e
+  server_args=

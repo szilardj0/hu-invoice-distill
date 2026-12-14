@@ -1,0 +1,37 @@
+seed: 20261209
+data_seed: 20261209
+base_model: unsloth/Qwen3.5-2B
+student_config: configs\students\qwen3.5-2b.yaml
+loader: language
+load_in_4bit: false
+chat_template_kwargs:
+  enable_thinking: false
+max_seq_length: 4096
+train_data: data\train\train.jsonl
+train_size: 2000
+include_noisy: true
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules:
+  - q_proj
+  - k_proj
+  - v_proj
+  - o_proj
+  - gate_proj
+  - up_proj
+  - down_proj
+learning_rate: 0.0002
+lr_scheduler: cosine
+warmup_ratio: 0.03
+epochs: 1.0
+per_device_batch_size: 1
+gradient_accumulation_steps: 16
+packing: false
+checkpoint_steps: 25
+leakage_manifest: data\MANIFEST_leakage.json
+artifacts_dir: ~\llm\models\finetuned
+llama_cpp_src: ~\llm\llama.cpp-src
+gguf_type: q8_0
+server_args: []

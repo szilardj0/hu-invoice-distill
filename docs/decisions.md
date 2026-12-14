@@ -318,3 +318,11 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   setup and CI stay light; `make train` adds the group.
 - **The render-teacher trials' manifests are committed** (`data/trial_*`, `teacher_renders_trial`):
   they back the gpt-oss vs Qwen3.6 and reasoning-effort numbers above.
+- **Controlled pilots (2026-12-14): Ministral still leads, by less.** Same 2k rows, one epoch,
+  125 steps of 16 documents, no packing. Val fully correct: Qwen3.5-2B 92.4% [90.0, 94.6]
+  (first pilot 91.8%; paired difference +0.6 [-1.2, +2.2], p = 0.65, so the batch shape barely
+  mattered), Ministral 3 3B 94.6% [92.4, 96.4]. Ministral vs Qwen: +2.2 points [0.0, +4.4],
+  fully correct only by Ministral 20 invoices, only by Qwen 9, McNemar p = 0.061. Both fail
+  mostly on OCR-noised inputs (Qwen 31 of 38 failures, Ministral 22 of 27), in item units and
+  descriptions and in addresses. Cost on the RTX 3060: training 81 vs 23 minutes, val
+  inference 24 vs 15 minutes, Q8_0 GGUF 3.65 vs 2.01 GB.

@@ -1,0 +1,8 @@
+{
+  "gguf": "C:/Users/szilard/llm/models/finetuned/pilot2_ministral-3-3b/pilot2_ministral-3-3b-Q8_0.gguf",
+  "sha256": "6a53b204939a107d0e80387ec22aeb59379142f373af6f4e32b53db75103bbc2",
+  "server_args": [
+    "--reasoning-format",
+    "none"
+  ]
+}
