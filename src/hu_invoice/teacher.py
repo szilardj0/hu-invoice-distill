@@ -69,8 +69,12 @@ class Completion:
     cache_key: str
 
 
-def cache_key(model: str, messages: Sequence[Message], params: dict[str, Any]) -> str:
-    payload = {"model": model, "messages": list(messages), "params": params}
+def cache_key(
+    model: str, messages: Sequence[Message], params: dict[str, Any], salt: str | None = None
+) -> str:
+    payload: dict[str, Any] = {"model": model, "messages": list(messages), "params": params}
+    if salt is not None:  # absent rather than null, so unsalted keys stay as they were
+        payload["salt"] = salt
     blob = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
@@ -118,7 +122,9 @@ class Teacher:
 
     def key(self, messages: Sequence[Message], extra: Mapping[str, Any] | None = None) -> str:
         """Cache key of a call; `extra` request fields (e.g. response_format) are part of it."""
-        return cache_key(self.cfg.model, messages, {**self.cfg.params, **(extra or {})})
+        return cache_key(
+            self.cfg.model, messages, {**self.cfg.params, **(extra or {})}, self.cfg.cache_salt
+        )
 
     def _cache_path(self, key: str) -> Path:
         return self.cfg.cache_dir / key[:2] / f"{key}.json"

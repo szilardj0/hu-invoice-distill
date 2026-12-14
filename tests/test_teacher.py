@@ -1,3 +1,4 @@
+import hashlib
 import json
 from decimal import Decimal
 from pathlib import Path
@@ -63,6 +64,22 @@ def _teacher(cfg: TeacherConfig, handler: Recorder, sleeps: list[float] | None =
     record = sleeps if sleeps is not None else []
     client = httpx.Client(transport=httpx.MockTransport(handler))
     return Teacher(cfg, client=client, sleep=record.append, clock=lambda: 0.0)
+
+
+def test_cache_salt_changes_the_key_and_no_salt_keeps_old_keys() -> None:
+    params = {"temperature": 0.5}
+    plain = cache_key("m", MESSAGES, params)
+    assert plain == cache_key("m", MESSAGES, params, None)
+    assert plain != cache_key("m", MESSAGES, params, "gguf=abc")
+    assert cache_key("m", MESSAGES, params, "gguf=abc") != cache_key("m", MESSAGES, params, "x")
+    # The hash of the unsalted payload, as written before salts existed.
+    blob = json.dumps(
+        {"messages": list(MESSAGES), "model": "m", "params": params},
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    assert plain == hashlib.sha256(blob.encode("utf-8")).hexdigest()
 
 
 def test_cache_key_is_stable_and_sensitive() -> None:

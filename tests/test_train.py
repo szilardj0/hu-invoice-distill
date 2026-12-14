@@ -13,6 +13,7 @@ from hu_invoice.config import TrainConfig, load_config
 from hu_invoice.prompts import SYSTEM_PROMPT
 from hu_invoice.train import (
     Example,
+    batch_shape_problems,
     check_leakage_manifest,
     encode,
     encode_all,
@@ -41,12 +42,15 @@ class CharTokenizer:
 
 
 def _row(i: int, noisy: bool = False, text: str = "SZÁMLA 1") -> dict[str, Any]:
-    return {
+    row: dict[str, Any] = {
         "id": f"train-{i:05d}",
-        "text": text,
+        "text": f"{text} (zajos)" if noisy else text,
         "noise_ops": ["swap"] if noisy else [],
         "invoice": {"invoice_number": f"A-{i}", "total_gross": 1270},
     }
+    if noisy:
+        row["clean_text"] = text
+    return row
 
 
 def _decode(ids: list[int]) -> str:
@@ -66,11 +70,21 @@ def test_subsets_are_nested_and_seeded() -> None:
     assert len(select_rows(rows, None, True, 1)) == 50
 
 
-def test_noisy_rows_can_be_left_out() -> None:
-    rows = [_row(i, noisy=i % 2 == 0) for i in range(10)]
-    clean = select_rows(rows, None, include_noisy=False, seed=1)
-    assert len(clean) == 5
-    assert not any(r["noise_ops"] for r in clean)
+def test_without_noise_the_same_records_train_on_clean_text() -> None:
+    rows = [_row(i, noisy=i % 2 == 0, text=f"SZÁMLA {i}") for i in range(10)]
+    noisy = select_rows(rows, 6, include_noisy=True, seed=1)
+    clean = select_rows(rows, 6, include_noisy=False, seed=1)
+    assert [r["id"] for r in clean] == [r["id"] for r in noisy]  # same records, same order
+    assert all(r["text"] == f"SZÁMLA {int(r['id'][-5:])}" for r in clean)
+    assert any("zajos" in r["text"] for r in noisy)
+    assert rows[0]["text"] == "SZÁMLA 0 (zajos)"  # the input rows are not changed
+
+
+def test_a_noisy_row_without_clean_text_fails_the_clean_ablation() -> None:
+    row = _row(1, noisy=True)
+    del row["clean_text"]
+    with pytest.raises(ValueError, match="no clean_text"):
+        select_rows([row], None, include_noisy=False, seed=1)
 
 
 def test_asking_for_more_rows_than_exist_fails() -> None:
@@ -197,8 +211,12 @@ def setup(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, Any]:
     )
     seen: dict[str, Any] = {}
 
-    def fake_fit(cfg: TrainConfig, rows: list[Any], run_dir: Path) -> dict[str, Any]:
-        seen.update(cfg=cfg, rows=rows, run_dir=run_dir)
+    def fake_fit(
+        cfg: TrainConfig, rows: list[Any], run_dir: Path, resume: bool = False
+    ) -> dict[str, Any]:
+        if seen.get("interrupt"):
+            raise RuntimeError("preempted")
+        seen.update(cfg=cfg, rows=rows, run_dir=run_dir, resume=resume)
         return {"runtime_s": 1.0, "merged_model": "m", "steps": 1}
 
     monkeypatch.setattr(train_mod, "_fit", fake_fit)
@@ -242,6 +260,54 @@ def test_a_finished_run_is_not_overwritten(setup: dict[str, Any]) -> None:
     assert "already holds" in result.output
 
 
+def _set_config(setup: dict[str, Any], **changes: Any) -> None:
+    cfg = yaml.safe_load(setup["config"].read_text(encoding="utf-8"))
+    setup["config"].write_text(yaml.safe_dump(cfg | changes), encoding="utf-8")
+
+
+def test_a_fixed_data_seed_keeps_the_subset_across_training_seeds(setup: dict[str, Any]) -> None:
+    _set_config(setup, data_seed=5)
+    assert _invoke(setup, "--seed", "1").exit_code == 0
+    first = [r["id"] for r in setup["seen"]["rows"]]
+    (setup["results"] / "r1" / "train_log.json").unlink()
+    assert _invoke(setup, "--seed", "2").exit_code == 0
+    assert [r["id"] for r in setup["seen"]["rows"]] == first
+    assert setup["seen"]["cfg"].seed == 2
+
+
+def test_resume_continues_an_interrupted_run_with_the_same_config(setup: dict[str, Any]) -> None:
+    assert "checkpoint_steps" in _invoke(setup, "--resume").output
+    _set_config(setup, checkpoint_steps=10)
+    assert "same config" in _invoke(setup, "--resume").output  # nothing to resume yet
+    setup["seen"]["interrupt"] = True
+    assert _invoke(setup).exit_code != 0
+    setup["seen"]["interrupt"] = False
+    assert "same config" in _invoke(setup, "--resume", "--seed", "4").output
+    result = _invoke(setup, "--resume")
+    assert result.exit_code == 0, result.output
+    assert setup["seen"]["resume"] is True
+
+
+def test_batch_shape_problems() -> None:
+    cfg = TrainConfig.model_validate(
+        {"seed": 1, "base_model": "m", "student_config": "s.yaml", "load_in_4bit": False}
+    )
+    ok = {
+        "train_rows": 100,
+        "per_device_batch_size": 1,
+        "gradient_accumulation_steps": 16,
+        "packing": False,
+        "padding_free": True,
+    }
+    assert batch_shape_problems(ok, 100, cfg) == []
+    packed = ok | {"train_rows": 57, "packing": True, "gradient_accumulation_steps": 9}
+    assert batch_shape_problems(packed, 100, cfg) == [
+        "57 train rows for 100 documents",
+        "packing is on",
+        "gradient_accumulation_steps is 9, not 16",
+    ]
+
+
 def test_train_refuses_without_a_leakage_check(setup: dict[str, Any]) -> None:
     setup["train"].write_text('{"id": "changed"}\n', encoding="utf-8")
     result = _invoke(setup)
@@ -261,7 +327,9 @@ def test_export_converts_and_writes_a_serving_config(
     merged = tmp_path / "artifacts" / "r1" / "merged"
     merged.mkdir(parents=True)
 
-    def fake_fit(cfg: TrainConfig, rows: list[Any], run_dir: Path) -> dict[str, Any]:
+    def fake_fit(
+        cfg: TrainConfig, rows: list[Any], run_dir: Path, resume: bool = False
+    ) -> dict[str, Any]:
         return {"runtime_s": 1.0, "merged_model": merged.as_posix()}
 
     monkeypatch.setattr(train_mod, "_fit", fake_fit)
@@ -283,7 +351,13 @@ def test_export_converts_and_writes_a_serving_config(
     run_dir = setup["results"] / "r1"
     serve = yaml.safe_load((run_dir / "serve.yaml").read_text(encoding="utf-8"))
     student = yaml.safe_load((ROOT / "configs/students/qwen3.5-2b.yaml").read_text("utf-8"))
-    assert serve == {**student, "name": "r1", "model": "r1"}
+    sha = hashlib.sha256(b"GGUF").hexdigest()
+    assert serve == {
+        **student,
+        "name": "r1",
+        "model": "r1",
+        "cache_salt": f"gguf={sha} server_args=",
+    }
     export = json.loads((run_dir / "export.json").read_text(encoding="utf-8"))
     assert export["gguf"].endswith("r1-Q8_0.gguf")
     assert export["sha256"] == hashlib.sha256(b"GGUF").hexdigest()

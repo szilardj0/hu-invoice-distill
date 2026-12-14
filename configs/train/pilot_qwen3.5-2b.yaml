@@ -15,3 +15,7 @@ lr_scheduler: cosine
 warmup_ratio: 0.03
 per_device_batch_size: 2
 gradient_accumulation_steps: 8
+# Unsloth's default, as the pilots ran: it packed the documents and changed gradient
+# accumulation per model (Qwen 2 x 5, Ministral 2 x 4; docs/decisions.md). New configs use
+# packing: false, checked.
+packing: null

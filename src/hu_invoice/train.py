@@ -44,16 +44,26 @@ def select_rows(
     rows: Sequence[Mapping[str, Any]], size: int | None, include_noisy: bool, seed: int
 ) -> list[Mapping[str, Any]]:
     """Training rows: a seeded shuffle, cut to `size`. The same seed gives nested subsets
-    (the first 500 of the 2k subset), which keeps the size ablation a fair comparison."""
-    pool = sorted(
-        (r for r in rows if include_noisy or not r.get("noise_ops")), key=lambda r: str(r["id"])
-    )
+    (the first 500 of the 2k subset), which keeps the size ablation a fair comparison.
+
+    Without noise (ablation 4) the same records are kept with their clean text, so the
+    ablation changes only the noise, not which or how many invoices are learned from.
+    """
+    pool = sorted(rows, key=lambda r: str(r["id"]))
     random.Random(f"train-subset:{seed}").shuffle(pool)
-    if size is None:
-        return pool
-    if size > len(pool):
+    if size is not None and size > len(pool):
         raise ValueError(f"train_size {size} is more than the {len(pool)} rows available")
-    return pool[:size]
+    chosen = pool if size is None else pool[:size]
+    if include_noisy:
+        return chosen
+    clean: list[Mapping[str, Any]] = []
+    for row in chosen:
+        if row.get("noise_ops"):
+            if "clean_text" not in row:
+                raise ValueError(f"noisy row {row['id']!r} has no clean_text")
+            row = {**row, "text": row["clean_text"]}
+        clean.append(row)
+    return clean
 
 
 class ChatTokenizer(Protocol):
@@ -193,13 +203,37 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
         return [json.loads(line) for line in fh if line.strip()]
 
 
+def batch_shape_problems(
+    effective: Mapping[str, Any], documents: int, cfg: TrainConfig
+) -> list[str]:
+    """Where the trainer's batch shape differs from the config (empty: none).
+
+    Unsloth may pack documents and change gradient accumulation on its own; with packing off
+    in the config, every document must be its own row and the batch shape as configured.
+    """
+    problems = []
+    if effective["train_rows"] != documents:
+        problems.append(f"{effective['train_rows']} train rows for {documents} documents")
+    if effective["packing"]:
+        problems.append("packing is on")
+    for key, want in (
+        ("per_device_batch_size", cfg.per_device_batch_size),
+        ("gradient_accumulation_steps", cfg.gradient_accumulation_steps),
+    ):
+        if effective[key] != want:
+            problems.append(f"{key} is {effective[key]}, not {want}")
+    return problems
+
+
 # ---------------------------------------------------------------- training (GPU)
 
 
 def _fit(  # pragma: no cover - needs a CUDA GPU and the train dependency group
-    cfg: TrainConfig, rows: list[Mapping[str, Any]], run_dir: Path
+    cfg: TrainConfig, rows: list[Mapping[str, Any]], run_dir: Path, resume: bool = False
 ) -> dict[str, Any]:
     """Load the base model, train LoRA adapters, save the adapter and the merged model."""
+    if cfg.packing is False:
+        os.environ["UNSLOTH_DEFAULT_PACKING"] = "0"  # read when the trainer is built
     import torch
     import unsloth  # must be imported before transformers / trl
     from datasets import Dataset
@@ -243,21 +277,36 @@ def _fit(  # pragma: no cover - needs a CUDA GPU and the train dependency group
         optim="adamw_8bit",
         bf16=True,
         logging_steps=5,
-        save_strategy="no",
+        save_strategy="steps" if cfg.checkpoint_steps else "no",
+        save_steps=cfg.checkpoint_steps or 500,
+        save_total_limit=1,
         max_length=cfg.max_seq_length,
         completion_only_loss=True,
         seed=cfg.seed,
         data_seed=cfg.seed,
         report_to="none",
         dataset_num_proc=1,
+        **({} if cfg.packing is None else {"packing": cfg.packing}),
     )
     trainer = SFTTrainer(model=model, processing_class=tokenizer, train_dataset=dataset, args=args)
+    effective = {
+        "train_rows": len(trainer.train_dataset),
+        "per_device_batch_size": trainer.args.per_device_train_batch_size,
+        "gradient_accumulation_steps": trainer.args.gradient_accumulation_steps,
+        "packing": bool(getattr(trainer.args, "packing", False)),
+        "padding_free": bool(getattr(trainer.args, "padding_free", False)),
+    }
+    typer.echo(f"Effective batch shape: {effective}")
+    if cfg.packing is False:
+        problems = batch_shape_problems(effective, len(dataset), cfg)
+        if problems:
+            raise RuntimeError("the trainer changed the configured batch: " + "; ".join(problems))
     batch = next(iter(trainer.get_train_dataloader()))
     if not bool((batch["labels"] == -100).any()):
         raise RuntimeError("no prompt token is masked: the loss would include the prompt")
     torch.cuda.reset_peak_memory_stats()
     start = time.perf_counter()
-    trainer.train()
+    trainer.train(resume_from_checkpoint=True if resume else None)
     runtime = time.perf_counter() - start
     model.save_pretrained(str(run_dir / "adapter"))
     tokenizer.save_pretrained(str(run_dir / "adapter"))
@@ -271,6 +320,13 @@ def _fit(  # pragma: no cover - needs a CUDA GPU and the train dependency group
     return {
         "data": {"rows": len(rows), "too_long": encoded.too_long, **stats},
         "steps": trainer.state.global_step,
+        "effective_batch": {
+            **effective,
+            "documents_per_step": round(
+                len(dataset) * cfg.epochs / max(trainer.state.global_step, 1), 2
+            ),
+        },
+        "resumed": resume,
         "runtime_s": round(runtime, 1),
         "peak_vram_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2),
         "log_history": trainer.state.log_history,
@@ -292,6 +348,10 @@ def train(
     run_id: Annotated[str, typer.Option(help="Results go to results/<run_id>/.")],
     seed: Annotated[int | None, typer.Option(help="Override the config's seed.")] = None,
     results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),
+    resume: Annotated[
+        bool,
+        typer.Option("--resume", help="Continue an interrupted run from its last checkpoint."),
+    ] = False,
 ) -> None:
     """Fine-tune the student of a training config and save adapter, merged model and log."""
     cfg = load_config(config, TrainConfig)
@@ -301,15 +361,25 @@ def train(
     run_dir = results / run_id
     if (run_dir / "train_log.json").exists():
         raise typer.BadParameter(f"{run_dir} already holds a finished training run")
-    rows = select_rows(read_jsonl(cfg.train_data), cfg.train_size, cfg.include_noisy, cfg.seed)
+    resolved = cfg.model_dump(mode="json")
+    config_path = run_dir / "train_config.yaml"
+    if resume:
+        if cfg.checkpoint_steps is None:
+            raise typer.BadParameter("--resume needs checkpoint_steps in the config")
+        if not config_path.exists() or (
+            yaml.safe_load(config_path.read_text(encoding="utf-8")) != resolved
+        ):
+            raise typer.BadParameter("--resume needs the same config (and seed) as the run")
+    data_seed = cfg.seed if cfg.data_seed is None else cfg.data_seed
+    rows = select_rows(read_jsonl(cfg.train_data), cfg.train_size, cfg.include_noisy, data_seed)
     run_dir.mkdir(parents=True, exist_ok=True)
-    with (run_dir / "train_config.yaml").open("w", encoding="utf-8", newline="\n") as fh:
-        yaml.safe_dump(cfg.model_dump(mode="json"), fh, allow_unicode=True, sort_keys=False)
+    with config_path.open("w", encoding="utf-8", newline="\n") as fh:
+        yaml.safe_dump(resolved, fh, allow_unicode=True, sort_keys=False)
     typer.echo(
         f"Training {cfg.base_model} on {len(rows)} rows, seed {cfg.seed}, "
         f"{'QLoRA' if cfg.load_in_4bit else 'LoRA (16-bit base)'} -> {run_dir}"
     )
-    log = _fit(cfg, rows, run_dir)
+    log = _fit(cfg, rows, run_dir, resume)
     _write_json(
         run_dir / "train_log.json",
         {
@@ -326,10 +396,11 @@ def train(
     typer.echo(f"Done in {log['runtime_s']:.0f}s; merged model in {log['merged_model']}")
 
 
-def serve_config(student: Mapping[str, Any], run_id: str) -> dict[str, Any]:
+def serve_config(student: Mapping[str, Any], run_id: str, cache_salt: str) -> dict[str, Any]:
     """The untuned student's serving config, renamed to the run: same request params, schema
-    constraint and decoding; a different model name, so cached calls never mix."""
-    return {**student, "name": run_id, "model": run_id}
+    constraint and decoding; a different model name, so cached calls never mix. The cache salt
+    names the exact GGUF and server flags: a re-export never reuses the old model's answers."""
+    return {**student, "name": run_id, "model": run_id, "cache_salt": cache_salt}
 
 
 @app.command("export-gguf")
@@ -360,6 +431,8 @@ def export_gguf(
     ]
     env = {**os.environ, "PYTHONPATH": str(src / "gguf-py"), "NO_LOCAL_GGUF": ""}
     subprocess.run(command, check=True, env=env)
+    gguf_sha = _sha256(gguf)
+    salt = f"gguf={gguf_sha} server_args={' '.join(cfg.server_args)}"
     student = yaml.safe_load(cfg.student_config.read_text(encoding="utf-8"))
     with (run_dir / "serve.yaml").open("w", encoding="utf-8", newline="\n") as fh:
         fh.write(
@@ -369,10 +442,10 @@ def export_gguf(
             + "".join(f" {arg}" for arg in cfg.server_args)
             + "\n"
         )
-        yaml.safe_dump(serve_config(student, run_id), fh, allow_unicode=True, sort_keys=False)
+        yaml.safe_dump(serve_config(student, run_id, salt), fh, allow_unicode=True, sort_keys=False)
     _write_json(
         run_dir / "export.json",
-        {"gguf": gguf.as_posix(), "sha256": _sha256(gguf), "server_args": cfg.server_args},
+        {"gguf": gguf.as_posix(), "sha256": gguf_sha, "server_args": cfg.server_args},
     )
     typer.echo(f"{gguf} and {run_dir / 'serve.yaml'}")
 

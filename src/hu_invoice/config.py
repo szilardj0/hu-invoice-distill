@@ -99,6 +99,9 @@ class TeacherConfig(_Config):
     # A 429 asking to wait longer than this means a daily limit: stop, rerun later.
     max_retry_wait_s: float = Field(default=120, ge=0)
     cache_dir: Path = Path(".cache/teacher")
+    # Part of the cache key, never sent: names what the model name alone does not, e.g. the
+    # exact GGUF and server flags of a fine-tuned student (train.serve_config).
+    cache_salt: str | None = None
     cost_log: Path = Path("results/costs.jsonl")
 
 
@@ -205,7 +208,10 @@ class LoraConfig(_Config):
 class TrainConfig(_Config):
     """LoRA / QLoRA fine-tuning of a student on (invoice text, gold JSON) pairs (SPEC §7)."""
 
-    seed: int
+    seed: int  # training randomness (LoRA init, data order, dropout)
+    # Seed of the train subset (select_rows); None: `seed`. Fix it when only the training
+    # randomness should vary between runs, e.g. the 3 seeds of one ablation point.
+    data_seed: int | None = None
     base_model: str  # Hugging Face id of the instruction model
     # Serving config of the untuned model (configs/students/); the trained one is served alike.
     student_config: Path
@@ -218,14 +224,23 @@ class TrainConfig(_Config):
     train_data: Path = Path("data/train/train.jsonl")
     # First N rows of a seeded shuffle (None: all): nested subsets for the size ablation.
     train_size: int | None = Field(default=None, ge=1)
-    include_noisy: bool = True  # ablation 4: without OCR-noised samples
+    # Ablation 4: False trains on the clean text of the same records (no OCR noise).
+    include_noisy: bool = True
     lora: LoraConfig = LoraConfig()
     learning_rate: float = Field(default=2e-4, gt=0)
     lr_scheduler: str = "cosine"
     warmup_ratio: float = Field(default=0.03, ge=0, lt=1)
     epochs: float = Field(default=2, gt=0)
-    per_device_batch_size: int = Field(default=2, ge=1)
-    gradient_accumulation_steps: int = Field(default=8, ge=1)
+    # 1 x 16: exactly 16 documents per optimizer step (SPEC §7) with no padding and no packing.
+    per_device_batch_size: int = Field(default=1, ge=1)
+    gradient_accumulation_steps: int = Field(default=16, ge=1)
+    # Pack documents into full rows. False is checked after the trainer is built (no library
+    # default may change the batch shape). None leaves Unsloth's default, under which it packs
+    # and changes gradient accumulation per model: how the pilots ran (docs/decisions.md).
+    packing: bool | None = False
+    # Save a checkpoint every N optimizer steps (None: never), so `train --resume` can continue
+    # an interrupted run, e.g. on a preemptible cloud GPU.
+    checkpoint_steps: int | None = Field(default=None, ge=1)
     leakage_manifest: Path = Path("data/MANIFEST_leakage.json")
     # Merged weights and GGUF files: large, so outside the repository.
     artifacts_dir: Path = Path("~/llm/models/finetuned")
