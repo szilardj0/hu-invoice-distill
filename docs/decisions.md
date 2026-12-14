@@ -326,3 +326,10 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   mostly on OCR-noised inputs (Qwen 31 of 38 failures, Ministral 22 of 27), in item units and
   descriptions and in addresses. Cost on the RTX 3060: training 81 vs 23 minutes, val
   inference 24 vs 15 minutes, Q8_0 GGUF 3.65 vs 2.01 GB.
+- **Primary student: Qwen3.5-2B (2026-12-14).** Ministral 3 3B was 2.2 points ahead on val fully
+  correct in the controlled pilots (p = 0.061), but it is 1.7x the size, trains 3.5x slower and
+  serves 1.6x slower on the RTX 3060, and the hypothesis is about cost and latency as much as
+  accuracy. Qwen3.5 also comes in 0.8B / 2B / 4B, which makes the model-size ablation one family.
+  The README reports Ministral as the larger, slightly more accurate alternative, with both pilots.
+  Main runs: `configs/train/qwen3.5-2b.yaml`, all 9000 rows, two epochs (1125 steps of 16
+  documents, about 3.5 hours a seed on the RTX 3060), three seeds.
