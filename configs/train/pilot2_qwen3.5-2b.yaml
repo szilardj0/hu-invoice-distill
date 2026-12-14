@@ -1,0 +1,21 @@
+# Controlled rerun of pilot_qwen3.5-2b (docs/decisions.md, 2026-12-14): the same 2k-row subset,
+# learning rate and single epoch, with the batch fixed at 1 x 16 without packing, so every
+# candidate gets 125 optimizer steps of 16 documents.
+# LoRA on the 16-bit base: Unsloth advises against 4-bit QLoRA for Qwen3.5 (large quantization error).
+seed: 20261209
+data_seed: 20261209  # the subset of the first pilots
+base_model: unsloth/Qwen3.5-2B
+student_config: configs/students/qwen3.5-2b.yaml
+load_in_4bit: false
+chat_template_kwargs: {enable_thinking: false}
+max_seq_length: 4096
+train_size: 2000
+epochs: 1
+lora: {r: 16, alpha: 32, dropout: 0.05}
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+per_device_batch_size: 1
+gradient_accumulation_steps: 16
+packing: false
+checkpoint_steps: 25
