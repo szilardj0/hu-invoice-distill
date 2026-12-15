@@ -198,6 +198,20 @@ def test_structured_output_and_param_overrides_reach_the_request(
     assert sent["response_format"]["json_schema"]["strict"] is True
     assert sent["temperature"] == 1
     assert sent["x"] == "low"
+    issue_date = sent["response_format"]["json_schema"]["schema"]["properties"]["issue_date"]
+    assert "format" not in issue_date
+
+
+def test_date_format_reaches_the_request(
+    paths: dict[str, Path], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = yaml.safe_load(paths["model"].read_text(encoding="utf-8"))
+    cfg |= {"structured_output": True, "date_format": True}
+    paths["model"].write_text(yaml.safe_dump(cfg), encoding="utf-8")
+    seen = _use(monkeypatch, _answer)
+    assert _predict(paths, "--limit", "1").exit_code == 0
+    schema = json.loads(seen[0].content)["response_format"]["json_schema"]["schema"]
+    assert schema["properties"]["issue_date"]["format"] == "date"
     run = json.loads((paths["results"] / "r1" / "run_test.json").read_text(encoding="utf-8"))
     assert run["model"]["params"]["temperature"] == 1
     assert run["model"]["structured_output"] is True

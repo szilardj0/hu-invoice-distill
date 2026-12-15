@@ -67,40 +67,48 @@ adózás).
 """
 
 
-def _strict(node: Any) -> Any:
+def _strict(node: Any, date_format: bool) -> Any:
     """Drop what strict JSON-schema decoding may not support: titles and string formats.
 
-    A date keeps its meaning through a description instead of `"format": "date"`.
+    A date keeps its meaning through a description; with `date_format` it also keeps
+    `"format": "date"`, which llama-server and vLLM turn into a grammar.
     """
     if isinstance(node, dict):
-        out = {k: _strict(v) for k, v in node.items() if k != "title"}
+        out = {k: _strict(v, date_format) for k, v in node.items() if k != "title"}
         if out.pop("format", None) == "date":
+            if date_format:
+                out["format"] = "date"
             out["description"] = "ISO date, YYYY-MM-DD"
         return out
     if isinstance(node, list):
-        return [_strict(v) for v in node]
+        return [_strict(v, date_format) for v in node]
     return node
 
 
-def extraction_schema() -> dict[str, Any]:
+def extraction_schema(date_format: bool = False) -> dict[str, Any]:
     """The output JSON schema, derived from schema.Invoice (the single source of truth).
 
     Every property is required and every object closed, as strict decoding demands; null
-    is allowed where the schema allows None.
+    is allowed where the schema allows None. `date_format` constrains dates to YYYY-MM-DD;
+    Groq's strict mode does not accept it, so the default (sent to the teacher) leaves it out.
     """
-    schema: dict[str, Any] = _strict(Invoice.model_json_schema())
+    schema: dict[str, Any] = _strict(Invoice.model_json_schema(), date_format)
     return schema
 
 
-def response_format() -> dict[str, Any]:
+def response_format(date_format: bool = False) -> dict[str, Any]:
     """OpenAI-style `response_format` for schema-constrained decoding.
 
-    Groq (strict mode), llama-server and vLLM all accept it, so every model decodes under the
-    same constraint.
+    Groq (strict mode), llama-server and vLLM all accept the default, so every model can
+    decode under the same constraint.
     """
     return {
         "type": "json_schema",
-        "json_schema": {"name": "invoice", "strict": True, "schema": extraction_schema()},
+        "json_schema": {
+            "name": "invoice",
+            "strict": True,
+            "schema": extraction_schema(date_format),
+        },
     }
 
 

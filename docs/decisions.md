@@ -381,8 +381,10 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   vs 99.40%, fully correct 97.6% +/- 0.2 vs 86.2% (McNemar p < 0.001 for every seed).
 - **The student's invalid outputs are dates.** All 20 schema failures over three seeds on the
   external set are date fields: mostly an amount such as "167330" written into a `due_date`
-  that the invoice does not have, and days such as "2025-01-00". The request schema says
-  `format: date`, which llama-server's grammar evidently did not enforce here. The teacher's
+  that the invoice does not have, and days such as "2025-01-00". The request schema has no
+  `format: date`: it was dropped for every model so that Groq's strict mode accepts it (entry of
+  2026-12-12), so dates were free strings. (An earlier version of this entry blamed
+  llama-server; a probe shows it does enforce `format: date` when it is sent.) The teacher's
   six failures are different (amounts and VAT codes as unparseable strings). Any fix to the
   decoding schema is post hoc and will be reported next to these numbers, not instead of them.
 - **Seed spread is large on the external set** (fully correct 36.8-45.1%): with 193 invoices and

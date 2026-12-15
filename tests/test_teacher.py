@@ -348,3 +348,9 @@ def test_schema_rejection_without_generation_keeps_an_empty_answer(tmp_path: Pat
     response = httpx.Response(400, json={"error": {"code": "json_validate_failed"}})
     teacher = _teacher(_cfg(tmp_path), Recorder(response))
     assert teacher.complete(MESSAGES).text == ""
+
+
+def test_date_format_needs_structured_output(tmp_path: Path) -> None:
+    with pytest.raises(ValueError, match="structured_output"):
+        _cfg(tmp_path, date_format=True)
+    assert _cfg(tmp_path, date_format=True, structured_output=True).date_format

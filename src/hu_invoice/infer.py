@@ -120,7 +120,7 @@ def predict(
     examples = pick_shots(read_jsonl(train), shots, cfg.seed) if shots else []
     requests = [build_messages(r["text"], examples) for r in rows]
 
-    extra = {"response_format": response_format()} if cfg.structured_output else None
+    extra = {"response_format": response_format(cfg.date_format)} if cfg.structured_output else None
     client = Teacher(cfg)
     uncached = [m for m in requests if not client.is_cached(m, extra)]
     chars = sum(len(x["content"]) for m in uncached for x in m) / max(len(uncached), 1)

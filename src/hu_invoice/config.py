@@ -92,6 +92,9 @@ class TeacherConfig(_Config):
     requests_per_minute: float | None = Field(default=None, gt=0)
     # Constrain extraction outputs to the invoice JSON schema (prompts.response_format).
     structured_output: bool = False
+    # Keep `format: date` on date fields (prompts.extraction_schema). llama-server and vLLM
+    # enforce it; Groq's strict mode does not accept it, so the teacher ran without it.
+    date_format: bool = False
     # Records rendered at once; a local llama-server serves as many as it has slots (-np).
     concurrency: int = Field(default=1, ge=1)
     timeout_s: float = Field(default=300, gt=0)
@@ -103,6 +106,12 @@ class TeacherConfig(_Config):
     # exact GGUF and server flags of a fine-tuned student (train.serve_config).
     cache_salt: str | None = None
     cost_log: Path = Path("results/costs.jsonl")
+
+    @model_validator(mode="after")
+    def _date_format_needs_a_schema(self) -> "TeacherConfig":
+        if self.date_format and not self.structured_output:
+            raise ValueError("date_format only applies with structured_output: true")
+        return self
 
 
 class NoiseConfig(_Config):

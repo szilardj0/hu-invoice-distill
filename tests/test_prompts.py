@@ -44,6 +44,17 @@ def test_no_titles_or_formats_and_dates_are_described() -> None:
     assert {"type": "null"} in nullable
 
 
+def test_date_format_keeps_dates_constrained() -> None:
+    schema = extraction_schema(date_format=True)
+    assert schema["properties"]["issue_date"]["format"] == "date"
+    assert {"type": "string", "format": "date", "description": "ISO date, YYYY-MM-DD"} in schema[
+        "properties"
+    ]["due_date"]["anyOf"]
+    assert "title" not in _keys(schema)
+    assert response_format(date_format=True)["json_schema"]["schema"] == schema
+    assert extraction_schema() != schema  # the default, sent to the teacher, stays format-free
+
+
 def test_schema_fields_match_the_pydantic_model() -> None:
     schema = extraction_schema()
     assert list(schema["properties"]) == list(Invoice.model_fields)
