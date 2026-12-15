@@ -148,6 +148,35 @@ Run every model through `infer.py` on the same test sets, save raw predictions t
 
 **Uncertainty:** every headline metric carries a 95% percentile-bootstrap interval over invoices; model comparisons (student vs teacher, ablations) resample the same invoices for both models and add McNemar's exact test on fully-correct invoices (`make compare`).
 
+**Pre-registered success criteria** (fixed 2026-12-15, after the main runs were scored on val and
+before any student was run on a test set; only the teacher has seen the test sets):
+
+- **Accuracy (decides the hypothesis).** Test set: the external-template set
+  (`data/handmade/test_handmade.jsonl`, 193 invoices), whose layouts no student was trained on.
+  Metric: overall field accuracy. Statistic: the ratio student / teacher from the paired
+  bootstrap of `make compare` (2,000 resamples of the same invoices, seed 0, 95% percentile
+  interval). Teacher: the scored run `teacher_gptoss120b_v2` (gpt-oss-120b, prompt extract-v2,
+  T=1); any extra teacher runs are reported for its variance and do not replace it. Student: the
+  three main runs of `configs/train/qwen3.5-2b.yaml` (seeds 20261215-17), each served as its
+  Q8_0 GGUF on llama-server with greedy, JSON-schema-constrained decoding (`make finetuned-test`).
+  - **Met:** the lower bound of the interval is >= 0.95 for all three seeds.
+  - **Not shown:** the mean of the three point estimates is >= 0.95, but some lower bound is below.
+  - **Not met:** the mean of the three point estimates is < 0.95.
+- **Reported alongside, without changing the verdict:** fully-correct rate (ratio, difference and
+  McNemar's p), the same comparison on the synthetic test set, JSON validity, consistency and
+  null discipline, each as mean +/- std over seeds with the per-seed intervals.
+- **Cost:** met if the student's cost per 1,000 invoices (§9: GPU hourly price / measured vLLM
+  throughput) is < 5% of the teacher's billed cost per 1,000 invoices on the same test set. The
+  GPU and its hourly price are written into the benchmark config before the throughput is
+  measured.
+- **Latency:** met if the student's p50 latency per invoice at concurrency 1 is below the
+  teacher's, both measured from the same machine on the same invoices.
+- **Laptop CPU:** met if the Q4_K_M or Q8_0 GGUF completes the external test set on a laptop CPU
+  (hardware reported); its accuracy is reported against the GPU numbers.
+- **No tuning after this point.** Nothing measured on a test set feeds back into training,
+  prompts or decoding. Any change made after test results are seen is reported as post hoc,
+  next to the pre-registered numbers, never instead of them.
+
 **Breakdowns:** per field, per template family (seen vs unseen layouts), clean vs noisy, HUF vs EUR, number of line items.
 
 **Error analysis:** sample 50 failures of the best student, categorize manually (number format, date confusion, seller/buyer swap, missed line item, hallucination, broken JSON, ...), and write the table into the README.

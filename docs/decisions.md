@@ -359,3 +359,10 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   bfloat16 / Q8_0; only the base's matmuls during training are int8. The controlled Qwen pilot ran
   the same way, so the comparisons hold. "LoRA on the 16-bit base" in the configs means the
   stored weights, not the training arithmetic.
+- **Success criteria pre-registered before any student saw a test set (SPEC section 8).** The
+  hypothesis is decided on the external-template test set by the paired student / teacher ratio
+  of field accuracy: met only if the 95% lower bound is >= 0.95 for all three seeds. Field
+  accuracy is near its ceiling on the synthetic test set (teacher 99.4%), where the 95% bar would
+  be almost automatic, so that set and the fully-correct rate are reported but do not decide.
+  Fixed now, with only the teacher's test results in `results/`, so the bar cannot move with
+  the student's numbers.
