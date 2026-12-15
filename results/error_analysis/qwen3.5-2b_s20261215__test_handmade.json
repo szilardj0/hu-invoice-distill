@@ -1,0 +1,97 @@
+{
+  "run": "qwen3.5-2b_s20261215",
+  "set": "test_handmade",
+  "config": "configs\\data.yaml",
+  "invoices": 193,
+  "failed": 106,
+  "counted": 50,
+  "sample_seed": 0,
+  "categories": {
+    "address": 21,
+    "item quantity or amounts": 14,
+    "seller and buyer swapped": 14,
+    "name or identifier": 12,
+    "item description": 10,
+    "VAT percentage read as an exemption code": 9,
+    "date": 7,
+    "decimal point dropped": 4,
+    "line items merged, split or missed": 4,
+    "invoice type": 2,
+    "schema-invalid output": 2,
+    "other": 1
+  },
+  "examples": {
+    "address": [
+      "hm-006",
+      "hm-012",
+      "hm-031",
+      "hm-064",
+      "hm-070"
+    ],
+    "decimal point dropped": [
+      "hm-012",
+      "hm-064",
+      "hm-103",
+      "hm-124"
+    ],
+    "item quantity or amounts": [
+      "hm-025",
+      "hm-047",
+      "hm-104",
+      "hm-109",
+      "hm-116"
+    ],
+    "name or identifier": [
+      "hm-025",
+      "hm-070",
+      "hm-085",
+      "hm-103",
+      "hm-120"
+    ],
+    "item description": [
+      "hm-031",
+      "hm-038",
+      "hm-079",
+      "hm-098",
+      "hm-116"
+    ],
+    "VAT percentage read as an exemption code": [
+      "hm-035",
+      "hm-047",
+      "hm-064",
+      "hm-070",
+      "hm-079"
+    ],
+    "seller and buyer swapped": [
+      "hm-035",
+      "hm-041",
+      "hm-046",
+      "hm-047",
+      "hm-075"
+    ],
+    "date": [
+      "hm-047",
+      "hm-121",
+      "hm-132",
+      "hm-133",
+      "hm-137"
+    ],
+    "invoice type": [
+      "hm-070",
+      "hm-149"
+    ],
+    "schema-invalid output": [
+      "hm-075",
+      "hm-099"
+    ],
+    "other": [
+      "hm-081"
+    ],
+    "line items merged, split or missed": [
+      "hm-133",
+      "hm-139",
+      "hm-150",
+      "hm-157"
+    ]
+  }
+}

@@ -389,3 +389,28 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   decoding schema is post hoc and will be reported next to these numbers, not instead of them.
 - **Seed spread is large on the external set** (fully correct 36.8-45.1%): with 193 invoices and
   unseen layouts, a single seed would have given a misleading picture in either direction.
+- **Error analysis (post hoc, `make error-analysis`).** Rule-based categories
+  (`scripts/error_analysis.py`), checked by reading examples of each; an invoice can fall in
+  several. External set, student seed 20261215 (best on val; 50 of its 106 failures sampled,
+  seed 0) vs the teacher (all 113 failures): address 42% vs 38%, seller and buyer swapped 28% vs
+  33%, name or identifier 24% vs 30%, item amounts 28% vs 30%, item description 20% vs 23%,
+  **VAT percentage read as an exemption code 18% vs 1%**, **decimal point dropped 8% vs 2%**.
+  - Shared by both models, so a property of the layouts: swaps happen in templates with no
+    "Eladó/Vevő" labels where the buyer stands on the left (anvilco, invoiceninja-creative), and
+    addresses break where two text columns interleave after PDF extraction or OCR.
+  - Student-specific: real Tesseract OCR turns "27%" into "279" or "2799" (no scanned external
+    invoice keeps a "%"); the teacher infers 27% from net and VAT, the student writes KBAET or FAD.
+    The synthetic OCR noise of the train split never touches "%", so the student never saw this.
+    It is also most of the consistency gap (82 line VAT mismatches vs the teacher's 4).
+  - Student-specific: in USD/EUR invoices with a decimal point ("843.42"), the student reads the
+    dot as a thousands separator, as Hungarian notation does.
+  These findings come from the test set, so any change of training data made because of them is
+  post hoc and needs an independent set of new layouts to be judged without bias.
+- **Date format in decoding (post hoc).** Re-ran the three pre-registered students with
+  `date_format: true` (same GGUFs, same greedy decoding; run ids `qwen3.5-2b_s<seed>_datefmt`).
+  External set: JSON validity 96.5% +/- 1.8 -> 100.0% for every seed; field accuracy
+  89.9 -> 90.0% +/- 0.6; fully correct 39.9 -> 40.4% +/- 4.4; consistency 68.0 -> 68.9% +/- 1.8
+  (teacher 78.2%, ratio intervals still all under 1); hallucination unchanged at 4.6%. Synthetic
+  test set unchanged within 0.1 point. So the constraint removes the invalid outputs and nothing
+  else; the consistency gap is the VAT-percentage OCR problem above, not dates. The pre-registered
+  numbers stay the headline; these are reported next to them as a post-hoc decoding change.

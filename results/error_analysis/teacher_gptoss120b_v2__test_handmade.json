@@ -1,0 +1,99 @@
+{
+  "run": "teacher_gptoss120b_v2",
+  "set": "test_handmade",
+  "config": "configs\\data.yaml",
+  "invoices": 193,
+  "failed": 113,
+  "counted": 113,
+  "sample_seed": null,
+  "categories": {
+    "address": 43,
+    "seller and buyer swapped": 37,
+    "item quantity or amounts": 34,
+    "name or identifier": 34,
+    "item description": 26,
+    "date": 14,
+    "line items merged, split or missed": 10,
+    "other": 7,
+    "schema-invalid output": 6,
+    "decimal point dropped": 2,
+    "invoice type": 2,
+    "VAT percentage read as an exemption code": 1
+  },
+  "examples": {
+    "item quantity or amounts": [
+      "hm-006",
+      "hm-021",
+      "hm-023",
+      "hm-025",
+      "hm-027"
+    ],
+    "name or identifier": [
+      "hm-006",
+      "hm-014",
+      "hm-019",
+      "hm-021",
+      "hm-025"
+    ],
+    "address": [
+      "hm-006",
+      "hm-011",
+      "hm-014",
+      "hm-018",
+      "hm-019"
+    ],
+    "decimal point dropped": [
+      "hm-012",
+      "hm-064"
+    ],
+    "item description": [
+      "hm-012",
+      "hm-020",
+      "hm-034",
+      "hm-037",
+      "hm-046"
+    ],
+    "date": [
+      "hm-018",
+      "hm-019",
+      "hm-021",
+      "hm-047",
+      "hm-050"
+    ],
+    "schema-invalid output": [
+      "hm-023",
+      "hm-075",
+      "hm-133",
+      "hm-139",
+      "hm-148"
+    ],
+    "other": [
+      "hm-033",
+      "hm-081",
+      "hm-095",
+      "hm-138",
+      "hm-144"
+    ],
+    "line items merged, split or missed": [
+      "hm-035",
+      "hm-047",
+      "hm-064",
+      "hm-115",
+      "hm-116"
+    ],
+    "seller and buyer swapped": [
+      "hm-041",
+      "hm-042",
+      "hm-043",
+      "hm-044",
+      "hm-045"
+    ],
+    "invoice type": [
+      "hm-070",
+      "hm-149"
+    ],
+    "VAT percentage read as an exemption code": [
+      "hm-139"
+    ]
+  }
+}

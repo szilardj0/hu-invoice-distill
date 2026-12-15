@@ -17,7 +17,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline baseline-val train finetuned-val finetuned-test eval compare bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -106,6 +106,9 @@ eval:  ## Score a run (RUN=<run_id>)
 
 compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> SET=test|test_handmade|val)
 	$(UVRUN) python -m hu_invoice.infer compare --baseline $(BASE) --candidate $(CAND) --set $(SET)
+
+error-analysis:  ## Categorize a run's failures (RUN=<run_id> [SET=test_handmade] [SAMPLE=50])
+	$(UVRUN) python scripts/error_analysis.py --run $(RUN) --set $(or $(SET),test_handmade) $(if $(SAMPLE),--sample $(SAMPLE))
 
 bench:  ## Latency / throughput / cost benchmarks
 	$(call not_implemented,Phase 7)
