@@ -333,3 +333,29 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   The README reports Ministral as the larger, slightly more accurate alternative, with both pilots.
   Main runs: `configs/train/qwen3.5-2b.yaml`, all 9000 rows, two epochs (1125 steps of 16
   documents, about 3.5 hours a seed on the RTX 3060), three seeds.
+
+## 2026-12-15 — Main runs of the primary student
+
+- **Three seeds of `configs/train/qwen3.5-2b.yaml` (9000 rows, two epochs, 1126 steps of 16
+  documents, 3.4-3.6 hours each on the RTX 3060).** Val, mean +/- std over seeds 20261215-17:
+  fully correct 99.2% +/- 0.2 (99.4, 99.2, 99.0), fields 99.98%, item F1 99.91%, valid JSON 100%,
+  hallucination 0.08%. The teacher scores 83.3% fully correct on val. Val comes from the same
+  generator and templates as train, so it says little about the hypothesis; the external
+  template test set decides it. Leakage check before every seed: 0 shared records, labels or
+  near duplicates.
+- **The 13 remaining val failures over three seeds are real errors, not a metric bug:**
+  OCR-noised names and one IBAN with a repeated digit (6), a quantity and unit price swapped (1),
+  a free-form teacher render where "A Napilap termékből" kept its prose (3), a unit the model
+  missed (1), and a unit the model read that the label lacks (2; see the next entry).
+- **Known label noise: teacher renders that add units.** `check_render` does not catch a unit
+  that the rendering model writes for an item whose record has none (for example "2 | db").
+  Affected: 17 of 9000 train rows, 1 of 500 val rows (val-rec-003215), 3 of 500 synthetic test
+  rows (labels inspected, no model involved). The model that reads the unit is marked wrong on
+  that item. Left as is for now: it is under 0.6% of any split and works against every model alike;
+  fixing it means re-rendering or relabelling and rescoring, which is a decision for the user.
+- **Unsloth computes the frozen 16-bit base in int8 on this GPU.** On the RTX 3060 it runs LoRA's
+  frozen bfloat16 base weights in int8 (rotated, int32 accumulation) because it measured faster;
+  `UNSLOTH_LORA_BASE_INT8=0` keeps bfloat16. The weights, the merged model and the GGUF stay
+  bfloat16 / Q8_0; only the base's matmuls during training are int8. The controlled Qwen pilot ran
+  the same way, so the comparisons hold. "LoRA on the 16-bit base" in the configs means the
+  stored weights, not the training arithmetic.
