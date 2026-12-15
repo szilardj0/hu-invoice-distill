@@ -1,0 +1,22 @@
+# Post hoc: qwen3.5-2b_s20261217 served as in its serve.yaml, plus format: date in the decoding schema.
+name: qwen3.5-2b_s20261217
+base_url: http://127.0.0.1:8080/v1
+model: qwen3.5-2b_s20261217
+api_key_env: null
+seed: 20261209
+params:
+  temperature: 0
+  max_tokens: 4096
+  seed: 20261209
+  chat_template_kwargs:
+    enable_thinking: false
+structured_output: true
+billed_price:
+  input: 0
+  output: 0
+concurrency: 4
+timeout_s: 600
+max_retries: 3
+cache_salt: gguf=1dbd641337108c4ac1988b1d060030e3bcdfb15bd0b81d4ae8cb6557aab7cda2
+  server_args=
+date_format: true
