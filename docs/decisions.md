@@ -366,3 +366,24 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   be almost automatic, so that set and the fully-correct rate are reported but do not decide.
   Fixed now, with only the teacher's test results in `results/`, so the bar cannot move with
   the student's numbers.
+
+## 2026-12-15 — Pre-registered test results
+
+- **Accuracy criterion: met.** External-template test set (193 invoices), paired ratio of field
+  accuracy, student / teacher: seed 20261215 1.013 [1.002, 1.025], seed 20261216 1.005
+  [0.994, 1.016], seed 20261217 1.000 [0.989, 1.009]; every lower bound is >= 0.95 (SPEC
+  section 8). Field accuracy 89.9% +/- 0.6 against the teacher's 89.4%. The bar is relative:
+  both models still miss about one field in ten on layouts they have not seen.
+- **Reported alongside.** External set: fully correct 39.9% +/- 4.5 (45.1, 37.8, 36.8) vs the
+  teacher's 41.5%, no seed significantly different (McNemar p 0.22-0.31); consistency 68.1%
+  +/- 2.7 vs 78.2%, below the teacher for every seed (ratio intervals all under 1); JSON validity
+  96.6% +/- 1.8 vs 96.9%; hallucination 4.6% vs 4.4%. Synthetic test set: field accuracy 99.83%
+  vs 99.40%, fully correct 97.6% +/- 0.2 vs 86.2% (McNemar p < 0.001 for every seed).
+- **The student's invalid outputs are dates.** All 20 schema failures over three seeds on the
+  external set are date fields: mostly an amount such as "167330" written into a `due_date`
+  that the invoice does not have, and days such as "2025-01-00". The request schema says
+  `format: date`, which llama-server's grammar evidently did not enforce here. The teacher's
+  six failures are different (amounts and VAT codes as unparseable strings). Any fix to the
+  decoding schema is post hoc and will be reported next to these numbers, not instead of them.
+- **Seed spread is large on the external set** (fully correct 36.8-45.1%): with 193 invoices and
+  unseen layouts, a single seed would have given a misleading picture in either direction.
