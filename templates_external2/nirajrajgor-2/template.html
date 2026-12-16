@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+	<base href="{{ base_href }}" />
+	<meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+
+	<title>Számla</title>
+
+
+	<link rel="stylesheet" href="bootstrap.min.css">
+
+
+
+
+	<!-- Custom style invoice2.css -->
+	<link rel="stylesheet" type="text/css" href="invoice2.css">
+
+	<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+
+</head>
+<body>
+	<section class="back">
+		<div class="container">
+			<div class="row">
+				<div class="col-xs-12">
+					<div class="invoice-wrapper">
+						<div class="invoice-top">
+							<div class="row">
+								<div class="col-sm-6">
+									<div class="invoice-top-left">
+										<h2>{{ seller.name }}</h2>
+										<h3>{{ seller.address or "" }}</h3>
+										<h5>{% if seller.tax_number %}Adószám: {{ seller.tax_number }}<br>{% endif %}{% if seller.eu_vat_number %}Közösségi adószám: {{ seller.eu_vat_number }}<br>{% endif %}</h5>
+
+										<h4>{{ title }}</h4>
+										<h6>Számlaszám: {{ invoice_number }}<br>Kelt: {{ issue_date }}{% if delivery_date %}<br>Teljesítés: {{ delivery_date }}{% endif %}{% if due_date %}<br>Fizetési határidő: {{ due_date }}{% endif %}{% if payment %}<br>Fizetési mód: {{ payment }}{% endif %}</h6>
+									</div>
+								</div>
+								<div class="col-sm-6">
+									<div class="invoice-top-right">
+										<h2>{{ buyer.name }}</h2>
+										<h3>{{ buyer.address or "" }}</h3>
+										<h5>{% if buyer.tax_number %}Adószám: {{ buyer.tax_number }}<br>{% endif %}{% if buyer.eu_vat_number %}Közösségi adószám: {{ buyer.eu_vat_number }}<br>{% endif %}{% if buyer.bank_account %}Bankszámla: {{ buyer.bank_account }}<br>{% endif %}</h5>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div class="invoice-bottom">
+							<div class="row">
+								<div class="col-xs-12">
+									<div class="task-table-wrapper">
+										<table class="table">
+											<thead>
+												<tr>
+													<th class="uc">Megnevezés</th>
+													<th class="uc">Egységár</th>
+													<th class="uc">Mennyiség</th>
+													<th class="uc">Nettó</th>
+												</tr>
+											</thead>
+											<tbody>
+												{% for item in items %}
+												<tr class="line-row">
+													<td class="desc">
+														<h3>{{ item.description }}</h3>
+														<h5>ÁFA {{ item.vat_rate }}{% if item.vat %}: {{ item.vat }}{% endif %}{% if item.gross %} · bruttó: {{ item.gross }}{% endif %}</h5>
+													</td>
+													<td><h4 class="rate">{{ item.unit_price }}</h4></td>
+													<td><h4 class="hours">{{ item.quantity }} {{ item.unit or "" }}</h4></td>
+													<td><h4 class="amount">{{ item.net }}</h4></td>
+												</tr>
+												{% endfor %}
+											</tbody>
+										</table>
+									</div>
+								</div>
+								<div class="clearfix"></div>
+								<div class="col-md-12">
+									<div class="invoice-bottom-total">
+										<div class="col-sm-8 no-padding">
+											<div class="sub-total-box">
+												<h6 class="uc">Nettó</h6>
+												<h5>{{ total_net }}</h5>
+											</div>
+											<div class="add-box">
+												<h3>+</h3>
+											</div>
+											<div class="tax-box">
+												<h6 class="uc">ÁFA</h6>
+												<h5>{{ total_vat }}</h5>
+											</div>
+										</div>
+										<div class="col-sm-4 no-padding">
+											<div class="total-box">
+												<h6 class="uc">Fizetendő</h6>
+												<h3>{{ total_gross }} {{ currency }}</h3>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="clearfix"></div>
+								{% if notes %}
+								<div class="col-xs-12">
+									<p>{% for n in notes %}{{ n }}<br>{% endfor %}</p>
+								</div>
+								{% endif %}
+								<div class="col-xs-12">
+									<hr class="divider">
+								</div>
+								<div class="col-sm-4">
+									<h6 class="text-left">{{ seller.name }}</h6>
+								</div>
+								<div class="col-sm-4">
+									<h6 class="text-center">{% if seller.bank_account %}Bankszámla: {{ seller.bank_account }}{% endif %}</h6>
+								</div>
+								<div class="col-sm-4">
+									<h6 class="text-right">Pénznem: {{ currency }}</h6>
+								</div>
+							</div>
+							<div class="bottom-bar"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

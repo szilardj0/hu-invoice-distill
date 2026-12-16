@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <base href="{{ base_href }}" />
+    <meta charset="UTF-8">
+    <title>Számla</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 10pt;
+            line-height: 14pt;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 25mm;
+            padding-top: 5mm;
+            font-weight: bold;
+            background: #708090;
+            border: none;
+            box-shadow: 0 0 10mm #000;
+        }
+
+        .header-company {
+            font-size: 20pt;
+            font-weight: bold;
+            text-align: center;
+            vertical-align: middle;
+            padding-right: 20mm;
+            height: 20mm;
+            color: #fff;
+        }
+
+        .page-frame {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .page-frame > thead td {
+            height: 45mm;
+            padding: 0;
+        }
+
+        .page-frame > tfoot td {
+            height: 32mm;
+            padding: 0;
+        }
+
+        .page-frame > tbody > tr > td {
+            padding: 0 20mm 0 25mm;
+        }
+
+        .invoice-head {
+            display: flex;
+            justify-content: space-between;
+            min-height: 45mm;
+        }
+
+        .invoice-address {
+            display: block;
+            overflow: visible;
+            width: 85mm;
+            padding: 0;
+        }
+
+        address {
+            font-style: normal;
+        }
+
+        .address-sender td {
+            height: 17.7mm;
+            font-size: 8pt;
+            vertical-align: bottom;
+            border-bottom: 1px dotted #000;
+        }
+
+        .address-recipient {
+            padding-top: 1mm;
+        }
+
+        .invoice-details {
+            overflow: visible;
+            width: 75mm;
+            margin-top: 5mm;
+        }
+
+        .invoice-details-label {
+            text-align: right;
+            font-weight: normal;
+        }
+
+        .invoice-details-value {
+            padding-left: 2mm;
+        }
+
+        .content {
+            margin-top: 14pt;
+        }
+
+        .items th {
+            color: #708090;
+            border-bottom: 1px solid #000;
+        }
+
+        .items th,
+        .items td {
+            padding: 1mm 0.5mm;
+        }
+
+        .text-nowrap {
+            white-space: nowrap;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-small,
+        small {
+            font-size: 8pt;
+        }
+
+        .footer-wrap {
+            position: fixed;
+            left: 25mm;
+            right: 20mm;
+            bottom: 8mm;
+        }
+
+        .footer {
+            padding-top: 5mm;
+            font-size: 8pt;
+            border-top: 1px solid #708090;
+        }
+
+        .footer td {
+            padding: 0 3mm;
+            vertical-align: top;
+        }
+
+        .fold_mark {
+            position: fixed;
+            left: 0;
+            top: 105mm;
+            width: 5mm;
+            border-bottom: 1px solid #cccccc;
+        }
+
+        .fold_mark_1 {
+            top: 105mm;
+        }
+
+        .fold_mark_2 {
+            top: 210mm;
+        }
+
+        .hole_mark {
+            position: fixed;
+            left: 0;
+            top: 148.5mm;
+            width: 10mm;
+            border-bottom: 2px solid #cccccc;
+        }
+    </style>
+</head>
+<body>
+<div class="header">
+    <table cellpadding="0" cellspacing="0" width="100%" border="0">
+        <tr>
+            <td class="header-company">
+                {{ seller.name }}
+            </td>
+        </tr>
+    </table>
+</div>
+<div class="fold_mark fold_mark_1"></div>
+<div class="hole_mark"></div>
+<div class="fold_mark fold_mark_2"></div>
+<div class="footer-wrap">
+    <table class="footer" cellpadding="0" cellspacing="0" width="100%" border="0">
+        <tr>
+            <td style="width: 28%">
+                {{ seller.name }}<br>
+                {% for line in seller.address_lines %}{{ line }}<br>{% endfor %}
+            </td>
+            <td>
+                {% if seller.tax_number %}Adószám: {{ seller.tax_number }}<br>{% endif %}{% if seller.eu_vat_number %}Közösségi adószám: {{ seller.eu_vat_number }}<br>{% endif %}
+            </td>
+            <td width="33%">
+                {% if seller.bank_account %}Bankszámla: {{ seller.bank_account }}{% endif %}
+            </td>
+        </tr>
+    </table>
+</div>
+<table class="page-frame">
+<thead><tr><td></td></tr></thead>
+<tfoot><tr><td></td></tr></tfoot>
+<tbody><tr><td>
+    <div class="invoice-head">
+        <div class="invoice-address">
+            <address class="address-sender">
+                <table cellpadding="0" cellspacing="0" width="100%" border="0">
+                    <tr>
+                        <td>{{ seller.name }}{% if seller.address %} &bull; {{ seller.address }}{% endif %}</td>
+                    </tr>
+                </table>
+            </address>
+
+            <address class="address-recipient">
+                {{ buyer.name }}<br>
+                {% for line in buyer.address_lines %}{{ line }}<br>{% endfor %}
+                {% if buyer.bank_account %}Bankszámla: {{ buyer.bank_account }}{% endif %}
+            </address>
+        </div>
+
+        <div class="invoice-details">
+            <table cellpadding="0" cellspacing="0" width="100%" border="0">
+                <tr>
+                    <th class="invoice-details-label">Számlaszám:</th>
+                    <td class="invoice-details-value">{{ invoice_number }}</td>
+                </tr>
+                {% if delivery_date %}
+                <tr>
+                    <th class="invoice-details-label">Teljesítés:</th>
+                    <td class="invoice-details-value">{{ delivery_date }}</td>
+                </tr>
+                {% endif %}
+                {% if due_date %}
+                <tr>
+                    <td class="invoice-details-label">Fizetési határidő:</td>
+                    <td class="invoice-details-value">{{ due_date }}</td>
+                </tr>
+                {% endif %}
+                {% if buyer.tax_number %}
+                <tr>
+                    <th class="invoice-details-label">Vevő adószáma:</th>
+                    <td class="invoice-details-value">{{ buyer.tax_number }}</td>
+                </tr>
+                {% endif %}
+                {% if buyer.eu_vat_number %}
+                <tr>
+                    <th class="invoice-details-label">Vevő közösségi adószáma:</th>
+                    <td class="invoice-details-value">{{ buyer.eu_vat_number }}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <td colspan="2">&nbsp;</td>
+                </tr>
+                {% if payment %}
+                <tr>
+                    <th class="invoice-details-label">Fizetési mód:</th>
+                    <td class="invoice-details-value">{{ payment }}</td>
+                </tr>
+                {% endif %}
+                <tr>
+                    <th class="invoice-details-label">Pénznem:</th>
+                    <td class="invoice-details-value">{{ currency }}</td>
+                </tr>
+                <tr>
+                    <td colspan="2">&nbsp;</td>
+                </tr>
+                <tr>
+                    <td class="invoice-details-label">Kelt:</td>
+                    <td class="invoice-details-value">{{ issue_date }}</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="subject">
+            <h1>{{ title }}</h1>
+        </div>
+
+        <div class="items">
+            <table cellpadding="0" cellspacing="0" width="100%" border="0">
+                <thead>
+                <tr>
+                    <th class="text-left">Ssz.</th>
+                    <th class="text-left">Megnevezés</th>
+                    <th class="text-right text-nowrap">Egységár</th>
+                    <th class="text-right text-nowrap">Mennyiség</th>
+                    <th class="text-right text-nowrap">Nettó ár</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for item in items %}
+                    <tr>
+                        <td class="text-left">{{ item.no }}</td>
+                        <td class="text-left">
+                            <strong>{{ item.description }}</strong>
+                            <br><small>ÁFA {{ item.vat_rate }}{% if item.vat %}: {{ item.vat }}{% endif %}{% if item.gross %} · bruttó: {{ item.gross }}{% endif %}</small>
+                        </td>
+                        <td class="text-right text-nowrap">{{ item.unit_price }}</td>
+                        <td class="text-right text-nowrap">{{ item.quantity }} {{ item.unit or "" }}</td>
+                        <td class="text-right text-nowrap">{{ item.net }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="4" class="text-right text-nowrap">
+                            Nettó összesen
+                        </td>
+                        <td class="text-right text-nowrap">{{ total_net }} {{ currency }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" class="text-right text-nowrap">
+                            ÁFA
+                        </td>
+                        <td class="text-right text-nowrap">{{ total_vat }} {{ currency }}</td>
+                    </tr>
+                    <tr>
+                        <td colspan="4" class="text-right text-nowrap">
+                            <strong>Végösszeg</strong>
+                        </td>
+                        <td class="text-right text-nowrap">
+                            <strong>{{ total_gross }} {{ currency }}</strong>
+                        </td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        {% for n in notes %}
+            <p>{{ n }}</p>
+        {% endfor %}
+    </div>
+</td></tr></tbody>
+</table>
+</body>
+</html>

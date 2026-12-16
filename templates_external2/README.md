@@ -116,3 +116,43 @@ loaded from a CDN. All four use the same file; it is in the official repository
 `LICENSE` 1085 bytes). With permission to download those two files, the four templates would be
 exportable offline with their own stylesheets and would be accepted (11 in all), each carrying a
 local copy of the file. Otherwise further sources are needed for the eighth template.
+
+### Selection log (Step 3, round 2: Bootstrap 3.3.7 available)
+
+With the user's approval, two files were downloaded from the official repository
+`twbs/bootstrap` at tag `v3.3.7` (commit 0b9c4a4007c44201dce9a6cc1a38407005c26c86) into
+`.cache/external2_downloads/twbs__bootstrap-v3.3.7/`: `dist/css/bootstrap.min.css` (121200 bytes,
+git blob ed3905e0e0c91d4ed7d8aa14412dffeb038745ff, verified) and `LICENSE` (1085 bytes, MIT).
+The rule was applied again to the four candidates that had failed only (d):
+
+| # | Candidate | Decision | Reason |
+|---|---|---|---|
+| 12 | nirajrajgor `invoice1/` | accept | (d) now met: its own stylesheet plus a local copy of Bootstrap 3.3.7. (b) as logged above; not like any accepted one either (2-column lower part with the invoice number beside the item table). |
+| 13 | nirajrajgor `invoice2/` | accept | (d) as #12. (b) compared with #12 (same author, same style): the blocks differ (full-width 4-column task table instead of a number column beside a 3-column table; subtotal + tax band with a dark total box instead of total rows), so not a near copy. |
+| 14 | nirajrajgor `invoice3/` | accept | (d) as #12. (b) parties at the bottom, service rows instead of a table: unlike #12, #13 and set 1. |
+| 15 | barbosa89 `invoice.bs3.html` | accept | (d) as #12 (its two images are local; both are sample content and are not used). (b) the sidebar layout is unlike every accepted template and set 1. |
+
+Result: **11 accepted** (#1, #6, #8, #9, #10, #12, #13, #14, #15, #18, #21), within 8-12, so
+the selection stopped there (no candidate was left after #21).
+
+## Accepted templates
+
+| Layout | Template id | Source (log #) | Kind | Number / date style |
+|---|---|---|---|---|
+| L21 | `kimai-din5008` | kimai `din5008-invoice` (#1) | HTML (Twig rewritten) | space_comma / dotted |
+| L22 | `kimai-docx-company` | kimai `docx-company/company-en.docx` (#6) | DOCX | dot_comma / spaced |
+| L23 | `kimai-docx-project` | kimai `docx-project/project-en.docx` (#8) | DOCX | plain_comma / long |
+| L24 | `kimai-xlsx-letter` | kimai `xlsx-letter-de/xlsx-letter.xlsx` (#9) | XLSX | plain_dot / iso |
+| L25 | `kimai-xlsx-simple` | kimai `xlsx-simple/spreadsheet.xlsx` (#10) | XLSX | space_comma / dotted |
+| L26 | `nirajrajgor-1` | nirajrajgor `invoice1` (#12) | HTML + Bootstrap 3.3.7 | dot_comma / spaced |
+| L27 | `nirajrajgor-2` | nirajrajgor `invoice2` (#13) | HTML + Bootstrap 3.3.7 | plain_comma / long |
+| L28 | `nirajrajgor-3` | nirajrajgor `invoice3` (#14) | HTML + Bootstrap 3.3.7 | plain_dot / iso |
+| L29 | `barbosa89` | barbosa89 `invoice.bs3.html` (#15) | HTML + Bootstrap 3.3.7 | space_comma / dotted |
+| L30 | `flowpayroll` | FlowPayroll `invoice-template.html` (#18) | HTML | dot_comma / spaced |
+| L31 | `vinay20045` | vinay20045 `make_invoice.html` (#21) | HTML | plain_comma / long |
+
+All eleven are MIT and committed with their LICENSE (and `LICENSE.bootstrap` where Bootstrap is
+used). They are rebuilt from the clones with
+`uv run python -I scripts/adapt_external2_templates.py .cache/external2_downloads templates_external2`;
+each SOURCE.md says what was changed. Layout ids and styles are in `configs/external2.yaml`
+(`first_layout: 21`, 19 cards per layout).

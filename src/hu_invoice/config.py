@@ -220,6 +220,8 @@ class HandmadeConfig(_Config):
     index_offset: int = Field(ge=1_000_000)
     max_line_items: int = Field(ge=1)
     cards_per_layout: int = Field(ge=1)
+    # Number of the first layout id (L01 by default); a second set numbers on (L21...).
+    first_layout: int = Field(default=1, ge=1)
     # Cards per category, filled rarest first; the total is the number of cards.
     quotas: dict[HandmadeCategory, int]
     # Automatic filling (handmade/fill.py): layout id -> third-party template and its styles.

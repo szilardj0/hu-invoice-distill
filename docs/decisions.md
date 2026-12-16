@@ -438,3 +438,16 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
 - **Leakage check passed** (`make check-leakage DATA=configs/data_v2.yaml`): 0 shared records,
   labels or near duplicates against the synthetic test set and external set 1; external set 2
   is checked once it exists.
+
+## 2026-12-16 — external set 2 templates
+
+- **11 templates accepted** under the pre-registered rule (log: `templates_external2/README.md`).
+  Four of them load Bootstrap 3.3.7 from a CDN; with the user's approval the stylesheet came
+  from `twbs/bootstrap@v3.3.7` (size and git blob verified) and each of those templates carries
+  a local copy, so exports stay offline and use the templates' own styling.
+- **"Near copy" was read as set 1 read it** for `word4`/`excel3`: the same blocks in the same
+  places with the same distinctive features and table shape. Shared conventions (parties side by
+  side above the items, a letter's recipient left and details right) do not count; two close
+  calls (Kimai docx-company against Kimai DIN 5008, FlowPayroll against `tahirtaous`) are logged.
+- **Layout ids L21-L31** come from a new `first_layout` option (default 1, so set 1's cards keep
+  L01-L20); 200 cards at 19 per layout give 10 layouts of 19 and L31 with 10.
