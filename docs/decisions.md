@@ -423,3 +423,18 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   Percent tokens: 279, none survived (loss 100%, gate 20%; Tesseract writes "272" for "27%").
   Decimal-comma amounts: 144, 125 kept (loss 13.2%, gate 5%). Gate passed with the default
   profile, so no `scan_profile` option was added.
+
+## 2026-12-16 — v2 training data built
+
+- **v2 splits (`make gen-data-v2`, `data/v2/`).** Same 9,000 train / 500 val records as v1; the
+  synthetic test set is v1's. Real OCR on 25% of rows: train 2,252 OCR rows kept and 29 dropped
+  (1.3%; Tesseract output under half the clean text, so the row kept its non-OCR version), val
+  121 kept and 2 dropped. Treatments in train: clean 5,061, OCR 2,252, synthetic noise 1,687.
+- **The letterhead family takes ~15% of rows** (train 1,323 of 9,000; val 74): a record's
+  template is drawn uniformly from the seen pool, which grew from 13 to 16 templates, so the
+  three new layouts get 3/16 of template-rendered rows and every other family a little less.
+  Accepted rather than down-weighted: the pool rule is the v1 rule, and changing the draw would
+  add a second knob to a recipe that should differ from v1 only in its data sources.
+- **Leakage check passed** (`make check-leakage DATA=configs/data_v2.yaml`): 0 shared records,
+  labels or near duplicates against the synthetic test set and external set 1; external set 2
+  is checked once it exists.

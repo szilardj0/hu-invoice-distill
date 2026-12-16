@@ -1,0 +1,82 @@
+{
+  "config": "configs/data_v2.yaml",
+  "seed": 20261209,
+  "config_sha256": "3541189e62d6c4dae8473db38031dee094ca3d8432592fea2e192ba918b8b411",
+  "noise_config_sha256": "5e5c3a689d5efd7a0d344466766f715f493579dd1034e6eefd998d6cd671be4b",
+  "records_sha256": "c97888cb6974d375766947e3b8a831899c0cf0d71fcd433f26ada794ae1f468a",
+  "teacher_renders_sha256": "62c9e830f3ef7912b3cba415688ec44d60f2e2f47be5bc10686aad4180214bdd",
+  "test_only_templates": [
+    "classic_footer_bank",
+    "export_fixed",
+    "letter_numbered",
+    "two_col_buyer_first"
+  ],
+  "splits": {
+    "train": {
+      "n": 9000,
+      "sha256": "75be137a383bc9a9069561ae896f43348da56203a105d4a916d592d624550cf5",
+      "by_source": {
+        "teacher": 1728,
+        "template": 7272
+      },
+      "by_family": {
+        "classic": 1803,
+        "export": 1359,
+        "letter": 900,
+        "letterhead": 1323,
+        "receipt": 953,
+        "teacher": 1728,
+        "two_column": 934
+      },
+      "unseen_layout": 0,
+      "noisy": 3939,
+      "currency": {
+        "EUR": 928,
+        "HUF": 7828,
+        "USD": 244
+      },
+      "by_treatment": {
+        "clean": 5061,
+        "ocr": 2252,
+        "synthetic_noise": 1687
+      },
+      "ocr_dropped": 29
+    },
+    "val": {
+      "n": 500,
+      "sha256": "faf0e6df1bdf540614c3c665938e6f6a93e738334930061eef99a7ad77ebbab7",
+      "by_source": {
+        "teacher": 99,
+        "template": 401
+      },
+      "by_family": {
+        "classic": 86,
+        "export": 79,
+        "letter": 65,
+        "letterhead": 74,
+        "receipt": 51,
+        "teacher": 99,
+        "two_column": 46
+      },
+      "unseen_layout": 0,
+      "noisy": 220,
+      "currency": {
+        "EUR": 55,
+        "HUF": 430,
+        "USD": 15
+      },
+      "by_treatment": {
+        "clean": 280,
+        "ocr": 121,
+        "synthetic_noise": 99
+      },
+      "ocr_dropped": 2
+    }
+  },
+  "extra_templates": [
+    "letterhead_left_buyer",
+    "letterhead_window",
+    "letterhead_compact"
+  ],
+  "ocr_config_sha256": "efe76ac4d20e5b9b0f2c6a8aa94773c675478914f889c18050b6fc6195ec32ed"
+}
