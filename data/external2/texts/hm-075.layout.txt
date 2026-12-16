@@ -1,0 +1,39 @@
+                                                                                         Munka1
+Platán Consulting Bt.
+Vevő:                      Takács István          6726 Szeged, Ipari park 151. 6/2.
+
+Eladó:                     7100 Szekszárd, Arany János utca 138.
+Eladó adószáma:            35766571-2-17
+
+Kelt:                      2025.04.01.
+Teljesítés:                2025.03.31.
+Számlaszám:                2025-000630
+Fizetési határidő:         2025.04.16.
+Fizetési mód:              Átutalás
+Pénznem:                   USD
+Bankszámla:                11457231-96032116
+
+SZÁMLA
+
+Ssz.                       Megnevezés             Mennyiség      Egység                     Nettó egységárÁFA kulcs                Nettó                  ÁFA            Bruttó
+1                          Bérszámfejtés          20             fő                         8,21            27%                    164,20                 44,33          208,53
+                           Pénzügyi
+2                          tanácsadás             1              óra                        83,02           27%                    83,02                  22,42          105,44
+3                          Jogi tanácsadás        4,5            óra                        149,53          27%                    672,89                 181,68         854,57
+
+Nettó összesen:            920,11
+ÁFA összesen:              248,43
+Fizetendő:                 1 168,54 USD
+Az áthárított adó forintban: 87 552 Ft (MNB árfolyam: 1 USD = 352,42 Ft)
+
+
+
+
+
+
+
+
+
+
+
+                                                                                          1. oldal

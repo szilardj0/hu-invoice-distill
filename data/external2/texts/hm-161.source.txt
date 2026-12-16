@@ -1,0 +1,53 @@
+SZÁMLA
+SORSZÁM
+INV-2024-9467
+KELT
+2024.07.23.
+TELJESÍTÉS
+2024.07.23.
+FIZETÉSI HATÁRIDŐ
+2024.08.22.
+FIZETÉSI FELTÉTELEK
+Pénznem: Ft
+UTALÁSI ADATOK
+BANKSZÁMLASZÁM
+10813353-54851188
+Dráva
+Consulting
+
+Ha kérdése van a számlával kapcsolatban, forduljon hozzánk
+bizalommal.
+ELADÓ:
+Dráva Consulting
+Zrt.
+Adószám: 36210884-2-07
+VEVŐ:
+Alföld Vendéglátó
+Kft.
+Adószám: 30153644-2-04
+MEGNEVEZÉS EGYSÉGÁRMENNY. NETTÓ
+Pénzügyi tanácsadás
+ÁFA 27%
+41 200 12 óra 494 400
+Könyvelési díj
+ÁFA 27%
+157 700 2 hó 315 400
+Jogi tanácsadás
+ÁFA 27%
+35 800 8 óra 286 400
+Bérszámfejtés
+ÁFA 27%
+3 520 2 fő 7 040
+Üzleti terv készítése
+ÁFA 27%
+770 900 5 db 3 854 500
+Adóbevallás elkészítése
+ÁFA 27%
+79 500 1 db 79 500
+NETTÓ ÖSSZESEN 5 037 240
+ÁFA 1 360 055
+FIZETENDŐ 6 397 295
+Ft
+Dráva Consulting Zrt.
+kiállító
+Zrt. Köszönjük!

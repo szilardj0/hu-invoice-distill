@@ -1,0 +1,95 @@
+{
+  "id": "hm-185",
+  "source": "card",
+  "layout": "L31",
+  "category": "missing_optional",
+  "record_id": "rec-2000016",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-003463",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-03",
+    "delivery_date": "2026-05-26",
+    "due_date": "2026-08-02",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Balaton Fuvarozó Bt.",
+      "tax_number": "13179669-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Kölcsey utca 130. 3/19.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Napfény Informatikai Kft.",
+      "tax_number": "35180124-2-07",
+      "eu_vat_number": null,
+      "address": "8000 Székesfehérvár, Szent István körút 114. 2/13.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 85,
+        "unit": "km",
+        "unit_price_net": 330,
+        "vat_rate": "27",
+        "net_amount": 28050,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 12,
+        "unit": "csomag",
+        "unit_price_net": 2120,
+        "vat_rate": "27",
+        "net_amount": 25440,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 6970,
+        "vat_rate": "27",
+        "net_amount": 20910,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 2,
+        "unit": "raklaphely",
+        "unit_price_net": 4080,
+        "vat_rate": "27",
+        "net_amount": 8160,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 82560,
+    "total_vat": 22292,
+    "total_gross": 104852
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.224723176348363,
+      "blur": 0.9895574067900035,
+      "noise": 0.10791207357736082,
+      "jpeg_quality": 71
+    },
+    "label": "16e5e59565ee278c"
+  },
+  "spot_check": false,
+  "excluded": false
+}

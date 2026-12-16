@@ -1,0 +1,78 @@
+{
+  "id": "hm-085",
+  "source": "card",
+  "layout": "L25",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000327",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §).",
+    "Az eredeti számla sorszáma: 2024-006153"
+  ],
+  "invoice": {
+    "invoice_number": "2024-006241",
+    "invoice_type": "modifying",
+    "issue_date": "2024-01-27",
+    "delivery_date": "2024-01-27",
+    "due_date": "2024-03-12",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Bodnár Kereskedelmi Kft.",
+      "tax_number": "18226883-2-14",
+      "eu_vat_number": "HU18226883",
+      "address": "7400 Kaposvár, Rákóczi út 132.",
+      "bank_account": "16246988-55044756"
+    },
+    "buyer": {
+      "name": "Nordlicht Medien GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE199763881",
+      "address": "Speicherstraße 21, 20457 Hamburg, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Fa raklap",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 10.9,
+        "vat_rate": "KBAET",
+        "net_amount": -10.9,
+        "vat_amount": 0,
+        "gross_amount": -10.9
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 38.8,
+        "vat_rate": "KBAET",
+        "net_amount": 38.8,
+        "vat_amount": 0,
+        "gross_amount": 38.8
+      }
+    ],
+    "total_net": 27.9,
+    "total_vat": 0,
+    "total_gross": 27.9
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.2554699770337696,
+      "blur": 0.6925275668591733,
+      "noise": 0.04753229071528566,
+      "jpeg_quality": 57
+    },
+    "label": "eb2b452a11b21232"
+  },
+  "spot_check": false,
+  "excluded": false
+}

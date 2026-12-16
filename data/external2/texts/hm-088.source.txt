@@ -1,0 +1,29 @@
+ Munka1
+Gulyás Erzsébet e.v.
+Vevő: Platán Informatikai Kft.7100 Szekszárd, Ipari park 79.
+Vevő adószáma: 11775812-2-17
+Eladó: 9400 Sopron, Béke utca 9.
+Eladó adószáma: 60231857-2-28
+Kelt: 2026.04.04.
+Teljesítés: 2026.04.04.
+Számlaszám: 2026-007049
+Fizetési határidő: 2026.05.04.
+Fizetési mód: Átutalás
+Pénznem: Ft
+Bankszámla: 10311693-49735349
+SZÁMLA
+Ssz. Megnevezés Mennyiség Egység Nettó egységárÁFA kulcs Nettó ÁFA Bruttó
+1 Kerámia burkolólap 3 m2 8 690 27% 26 070 7 039 33 109
+2 Cement 25 kg 1 zsák 3 680 27% 3 680 994 4 674
+3
+Villanyszerelési
+munka 3 óra 13 800 FAD 41 400 0 41 400
+4 Gipszkarton lap 2 db 3 030 27% 6 060 1 636 7 696
+5
+Konténeres
+sittszállítás 3 alkalom 58 300 27% 174 900 47 223 222 123
+Nettó összesen: 252 110
+ÁFA összesen: 56 892
+Fizetendő: 309 002 Ft
+Fordított adózás (Áfa tv. 142. §), az adót a vevő fizeti.
+ 1. oldal

@@ -1,0 +1,30 @@
+Vevő
+Szűcs Sándor e.v.
+1183 Budapest,
+Batthyány utca 5.
+Adószám: 75844125-2-41
+Platán Nagykereskedelmi Bt.
+2800 Tatabánya,
+Táncsics Mihály utca 110.
+Adószám: 22713391-2-11
+Közösségi adószám: HU22713391
+Bankszámla: 12027631-77654683
+Számla
+Kelt: 2025. október 23.
+Teljesítés: 2025. október 23.
+Számlaszám: DTK/2025/2799
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Napilap ÁFA 0%: 0 · bruttó: 61722 381 162 db 61722
+2 Friss tojás ÁFA 5%: 186 · bruttó: 3907 61 61 db 3721
+3 Sertéskaraj ÁFA 5%: 123 · bruttó: 2573 2450 1 kg 2450
+4 Fénymásolópapír A4 ÁFA 27%: 15660 · bruttó: 73660 14500 4 doboz 58000
+5 Irodaszer csomag ÁFA 27%: 3653 · bruttó: 17183 4510 3 csomag 13530
+6 Munkavédelmi kesztyű ÁFA 27%: 527 · bruttó: 2477 1950 1 pár 1950
+7 Szakkönyv ÁFA 5%: 525 · bruttó: 11025 10500 1 db 10500
+Fizetési mód :Készpénz
+
+Nettó
+összesen(+) :151873
+ÁFA(+) :20674
+
+FIZETENDŐ(=) :172547 Ft

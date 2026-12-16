@@ -1,0 +1,102 @@
+{
+  "id": "hm-106",
+  "source": "card",
+  "layout": "L26",
+  "category": "storno",
+  "record_id": "rec-2000324",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §).",
+    "Az eredeti számla sorszáma: E-KSZ-2025-4812"
+  ],
+  "invoice": {
+    "invoice_number": "E-KSZ-2025-4988",
+    "invoice_type": "storno",
+    "issue_date": "2025-09-18",
+    "delivery_date": "2025-09-18",
+    "due_date": "2025-09-26",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Csillag Áruház Bt.",
+      "tax_number": "34625048-2-18",
+      "eu_vat_number": "HU34625048",
+      "address": "9700 Szombathely, Bajcsy-Zsilinszky út 16.",
+      "bank_account": "HU68120852176757288700000000"
+    },
+    "buyer": {
+      "name": "Tatranský Obchod s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "SK3135741219",
+      "address": "Hlavná 18, 040 01 Košice, Szlovákia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Csomagolóanyag",
+        "quantity": -2,
+        "unit": "tekercs",
+        "unit_price_net": 4410,
+        "vat_rate": "KBAET",
+        "net_amount": -8820,
+        "vat_amount": 0,
+        "gross_amount": -8820
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": -2,
+        "unit": "db",
+        "unit_price_net": 60100,
+        "vat_rate": "KBAET",
+        "net_amount": -120200,
+        "vat_amount": 0,
+        "gross_amount": -120200
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": -0.5,
+        "unit": "kg",
+        "unit_price_net": 538,
+        "vat_rate": "KBAET",
+        "net_amount": -269,
+        "vat_amount": 0,
+        "gross_amount": -269
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": -2,
+        "unit": "db",
+        "unit_price_net": 38600,
+        "vat_rate": "KBAET",
+        "net_amount": -77200,
+        "vat_amount": 0,
+        "gross_amount": -77200
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 3530,
+        "vat_rate": "KBAET",
+        "net_amount": -3530,
+        "vat_amount": 0,
+        "gross_amount": -3530
+      }
+    ],
+    "total_net": -210019,
+    "total_vat": 0,
+    "total_gross": -210019
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "7b95b927961d28c4"
+  },
+  "spot_check": false,
+  "excluded": false
+}

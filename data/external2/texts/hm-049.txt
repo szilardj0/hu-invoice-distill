@@ -1,0 +1,42 @@
+Számla Kelt: 2026. augusztus 22.
+
+E TT BSZS él.
+
+Vevő Eladó
+
+Wista Dystrybucja Sp. z Somogyi és Társa Kft.
+0.0. 2600 Vác,
+
+ul. Grodzka 22, Hunyadi János utca 22.
+31-006 Kraków,
+
+Lengyelország
+
+Adószám: 30443378-2-13
+Közösségi adószám:
+
+Közösségi adószám: HU30443378
+PL8173881018
+
+Számlaszám: 2026-005985 Fizetés Bankszámla
+
+Teljesítés: 2026. augusztus 22. Fizetési mód: Kártya 10865776-42971155
+
+Fizetési határidő: 2026. augusztus 22. Pénznem: Ft
+
+Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti.
+
+Ssz. ÁFA Megnevezés Egységár Mennyiség Nettó ár
+1 EUFAD37: 0 Szoftverfejlesztési szolgáltatás 15700 1,5 óra 23550
+bruttó 23550
+2 EUFAD37: 0 Fordítás 8330 12 oldal 99960
+bruttó 99960
+3 EUFAD37: 0 Marketing tanácsadás 14600 3 óra 43800
+bruttó 43800
+4 EUFAD37: 0 Mérnöki tervezés 23700 5 óra 118500
+bruttó 118500
+Nettó összesen 285810 Ft
+ÁFA OFt
+Fizetendő 285810 Ft
+
+Köszönjük megrendelését! Oldal 1/1

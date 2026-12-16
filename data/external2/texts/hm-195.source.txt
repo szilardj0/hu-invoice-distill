@@ -1,0 +1,27 @@
+Vevő
+Biró Zsófia
+6800 Hódmezővásárhely,
+Liget sor 22.
+Kovács és Társa Bt.
+1214 Budapest,
+Mártírok útja 27.
+Adószám: 28442796-2-43
+Bankszámla: 11472966-28775632
+Érvénytelenítő számla (sztornó)
+Kelt: 2025. október 1.
+Teljesítés: 2025. szeptember 28.
+Fizetési határidő: 2025. október 1.
+Számlaszám: INV-2025-6716
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Gyógytorna ÁFA TAM: 0 · bruttó: -148400 7420 -20 alkalom -148400
+2 Lakásbérleti díj ÁFA TAM: 0 · bruttó: -398900 398900 -1 hó -398900
+3 Fogorvosi kezelés ÁFA TAM: 0 · bruttó: -310500 103500 -3 alkalom -310500
+Fizetési mód :Készpénz
+
+Nettó
+összesen(+) :-857800
+ÁFA(+) :0
+
+FIZETENDŐ(=) :-857800 Ft
+Tárgyi adómentes (Áfa tv. 85. §).
+Az eredeti számla sorszáma: INV-2025-6540

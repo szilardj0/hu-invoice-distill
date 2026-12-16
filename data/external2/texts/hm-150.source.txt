@@ -1,0 +1,58 @@
+SZÁMLA
+SORSZÁM
+VSZ202401396
+KELT
+2024.07.27.
+TELJESÍTÉS
+2024.07.27.
+FIZETÉSI HATÁRIDŐ
+2024.08.26.
+FIZETÉSI FELTÉTELEK
+Fizetési mód: Banki átutalás
+Pénznem: Ft
+UTALÁSI ADATOK
+BANKSZÁMLASZÁM
+10961054-06250832
+
+Ha kérdése van a számlával kapcsolatban, forduljon hozzánk
+bizalommal.
+ELADÓ:
+Szilágyi Áruház és
+Szolgáltató Kft.
+2030 Érd,
+Táncsics Mihály utca 102. 2/14.
+Adószám: 25481974-2-13
+Közösségi adószám:
+HU25481974
+VEVŐ:
+Vltava Strojírny
+s.r.o.
+Vinohradská 60,
+120 00 Praha, Csehország
+Közösségi adószám:
+CZ17613317
+Fordított adózás, a teljesítés helye más tagállam.
+MEGNEVEZÉS EGYSÉGÁRMENNY. NETTÓ
+Szoftverfejlesztési szolgáltatás
+ÁFA EUFADE: 0 · bruttó: 26 400
+26 400 1 óra 26 400
+Marketing tanácsadás
+ÁFA EUFADE: 0 · bruttó: 56 000
+22 400 2,5 óra 56 000
+Mérnöki tervezés
+ÁFA EUFADE: 0 · bruttó: 119 500
+23 900 5 óra 119 500
+Fordítás
+ÁFA EUFADE: 0 · bruttó: 52 800
+4 400 12 oldal 52 800
+NETTÓ ÖSSZESEN 254 700
+ÁFA 0
+FIZETENDŐ 254 700
+Ft
+Szilágyi Áruház és Szolgáltató Kft.
+kiállító
+Szilágyi
+Áruház és
+Szolgáltató
+Kft.
+Köszönjük!

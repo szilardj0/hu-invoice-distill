@@ -1,0 +1,59 @@
+SZÁMLA
+SORSZÁM
+2024-001408
+KELT
+2024.12.04.
+TELJESÍTÉS
+2024.12.02.
+FIZETÉSI HATÁRIDŐ
+2024.12.04.
+FIZETÉSI FELTÉTELEK
+Fizetési mód: Készpénz
+Pénznem: Ft
+UTALÁSI ADATOK
+BANKSZÁMLASZÁM
+10128499-28001676-74567481
+
+Ha kérdése van a számlával kapcsolatban, forduljon hozzánk
+bizalommal.
+ELADÓ:
+Szabó Szaküzlet
+Kft.
+1117 Budapest,
+Arany János utca 14.
+Adószám: 17043434-2-42
+Közösségi adószám:
+HU17043434
+VEVŐ:
+Jakab és Társa Bt.
+2500 Esztergom,
+Damjanich utca 141.
+Adószám: 18314092-2-11
+MEGNEVEZÉS EGYSÉGÁRMENNY. NETTÓ
+Irodaszer csomag
+ÁFA 27%: 1 021 · bruttó: 4 801
+3 780 1
+csomag
+3 780
+Vényköteles gyógyszer
+ÁFA 5%: 1 230 · bruttó: 25 830
+24 600 1 db 24 600
+Tisztítószer
+ÁFA 27%: 2 365 · bruttó: 11 125
+1 460 6 l 8 760
+Szakkönyv
+ÁFA 5%: 7 320 · bruttó: 153 720
+12 200 12 db 146 400
+Fénymásolópapír A4
+ÁFA 27%: 4 077 · bruttó: 19 177
+15 100 1 doboz 15 100
+NETTÓ ÖSSZESEN 198 640
+ÁFA 16 013
+FIZETENDŐ 214 653
+Ft
+Szabó Szaküzlet Kft.
+kiállító
+Szabó
+Szaküzlet
+Kft.
+Köszönjük!

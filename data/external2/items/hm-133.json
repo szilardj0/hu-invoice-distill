@@ -1,0 +1,129 @@
+{
+  "id": "hm-133",
+  "source": "card",
+  "layout": "L28",
+  "category": "long",
+  "record_id": "rec-2000049",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-VSZ-2026-9682",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-30",
+    "delivery_date": "2026-04-27",
+    "due_date": "2026-05-15",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Budai és Társa Kft.",
+      "tax_number": "10929874-2-41",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Pannon Kereskedelmi Kft.",
+      "tax_number": "37321286-2-43",
+      "eu_vat_number": null,
+      "address": "1039 Budapest, Petőfi Sándor utca 142. 1/4.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 2,
+        "unit": "m2",
+        "unit_price_net": 15400,
+        "vat_rate": "27",
+        "net_amount": 30800,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": 8,
+        "unit": "zsák",
+        "unit_price_net": 3660,
+        "vat_rate": "27",
+        "net_amount": 29280,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 20,
+        "unit": "alkalom",
+        "unit_price_net": 51800,
+        "vat_rate": "27",
+        "net_amount": 1036000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Kőműves munka",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 7930,
+        "vat_rate": "27",
+        "net_amount": 63440,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 11200,
+        "vat_rate": "27",
+        "net_amount": 89600,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Festés, mázolás",
+        "quantity": 1,
+        "unit": "m2",
+        "unit_price_net": 2440,
+        "vat_rate": "27",
+        "net_amount": 2440,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 1,
+        "unit": "nap",
+        "unit_price_net": 15400,
+        "vat_rate": "27",
+        "net_amount": 15400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 5,
+        "unit": "m2",
+        "unit_price_net": 7680,
+        "vat_rate": "27",
+        "net_amount": 38400,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 1305360,
+    "total_vat": 352448,
+    "total_gross": 1657808
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "7489483190f2339e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

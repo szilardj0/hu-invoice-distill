@@ -1,0 +1,61 @@
+{
+  "id": "hm-183",
+  "source": "card",
+  "layout": "L31",
+  "category": "storno",
+  "record_id": "rec-2000250",
+  "notes": [
+    "Az eredeti számla sorszáma: INV-2024-7343"
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-7393",
+    "invoice_type": "storno",
+    "issue_date": "2024-12-26",
+    "delivery_date": "2024-12-26",
+    "due_date": "2025-01-03",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sárga Rigó Rendszerház Kft.",
+      "tax_number": "14942994-2-13",
+      "eu_vat_number": "HU14942994",
+      "address": "2100 Gödöllő, Szent István körút 145.",
+      "bank_account": "10111118-90519650-38868268"
+    },
+    "buyer": {
+      "name": "Rába Szaküzlet Kft.",
+      "tax_number": "29133903-2-41",
+      "eu_vat_number": "HU29133903",
+      "address": "1213 Budapest, Mártírok útja 9.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Hálózati switch",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 156900,
+        "vat_rate": "27",
+        "net_amount": -156900,
+        "vat_amount": -42363,
+        "gross_amount": -199263
+      }
+    ],
+    "total_net": -156900,
+    "total_vat": -42363,
+    "total_gross": -199263
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "31c982e988a707e5"
+  },
+  "spot_check": false,
+  "excluded": false
+}

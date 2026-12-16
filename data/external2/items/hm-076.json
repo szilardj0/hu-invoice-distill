@@ -1,0 +1,79 @@
+{
+  "id": "hm-076",
+  "source": "card",
+  "layout": "L25",
+  "category": "missing_optional",
+  "record_id": "rec-2000197",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2024-008397",
+    "invoice_type": "normal",
+    "issue_date": "2024-11-27",
+    "delivery_date": "2024-11-26",
+    "due_date": "2025-01-11",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Duna Logisztikai Kft.",
+      "tax_number": "29487817-2-13",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Balázs János",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "8200 Veszprém, Bem József utca 130.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 4,
+        "unit": "raklaphely",
+        "unit_price_net": 4240,
+        "vat_rate": "27",
+        "net_amount": 16960,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 9780,
+        "vat_rate": "27",
+        "net_amount": 48900,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 15400,
+        "vat_rate": "27",
+        "net_amount": 15400,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 81260,
+    "total_vat": 21940,
+    "total_gross": 103200
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "507764c670dd714c"
+  },
+  "spot_check": false,
+  "excluded": false
+}

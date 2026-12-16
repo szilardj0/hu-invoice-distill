@@ -1,0 +1,89 @@
+{
+  "id": "hm-017",
+  "source": "card",
+  "layout": "L21",
+  "category": "private_buyer",
+  "record_id": "rec-2000141",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2025/06214",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-11",
+    "delivery_date": "2025-10-04",
+    "due_date": "2025-10-19",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Szűcs Építő Kft.",
+      "tax_number": "14732252-2-05",
+      "eu_vat_number": null,
+      "address": "3525 Miskolc, Batthyány utca 112.",
+      "bank_account": "HU08117875769625999500000000"
+    },
+    "buyer": {
+      "name": "Bogdán Balázs",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Petőfi Sándor utca 55.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Festés, mázolás",
+        "quantity": 3.25,
+        "unit": "m2",
+        "unit_price_net": 4140,
+        "vat_rate": "27",
+        "net_amount": 13455,
+        "vat_amount": 3633,
+        "gross_amount": 17088
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 4210,
+        "vat_rate": "27",
+        "net_amount": 12630,
+        "vat_amount": 3410,
+        "gross_amount": 16040
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 2,
+        "unit": "m2",
+        "unit_price_net": 8550,
+        "vat_rate": "27",
+        "net_amount": 17100,
+        "vat_amount": 4617,
+        "gross_amount": 21717
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 1,
+        "unit": "nap",
+        "unit_price_net": 12000,
+        "vat_rate": "27",
+        "net_amount": 12000,
+        "vat_amount": 3240,
+        "gross_amount": 15240
+      }
+    ],
+    "total_net": 55185,
+    "total_vat": 14900,
+    "total_gross": 70085
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "e03b39beecb7051a"
+  },
+  "spot_check": false,
+  "excluded": false
+}

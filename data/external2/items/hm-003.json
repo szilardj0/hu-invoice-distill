@@ -1,0 +1,125 @@
+{
+  "id": "hm-003",
+  "source": "card",
+  "layout": "L21",
+  "category": "domestic_normal",
+  "record_id": "rec-2000145",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-ABC-2025-8422",
+    "invoice_type": "normal",
+    "issue_date": "2025-04-03",
+    "delivery_date": "2025-04-03",
+    "due_date": "2025-05-03",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kis Attila e.v.",
+      "tax_number": "87423998-2-31",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Batthyány utca 85.",
+      "bank_account": "11752299-59673347"
+    },
+    "buyer": {
+      "name": "Papp János e.v.",
+      "tax_number": "77069063-2-36",
+      "eu_vat_number": null,
+      "address": "5000 Szolnok, Rákóczi út 63. 8/19.",
+      "bank_account": "12079308-55873071"
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 2200,
+        "vat_rate": "27",
+        "net_amount": 2200,
+        "vat_amount": 594,
+        "gross_amount": 2794
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 1,
+        "unit": "raklaphely",
+        "unit_price_net": 2610,
+        "vat_rate": "27",
+        "net_amount": 2610,
+        "vat_amount": 705,
+        "gross_amount": 3315
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 8410,
+        "vat_rate": "27",
+        "net_amount": 8410,
+        "vat_amount": 2271,
+        "gross_amount": 10681
+      },
+      {
+        "description": "Raklap",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 5280,
+        "vat_rate": "27",
+        "net_amount": 21120,
+        "vat_amount": 5702,
+        "gross_amount": 26822
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 6,
+        "unit": "alkalom",
+        "unit_price_net": 7690,
+        "vat_rate": "27",
+        "net_amount": 46140,
+        "vat_amount": 12458,
+        "gross_amount": 58598
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 36,
+        "unit": "km",
+        "unit_price_net": 324,
+        "vat_rate": "27",
+        "net_amount": 11664,
+        "vat_amount": 3149,
+        "gross_amount": 14813
+      },
+      {
+        "description": "Festés, mázolás",
+        "quantity": 12,
+        "unit": "m2",
+        "unit_price_net": 2710,
+        "vat_rate": "27",
+        "net_amount": 32520,
+        "vat_amount": 8780,
+        "gross_amount": 41300
+      }
+    ],
+    "total_net": 124664,
+    "total_vat": 33659,
+    "total_gross": 158323
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -0.1571198500448685,
+      "blur": 0.9623400624309291,
+      "noise": 0.10378640024798719,
+      "jpeg_quality": 74
+    },
+    "label": "2caa180dc2ca607d"
+  },
+  "spot_check": false,
+  "excluded": false
+}

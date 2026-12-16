@@ -1,0 +1,62 @@
+{
+  "id": "hm-144",
+  "source": "card",
+  "layout": "L28",
+  "category": "storno",
+  "record_id": "rec-2000232",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §).",
+    "Az eredeti számla sorszáma: SZ-2024/08962"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/08998",
+    "invoice_type": "storno",
+    "issue_date": "2024-11-19",
+    "delivery_date": "2024-11-19",
+    "due_date": "2025-01-03",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Varga Norbert e.v.",
+      "tax_number": "73292773-2-27",
+      "eu_vat_number": "HU73292773",
+      "address": "2400 Dunaújváros, Fő utca 99.",
+      "bank_account": "HU20103426608516513300000000"
+    },
+    "buyer": {
+      "name": "Lukács János e.v.",
+      "tax_number": "84274458-2-30",
+      "eu_vat_number": "HU84274458",
+      "address": "3300 Eger, Deák Ferenc tér 96.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Nyelvóra",
+        "quantity": -20,
+        "unit": "óra",
+        "unit_price_net": 8270,
+        "vat_rate": "TAM",
+        "net_amount": -165400,
+        "vat_amount": 0,
+        "gross_amount": -165400
+      }
+    ],
+    "total_net": -165400,
+    "total_vat": 0,
+    "total_gross": -165400
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "e6b751d3e10e1088"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,23 @@
+Vevő
+Antal Tamás e.v.
+2600 Vác,
+Vasút utca 150.
+Adószám: 91809911-2-33
+Hegedűs és Társa Bt.
+Adószám: 17908230-1-13
+Bankszámla: 10877124-27141179
+Számla
+Kelt: 2025. február 20.
+Fizetési határidő: 2025. február 20.
+Számlaszám: INV-2025-9183
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Rakodási díj ÁFA AAM: 0 · bruttó: 200000 10000 20 200000
+2 Belföldi fuvardíj ÁFA AAM: 0 · bruttó: 3553 323 11 3553
+Fizetési mód :Bankkártya
+
+Nettó
+összesen(+) :203553
+ÁFA(+) :0
+
+FIZETENDŐ(=) :203553 Ft
+Alanyi adómentes.

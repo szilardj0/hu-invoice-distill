@@ -1,0 +1,71 @@
+{
+  "id": "hm-130",
+  "source": "card",
+  "layout": "L28",
+  "category": "domestic_normal",
+  "record_id": "rec-2000126",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-001023",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-22",
+    "delivery_date": "2025-02-21",
+    "due_date": "2025-04-23",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Hegyalja Szállítmányozó Zrt.",
+      "tax_number": "15490799-2-09",
+      "eu_vat_number": null,
+      "address": "4032 Debrecen, Petőfi Sándor utca 23. 3/27.",
+      "bank_account": "10739240-47374027"
+    },
+    "buyer": {
+      "name": "Kis Zsuzsanna e.v.",
+      "tax_number": "90923900-2-38",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Dózsa György út 62. 5/29.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 3,
+        "unit": "csomag",
+        "unit_price_net": 3040,
+        "vat_rate": "27",
+        "net_amount": 9120,
+        "vat_amount": 2462,
+        "gross_amount": 11582
+      }
+    ],
+    "total_net": 9120,
+    "total_vat": 2462,
+    "total_gross": 11582
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "0ff2b1e504178dc6"
+    }
+  ],
+  "comment": "Checker warning: due date sits next to another label in the clean text; the input reads \"Fizetési határidő: 2025-04-23\": kept.",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 0.3741372088887891,
+      "blur": 0.7315925535403607,
+      "noise": 0.11685375167227002,
+      "jpeg_quality": 69
+    },
+    "label": "05d9d10917a101fa"
+  },
+  "spot_check": true,
+  "excluded": false
+}

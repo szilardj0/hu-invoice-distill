@@ -1,0 +1,72 @@
+{
+  "id": "hm-099",
+  "source": "card",
+  "layout": "L26",
+  "category": "modifying",
+  "record_id": "rec-2000293",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti.",
+    "Az eredeti számla sorszáma: E-VSZ-2025-1167"
+  ],
+  "invoice": {
+    "invoice_number": "E-VSZ-2025-1217",
+    "invoice_type": "modifying",
+    "issue_date": "2025-09-29",
+    "delivery_date": "2025-09-22",
+    "due_date": "2025-10-29",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Napfény Digitál Bt.",
+      "tax_number": "32014583-2-42",
+      "eu_vat_number": "HU32014583",
+      "address": "1044 Budapest, Arany János utca 153. 5/12.",
+      "bank_account": "16251559-10131447-07604109"
+    },
+    "buyer": {
+      "name": "Alpenblick Handels GmbH",
+      "tax_number": null,
+      "eu_vat_number": "ATU70533898",
+      "address": "Mariahilfer Straße 112, 1070 Wien, Ausztria",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": -10,
+        "unit": "óra",
+        "unit_price_net": 71.79,
+        "vat_rate": "EUFAD37",
+        "net_amount": -717.9,
+        "vat_amount": 0,
+        "gross_amount": -717.9
+      },
+      {
+        "description": "Fordítás",
+        "quantity": 1,
+        "unit": "oldal",
+        "unit_price_net": 10.24,
+        "vat_rate": "EUFAD37",
+        "net_amount": 10.24,
+        "vat_amount": 0,
+        "gross_amount": 10.24
+      }
+    ],
+    "total_net": -707.66,
+    "total_vat": 0,
+    "total_gross": -707.66
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "6b5bb7e59ea72134"
+  },
+  "spot_check": false,
+  "excluded": false
+}

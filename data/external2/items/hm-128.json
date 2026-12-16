@@ -1,0 +1,61 @@
+{
+  "id": "hm-128",
+  "source": "card",
+  "layout": "L28",
+  "category": "advance",
+  "record_id": "rec-2000200",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "DTK/2024/2368",
+    "invoice_type": "advance",
+    "issue_date": "2024-08-21",
+    "delivery_date": "2024-08-21",
+    "due_date": "2024-10-20",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Dráva Fuvarozó Kft.",
+      "tax_number": "12478752-2-07",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Szabadság tér 68.",
+      "bank_account": "11419031-07306819-62828468"
+    },
+    "buyer": {
+      "name": "Magyar és Társa Kft.",
+      "tax_number": "12773497-2-16",
+      "eu_vat_number": "HU12773497",
+      "address": "5000 Szolnok, Táncsics Mihály utca 149.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 538300,
+        "vat_rate": "TAM",
+        "net_amount": 538300,
+        "vat_amount": 0,
+        "gross_amount": 538300
+      }
+    ],
+    "total_net": 538300,
+    "total_vat": 0,
+    "total_gross": 538300
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "d13aa866691529df"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -451,3 +451,22 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   calls (Kimai docx-company against Kimai DIN 5008, FlowPayroll against `tahirtaous`) are logged.
 - **Layout ids L21-L31** come from a new `first_layout` option (default 1, so set 1's cards keep
   L01-L20); 198 cards at 18 per layout (11 x 18) give every layout the same number; the set-1 quotas are scaled by 0.99 (largest remainder: foreign_currency 24, domestic_normal 57).
+
+## 2026-12-16 — external set 2 built
+
+- **185 invoices from 11 new layouts (L21-L31)**, 100 scanned (54%). 198 cards were filled and
+  exported (109 OCR'd); the checker dropped 13 (`problems`): 11 of 18 on L25 (`kimai-xlsx-simple`
+  leaves the buyer name/address out of the extracted text in most cases; 7 L25 items remain) and
+  2 on L24 (buyer bank account). Layout counts are therefore uneven (L25: 7, others 14-18).
+- **Spot check by Claude (the user does no manual data work):** 40 random auto-accepted items
+  compared with their model input (OCR text for scanned ones): 0 labels changed, 0 excluded
+  (error rate 0/40). OCR damaged single values in several scanned items (e.g. hm-118 net
+  amount, hm-136 notes block, hm-152 a quantity, hm-178 a unit price); as in set 1 the label stays
+  the record.
+- **L26 date split** (`nirajrajgor-1`, pypdf splits a right-aligned date containing "11"): only
+  1 item was affected (hm-101, warning "2026. 06. 1"). Handled in the normal path: reviewed like a
+  spot-check item (the input reads every date) and kept. Two more warning items (hm-130, hm-197,
+  "value next to another label") got the same review and were kept, so the manifest counts 43
+  reviewed (40 random + 3 flagged), 0 label changes. No change to the shared extraction code.
+- **Leakage check passed** for `configs/data.yaml` and `configs/data_v2.yaml` with
+  `test_external2` included: 0 shared records, labels or near duplicates.

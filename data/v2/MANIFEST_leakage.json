@@ -42,6 +42,17 @@
       "items_at_or_above_0.5": 0,
       "max_similarity": null,
       "closest": []
+    },
+    "test_external2": {
+      "path": "data/external2/test_external2.jsonl",
+      "sha256": "03e35d395a0bf0f3589006e32cafaf225885d47e077939d5edd2d18454e855c9",
+      "items": 185,
+      "shared_records": [],
+      "shared_labels": [],
+      "over_threshold": 0,
+      "items_at_or_above_0.5": 0,
+      "max_similarity": null,
+      "closest": []
     }
   },
   "passed": true

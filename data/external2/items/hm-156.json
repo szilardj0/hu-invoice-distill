@@ -1,0 +1,157 @@
+{
+  "id": "hm-156",
+  "source": "card",
+  "layout": "L29",
+  "category": "vat_exempt",
+  "record_id": "rec-2000028",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "E-PRM-2024-4739",
+    "invoice_type": "normal",
+    "issue_date": "2024-10-18",
+    "delivery_date": "2024-10-18",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Vörös és Társa Bt.",
+      "tax_number": "29584062-1-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Zrínyi Miklós utca 108. 2/1.",
+      "bank_account": "10833753-77157179"
+    },
+    "buyer": {
+      "name": "Varga Áruház Kft.",
+      "tax_number": "15300306-2-16",
+      "eu_vat_number": "HU15300306",
+      "address": "5000 Szolnok, Dózsa György út 1. 4/11.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 57700,
+        "vat_rate": "AAM",
+        "net_amount": 57700,
+        "vat_amount": 0,
+        "gross_amount": 57700
+      },
+      {
+        "description": "Festés, mázolás",
+        "quantity": 20,
+        "unit": "m2",
+        "unit_price_net": 2540,
+        "vat_rate": "AAM",
+        "net_amount": 50800,
+        "vat_amount": 0,
+        "gross_amount": 50800
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 2,
+        "unit": "nap",
+        "unit_price_net": 19100,
+        "vat_rate": "AAM",
+        "net_amount": 38200,
+        "vat_amount": 0,
+        "gross_amount": 38200
+      },
+      {
+        "description": "Kőműves munka",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 11200,
+        "vat_rate": "AAM",
+        "net_amount": 22400,
+        "vat_amount": 0,
+        "gross_amount": 22400
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 10,
+        "unit": "m2",
+        "unit_price_net": 7570,
+        "vat_rate": "AAM",
+        "net_amount": 75700,
+        "vat_amount": 0,
+        "gross_amount": 75700
+      },
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 5,
+        "unit": "m2",
+        "unit_price_net": 17500,
+        "vat_rate": "AAM",
+        "net_amount": 87500,
+        "vat_amount": 0,
+        "gross_amount": 87500
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": 4,
+        "unit": "zsák",
+        "unit_price_net": 3490,
+        "vat_rate": "AAM",
+        "net_amount": 13960,
+        "vat_amount": 0,
+        "gross_amount": 13960
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 7500,
+        "vat_rate": "AAM",
+        "net_amount": 15000,
+        "vat_amount": 0,
+        "gross_amount": 15000
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 3980,
+        "vat_rate": "AAM",
+        "net_amount": 7960,
+        "vat_amount": 0,
+        "gross_amount": 7960
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 10,
+        "unit": "alkalom",
+        "unit_price_net": 16900,
+        "vat_rate": "AAM",
+        "net_amount": 169000,
+        "vat_amount": 0,
+        "gross_amount": 169000
+      }
+    ],
+    "total_net": 538220,
+    "total_vat": 0,
+    "total_gross": 538220
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.0953290873276904,
+      "blur": 0.9550126613627163,
+      "noise": 0.08640900628589912,
+      "jpeg_quality": 64
+    },
+    "label": "072473d56c805484"
+  },
+  "spot_check": false,
+  "excluded": false
+}

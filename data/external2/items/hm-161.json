@@ -1,0 +1,121 @@
+{
+  "id": "hm-161",
+  "source": "card",
+  "layout": "L29",
+  "category": "missing_optional",
+  "record_id": "rec-2000159",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2024-9467",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-23",
+    "delivery_date": "2024-07-23",
+    "due_date": "2024-08-22",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Dráva Consulting Zrt.",
+      "tax_number": "36210884-2-07",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "10813353-54851188"
+    },
+    "buyer": {
+      "name": "Alföld Vendéglátó Kft.",
+      "tax_number": "30153644-2-04",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 12,
+        "unit": "óra",
+        "unit_price_net": 41200,
+        "vat_rate": "27",
+        "net_amount": 494400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 157700,
+        "vat_rate": "27",
+        "net_amount": 315400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 35800,
+        "vat_rate": "27",
+        "net_amount": 286400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 2,
+        "unit": "fő",
+        "unit_price_net": 3520,
+        "vat_rate": "27",
+        "net_amount": 7040,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 770900,
+        "vat_rate": "27",
+        "net_amount": 3854500,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 79500,
+        "vat_rate": "27",
+        "net_amount": 79500,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 5037240,
+    "total_vat": 1360055,
+    "total_gross": 6397295
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "500f2db41b064b3f"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.4536718584284092,
+      "blur": 0.4678629365662896,
+      "noise": 0.06251657701324248,
+      "jpeg_quality": 60
+    },
+    "label": "7b6d0b01172b991b"
+  },
+  "spot_check": true,
+  "excluded": false
+}

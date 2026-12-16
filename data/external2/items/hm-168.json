@@ -1,0 +1,67 @@
+{
+  "id": "hm-168",
+  "source": "card",
+  "layout": "L30",
+  "category": "advance",
+  "record_id": "rec-2000207",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-DTK-2025-5718",
+    "invoice_type": "advance",
+    "issue_date": "2025-07-21",
+    "delivery_date": "2025-07-20",
+    "due_date": "2025-07-21",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Varga és Társa Kft.",
+      "tax_number": "10206441-2-42",
+      "eu_vat_number": null,
+      "address": "1148 Budapest, Bajcsy-Zsilinszky út 122. 8/25.",
+      "bank_account": "12048771-96921740-34407668"
+    },
+    "buyer": {
+      "name": "Kárpát Consulting Kft.",
+      "tax_number": "32780945-2-41",
+      "eu_vat_number": "HU32780945",
+      "address": "1204 Budapest, Liget sor 55. 8/23.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 115800,
+        "vat_rate": "TAM",
+        "net_amount": 115800,
+        "vat_amount": 0,
+        "gross_amount": 115800
+      }
+    ],
+    "total_net": 115800,
+    "total_vat": 0,
+    "total_gross": 115800
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.6907632048275367,
+      "blur": 0.644275194673505,
+      "noise": 0.0691195215012862,
+      "jpeg_quality": 37
+    },
+    "label": "66326819d8218244"
+  },
+  "spot_check": false,
+  "excluded": false
+}

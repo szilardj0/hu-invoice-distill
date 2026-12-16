@@ -1,0 +1,145 @@
+{
+  "id": "hm-139",
+  "source": "card",
+  "layout": "L28",
+  "category": "long",
+  "record_id": "rec-2000005",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2024-000129",
+    "invoice_type": "normal",
+    "issue_date": "2024-06-21",
+    "delivery_date": "2024-06-18",
+    "due_date": "2024-06-29",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fülöp Krisztina e.v.",
+      "tax_number": "89234914-2-23",
+      "eu_vat_number": "HU89234914",
+      "address": "6500 Baja, Hunyadi János utca 53.",
+      "bank_account": "10765621-18396157-79272997"
+    },
+    "buyer": {
+      "name": "Papp Mária",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Liget sor 133. 4/11.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 8,
+        "unit": "csomag",
+        "unit_price_net": 15500,
+        "vat_rate": "27",
+        "net_amount": 124000,
+        "vat_amount": 33480,
+        "gross_amount": 157480
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 4860,
+        "vat_rate": "5",
+        "net_amount": 4860,
+        "vat_amount": 243,
+        "gross_amount": 5103
+      },
+      {
+        "description": "Kenyér",
+        "quantity": 149,
+        "unit": "kg",
+        "unit_price_net": 989,
+        "vat_rate": "18",
+        "net_amount": 147361,
+        "vat_amount": 26525,
+        "gross_amount": 173886
+      },
+      {
+        "description": "Napilap",
+        "quantity": 182,
+        "unit": "db",
+        "unit_price_net": 455,
+        "vat_rate": "0",
+        "net_amount": 82810,
+        "vat_amount": 0,
+        "gross_amount": 82810
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 3,
+        "unit": "doboz",
+        "unit_price_net": 9020,
+        "vat_rate": "27",
+        "net_amount": 27060,
+        "vat_amount": 7306,
+        "gross_amount": 34366
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 6,
+        "unit": "l",
+        "unit_price_net": 2190,
+        "vat_rate": "27",
+        "net_amount": 13140,
+        "vat_amount": 3548,
+        "gross_amount": 16688
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 53600,
+        "vat_rate": "27",
+        "net_amount": 53600,
+        "vat_amount": 14472,
+        "gross_amount": 68072
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 156,
+        "unit": "db",
+        "unit_price_net": 65,
+        "vat_rate": "5",
+        "net_amount": 10140,
+        "vat_amount": 507,
+        "gross_amount": 10647
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 4,
+        "unit": "pár",
+        "unit_price_net": 1110,
+        "vat_rate": "27",
+        "net_amount": 4440,
+        "vat_amount": 1199,
+        "gross_amount": 5639
+      }
+    ],
+    "total_net": 467411,
+    "total_vat": 87280,
+    "total_gross": 554691
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "17a83ff4c2b2c609"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "a63366b35571b7f3"
+  },
+  "spot_check": true,
+  "excluded": false
+}

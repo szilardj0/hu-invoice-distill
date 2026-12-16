@@ -1,0 +1,21 @@
+Vevő                                                                                         Kiss Adatkezelő Kft.
+Thamesford Components Ltd                                                                                     7632 Pécs,
+14 Riverside Way,                                                                              Kossuth Lajos utca 62.
+Reading RG1 8AA, Egyesült Királyság                                                            Adószám: 35462844-2-02
+                                                                                      Közösségi adószám: HU35462844
+                                                                         Bankszámla: HU06120642182342045400000000
+
+                                                                                              Kelt: 2026. március 24.
+Számla                                                                                Teljesítés: 2026. március 24.
+                                                                                 Fizetési határidő: 2026. május 8.
+                                                                                           Számlaszám: INV-2026-4668
+Ssz.                Megnevezés                 Egységár      Menny.     Nettó      Fizetési mód      : Banki
+  1   Exporthoz kapcsolódó fuvarozás              545,62   1 alkalom   545,62                          átutalás
+      ÁFA NAM: 0 · bruttó: 545,62
+                                                                                   Nettó             : 545,62
+                                                                                   összesen(+)
+                                                                                   ÁFA(+)            : 0
+
+                                                                                   FIZETENDŐ(=)      : 545,62 EUR
+
+                             Egyéb nemzetközi ügylethez kapcsolódó adómentesség.

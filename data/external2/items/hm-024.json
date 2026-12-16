@@ -1,0 +1,85 @@
+{
+  "id": "hm-024",
+  "source": "card",
+  "layout": "L22",
+  "category": "private_buyer",
+  "record_id": "rec-2000029",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "MTX/2024/7545",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-07",
+    "delivery_date": "2024-05-07",
+    "due_date": "2024-05-22",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Hegyalja Tanácsadó Kft.",
+      "tax_number": "10709432-2-41",
+      "eu_vat_number": null,
+      "address": "1115 Budapest, Vörösmarty tér 158.",
+      "bank_account": "10983322-04147208"
+    },
+    "buyer": {
+      "name": "Takács Eszter",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1018 Budapest, Liget sor 6.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 4930,
+        "vat_rate": "27",
+        "net_amount": 4930,
+        "vat_amount": 1331,
+        "gross_amount": 6261
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 51000,
+        "vat_rate": "27",
+        "net_amount": 102000,
+        "vat_amount": 27540,
+        "gross_amount": 129540
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 42300,
+        "vat_rate": "27",
+        "net_amount": 84600,
+        "vat_amount": 22842,
+        "gross_amount": 107442
+      }
+    ],
+    "total_net": 191530,
+    "total_vat": 51713,
+    "total_gross": 243243
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.4616143917697526,
+      "blur": 0.8086782716761576,
+      "noise": 0.096512518571878,
+      "jpeg_quality": 67
+    },
+    "label": "fc4881d641df56f7"
+  },
+  "spot_check": false,
+  "excluded": false
+}

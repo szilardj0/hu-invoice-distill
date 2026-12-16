@@ -1,0 +1,91 @@
+{
+  "id": "hm-179",
+  "source": "card",
+  "layout": "L30",
+  "category": "private_buyer",
+  "record_id": "rec-2000084",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-MTX-2025-4133",
+    "invoice_type": "normal",
+    "issue_date": "2025-12-09",
+    "delivery_date": "2025-12-08",
+    "due_date": "2025-12-17",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kristály Informatikai Kft.",
+      "tax_number": "29279775-2-41",
+      "eu_vat_number": "HU29279775",
+      "address": "1237 Budapest, Damjanich utca 110.",
+      "bank_account": "10331433-80198619"
+    },
+    "buyer": {
+      "name": "Szalai Judit",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6500 Baja, Vörösmarty tér 79.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Monitor 27\"",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 141400,
+        "vat_rate": "27",
+        "net_amount": 1696800,
+        "vat_amount": 458136,
+        "gross_amount": 2154936
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 203800,
+        "vat_rate": "27",
+        "net_amount": 203800,
+        "vat_amount": 55026,
+        "gross_amount": 258826
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 41600,
+        "vat_rate": "27",
+        "net_amount": 41600,
+        "vat_amount": 11232,
+        "gross_amount": 52832
+      }
+    ],
+    "total_net": 1942200,
+    "total_vat": 524394,
+    "total_gross": 2466594
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "91905f33b6c67931"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -0.5507796055445525,
+      "blur": 0.9370968152867769,
+      "noise": 0.10096794976594378,
+      "jpeg_quality": 43
+    },
+    "label": "77345b9f7a65eeb2"
+  },
+  "spot_check": true,
+  "excluded": false
+}

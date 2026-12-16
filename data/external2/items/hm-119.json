@@ -1,0 +1,79 @@
+{
+  "id": "hm-119",
+  "source": "card",
+  "layout": "L27",
+  "category": "domestic_normal",
+  "record_id": "rec-2000025",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2026/08140",
+    "invoice_type": "normal",
+    "issue_date": "2026-07-18",
+    "delivery_date": "2026-07-13",
+    "due_date": "2026-09-16",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Délibáb Konyha Kft.",
+      "tax_number": "11008947-2-41",
+      "eu_vat_number": "HU11008947",
+      "address": "1087 Budapest, Arany János utca 117. 7/10.",
+      "bank_account": "12039072-57295924-03151706"
+    },
+    "buyer": {
+      "name": "Tisza Web Bt.",
+      "tax_number": "23097982-2-08",
+      "eu_vat_number": null,
+      "address": "9027 Győr, Dózsa György út 4.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üdítőital",
+        "quantity": 14,
+        "unit": "db",
+        "unit_price_net": 1090,
+        "vat_rate": "5",
+        "net_amount": 15260,
+        "vat_amount": 763,
+        "gross_amount": 16023
+      },
+      {
+        "description": "Kávé",
+        "quantity": 63,
+        "unit": "db",
+        "unit_price_net": 725,
+        "vat_rate": "5",
+        "net_amount": 45675,
+        "vat_amount": 2284,
+        "gross_amount": 47959
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 6,
+        "unit": "adag",
+        "unit_price_net": 3780,
+        "vat_rate": "5",
+        "net_amount": 22680,
+        "vat_amount": 1134,
+        "gross_amount": 23814
+      }
+    ],
+    "total_net": 83615,
+    "total_vat": 4181,
+    "total_gross": 87796
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "262c05fc4536e5fe"
+  },
+  "spot_check": false,
+  "excluded": false
+}

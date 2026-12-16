@@ -1,0 +1,65 @@
+{
+  "id": "hm-180",
+  "source": "card",
+  "layout": "L30",
+  "category": "missing_optional",
+  "record_id": "rec-2000144",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-DTK-2024-2734",
+    "invoice_type": "normal",
+    "issue_date": "2024-02-22",
+    "delivery_date": null,
+    "due_date": "2024-03-08",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Duna Nagykereskedelmi Kft.",
+      "tax_number": "35508702-2-42",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "10344002-47250468"
+    },
+    "buyer": {
+      "name": "Varga Mária e.v.",
+      "tax_number": "82072683-2-42",
+      "eu_vat_number": null,
+      "address": "1031 Budapest, Damjanich utca 86. 4/25.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kávéfőző",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 69100,
+        "vat_rate": "27",
+        "net_amount": 207300,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 207300,
+    "total_vat": 55971,
+    "total_gross": 263271
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 0.7219545837527623,
+      "blur": 0.5748291801048314,
+      "noise": 0.08903832486992411,
+      "jpeg_quality": 52
+    },
+    "label": "80c2ffb57773e449"
+  },
+  "spot_check": false,
+  "excluded": false
+}

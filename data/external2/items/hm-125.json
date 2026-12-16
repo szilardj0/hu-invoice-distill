@@ -1,0 +1,81 @@
+{
+  "id": "hm-125",
+  "source": "card",
+  "layout": "L27",
+  "category": "vat_exempt",
+  "record_id": "rec-2000079",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "2025-008501",
+    "invoice_type": "normal",
+    "issue_date": "2025-04-01",
+    "delivery_date": "2025-03-30",
+    "due_date": "2025-05-01",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Győri Ildikó e.v.",
+      "tax_number": "99732262-2-38",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Táncsics Mihály utca 70. 1/28.",
+      "bank_account": "11446358-93709622-54141179"
+    },
+    "buyer": {
+      "name": "Őrség Tanácsadó Kft.",
+      "tax_number": "26362942-2-05",
+      "eu_vat_number": "HU26362942",
+      "address": "3534 Miskolc, Madách Imre utca 62.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Lakásbérleti díj",
+        "quantity": 3,
+        "unit": "hó",
+        "unit_price_net": 258300,
+        "vat_rate": "TAM",
+        "net_amount": 774900,
+        "vat_amount": 0,
+        "gross_amount": 774900
+      },
+      {
+        "description": "Felnőttképzési tanfolyam",
+        "quantity": 3,
+        "unit": "fő",
+        "unit_price_net": 95900,
+        "vat_rate": "TAM",
+        "net_amount": 287700,
+        "vat_amount": 0,
+        "gross_amount": 287700
+      },
+      {
+        "description": "Nyelvóra",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 9430,
+        "vat_rate": "TAM",
+        "net_amount": 18860,
+        "vat_amount": 0,
+        "gross_amount": 18860
+      }
+    ],
+    "total_net": 1081460,
+    "total_vat": 0,
+    "total_gross": 1081460
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "4a9a1361989e2a97"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,24 @@
+Vevő
+Napfény Informatikai Kft.
+8000 Székesfehérvár,
+Szent István körút 114. 2/13.
+Adószám: 35180124-2-07
+Balaton Fuvarozó Bt.
+3100 Salgótarján,
+Kölcsey utca 130. 3/19.
+Adószám: 13179669-2-12
+SZÁMLA
+Kelt: 2026. június 3.
+Teljesítés: 2026. május 26.
+Fizetési határidő: 2026. augusztus 2.
+Számlaszám: 2026-003463
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Belföldi fuvardíj ÁFA 27% 330 85 km 28050
+2 Futárszolgálat ÁFA 27% 2120 12 csomag 25440
+3 Rakodási díj ÁFA 27% 6970 3 óra 20910
+4 Raktározás ÁFA 27% 4080 2 raklaphely 8160
+Nettó
+összesen(+) :82560
+ÁFA(+) :22292
+
+FIZETENDŐ(=) :104852 Ft

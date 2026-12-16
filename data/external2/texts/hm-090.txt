@@ -1,0 +1,39 @@
+                                                                                        Munka1
+Gulyás Pénzügyi Kft.
+Vevő:                      Fülöp Könyvelő Kft.    9024 Győr, Béke utca 57.
+Vevő adószáma:             12247035-2-08
+Eladó:                     1191 Budapest, Ipari park 70. 7/27.
+Eladó adószáma:            19938659-2-41
+
+Kelt:                      2026.03.19.
+Teljesítés:                2026.03.19.
+Számlaszám:                SZ-2026/00623
+Fizetési határidő:         2026.04.18.
+Fizetési mód:              Átutalás
+Pénznem:                   Ft
+Bankszámla:                10729966-04389107
+
+Számla
+
+Ssz.                       Megnevezés             Mennyiség     Egység                     Nettó egységárÁFA kulcs                Nettó                  ÁFA            Bruttó
+
+                           Üzleti terv
+1                          készítése              2             db                         632 100         27%                    1 264 200              341 334        1 605 534
+2                          Jogi tanácsadás        10            óra                        31 000          27%                    310 000                83 700         393 700
+3                          Bérszámfejtés          1             fő                         4 410           27%                    4 410                  1 191          5 601
+4                          Könyvelési díj         1             hó                         242 100         27%                    242 100                65 367         307 467
+                           Pénzügyi
+5                          tanácsadás             20            óra                        34 200          27%                    684 000                184 680        868 680
+
+                           Adóbevallás
+6                          elkészítése            6             db                         87 500          27%                    525 000                141 750        666 750
+7                          Bor 0,75 l             2             üveg                       4 660           27%                    9 320                  2 516          11 836
+8                          Szoftverfejlesztés     8             óra                        17 700          27%                    141 600                38 232         179 832
+9                          Napilap                56            db                         374             0%                     20 944                 0              20 944
+10                         Belföldi fuvardíj      12            km                         308             27%                    3 696                  998            4 694
+
+Nettó összesen:            3 205 270
+ÁFA összesen:              859 768
+Fizetendő:                 4 065 038 Ft
+
+                                                                                         1. oldal

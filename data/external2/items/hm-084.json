@@ -1,0 +1,67 @@
+{
+  "id": "hm-084",
+  "source": "card",
+  "layout": "L25",
+  "category": "foreign_currency",
+  "record_id": "rec-2000067",
+  "notes": [
+    "Adómentes termékexport (Áfa tv. 98. §)."
+  ],
+  "invoice": {
+    "invoice_number": "PRM202409594",
+    "invoice_type": "normal",
+    "issue_date": "2024-10-29",
+    "delivery_date": "2024-10-24",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "EUR",
+    "seller": {
+      "name": "Veres József e.v.",
+      "tax_number": "96260854-2-29",
+      "eu_vat_number": "HU96260854",
+      "address": "4025 Debrecen, Rózsa utca 52. 4/29.",
+      "bank_account": "HU83120455966848516000000000"
+    },
+    "buyer": {
+      "name": "Lakeshore Supply LLC",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2200 Lakeview Ave, Chicago, IL 60614, USA",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 46.09,
+        "vat_rate": "EAM",
+        "net_amount": 46.09,
+        "vat_amount": 0,
+        "gross_amount": 46.09
+      }
+    ],
+    "total_net": 46.09,
+    "total_vat": 0,
+    "total_gross": 46.09
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 0.45783053149639263,
+      "blur": 0.4371288845818575,
+      "noise": 0.05538970855548813,
+      "jpeg_quality": 42
+    },
+    "label": "e99f0379a094bbff"
+  },
+  "spot_check": false,
+  "excluded": false
+}

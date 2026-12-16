@@ -1,0 +1,65 @@
+{
+  "id": "hm-093",
+  "source": "card",
+  "layout": "L26",
+  "category": "domestic_normal",
+  "record_id": "rec-2000118",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-004451",
+    "invoice_type": "normal",
+    "issue_date": "2026-07-28",
+    "delivery_date": "2026-07-20",
+    "due_date": "2026-08-27",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bogdán Tamás e.v.",
+      "tax_number": "86739764-2-31",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Kölcsey utca 88.",
+      "bank_account": "11422181-96948939-43795348"
+    },
+    "buyer": {
+      "name": "Kovács Attila e.v.",
+      "tax_number": "66013549-2-43",
+      "eu_vat_number": null,
+      "address": "1149 Budapest, Madách Imre utca 135.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üdítőital",
+        "quantity": 22,
+        "unit": "db",
+        "unit_price_net": 537,
+        "vat_rate": "5",
+        "net_amount": 11814,
+        "vat_amount": 591,
+        "gross_amount": 12405
+      }
+    ],
+    "total_net": 11814,
+    "total_vat": 591,
+    "total_gross": 12405
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.4260750166772391,
+      "blur": 0.41866089474237544,
+      "noise": 0.10097118559979168,
+      "jpeg_quality": 43
+    },
+    "label": "6a9d974f86d9b52e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

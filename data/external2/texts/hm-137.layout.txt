@@ -1,0 +1,41 @@
+ Simon Logisztikai Kft.                                                                 SZÁMLA
+
+ 2600 Vác, Kölcsey utca 93.                                                         #INV-2024-9140
+
+                                                                                    Kelt: 2024-03-27
+
+
+                                                                                           14224 Ft
+
+
+
+
+ Rakodási díj                                                                                  11200
+
+ 1 óra × 11200 · ÁFA 27%: 3024 · bruttó: 14224                                           Bruttó: 14224
+
+
+
+
+                                                       NETTÓ ÖSSZESEN                          11200
+
+                                                                       ÁFA                      3024
+
+
+                                                               FIZETENDŐ                  14224 Ft
+
+
+
+
+
+
+
+VEVŐ                            ELADÓ                            MEGJEGYZÉS
+
+Vass Informatikai Bt.           Simon Logisztikai Kft.           Teljesítés: 2024-03-22
+7400 Kaposvár,                  2600 Vác,                        Fizetési határidő: 2024-04-26
+Jókai Mór utca 96. 2/3.         Kölcsey utca 93.                 Fizetési mód: Banki átutalás
+
+Adószám: 29108729-2-14          Adószám: 36998096-2-13
+                                Bankszámla: 16299890-
+                                59016272

@@ -1,0 +1,85 @@
+{
+  "id": "hm-143",
+  "source": "card",
+  "layout": "L28",
+  "category": "domestic_normal",
+  "record_id": "rec-2000047",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-HSZ-2026-3528",
+    "invoice_type": "normal",
+    "issue_date": "2026-01-12",
+    "delivery_date": "2026-01-07",
+    "due_date": "2026-03-13",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Dráva Bisztró Kft.",
+      "tax_number": "33109589-2-05",
+      "eu_vat_number": null,
+      "address": "3527 Miskolc, Batthyány utca 19.",
+      "bank_account": "11742159-47129755"
+    },
+    "buyer": {
+      "name": "Boros József e.v.",
+      "tax_number": "92924471-2-43",
+      "eu_vat_number": null,
+      "address": "1168 Budapest, Kölcsey utca 89. 7/9.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 4,
+        "unit": "adag",
+        "unit_price_net": 5250,
+        "vat_rate": "5",
+        "net_amount": 21000,
+        "vat_amount": 1050,
+        "gross_amount": 22050
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 2,
+        "unit": "üveg",
+        "unit_price_net": 10200,
+        "vat_rate": "27",
+        "net_amount": 20400,
+        "vat_amount": 5508,
+        "gross_amount": 25908
+      },
+      {
+        "description": "Kávé",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 765,
+        "vat_rate": "5",
+        "net_amount": 4590,
+        "vat_amount": 230,
+        "gross_amount": 4820
+      }
+    ],
+    "total_net": 45990,
+    "total_vat": 6788,
+    "total_gross": 52778
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.270353219301374,
+      "blur": 0.888736430643569,
+      "noise": 0.08431076959210652,
+      "jpeg_quality": 59
+    },
+    "label": "4504f221ac2b3fb8"
+  },
+  "spot_check": false,
+  "excluded": false
+}

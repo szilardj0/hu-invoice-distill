@@ -1,0 +1,48 @@
+Számla  Kelt: 2026. augusztus 22.
+Köszönjük megrendelését! Oldal 1 / 1
+
+
+Vevő
+Wisła Dystrybucja Sp. z
+o.o.
+ul. Grodzka 22,
+31-006 Kraków,
+Lengyelország
+  Eladó
+Somogyi és Társa Kft.
+2600 Vác,
+Hunyadi János utca 22.
+
+Közösségi adószám:
+PL8173881018
+ Adószám: 30443378-2-13
+Közösségi adószám: HU30443378
+
+Számlaszám: 2026-005985
+Teljesítés: 2026. augusztus 22.
+Fizetési határidő: 2026. augusztus 22.
+Fizetés
+Fizetési mód: Kártya
+Pénznem: Ft
+Bankszámla
+10865776-42971155
+
+Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti.
+
+
+Ssz. ÁFA Megnevezés Egységár Mennyiség Nettó ár
+1 EUFAD37: 0
+bruttó 23550
+Szoftverfejlesztési szolgáltatás 15700 1,5 óra 23550
+2 EUFAD37: 0
+bruttó 99960
+Fordítás 8330 12 oldal 99960
+3 EUFAD37: 0
+bruttó 43800
+Marketing tanácsadás 14600 3 óra 43800
+4 EUFAD37: 0
+bruttó 118500
+Mérnöki tervezés 23700 5 óra 118500
+ Nettó összesen 285810 Ft
+ ÁFA 0 Ft
+ Fizetendő 285810 Ft

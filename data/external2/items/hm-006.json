@@ -1,0 +1,103 @@
+{
+  "id": "hm-006",
+  "source": "card",
+  "layout": "L21",
+  "category": "vat_exempt",
+  "record_id": "rec-2000061",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "PRM202504052",
+    "invoice_type": "normal",
+    "issue_date": "2025-07-27",
+    "delivery_date": "2025-07-27",
+    "due_date": null,
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Balázs Ádám e.v.",
+      "tax_number": "69133330-1-25",
+      "eu_vat_number": null,
+      "address": "3530 Miskolc, Batthyány utca 141.",
+      "bank_account": "HU12103790041884456965244705"
+    },
+    "buyer": {
+      "name": "Katona Réka e.v.",
+      "tax_number": "97776682-2-36",
+      "eu_vat_number": null,
+      "address": "5000 Szolnok, Arany János utca 86.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szakkönyv",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 13600,
+        "vat_rate": "AAM",
+        "net_amount": 81600,
+        "vat_amount": 0,
+        "gross_amount": 81600
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 6,
+        "unit": "csomag",
+        "unit_price_net": 10700,
+        "vat_rate": "AAM",
+        "net_amount": 64200,
+        "vat_amount": 0,
+        "gross_amount": 64200
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 4950,
+        "vat_rate": "AAM",
+        "net_amount": 19800,
+        "vat_amount": 0,
+        "gross_amount": 19800
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 59800,
+        "vat_rate": "AAM",
+        "net_amount": 239200,
+        "vat_amount": 0,
+        "gross_amount": 239200
+      }
+    ],
+    "total_net": 404800,
+    "total_vat": 0,
+    "total_gross": 404800
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "ec1d328b169fafee"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -1.3198014665564113,
+      "blur": 0.31435443065436425,
+      "noise": 0.1006770423233719,
+      "jpeg_quality": 65
+    },
+    "label": "91b2e696282ecfce"
+  },
+  "spot_check": true,
+  "excluded": false
+}

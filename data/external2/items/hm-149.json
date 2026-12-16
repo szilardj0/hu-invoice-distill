@@ -1,0 +1,121 @@
+{
+  "id": "hm-149",
+  "source": "card",
+  "layout": "L29",
+  "category": "private_buyer",
+  "record_id": "rec-2000099",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2024/03058",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-10",
+    "delivery_date": "2024-09-10",
+    "due_date": "2024-09-10",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Gál József e.v.",
+      "tax_number": "93215233-2-43",
+      "eu_vat_number": null,
+      "address": "1136 Budapest, Bajcsy-Zsilinszky út 69.",
+      "bank_account": "11674814-73258927-19068296"
+    },
+    "buyer": {
+      "name": "Lukács Eszter",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "8000 Székesfehérvár, Kossuth Lajos utca 95.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Hálózati switch",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 122400,
+        "vat_rate": "27",
+        "net_amount": 979200,
+        "vat_amount": 264384,
+        "gross_amount": 1243584
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 12,
+        "unit": "hó",
+        "unit_price_net": 18800,
+        "vat_rate": "5",
+        "net_amount": 225600,
+        "vat_amount": 11280,
+        "gross_amount": 236880
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 12100,
+        "vat_rate": "27",
+        "net_amount": 72600,
+        "vat_amount": 19602,
+        "gross_amount": 92202
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 21800,
+        "vat_rate": "27",
+        "net_amount": 43600,
+        "vat_amount": 11772,
+        "gross_amount": 55372
+      },
+      {
+        "description": "Laptop",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 307800,
+        "vat_rate": "27",
+        "net_amount": 307800,
+        "vat_amount": 83106,
+        "gross_amount": 390906
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 77500,
+        "vat_rate": "27",
+        "net_amount": 387500,
+        "vat_amount": 104625,
+        "gross_amount": 492125
+      }
+    ],
+    "total_net": 2016300,
+    "total_vat": 494769,
+    "total_gross": 2511069
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "927f99636686f042"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.561208295357122,
+      "blur": 0.7330860281728713,
+      "noise": 0.1027298904662568,
+      "jpeg_quality": 52
+    },
+    "label": "7d4142b0a54692f9"
+  },
+  "spot_check": true,
+  "excluded": false
+}

@@ -1,0 +1,101 @@
+{
+  "id": "hm-030",
+  "source": "card",
+  "layout": "L22",
+  "category": "missing_optional",
+  "record_id": "rec-2000153",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "KSZ202608485",
+    "invoice_type": "normal",
+    "issue_date": "2026-07-27",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Zöldmező Kereskedelmi Kft.",
+      "tax_number": "35689544-2-06",
+      "eu_vat_number": "HU35689544",
+      "address": "6724 Szeged, Jókai Mór utca 149. 6/7.",
+      "bank_account": "10788464-97711872"
+    },
+    "buyer": {
+      "name": "Gulyás Anna",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1166 Budapest, Liget sor 146.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Sertéskaraj",
+        "quantity": 6,
+        "unit": "kg",
+        "unit_price_net": 3890,
+        "vat_rate": "5",
+        "net_amount": 23340,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 16600,
+        "vat_rate": "5",
+        "net_amount": 49800,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Kenyér",
+        "quantity": 178,
+        "unit": "kg",
+        "unit_price_net": 1060,
+        "vat_rate": "18",
+        "net_amount": 188680,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 2,
+        "unit": "l",
+        "unit_price_net": 1690,
+        "vat_rate": "27",
+        "net_amount": 3380,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 265200,
+    "total_vat": 38532,
+    "total_gross": 303732
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "14d381d23faea239"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.0769954722427184,
+      "blur": 0.8900525575739913,
+      "noise": 0.10052453635328187,
+      "jpeg_quality": 52
+    },
+    "label": "5753a289242bf5d0"
+  },
+  "spot_check": true,
+  "excluded": false
+}

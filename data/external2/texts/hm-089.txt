@@ -1,0 +1,43 @@
+Munkal
+Kelemen Vendéglátó Zrt.
+
+Vevő: Kőris Építőipari Bt. 1203 Budapest, Arany János utca 83.
+
+Vevő adószáma: 17533069-2-43
+
+Eladó: 1112 Budapest, Bem József utca 86.
+
+Eladó adószáma: 24574439-2-43
+
+Kelt: 2025.11.06.
+
+Teljesítés: 2025.11.01.
+
+Számlaszám: INV-2025-6357
+
+Fizetési határidő: 2025.12.21.
+
+Fizetési mód: Átutalás
+
+Pénznem: Ft
+
+Bankszámla: 10419674-03561432
+
+SZAMLA
+
+Ssz. Megnevezés Mennyiség Egység Nettó egységé ÁFA kulcs Nettó ÁFA Bruttó
+
+1 Kávé 86 db 966 59 83 076 4 154 87 230
+Rendezvény
+
+sa catering 3 fő 7 200 590 21600 1080 22680
+
+3 Üdítőital 53 db 739 59 39 167 1958 41 125
+
+Nettó összesen: 143 843
+
+ÁFA összesen: 7 192
+
+Fizetendő: 151.035.Ft
+
+1. oldal

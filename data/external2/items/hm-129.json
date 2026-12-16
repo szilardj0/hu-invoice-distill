@@ -1,0 +1,85 @@
+{
+  "id": "hm-129",
+  "source": "card",
+  "layout": "L28",
+  "category": "private_buyer",
+  "record_id": "rec-2000106",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-001726",
+    "invoice_type": "normal",
+    "issue_date": "2026-10-22",
+    "delivery_date": "2026-10-22",
+    "due_date": "2026-12-21",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehér Nagykereskedelmi Kft.",
+      "tax_number": "26633174-2-13",
+      "eu_vat_number": "HU26633174",
+      "address": "2000 Szentendre, Madách Imre utca 131.",
+      "bank_account": "10761861-10717284-07432136"
+    },
+    "buyer": {
+      "name": "Pásztor Tímea",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6001 Kecskemét, Arany János utca 141.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 12,
+        "unit": "pár",
+        "unit_price_net": 2080,
+        "vat_rate": "27",
+        "net_amount": 24960,
+        "vat_amount": 6739,
+        "gross_amount": 31699
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 3,
+        "unit": "l",
+        "unit_price_net": 1370,
+        "vat_rate": "27",
+        "net_amount": 4110,
+        "vat_amount": 1110,
+        "gross_amount": 5220
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 1,
+        "unit": "kg",
+        "unit_price_net": 2420,
+        "vat_rate": "5",
+        "net_amount": 2420,
+        "vat_amount": 121,
+        "gross_amount": 2541
+      }
+    ],
+    "total_net": 31490,
+    "total_vat": 7970,
+    "total_gross": 39460
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 0.14210379945371443,
+      "blur": 0.576288156317834,
+      "noise": 0.10701260118518263,
+      "jpeg_quality": 57
+    },
+    "label": "4dcd0026d953bea1"
+  },
+  "spot_check": false,
+  "excluded": false
+}

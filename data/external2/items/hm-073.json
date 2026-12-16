@@ -1,0 +1,131 @@
+{
+  "id": "hm-073",
+  "source": "card",
+  "layout": "L25",
+  "category": "domestic_normal",
+  "record_id": "rec-2000142",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2026-9780",
+    "invoice_type": "normal",
+    "issue_date": "2026-01-24",
+    "delivery_date": "2026-01-19",
+    "due_date": "2026-01-24",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehérló Bisztró Bt.",
+      "tax_number": "10652505-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Madách Imre utca 152.",
+      "bank_account": "HU87120811037098934800000000"
+    },
+    "buyer": {
+      "name": "Fehér Építő Zrt.",
+      "tax_number": "13729934-2-20",
+      "eu_vat_number": null,
+      "address": "8900 Zalaegerszeg, Madách Imre utca 99.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szállás",
+        "quantity": 6,
+        "unit": "éj",
+        "unit_price_net": 29100,
+        "vat_rate": "18",
+        "net_amount": 174600,
+        "vat_amount": 31428,
+        "gross_amount": 206028
+      },
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 74,
+        "unit": "db",
+        "unit_price_net": 1230,
+        "vat_rate": "27",
+        "net_amount": 91020,
+        "vat_amount": 24575,
+        "gross_amount": 115595
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 0.5,
+        "unit": "óra",
+        "unit_price_net": 15500,
+        "vat_rate": "27",
+        "net_amount": 7750,
+        "vat_amount": 2093,
+        "gross_amount": 9843
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 1,
+        "unit": "adag",
+        "unit_price_net": 5260,
+        "vat_rate": "5",
+        "net_amount": 5260,
+        "vat_amount": 263,
+        "gross_amount": 5523
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 60,
+        "unit": "db",
+        "unit_price_net": 634,
+        "vat_rate": "5",
+        "net_amount": 38040,
+        "vat_amount": 1902,
+        "gross_amount": 39942
+      },
+      {
+        "description": "Kávé",
+        "quantity": 111,
+        "unit": "db",
+        "unit_price_net": 897,
+        "vat_rate": "5",
+        "net_amount": 99567,
+        "vat_amount": 4978,
+        "gross_amount": 104545
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 4,
+        "unit": "üveg",
+        "unit_price_net": 3810,
+        "vat_rate": "27",
+        "net_amount": 15240,
+        "vat_amount": 4115,
+        "gross_amount": 19355
+      }
+    ],
+    "total_net": 431477,
+    "total_vat": 69354,
+    "total_gross": 500831
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "28644f161e850f2b"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 0.2825213099108237,
+      "blur": 0.7639528861963332,
+      "noise": 0.10948490024648691,
+      "jpeg_quality": 45
+    },
+    "label": "f69c4979267486df"
+  },
+  "spot_check": true,
+  "excluded": false
+}

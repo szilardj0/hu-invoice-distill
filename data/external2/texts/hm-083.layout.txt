@@ -1,0 +1,39 @@
+                                                                                        Munka1
+Kék Madár Web Kft.
+Vevő:                      Fodor Mária           8800 Nagykanizsa, Fő utca 131.
+
+Eladó:                     3100 Salgótarján, Hunyadi János utca 142.
+Eladó adószáma:            10473854-2-12
+
+Kelt:                      2026.02.05.
+Teljesítés:                2026.01.28.
+Számlaszám:                E-VSZ-2026-2279
+Fizetési határidő:         2026.03.07.
+Fizetési mód:              Kompenzáció
+Pénznem:                   Ft
+Bankszámla:                11468035-15404534
+
+Számla
+
+Ssz.                       Megnevezés            Mennyiség      Egység                     Nettó egységárÁFA kulcs                Nettó                 ÁFA            Bruttó
+1                          Szoftverfejlesztés    1              óra                        18 400          27%                    18 400                4 968          23 368
+
+2                          Internet-hozzáférés   1              hó                         26 700          5%                     26 700                1 335          28 035
+
+                           Informatikai
+3                          tanácsadás            2              óra                        20 800          27%                    41 600                11 232         52 832
+4                          Laptop                20             db                         490 600         27%                    9 812 000             2 649 240      12 461 240
+
+                           Irodai
+5                          szoftverlicenc        3              db                         65 300          27%                    195 900               52 893         248 793
+                           Rendszerüzemeltet
+6                          és                    1              hó                         263 500         27%                    263 500               71 145         334 645
+                           Adatmentés
+7                          felhőben              20             hó                         53 700          27%                    1 074 000             289 980        1 363 980
+
+Nettó összesen:            11 432 100
+ÁFA összesen:              3 080 793
+Fizetendő:                 14 512 893 Ft
+
+
+                                                                                        1. oldal

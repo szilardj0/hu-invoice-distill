@@ -1,0 +1,47 @@
+Számla  Kelt: 2025. július 28.
+Köszönjük megrendelését! Oldal 1 / 1
+
+
+Vevő
+Vass Kisker Kft.
+1012 Budapest,
+Ipari park 118.
+  Eladó
+Sárga Rigó Rendszerház Kft.
+1049 Budapest,
+Kazinczy utca 112.
+Adószám: 34281332-2-
+42
+ Adószám: 20137278-1-43
+
+Számlaszám: 2025-000901
+Teljesítés: 2025. július 23.
+Fizetési határidő: 2025. augusztus 12.
+Fizetés
+Fizetési mód: Banki átutalás
+Pénznem: Ft
+Bankszámla
+HU42104674718242581572718237
+
+Alanyi adómentes.
+
+
+Ssz. ÁFA Megnevezés Egységár Mennyiség Nettó ár
+1 AAM: 0
+bruttó 191000
+Rendszerüzemeltetés 95500 2 hó 191000
+2 AAM: 0
+bruttó 786000
+Monitor 27" 65500 12 db 786000
+3 AAM: 0
+bruttó 160800
+Informatikai tanácsadás 26800 6 óra 160800
+4 AAM: 0
+bruttó 284400
+Szoftverfejlesztés 23700 12 óra 284400
+5 AAM: 0
+bruttó 38800
+Webtárhely-szolgáltatás 19400 2 hó 38800
+ Nettó összesen 1461000 Ft
+ ÁFA 0 Ft
+ Fizetendő 1461000 Ft

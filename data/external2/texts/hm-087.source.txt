@@ -1,0 +1,20 @@
+ Munka1
+Varga és Társa Bt.
+Vevő: Biró Szaküzlet Kft. 3100 Salgótarján, Béke utca 150.
+Vevő adószáma: 21998894-2-12
+Eladó:
+Eladó adószáma: 33848507-2-06
+Kelt: 2024.05.08.
+Teljesítés: 2024.05.05.
+Számlaszám: ABC/2024/9128
+Fizetési határidő: 2024.06.22.
+Pénznem: Ft
+Bankszámla: 10753297-31381213
+Számla
+Ssz. Megnevezés Mennyiség Egység Nettó egységárÁFA kulcs Nettó ÁFA Bruttó
+1 Kenyér 152 1 520 18% 231 040
+2 Friss tojás 139 120 5% 16 680
+Nettó összesen: 247 720
+ÁFA összesen: 42 421
+Fizetendő: 290 141 Ft
+ 1. oldal

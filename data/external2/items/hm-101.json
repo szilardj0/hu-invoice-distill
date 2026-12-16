@@ -1,0 +1,121 @@
+{
+  "id": "hm-101",
+  "source": "card",
+  "layout": "L26",
+  "category": "domestic_normal",
+  "record_id": "rec-2000089",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2026/01352",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-11",
+    "delivery_date": "2026-06-11",
+    "due_date": "2026-06-11",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Balogh Erzsébet e.v.",
+      "tax_number": "67034345-2-27",
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Hunyadi János utca 153.",
+      "bank_account": "12047244-54806276-32094332"
+    },
+    "buyer": {
+      "name": "Balaton Tetőfedő Kft.",
+      "tax_number": "32641352-2-13",
+      "eu_vat_number": null,
+      "address": "2000 Szentendre, Béke utca 99.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kenyér",
+        "quantity": 12.5,
+        "unit": "kg",
+        "unit_price_net": 1010,
+        "vat_rate": "18",
+        "net_amount": 12625,
+        "vat_amount": 2273,
+        "gross_amount": 14898
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 10,
+        "unit": "kg",
+        "unit_price_net": 2720,
+        "vat_rate": "5",
+        "net_amount": 27200,
+        "vat_amount": 1360,
+        "gross_amount": 28560
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 12,
+        "unit": "csomag",
+        "unit_price_net": 14400,
+        "vat_rate": "27",
+        "net_amount": 172800,
+        "vat_amount": 46656,
+        "gross_amount": 219456
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 8150,
+        "vat_rate": "5",
+        "net_amount": 81500,
+        "vat_amount": 4075,
+        "gross_amount": 85575
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": 3.25,
+        "unit": "l",
+        "unit_price_net": 1340,
+        "vat_rate": "27",
+        "net_amount": 4355,
+        "vat_amount": 1176,
+        "gross_amount": 5531
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 120,
+        "unit": "db",
+        "unit_price_net": 84,
+        "vat_rate": "5",
+        "net_amount": 10080,
+        "vat_amount": 504,
+        "gross_amount": 10584
+      }
+    ],
+    "total_net": 308560,
+    "total_vat": 56044,
+    "total_gross": 364604
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "a8a0f418d4bb00f2"
+    }
+  ],
+  "comment": "Checker warning from the pypdf split of a right-aligned date (L26); the model input contains every date readably: kept.",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -1.232770739988116,
+      "blur": 0.9586881569439081,
+      "noise": 0.08830823505374942,
+      "jpeg_quality": 68
+    },
+    "label": "74840b5b960999e0"
+  },
+  "spot_check": true,
+  "excluded": false
+}

@@ -1,0 +1,67 @@
+{
+  "id": "hm-140",
+  "source": "card",
+  "layout": "L28",
+  "category": "foreign_currency",
+  "record_id": "rec-2000252",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "2024-000958",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-01",
+    "delivery_date": "2024-03-31",
+    "due_date": null,
+    "payment_method": "cash",
+    "currency": "EUR",
+    "seller": {
+      "name": "Dráva Nagykereskedelmi Kft.",
+      "tax_number": "14969102-2-42",
+      "eu_vat_number": null,
+      "address": "1207 Budapest, Vörösmarty tér 113. 7/15.",
+      "bank_account": "HU37101828996519243097474975"
+    },
+    "buyer": {
+      "name": "Limmat Präzision AG",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Seestrasse 88, 8002 Zürich, Svájc",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 57.85,
+        "vat_rate": "HO",
+        "net_amount": 289.25,
+        "vat_amount": 0,
+        "gross_amount": 289.25
+      }
+    ],
+    "total_net": 289.25,
+    "total_vat": 0,
+    "total_gross": 289.25
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -1.0497177151971155,
+      "blur": 0.38756350721734484,
+      "noise": 0.09638523889459506,
+      "jpeg_quality": 71
+    },
+    "label": "d37e8baf06724ebc"
+  },
+  "spot_check": false,
+  "excluded": false
+}

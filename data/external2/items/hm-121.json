@@ -1,0 +1,119 @@
+{
+  "id": "hm-121",
+  "source": "card",
+  "layout": "L27",
+  "category": "missing_optional",
+  "record_id": "rec-2000022",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK/2024/3415",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-14",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Kristály Tanácsadó Kft.",
+      "tax_number": "29072396-2-13",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Csillag Catering Bt.",
+      "tax_number": "37447593-2-03",
+      "eu_vat_number": null,
+      "address": "6500 Baja, Ady Endre utca 146.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 44800,
+        "vat_rate": "27",
+        "net_amount": 89600,
+        "vat_amount": 24192,
+        "gross_amount": 113792
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 22800,
+        "vat_rate": "27",
+        "net_amount": 136800,
+        "vat_amount": 36936,
+        "gross_amount": 173736
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 41900,
+        "vat_rate": "27",
+        "net_amount": 41900,
+        "vat_amount": 11313,
+        "gross_amount": 53213
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 110800,
+        "vat_rate": "27",
+        "net_amount": 443200,
+        "vat_amount": 119664,
+        "gross_amount": 562864
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 3,
+        "unit": "fő",
+        "unit_price_net": 7700,
+        "vat_rate": "27",
+        "net_amount": 23100,
+        "vat_amount": 6237,
+        "gross_amount": 29337
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 308000,
+        "vat_rate": "27",
+        "net_amount": 616000,
+        "vat_amount": 166320,
+        "gross_amount": 782320
+      },
+      {
+        "description": "Kőműves munka",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 9460,
+        "vat_rate": "27",
+        "net_amount": 9460,
+        "vat_amount": 2554,
+        "gross_amount": 12014
+      }
+    ],
+    "total_net": 1360060,
+    "total_vat": 367216,
+    "total_gross": 1727276
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "39ec8a7794c9717e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,79 @@
+{
+  "id": "hm-035",
+  "source": "card",
+  "layout": "L22",
+  "category": "domestic_normal",
+  "record_id": "rec-2000058",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2026-8903",
+    "invoice_type": "normal",
+    "issue_date": "2026-10-21",
+    "delivery_date": "2026-10-21",
+    "due_date": "2026-10-21",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Duna Vendéglátó Kft.",
+      "tax_number": "36280382-2-43",
+      "eu_vat_number": "HU36280382",
+      "address": "1197 Budapest, Táncsics Mihály utca 70.",
+      "bank_account": "16220173-48686912"
+    },
+    "buyer": {
+      "name": "Kelemen és Társa Kft.",
+      "tax_number": "24903196-2-11",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Vörösmarty tér 15. 8/30.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 86,
+        "unit": "db",
+        "unit_price_net": 1410,
+        "vat_rate": "27",
+        "net_amount": 121260,
+        "vat_amount": 32740,
+        "gross_amount": 154000
+      },
+      {
+        "description": "Szállás",
+        "quantity": 2,
+        "unit": "éj",
+        "unit_price_net": 36200,
+        "vat_rate": "18",
+        "net_amount": 72400,
+        "vat_amount": 13032,
+        "gross_amount": 85432
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 2,
+        "unit": "fő",
+        "unit_price_net": 8920,
+        "vat_rate": "5",
+        "net_amount": 17840,
+        "vat_amount": 892,
+        "gross_amount": 18732
+      }
+    ],
+    "total_net": 211500,
+    "total_vat": 46664,
+    "total_gross": 258164
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "c09ae4fcb8449c1e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

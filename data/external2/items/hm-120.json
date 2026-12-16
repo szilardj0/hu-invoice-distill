@@ -1,0 +1,81 @@
+{
+  "id": "hm-120",
+  "source": "card",
+  "layout": "L27",
+  "category": "vat_exempt",
+  "record_id": "rec-2000094",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/05994",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-28",
+    "delivery_date": "2024-09-28",
+    "due_date": "2024-11-27",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Tölgy Rendszerház Kft.",
+      "tax_number": "10780772-2-41",
+      "eu_vat_number": "HU10780772",
+      "address": "1162 Budapest, Kazinczy utca 86.",
+      "bank_account": "10874640-40730017"
+    },
+    "buyer": {
+      "name": "Bogdán Kereskedelmi Kft.",
+      "tax_number": "11815138-2-20",
+      "eu_vat_number": null,
+      "address": "8800 Nagykanizsa, Petőfi Sándor utca 81.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Felnőttképzési tanfolyam",
+        "quantity": 3,
+        "unit": "fő",
+        "unit_price_net": 171900,
+        "vat_rate": "TAM",
+        "net_amount": 515700,
+        "vat_amount": 0,
+        "gross_amount": 515700
+      },
+      {
+        "description": "Gyógytorna",
+        "quantity": 12,
+        "unit": "alkalom",
+        "unit_price_net": 8080,
+        "vat_rate": "TAM",
+        "net_amount": 96960,
+        "vat_amount": 0,
+        "gross_amount": 96960
+      },
+      {
+        "description": "Fogorvosi kezelés",
+        "quantity": 5,
+        "unit": "alkalom",
+        "unit_price_net": 35500,
+        "vat_rate": "TAM",
+        "net_amount": 177500,
+        "vat_amount": 0,
+        "gross_amount": 177500
+      }
+    ],
+    "total_net": 790160,
+    "total_vat": 0,
+    "total_gross": 790160
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "7d5c9c01f5f65d81"
+  },
+  "spot_check": false,
+  "excluded": false
+}

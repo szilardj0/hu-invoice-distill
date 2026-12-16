@@ -1,0 +1,97 @@
+{
+  "id": "hm-014",
+  "source": "card",
+  "layout": "L21",
+  "category": "domestic_normal",
+  "record_id": "rec-2000006",
+  "notes": [
+    "Fordított adózás (Áfa tv. 142. §), az adót a vevő fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2026/07363",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-19",
+    "delivery_date": "2026-06-17",
+    "due_date": "2026-07-19",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Magyar és Társa Kft.",
+      "tax_number": "17933775-2-08",
+      "eu_vat_number": null,
+      "address": "9400 Sopron, Jókai Mór utca 23. 1/14.",
+      "bank_account": "HU82108052918459605700000000"
+    },
+    "buyer": {
+      "name": "Balog Pénzügyi Kft.",
+      "tax_number": "28691196-2-15",
+      "eu_vat_number": "HU28691196",
+      "address": "4400 Nyíregyháza, Deák Ferenc tér 66.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kerámia burkolólap",
+        "quantity": 3,
+        "unit": "m2",
+        "unit_price_net": 21900,
+        "vat_rate": "27",
+        "net_amount": 65700,
+        "vat_amount": 17739,
+        "gross_amount": 83439
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 4040,
+        "vat_rate": "27",
+        "net_amount": 48480,
+        "vat_amount": 13090,
+        "gross_amount": 61570
+      },
+      {
+        "description": "Festés, mázolás",
+        "quantity": 2,
+        "unit": "m2",
+        "unit_price_net": 2630,
+        "vat_rate": "FAD",
+        "net_amount": 5260,
+        "vat_amount": 0,
+        "gross_amount": 5260
+      },
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 6,
+        "unit": "alkalom",
+        "unit_price_net": 41100,
+        "vat_rate": "27",
+        "net_amount": 246600,
+        "vat_amount": 66582,
+        "gross_amount": 313182
+      }
+    ],
+    "total_net": 366040,
+    "total_vat": 97411,
+    "total_gross": 463451
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -0.3655953555722835,
+      "blur": 0.37054524884918333,
+      "noise": 0.05566520208856947,
+      "jpeg_quality": 59
+    },
+    "label": "efa84e28a200b757"
+  },
+  "spot_check": false,
+  "excluded": false
+}

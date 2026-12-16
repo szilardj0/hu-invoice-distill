@@ -1,0 +1,59 @@
+{
+  "id": "hm-033",
+  "source": "card",
+  "layout": "L22",
+  "category": "missing_optional",
+  "record_id": "rec-2000085",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "KSZ/2025/4847",
+    "invoice_type": "normal",
+    "issue_date": "2025-08-07",
+    "delivery_date": "2025-08-02",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Budai Eszter e.v.",
+      "tax_number": "78473139-2-28",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Délibáb Pénzügyi Bt.",
+      "tax_number": "33769664-2-42",
+      "eu_vat_number": null,
+      "address": "1037 Budapest, Arany János utca 41. 1/21.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 44800,
+        "vat_rate": "27",
+        "net_amount": 44800,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 44800,
+    "total_vat": 12096,
+    "total_gross": 56896
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "554dd2a3faca72ff"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,52 @@
+Munkal
+
+Fehérló Bisztró Bt.
+
+Vevő: Fehér Építő Zrt. 8900 Zalaegerszeg, Madách Imre utca 99.
+
+Vevő adószáma: 13729934-2-20
+
+Eladó: 3100 Salgótarján, Madách Imre utca 152.
+
+Eladó adószáma: 10652505-2-12
+
+Kelt: 2026.01.24.
+
+Teljesítés: 2026.01.19.
+
+Számlaszám: INV-2026-9780
+
+Fizetési határidő: 2026.01.24.
+
+Fizetési mód: Kártya
+
+Pénznem: Ft
+
+Bankszámla: HU87120811037098934800000000
+
+SZÁMLA
+
+Ssz. Megnevezés Mennyiség Egység Nettó egységé ÁFA kulcs Nettó ÁFA Bruttó
+
+1 Szállás 6 éj 29 100 189 174 600 31 428 206 028
+
+2 Sör 0,51 74 db 1230 279 91 020 24575 115 595
+
+3 Teremhasználat  0,5 óra 15 500 279 7750 2093 9 843
+Helyben
+
+4 fogyasztott menü 1 adag 5 260 59 5 260 263 5 523
+
+5 Üdítőital 60 db 634 59 38 040 1 902 39 942
+
+6 Kávé 111 db 897 59 99 567 4 978 104 545
+
+1 Bor 0,751 4 üveg 3 810 279 15 240 4115 19 355
+
+Nettó összesen: 431 477
+
+ÁFA összesen: 69 354
+
+Fizetendő: 500 831 Ft
+
+1. oldal

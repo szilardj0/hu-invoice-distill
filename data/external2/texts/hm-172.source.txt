@@ -1,0 +1,26 @@
+Számla
+Deák János e.v.
+INV-2024-2324
+Kelt: 2024. 09. 07.
+Teljesítés: 2024. 09. 07.
+Fizetési határidő: 2024. 09. 15.
+Szolgáltató
+Deák János e.v.
+1128 Budapest,
+Kazinczy utca 103. 3/28.
+Adószám: 73115289-2-43
+Vevő
+Szalai és Társa Bt.
+1069 Budapest,
+Ipari park 4.
+Adószám: 25592579-2-41
+MEGNEVEZÉS MENNY. EGYSÉGÁR ÖSSZEG
+Kávé
+ÁFA 5%: 4.060 · bruttó: 85.250 115 db 706 81.190
+Nettó összesen 81.190
+ÁFA 4.060
+Fizetendő 85.250 Ft
+Fizetési adatok
+Bankszámla: 12035418-03458354
+Fizetési mód: Utánvét
+Deák János e.v. · 1128 Budapest, Kazinczy utca 103. 3/28.

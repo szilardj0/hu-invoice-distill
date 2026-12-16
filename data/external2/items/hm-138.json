@@ -1,0 +1,89 @@
+{
+  "id": "hm-138",
+  "source": "card",
+  "layout": "L28",
+  "category": "domestic_normal",
+  "record_id": "rec-2000097",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2025-7888",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-21",
+    "delivery_date": "2025-02-21",
+    "due_date": "2025-04-07",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fodor Balázs e.v.",
+      "tax_number": "83128282-2-28",
+      "eu_vat_number": "HU83128282",
+      "address": "9400 Sopron, Zrínyi Miklós utca 50. 3/20.",
+      "bank_account": "11668211-81738940"
+    },
+    "buyer": {
+      "name": "Bogdán Konyha és Szolgáltató Kft.",
+      "tax_number": "15976376-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Batthyány utca 160.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 193,
+        "unit": "db",
+        "unit_price_net": 833,
+        "vat_rate": "27",
+        "net_amount": 160769,
+        "vat_amount": 43408,
+        "gross_amount": 204177
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 40100,
+        "vat_rate": "27",
+        "net_amount": 80200,
+        "vat_amount": 21654,
+        "gross_amount": 101854
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 2,
+        "unit": "fő",
+        "unit_price_net": 10700,
+        "vat_rate": "5",
+        "net_amount": 21400,
+        "vat_amount": 1070,
+        "gross_amount": 22470
+      },
+      {
+        "description": "Szállás",
+        "quantity": 10,
+        "unit": "éj",
+        "unit_price_net": 44900,
+        "vat_rate": "18",
+        "net_amount": 449000,
+        "vat_amount": 80820,
+        "gross_amount": 529820
+      }
+    ],
+    "total_net": 711369,
+    "total_vat": 146952,
+    "total_gross": 858321
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "cac96f455057be37"
+  },
+  "spot_check": false,
+  "excluded": false
+}

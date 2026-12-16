@@ -1,0 +1,65 @@
+{
+  "id": "hm-154",
+  "source": "card",
+  "layout": "L29",
+  "category": "domestic_normal",
+  "record_id": "rec-2000062",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "KSZ/2025/4258",
+    "invoice_type": "normal",
+    "issue_date": "2025-08-30",
+    "delivery_date": "2025-08-28",
+    "due_date": "2025-09-07",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kristály Bisztró és Szolgáltató Kft.",
+      "tax_number": "30636118-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Széchenyi tér 150. 5/24.",
+      "bank_account": "10911365-67652326-27278702"
+    },
+    "buyer": {
+      "name": "Kék Madár Nagykereskedelmi Kft.",
+      "tax_number": "37634313-2-41",
+      "eu_vat_number": "HU37634313",
+      "address": "1238 Budapest, Kölcsey utca 125. 7/14.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Teremhasználat",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 20400,
+        "vat_rate": "27",
+        "net_amount": 20400,
+        "vat_amount": 5508,
+        "gross_amount": 25908
+      }
+    ],
+    "total_net": 20400,
+    "total_vat": 5508,
+    "total_gross": 25908
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "8ba33ecee1edea76"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "f1e305df29a58d8f"
+  },
+  "spot_check": true,
+  "excluded": false
+}

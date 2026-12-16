@@ -1,0 +1,79 @@
+{
+  "id": "hm-026",
+  "source": "card",
+  "layout": "L22",
+  "category": "domestic_normal",
+  "record_id": "rec-2000104",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2025-2473",
+    "invoice_type": "normal",
+    "issue_date": "2025-02-01",
+    "delivery_date": "2025-02-01",
+    "due_date": "2025-04-02",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Varga Pénzügyi Bt.",
+      "tax_number": "14664144-2-42",
+      "eu_vat_number": "HU14664144",
+      "address": "1202 Budapest, Liget sor 57.",
+      "bank_account": "12033502-68769497"
+    },
+    "buyer": {
+      "name": "Rácz Réka e.v.",
+      "tax_number": "86911597-2-40",
+      "eu_vat_number": "HU86911597",
+      "address": "8900 Zalaegerszeg, Táncsics Mihály utca 49. 4/2.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 46000,
+        "vat_rate": "27",
+        "net_amount": 46000,
+        "vat_amount": 12420,
+        "gross_amount": 58420
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 6800,
+        "vat_rate": "27",
+        "net_amount": 6800,
+        "vat_amount": 1836,
+        "gross_amount": 8636
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 37500,
+        "vat_rate": "27",
+        "net_amount": 112500,
+        "vat_amount": 30375,
+        "gross_amount": 142875
+      }
+    ],
+    "total_net": 165300,
+    "total_vat": 44631,
+    "total_gross": 209931
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "e6208bcab53ad12f"
+  },
+  "spot_check": false,
+  "excluded": false
+}

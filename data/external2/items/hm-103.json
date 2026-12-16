@@ -1,0 +1,71 @@
+{
+  "id": "hm-103",
+  "source": "card",
+  "layout": "L26",
+  "category": "missing_optional",
+  "record_id": "rec-2000101",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2024-003511",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-23",
+    "delivery_date": null,
+    "due_date": "2024-08-07",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Sárga Rigó Kisker Kft.",
+      "tax_number": "32199628-2-07",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Madách Imre utca 148.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Lukács János e.v.",
+      "tax_number": "90890240-2-27",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Napilap",
+        "quantity": 93,
+        "unit": "db",
+        "unit_price_net": 413,
+        "vat_rate": "0",
+        "net_amount": 38409,
+        "vat_amount": 0,
+        "gross_amount": 38409
+      }
+    ],
+    "total_net": 38409,
+    "total_vat": 0,
+    "total_gross": 38409
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "69066e5e641c9c8f"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 1.3862595882860989,
+      "blur": 0.6043644788958351,
+      "noise": 0.10939009123689866,
+      "jpeg_quality": 38
+    },
+    "label": "bddca3b41d71fe54"
+  },
+  "spot_check": true,
+  "excluded": false
+}

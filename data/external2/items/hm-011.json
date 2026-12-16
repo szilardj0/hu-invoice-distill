@@ -1,0 +1,61 @@
+{
+  "id": "hm-011",
+  "source": "card",
+  "layout": "L21",
+  "category": "modifying",
+  "record_id": "rec-2000023",
+  "notes": [
+    "Az eredeti számla sorszáma: ABC202500757"
+  ],
+  "invoice": {
+    "invoice_number": "ABC202500857",
+    "invoice_type": "modifying",
+    "issue_date": "2025-06-30",
+    "delivery_date": null,
+    "due_date": "2025-07-08",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Pilis Kisker Kft.",
+      "tax_number": "23860386-2-06",
+      "eu_vat_number": null,
+      "address": "6723 Szeged, Kölcsey utca 63. 2/21.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "László Tibor",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "4400 Nyíregyháza, Vasút utca 138. 4/24.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Friss tojás",
+        "quantity": -18,
+        "unit": null,
+        "unit_price_net": 70,
+        "vat_rate": "5",
+        "net_amount": -1260,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": -1260,
+    "total_vat": -63,
+    "total_gross": -1323
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "385b2f634596b3a3"
+  },
+  "spot_check": false,
+  "excluded": false
+}

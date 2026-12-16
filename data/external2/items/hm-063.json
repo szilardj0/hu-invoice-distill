@@ -1,0 +1,61 @@
+{
+  "id": "hm-063",
+  "source": "card",
+  "layout": "L24",
+  "category": "storno",
+  "record_id": "rec-2000163",
+  "notes": [
+    "Az eredeti számla sorszáma: KSZ/2025/3917"
+  ],
+  "invoice": {
+    "invoice_number": "KSZ/2025/4094",
+    "invoice_type": "storno",
+    "issue_date": "2025-06-26",
+    "delivery_date": "2025-06-26",
+    "due_date": "2025-06-26",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pannon Informatikai Kft.",
+      "tax_number": "12318012-2-42",
+      "eu_vat_number": null,
+      "address": "1224 Budapest, Szent István körút 120. 3/15.",
+      "bank_account": "11741512-21823411"
+    },
+    "buyer": {
+      "name": "Hegedűs Krisztina e.v.",
+      "tax_number": "76784471-2-30",
+      "eu_vat_number": null,
+      "address": "3300 Eger, Vasút utca 131.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": -2,
+        "unit": "hó",
+        "unit_price_net": 89100,
+        "vat_rate": "27",
+        "net_amount": -178200,
+        "vat_amount": -48114,
+        "gross_amount": -226314
+      }
+    ],
+    "total_net": -178200,
+    "total_vat": -48114,
+    "total_gross": -226314
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "640d2f3714ddf624"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,77 @@
+{
+  "id": "hm-174",
+  "source": "card",
+  "layout": "L30",
+  "category": "modifying",
+  "record_id": "rec-2000236",
+  "notes": [
+    "Az eredeti számla sorszáma: 2025-008097"
+  ],
+  "invoice": {
+    "invoice_number": "2025-008211",
+    "invoice_type": "modifying",
+    "issue_date": "2025-03-05",
+    "delivery_date": "2025-03-03",
+    "due_date": "2025-03-20",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Rácz és Társa Bt.",
+      "tax_number": "23015445-2-08",
+      "eu_vat_number": null,
+      "address": "9400 Sopron, Ipari park 136. 5/29.",
+      "bank_account": "10468805-41227236-20064502"
+    },
+    "buyer": {
+      "name": "Somló Tanácsadó Bt.",
+      "tax_number": "35684491-2-16",
+      "eu_vat_number": null,
+      "address": "5000 Szolnok, Kossuth Lajos utca 5.",
+      "bank_account": "11647432-36577226"
+    },
+    "line_items": [
+      {
+        "description": "Raklap",
+        "quantity": -4,
+        "unit": "db",
+        "unit_price_net": 2740,
+        "vat_rate": "27",
+        "net_amount": -10960,
+        "vat_amount": -2959,
+        "gross_amount": -13919
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 5,
+        "unit": "csomag",
+        "unit_price_net": 3620,
+        "vat_rate": "27",
+        "net_amount": 18100,
+        "vat_amount": 4887,
+        "gross_amount": 22987
+      }
+    ],
+    "total_net": 7140,
+    "total_vat": 1928,
+    "total_gross": 9068
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.2133268078381445,
+      "blur": 0.9580306862594741,
+      "noise": 0.058945680720441124,
+      "jpeg_quality": 54
+    },
+    "label": "15af45973504ad59"
+  },
+  "spot_check": false,
+  "excluded": false
+}

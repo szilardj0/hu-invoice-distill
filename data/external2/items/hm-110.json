@@ -1,0 +1,61 @@
+{
+  "id": "hm-110",
+  "source": "card",
+  "layout": "L27",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000288",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "HSZ202602248",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-03",
+    "delivery_date": "2026-02-24",
+    "due_date": "2026-04-17",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Lukács Rendszerház és Szolgáltató Kft.",
+      "tax_number": "27375930-2-18",
+      "eu_vat_number": "HU27375930",
+      "address": "9700 Szombathely, Mártírok útja 47.",
+      "bank_account": "10884670-51113100"
+    },
+    "buyer": {
+      "name": "Nordlicht Medien GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE216031512",
+      "address": "Speicherstraße 21, 20457 Hamburg, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 89.19,
+        "vat_rate": "EUFAD37",
+        "net_amount": 89.19,
+        "vat_amount": 0,
+        "gross_amount": 89.19
+      }
+    ],
+    "total_net": 89.19,
+    "total_vat": 0,
+    "total_gross": 89.19
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "dc676b0564532e8e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

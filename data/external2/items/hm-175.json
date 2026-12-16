@@ -1,0 +1,65 @@
+{
+  "id": "hm-175",
+  "source": "card",
+  "layout": "L30",
+  "category": "domestic_normal",
+  "record_id": "rec-2000009",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2024/09680",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-22",
+    "delivery_date": "2024-07-22",
+    "due_date": "2024-09-20",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Mátra Logisztikai Kft.",
+      "tax_number": "34351844-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Madách Imre utca 160. 5/6.",
+      "bank_account": "11662181-11008590"
+    },
+    "buyer": {
+      "name": "Katona Catering és Szolgáltató Nyrt.",
+      "tax_number": "18671805-2-19",
+      "eu_vat_number": null,
+      "address": "8200 Veszprém, Batthyány utca 24.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kiszállítás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 32800,
+        "vat_rate": "27",
+        "net_amount": 32800,
+        "vat_amount": 8856,
+        "gross_amount": 41656
+      }
+    ],
+    "total_net": 32800,
+    "total_vat": 8856,
+    "total_gross": 41656
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -1.4165464602560502,
+      "blur": 0.6984012555732022,
+      "noise": 0.08266088265470867,
+      "jpeg_quality": 54
+    },
+    "label": "3e21c46c42789784"
+  },
+  "spot_check": false,
+  "excluded": false
+}

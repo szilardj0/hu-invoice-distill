@@ -1,0 +1,61 @@
+{
+  "id": "hm-098",
+  "source": "card",
+  "layout": "L26",
+  "category": "foreign_currency",
+  "record_id": "rec-2000160",
+  "notes": [
+    "Egyéb nemzetközi ügylethez kapcsolódó adómentesség."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2026/02839",
+    "invoice_type": "normal",
+    "issue_date": "2026-05-07",
+    "delivery_date": "2026-05-05",
+    "due_date": "2026-05-22",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Somogyi Orsolya e.v.",
+      "tax_number": "95282985-2-31",
+      "eu_vat_number": "HU95282985",
+      "address": "2800 Tatabánya, Deák Ferenc tér 134. 6/7.",
+      "bank_account": "10948613-24261967-55735879"
+    },
+    "buyer": {
+      "name": "Beogradska Razmena d.o.o.",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Knez Mihailova 30, 11000 Beograd, Szerbia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Exporthoz kapcsolódó fuvarozás",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 1020.03,
+        "vat_rate": "NAM",
+        "net_amount": 1020.03,
+        "vat_amount": 0,
+        "gross_amount": 1020.03
+      }
+    ],
+    "total_net": 1020.03,
+    "total_vat": 0,
+    "total_gross": 1020.03
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "978c7e9bda2a1376"
+  },
+  "spot_check": false,
+  "excluded": false
+}

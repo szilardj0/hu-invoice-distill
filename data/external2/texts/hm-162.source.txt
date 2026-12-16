@@ -1,0 +1,58 @@
+SZÁMLA
+SORSZÁM
+2026-000894
+KELT
+2026.03.17.
+TELJESÍTÉS
+2026.03.17.
+FIZETÉSI FELTÉTELEK
+Fizetési mód: Bankkártya
+Pénznem: USD
+UTALÁSI ADATOK
+BANKSZÁMLASZÁM
+HU11120710493755317900000000
+Vadrózsa
+Catering Kft.
+
+ELADÓ:
+Vadrózsa Catering
+Kft.
+1051 Budapest,
+Bajcsy-Zsilinszky út 43.
+Adószám: 25809961-2-42
+Közösségi adószám:
+HU25809961
+VEVŐ:
+Thamesford
+Components Ltd
+14 Riverside Way,
+Reading RG1 8AA, Egyesült
+Királyság
+Adómentes termékexport (Áfa tv. 98. §).
+MEGNEVEZÉS EGYSÉGÁRMENNY. NETTÓ
+Elektronikai modul
+ÁFA EAM: 0,00 · bruttó: 362,55
+362,55 1 db 362,55
+Ipari alkatrész
+ÁFA EAM: 0,00 · bruttó: 223,56
+55,89 4 db 223,56
+Csomagolóanyag
+ÁFA EAM: 0,00 · bruttó: 95,01
+31,67 3
+tekercs
+95,01
+Fa raklap
+ÁFA EAM: 0,00 · bruttó: 8,77
+8,77 1 db 8,77
+Acélprofil
+ÁFA EAM: 0,00 · bruttó: 110,36
+1,78 62 kg 110,36
+NETTÓ ÖSSZESEN 800,25
+ÁFA 0,00
+FIZETENDŐ 800,25
+USD
+Vadrózsa Catering Kft.
+Ha kérdése van a számlával kapcsolatban, forduljon hozzánk
+bizalommal.
+Köszönjük!
+kiállító
