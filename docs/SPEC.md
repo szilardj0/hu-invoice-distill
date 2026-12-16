@@ -177,6 +177,37 @@ before any student was run on a test set; only the teacher has seen the test set
   prompts or decoding. Any change made after test results are seen is reported as post hoc,
   next to the pre-registered numbers, never instead of them.
 
+**Pre-registered criteria for v2** (fixed 2026-12-16, before external set 2 exists; the v2 data,
+configs and these criteria do not change after the commit that adds them):
+
+- **Primary (does the fix work?).** Test set: external set 2 (`test_external2`), independent
+  layouts that neither v1 nor v2 was trained on. Metric: line-item F1. Statistic: v2 minus v1
+  per matched seed pair (v2 `qwen3.5-2b_v2_s<seed>` vs v1 `qwen3.5-2b_s<seed>_datefmt`, the
+  pre-registered v1 GGUFs served with `date_format: true`, seeds 20261215-17), from the paired
+  bootstrap of `make compare` (2,000 resamples of the same invoices, seed 0, 95% percentile
+  interval; `line_items_f1` is already bootstrapped). Both arms decode greedily, with
+  schema-constrained output and `date_format: true`.
+  - **Improvement shown:** for every seed pair the lower bound of the 95% interval of (v2 - v1)
+    is > 0.
+  - **Not shown:** the mean of the three point differences is > 0, but some lower bound is <= 0.
+  - **No improvement:** the mean of the three point differences is <= 0.
+  - Why line items and not overall field accuracy: field accuracy covers only the 20 scalar
+    fields, so the main student-only weakness (item `vat_rate`, 87.0% vs the teacher's 93.9% on
+    external set 1) and dropped decimal commas in item amounts barely reach it. What is left for
+    it to measure is the seller/buyer swap, which depends on which templates happen to be
+    selected.
+- **Targeted secondary (reported, not deciding):** overall field accuracy; item `vat_rate`
+  accuracy; consistency; the count of line VAT-rate mismatches; seller/buyer swaps; each of these
+  also on the scanned subset of set 2; fully-correct rate; JSON validity; hallucination. Also v2
+  vs v1 on the synthetic test set, to show that nothing regressed. Subset numbers come from the
+  per-invoice scores (`breakdowns.scanned`), without new bootstrap code unless that is cheap.
+- **Replication of the v1 rule.** v1 and v2 each vs the teacher on set 2, with the v1 rule
+  above (Met / Not shown / Not met on the 0.95 field-accuracy ratio). The reference is one
+  teacher run on set 2, set up as `teacher_gptoss120b_v2` (prompt extract-v2, T=1, strict
+  schema); extra teacher runs would only show its variance and never replace it.
+- **Post hoc, labelled as such:** v2 on external set 1 (`data/handmade/`). That set already
+  informed the v2 recipe, so it is reported next to the v1 numbers and never as a verdict.
+
 **Breakdowns:** per field, per template family (seen vs unseen layouts), clean vs noisy, HUF vs EUR, number of line items.
 
 **Error analysis:** sample 50 failures of the best student, categorize manually (number format, date confusion, seller/buyer swap, missed line item, hallucination, broken JSON, ...), and write the table into the README.
