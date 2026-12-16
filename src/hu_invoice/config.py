@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Literal, TypeVar
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Scenario = Literal[
     "domestic",
@@ -152,6 +152,35 @@ class DataConfig(_Config):
     test_unseen_share: float = Rate
     out_dir: Path = Path("data")
     leakage: LeakageConfig = LeakageConfig()
+
+
+class FontConfig(_Config):
+    """A font the OCR-noise pass rasterizes text with."""
+
+    name: str
+    path: Path
+    size_pt: int = Field(ge=1)
+
+    @field_validator("path")
+    @classmethod
+    def _exists(cls, path: Path) -> Path:
+        if not path.is_file():
+            raise ValueError(f"font file not found: {path}")
+        return path
+
+
+class OcrNoiseConfig(_Config):
+    """Training text rendered, scanned and read back by Tesseract (generator/ocr_noise.py)."""
+
+    seed: int
+    sample_rate: float = Rate
+    fonts: list[FontConfig] = Field(min_length=1)
+    # An OCR result shorter than this share of the clean text's characters counts as a failure.
+    min_char_ratio: float = Field(default=0.5, ge=0, le=1)
+    workers: int = Field(default=4, ge=1)
+    cache_dir: Path = Path(".cache/ocr_noise")
+    tesseract_path: Path
+    tessdata_dir: Path | None = None
 
 
 HandmadeCategory = Literal[

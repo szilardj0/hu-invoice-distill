@@ -417,3 +417,9 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   test set unchanged within 0.1 point. So the constraint removes the invalid outputs and nothing
   else; the consistency gap is the VAT-percentage OCR problem above, not dates. The pre-registered
   numbers stay the headline; these are reported next to them as a post-hoc decoding change.
+- **OCR-noise feasibility gate (v2).** Rasterized the clean text of 100 seeded template-source
+  train rows (Consolas/Courier New/Arial/Times, 200-300 dpi, default scan profile) and read
+  them with real Tesseract (`scripts/ocr_feasibility.py`, `results/ocr_feasibility/report.json`).
+  Percent tokens: 279, none survived (loss 100%, gate 20%; Tesseract writes "272" for "27%").
+  Decimal-comma amounts: 144, 125 kept (loss 13.2%, gate 5%). Gate passed with the default
+  profile, so no `scan_profile` option was added.
