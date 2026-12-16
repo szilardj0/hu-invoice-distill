@@ -430,3 +430,18 @@ def test_real_ocr(tmp_path: Path) -> None:
 
     ImageDraw.Draw(img).text((20, 30), "SZAMLA 2026/00042", fill=0, font=ImageFont.load_default(48))
     assert "2026" in ocr(img, TESSERACT, tessdata_dir=TESSDATA)
+
+
+def test_generator_can_use_scan_core() -> None:
+    from hu_invoice.scan import degrade as core_degrade
+    from hu_invoice.scan import scan_params as core_scan_params
+
+    assert core_degrade is degrade
+    assert core_scan_params is scan_params
+    assert "handmade" not in Path("src/hu_invoice/scan.py").read_text(encoding="utf-8")
+
+
+def test_clean_ocr_text() -> None:
+    from hu_invoice.scan import clean_ocr_text
+
+    assert clean_ocr_text("a  \fb\n\n") == "a\nb\n"
