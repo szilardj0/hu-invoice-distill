@@ -1,34 +1,35 @@
-                                                                                        Munka1
-Fehérló Bisztró Bt.
-Vevő:                      Fehér Építő Zrt.      8900 Zalaegerszeg, Madách Imre utca 99.
-Vevő adószáma:             13729934-2-20
-Eladó:                     3100 Salgótarján, Madách Imre utca 152.
-Eladó adószáma:            10652505-2-12
+                                                                                                        Munka1
 
-Kelt:                      2026.01.24.
-Teljesítés:                2026.01.19.
-Számlaszám:                INV-2026-9780
-Fizetési határidő:         2026.01.24.
-Fizetési mód:              Kártya
-Pénznem:                   Ft
-Bankszámla:                HU87120811037098934800000000
+Fehérló Bisztró Bt.
+Vevő:                     Fehér Építő Zrt.
+Vevő címe:                8900 Zalaegerszeg, Madách Imre utca 99.
+Vevő adószáma:            13729934-2-20
+
+Eladó:                    3100 Salgótarján, Madách Imre utca 152.
+Eladó adószáma:           10652505-2-12
+
+Kelt:                     2026.01.24.
+Teljesítés:               2026.01.19.
+Számlaszám:               INV-2026-9780
+Fizetési határidő:        2026.01.24.
+Fizetési mód:             Kártya
+Pénznem:                  Ft
+Bankszámla:               HU87120811037098934800000000
 
 SZÁMLA
 
-Ssz.                       Megnevezés            Mennyiség      Egység                     Nettó egységárÁFA kulcs               Nettó                  ÁFA           Bruttó
-1                          Szállás               6              éj                         29 100          18%                   174 600                31 428        206 028
-2                          Sör 0,5 l             74             db                         1 230           27%                   91 020                 24 575        115 595
-3                          Teremhasználat        0,5            óra                        15 500          27%                   7 750                  2 093         9 843
+Ssz.                      Megnevezés                                                  Mennyiség     Egység                    Nettó egységár       ÁFA kulcs     Nettó                 ÁFA            Bruttó
+1                         Szállás                                                     6             éj                        29 100               18%           174 600               31 428         206 028
+2                         Sör 0,5 l                                                   74            db                        1 230                27%           91 020                24 575         115 595
+3                         Teremhasználat                                              0,5           óra                       15 500               27%           7 750                 2 093          9 843
+4                         Helyben fogyasztott menü                                    1             adag                      5 260                5%            5 260                 263            5 523
+5                         Üdítőital                                                   60            db                        634                  5%            38 040                1 902          39 942
+6                         Kávé                                                        111           db                        897                  5%            99 567                4 978          104 545
+7                         Bor 0,75 l                                                  4             üveg                      3 810                27%           15 240                4 115          19 355
 
-                           Helyben
-4                          fogyasztott menü      1              adag                       5 260           5%                    5 260                  263           5 523
-5                          Üdítőital             60             db                         634             5%                    38 040                 1 902         39 942
-6                          Kávé                  111            db                         897             5%                    99 567                 4 978         104 545
-7                          Bor 0,75 l            4              üveg                       3 810           27%                   15 240                 4 115         19 355
-
-Nettó összesen:            431 477
-ÁFA összesen:              69 354
-Fizetendő:                 500 831 Ft
+Nettó összesen:           431 477
+ÁFA összesen:             69 354
+Fizetendő:                500 831 Ft
 
 
 
@@ -36,4 +37,12 @@ Fizetendő:                 500 831 Ft
 
 
 
-                                                                                        1. oldal
+
+
+
+
+
+
+
+
+                                                                                                         1. oldal

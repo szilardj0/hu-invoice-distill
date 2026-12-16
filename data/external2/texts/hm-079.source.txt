@@ -1,6 +1,7 @@
  Munka1
 Kocsis Digitál Kft.
-Vevő: Thamesford Components Ltd14 Riverside Way, Reading RG1 8AA, Egyesült Királyság
+Vevő: Thamesford Components Ltd
+Vevő címe: 14 Riverside Way, Reading RG1 8AA, Egyesült Királyság
 Eladó: 3525 Miskolc, Zrínyi Miklós utca 125.
 Eladó adószáma: 14578762-2-05
 Kelt: 2024.10.11.
@@ -10,11 +11,8 @@ Fizetési mód: Kártya
 Pénznem: EUR
 Bankszámla: 10914148-30405044
 Előlegszámla
-Ssz. Megnevezés Mennyiség Egység Nettó egységárÁFA kulcs Nettó ÁFA Bruttó
-1
-Előleg a
-megrendelés
-alapján 1 alkalom 1 954,59 EAM 1 954,59 0,00 1 954,59
+Ssz. Megnevezés Mennyiség Egység Nettó egységár ÁFA kulcs Nettó ÁFA Bruttó
+1 Előleg a megrendelés alapján 1 alkalom 1 954,59 EAM 1 954,59 0,00 1 954,59
 Nettó összesen: 1 954,59
 ÁFA összesen: 0,00
 Fizetendő: 1 954,59 EUR

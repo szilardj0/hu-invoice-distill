@@ -2,7 +2,9 @@ Munkal
 
 Veres József e.v.
 
-Vevő: Lakeshore Supply L 2200 Lakeview Ave, Chicago, IL 60614, USA
+Vevő: Lakeshore Supply LLC
+
+Vevő címe: 2200 Lakeview Ave, Chicago, IL 60614, USA
 
 Eladó: 4025 Debrecen, Rózsa utca 52. 4/29.
 
@@ -24,8 +26,8 @@ Bankszámla: HU83120455966848516000000000
 
 Számla
 
-Ssz. Megnevezés Mennyiség Egység Nettó egységé ÁFA kulcs Nettó ÁFA Bruttó
-1) Ipari alkatrész il db 46,09 EAM 46,09 0,00 46,09
+Ssz. Megnevezés Mennyiség Egység Nettó egységár . ÁFAkulcs — Nettó ÁFA Bruttó
+1 Ipari alkatrész 1 db 46,09 EAM 46,09 0,00 46,09
 Nettó összesen: 46,09
 
 ÁFA összesen: 0,00

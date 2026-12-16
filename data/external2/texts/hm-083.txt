@@ -1,7 +1,10 @@
 Munkal
+
 Kék Madár Web Kft.
 
-Vevő: Fodor Mária 8800 Nagykanizsa, Fő utca 131.
+Vevő: Fodor Mária
+
+Vevő címe: 8800 Nagykanizsa, Fő utca 131.
 
 Eladó: 3100 Salgótarján, Hunyadi János utca 142.
 
@@ -23,30 +26,19 @@ Bankszámla: 11468035-15404534
 
 Számla
 
-Ssz. Megnevezés Mennyiség Egység Nettó egységé ÁFA kulcs Nettó ÁFA Bruttó
+Ssz. Megnevezés Mennyiség Egység Nettó egységár . ÁFAkulcs — Nettó ÁFA Bruttó
 
-1 Szoftverfejlesztés — 1 óra 18 400 279 18 400 4 968 23 368
-
-7 Internet-hozzáférés 1 hó 26 700 590 26 700 1335 28 035
-Informatikai
-
-3 tanácsadás 2 óra 20 800 279 41600 11 232 52 832
-
-4 Laptop 20 db 490 600 279 9 812 000 2649240 12461240
-Irodai
-
-5 szoftverlicenc 3 db 65 300 279 195 900 52893 248 793
-Rendszerüzemeltet
-
-6 és 1 hó 263 500 279 263 500 71145 334 645
-Adatmentés
-
-7 felhőben 20 hó 53 700 279 1 074 000 289 980 1 363 980
-
+1 Szoftverfejlesztés 1 óra 18 400 279 18 400 4 968 23 368
+2 Internet-hozzáférés 1 hó 26 700 590 26 700 1335 28 035
+3 Informatikai tanácsadás kV. óra 20 800 279 41600 11232 52 832
+4 Laptop 20 db 490 600 279 9 812000 2649240 12461240
+5 Irodai szoftverlicenc 3 db 65 300 279 195 900 52893 248 793
+6 Rendszerüzemeltetés 1 hó 263 500 279 263 500 71145 334 645
+7 Adatmentés felhőben 20 hó 53700 279 1 074 000 289 980 1 363 980
 Nettó összesen: 11 432 100
 
 ÁFA összesen: 3 080 793
 
-Fizetendő: 14512 893 Ft
+Fizetendő: 14 512893 Ft
 
 1. oldal

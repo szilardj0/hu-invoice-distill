@@ -45,8 +45,8 @@
     },
     "test_external2": {
       "path": "data/external2/test_external2.jsonl",
-      "sha256": "03e35d395a0bf0f3589006e32cafaf225885d47e077939d5edd2d18454e855c9",
-      "items": 185,
+      "sha256": "004105e17f60f6fc59e5902dc325c0b258cafe2e92254cb1d58eebc73cf27dec",
+      "items": 195,
       "shared_records": [],
       "shared_labels": [],
       "over_threshold": 0,

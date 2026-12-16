@@ -1,6 +1,7 @@
  Munka1
 Deák és Társa Kft.
-Vevő: Simon Edit 1085 Budapest, Ady Endre utca 52. 6/2.
+Vevő: Simon Edit
+Vevő címe: 1085 Budapest, Ady Endre utca 52. 6/2.
 Eladó: 1066 Budapest, Jókai Mór utca 32.
 Eladó adószáma: 39520436-2-41
 Kelt: 2024.03.03.
@@ -11,7 +12,7 @@ Fizetési mód: Banki átutalás
 Pénznem: Ft
 Bankszámla: 12017319-09880940
 Számla
-Ssz. Megnevezés Mennyiség Egység Nettó egységárÁFA kulcs Nettó ÁFA Bruttó
+Ssz. Megnevezés Mennyiség Egység Nettó egységár ÁFA kulcs Nettó ÁFA Bruttó
 1 Rakodási díj 2 óra 11 000 27% 22 000 5 940 27 940
 Nettó összesen: 22 000
 ÁFA összesen: 5 940

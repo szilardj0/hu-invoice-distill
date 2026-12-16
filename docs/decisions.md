@@ -454,10 +454,19 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
 
 ## 2026-12-16 — external set 2 built
 
-- **185 invoices from 11 new layouts (L21-L31)**, 100 scanned (54%). 198 cards were filled and
-  exported (109 OCR'd); the checker dropped 13 (`problems`): 11 of 18 on L25 (`kimai-xlsx-simple`
-  leaves the buyer name/address out of the extracted text in most cases; 7 L25 items remain) and
-  2 on L24 (buyer bank account). Layout counts are therefore uneven (L25: 7, others 14-18).
+- **195 invoices from 11 new layouts (L21-L31)**, 106 scanned (54%). 198 cards were filled and
+  exported (109 OCR'd); the checker dropped 3 (`problems`): hm-059 and hm-062 (L24) and hm-080
+  (L25), all because the buyer's bank account is not printed by the template.
+- **L25 template fix (first build had dropped 11 of 18).** `kimai-xlsx-simple` put the buyer name
+  and address in adjacent cells of one row; the extractor joined them without a separator
+  ("Vevő: Tatranský Obchod s.r.o.Hlavná 18, ...") and clipped long names at the cell width, and
+  long item descriptions wrapped mid-word, so the checker could not find the values. The name
+  was present but glued or clipped, not left out. Fix before any model saw set 2: address on its
+  own row ("Vevő címe"), columns B/E/F widened (`scripts/adapt_external2_templates.py`, recorded in
+  the template's SOURCE.md); the 18 L25 cards were refilled with the same scan choice per card
+  and only hm-080 remains dropped (17 of 18 kept).
+  The one L25 spot-check item (hm-073) was re-read and re-reviewed on the new text. Set size
+  195, layouts 16-18 items each.
 - **Spot check by Claude (the user does no manual data work):** 40 random auto-accepted items
   compared with their model input (OCR text for scanned ones): 0 labels changed, 0 excluded
   (error rate 0/40). OCR damaged single values in several scanned items (e.g. hm-118 net

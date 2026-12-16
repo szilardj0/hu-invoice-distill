@@ -1,39 +1,48 @@
-                                                                                        Munka1
-Rába Építő Kft.
-Vevő:                      Zöldmező Könyvelő Kft.1032 Budapest, Bem József utca 90.
-Vevő adószáma:             25332526-2-42         Közösségi adószám: HU25332526
-Eladó:                     3100 Salgótarján, Vasút utca 118. 8/6.
-Eladó adószáma:            33775999-2-12
+                                                                                                         Munka1
 
-Kelt:                      2025.03.29.
-Teljesítés:                2025.03.29.
-Számlaszám:                E-PRM-2025-5931
-Fizetési határidő:         2025.04.28.
-Fizetési mód:              Banki átutalás
-Pénznem:                   Ft
-Bankszámla:                10307841-26213934
+Rába Építő Kft.
+Vevő:                     Zöldmező Könyvelő Kft.
+Vevő címe:                1032 Budapest, Bem József utca 90.
+Vevő adószáma:            25332526-2-42
+Vevő közösségi adószáma:HU25332526
+Eladó:                    3100 Salgótarján, Vasút utca 118. 8/6.
+Eladó adószáma:           33775999-2-12
+
+Kelt:                     2025.03.29.
+Teljesítés:               2025.03.29.
+Számlaszám:               E-PRM-2025-5931
+Fizetési határidő:        2025.04.28.
+Fizetési mód:             Banki átutalás
+Pénznem:                  Ft
+Bankszámla:               10307841-26213934
 
 MÓDOSÍTÓ SZÁMLA
 
-Ssz.                       Megnevezés            Mennyiség      Egység                     Nettó egységárÁFA kulcs                Nettó                 ÁFA            Bruttó
-1                          Cement 25 kg          -1             zsák                       3 460           27%                    -3 460                -934           -4 394
-2                          Állványbérlés         -8             nap                        21 300          27%                    -170 400              -46 008        -216 408
+Ssz.                      Megnevezés                                                  Mennyiség      Egység                    Nettó egységár       ÁFA kulcs      Nettó                 ÁFA           Bruttó
+1                         Cement 25 kg                                                -1             zsák                      3 460                27%            -3 460                -934          -4 394
+2                         Állványbérlés                                               -8             nap                       21 300               27%            -170 400              -46 008       -216 408
+3                         Kerámia burkolólap                                          -4             m2                        16 000               27%            -64 000               -17 280       -81 280
+4                         Festés, mázolás                                             -2             m2                        2 100                27%            -4 200                -1 134        -5 334
+5                         Burkolás                                                    -20            m2                        6 820                27%            -136 400              -36 828       -173 228
+6                         Kőműves munka                                               -2             óra                       6 740                27%            -13 480               -3 640        -17 120
+7                         Villanyszerelési munka                                      -1             óra                       9 020                27%            -9 020                -2 435        -11 455
+8                         Konténeres sittszállítás                                    -1             alkalom                   65 900               27%            -65 900               -17 793       -83 693
+9                         Gipszkarton lap                                             -3             db                        2 420                27%            -7 260                -1 960        -9 220
+10                        Bérszámfejtés                                               1              fő                        6 310                27%            6 310                 1 704         8 014
 
-3                          Kerámia burkolólap    -4             m2                         16 000          27%                    -64 000               -17 280        -81 280
-4                          Festés, mázolás       -2             m2                         2 100           27%                    -4 200                -1 134         -5 334
-5                          Burkolás              -20            m2                         6 820           27%                    -136 400              -36 828        -173 228
-6                          Kőműves munka         -2             óra                        6 740           27%                    -13 480               -3 640         -17 120
-
-                           Villanyszerelési
-7                          munka                 -1             óra                        9 020           27%                    -9 020                -2 435         -11 455
-
-                           Konténeres
-8                          sittszállítás         -1             alkalom                    65 900          27%                    -65 900               -17 793        -83 693
-9                          Gipszkarton lap       -3             db                         2 420           27%                    -7 260                -1 960         -9 220
-10                         Bérszámfejtés         1              fő                         6 310           27%                    6 310                 1 704          8 014
-
-Nettó összesen:            -467 810
-ÁFA összesen:              -126 308
-Fizetendő:                 -594 118 Ft
+Nettó összesen:           -467 810
+ÁFA összesen:             -126 308
+Fizetendő:                -594 118 Ft
 Az eredeti számla sorszáma: E-PRM-2025-5774
-                                                                                         1. oldal
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                         1. oldal

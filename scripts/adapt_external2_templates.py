@@ -1491,15 +1491,21 @@ def xlsx_simple(ws: Any) -> None:
     """Kimai 'xlsx-simple/spreadsheet.xlsx': the label/value head grows by the rows a
     Hungarian invoice needs, in the same pattern; totals and notes go below the items."""
     ws.insert_rows(4, 2)  # seller id rows after 'From'
-    ws.insert_rows(3, 1)  # buyer id row after 'Customer'
-    ws.insert_rows(10, 3)  # due date, payment, currency after the invoice rows
+    ws.insert_rows(3, 3)  # buyer address and id rows after 'Customer'
+    ws.insert_rows(12, 3)  # due date, payment, currency after the invoice rows
     head = [
         ("{{ seller.name }}", None, None),
-        ("Vevő:", "{{ buyer.name }}", "{{ buyer.address or '' }}"),
+        ("Vevő:", "{{ buyer.name }}", None),
+        ("{% if buyer.address %}Vevő címe:{% endif %}", "{{ buyer.address or '' }}", None),
         (
             "{% if buyer.tax_number %}Vevő adószáma:{% endif %}",
             "{{ buyer.tax_number or '' }}",
-            "{% if buyer.eu_vat_number %}Közösségi adószám: {{ buyer.eu_vat_number }}{% endif %}",
+            None,
+        ),
+        (
+            "{% if buyer.eu_vat_number %}Vevő közösségi adószáma:{% endif %}",
+            "{{ buyer.eu_vat_number or '' }}",
+            None,
         ),
         ("Eladó:", "{{ seller.address or '' }}", None),
         ("Eladó adószáma:", "{{ seller.tax_number or '' }}", None),
@@ -1525,7 +1531,7 @@ def xlsx_simple(ws: Any) -> None:
         for c, value in enumerate(row, 1):
             ws.cell(r, c).value = value
             ws.cell(r, c).font = copy.copy(bold if r == 1 else plain)
-    title_row = 15
+    title_row = 17
     if ws.cell(title_row, 1).value != "${template.title}":
         raise ValueError("xlsx-simple: unexpected layout")
     ws.cell(title_row, 1).value = "{{ title }}"
@@ -1554,9 +1560,9 @@ def xlsx_simple(ws: Any) -> None:
         None,
     ]
     for c, (h, v) in enumerate(zip(header, item, strict=True), 1):
-        ws.cell(17, c).value = h
-        ws.cell(18, c).value = v
-    wrap(ws.cell(18, 2))
+        ws.cell(19, c).value = h
+        ws.cell(20, c).value = v
+    wrap(ws.cell(20, 2))
     for r, (label, value) in enumerate(
         [
             ("Nettó összesen:", "{{ total_net }}"),
@@ -1564,12 +1570,16 @@ def xlsx_simple(ws: Any) -> None:
             ("Fizetendő:", "{{ total_gross }} {{ currency }}"),
             ("{{ notes|join(' ') }}", None),
         ],
-        20,
+        22,
     ):
         ws.cell(r, 1).value, ws.cell(r, 2).value = label, value
         ws.cell(r, 1).font, ws.cell(r, 2).font = copy.copy(plain), copy.copy(plain)
-    for r in range(1, 23):
+    for r in range(1, 26):
         ws.row_dimensions[r].height = None
+    # The buyer name and address sit on rows of their own and column B is wide enough for
+    # both and for the item descriptions (they wrap there instead of being cut mid-word).
+    for col, width in {"B": 44, "E": 15, "F": 11}.items():
+        ws.column_dimensions[col].width = width
     ws.title = "Munka1"  # the page header prints the sheet name (&A)
     ws.oddFooter.center.text = "&P. oldal"
     fit_one_page_wide(ws)
@@ -1667,7 +1677,10 @@ SOURCES: dict[str, dict[str, Any]] = {
             "  totals and the notes go below the items (where the ODS version of the same\n"
             "  template has its totals); sheet renamed Munka1 and the page footer translated (the\n"
             "  header prints the sheet name); printed landscape, fitted to one page wide\n"
-            "  (scripts/adapt_external2_templates.py)."
+            "  (scripts/adapt_external2_templates.py). Fix after the first set-2 build: the buyer\n"
+            "  address moved from the cell next to the buyer name to its own row (the extractor\n"
+            "  glued the two), and columns B (descriptions, names), E and F were widened so long\n"
+            "  names and item descriptions are not cut or split mid-word."
         ),
     },
     "nirajrajgor-1": {

@@ -1,7 +1,9 @@
 Munkal
 Deák és Társa Kft.
 
-Vevő: Simon Edit 1085 Budapest, Ady Endre utca 52. 6/2.
+Vevő: Simon Edit
+
+Vevő címe: 1085 Budapest, Ady Endre utca 52. 6/2.
 
 Eladó: 1066 Budapest, Jókai Mór utca 32.
 
@@ -23,11 +25,11 @@ Bankszámla: 12017319-09880940
 
 Számla
 
-Ssz. Megnevezés Mennyiség Egység Nettó egységé ÁFA kulcs Nettó ÁFA Bruttó
-1 Rakodási díj 2 óra 11 000 279 22 000 5 940 27 940
+Ssz. Megnevezés Mennyiség Egység Nettó egységár . ÁFAkulcs Nettó ÁFA Bruttó
+1 Rakodási díj 2 óra 11000 279 22000 5 940 27 940
 Nettó összesen: 22000
 
-ÁFA összesen: 5 940
+ÁFA összesen: 5940
 
 Fizetendő: 27 940 Ft
 

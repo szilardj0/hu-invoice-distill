@@ -1,7 +1,10 @@
-                                                                                        Munka1
+                                                                                                          Munka1
+
 Takács és Társa Kft.
-Vevő:                      Balázs Kereskedelmi Kft.1046 Budapest, Zrínyi Miklós utca 18.
-Vevő adószáma:             14517815-2-41          Közösségi adószám: HU14517815
+Vevő:                      Balázs Kereskedelmi Kft.
+Vevő címe:                 1046 Budapest, Zrínyi Miklós utca 18.
+Vevő adószáma:             14517815-2-41
+Vevő közösségi adószáma:HU14517815
 Eladó:                     8800 Nagykanizsa, Rózsa utca 3.
 Eladó adószáma:            14264878-1-20
 
@@ -15,16 +18,11 @@ Bankszámla:                12024528-53219570
 
 Számla
 
-Ssz.                       Megnevezés             Mennyiség     Egység                     Nettó egységárÁFA kulcs                Nettó                  ÁFA            Bruttó
-
-                           Üzleti terv
-1                          készítése              1             db                         609 300          AAM                   609 300                0              609 300
-
-                           Adóbevallás
-2                          elkészítése            12            db                         72 900           AAM                   874 800                0              874 800
-                           Pénzügyi
-3                          tanácsadás             10            óra                        29 300           AAM                   293 000                0              293 000
-4                          Bérszámfejtés          2             fő                         5 860            AAM                   11 720                 0              11 720
+Ssz.                       Megnevezés                                                  Mennyiség     Egység                     Nettó egységár       ÁFA kulcs      Nettó                 ÁFA            Bruttó
+1                          Üzleti terv készítése                                       1             db                         609 300              AAM            609 300               0              609 300
+2                          Adóbevallás elkészítése                                     12            db                         72 900               AAM            874 800               0              874 800
+3                          Pénzügyi tanácsadás                                         10            óra                        29 300               AAM            293 000               0              293 000
+4                          Bérszámfejtés                                               2             fő                         5 860                AAM            11 720                0              11 720
 
 Nettó összesen:            1 788 820
 ÁFA összesen:              0
@@ -36,4 +34,15 @@ Alanyi adómentes.
 
 
 
-                                                                                         1. oldal
+
+
+
+
+
+
+
+
+
+
+
+                                                                                                          1. oldal

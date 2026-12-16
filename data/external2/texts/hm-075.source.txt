@@ -1,6 +1,7 @@
  Munka1
 Platán Consulting Bt.
-Vevő: Takács István 6726 Szeged, Ipari park 151. 6/2.
+Vevő: Takács István
+Vevő címe: 6726 Szeged, Ipari park 151. 6/2.
 Eladó: 7100 Szekszárd, Arany János utca 138.
 Eladó adószáma: 35766571-2-17
 Kelt: 2025.04.01.
@@ -11,11 +12,9 @@ Fizetési mód: Átutalás
 Pénznem: USD
 Bankszámla: 11457231-96032116
 SZÁMLA
-Ssz. Megnevezés Mennyiség Egység Nettó egységárÁFA kulcs Nettó ÁFA Bruttó
+Ssz. Megnevezés Mennyiség Egység Nettó egységár ÁFA kulcs Nettó ÁFA Bruttó
 1 Bérszámfejtés 20 fő 8,21 27% 164,20 44,33 208,53
-2
-Pénzügyi
-tanácsadás 1 óra 83,02 27% 83,02 22,42 105,44
+2 Pénzügyi tanácsadás 1 óra 83,02 27% 83,02 22,42 105,44
 3 Jogi tanácsadás 4,5 óra 149,53 27% 672,89 181,68 854,57
 Nettó összesen: 920,11
 ÁFA összesen: 248,43

@@ -1,6 +1,7 @@
  Munka1
 Veres József e.v.
-Vevő: Lakeshore Supply LLC2200 Lakeview Ave, Chicago, IL 60614, USA
+Vevő: Lakeshore Supply LLC
+Vevő címe: 2200 Lakeview Ave, Chicago, IL 60614, USA
 Eladó: 4025 Debrecen, Rózsa utca 52. 4/29.
 Eladó adószáma: 96260854-2-29
 Közösségi adószám: HU96260854
@@ -11,7 +12,7 @@ Fizetési mód: Kártya
 Pénznem: EUR
 Bankszámla: HU83120455966848516000000000
 Számla
-Ssz. Megnevezés Mennyiség Egység Nettó egységárÁFA kulcs Nettó ÁFA Bruttó
+Ssz. Megnevezés Mennyiség Egység Nettó egységár ÁFA kulcs Nettó ÁFA Bruttó
 1 Ipari alkatrész 1 db 46,09 EAM 46,09 0,00 46,09
 Nettó összesen: 46,09
 ÁFA összesen: 0,00
