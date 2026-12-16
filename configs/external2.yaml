@@ -1,23 +1,23 @@
 # External set 2: a second, independent external-template test set built with the same pipeline
-# as configs/handmade.yaml (own seed, record range, templates and set name). 200 cards (the
-# set-1 quotas) over the 11 accepted templates (templates_external2/README.md).
+# as configs/handmade.yaml (own seed, record range, templates and set name). 198 cards (the
+# set-1 quotas scaled by 0.99) over the 11 accepted templates (templates_external2/README.md).
 seed: 20261216
 generation_config: configs/generation.yaml
 index_offset: 2000000
 max_line_items: 10       # keeps typing time per card reasonable
-cards_per_layout: 19     # 200 cards -> 11 layouts (L21-L30: 19 each, L31: 10)
+cards_per_layout: 18     # 11 layouts x 18 = 198 cards, every layout gets the same number
 first_layout: 21         # layout ids L21... (set 1 uses L01-L20)
-quotas:                  # filled in this order (rarest first); sums to 200
+quotas:                  # filled in this order (rarest first); sums to 198
   storno: 12
   modifying: 10
   advance: 10
-  foreign_currency: 25
+  foreign_currency: 24
   foreign_buyer: 20
   vat_exempt: 15
   long: 15
   missing_optional: 20
   private_buyer: 15
-  domestic_normal: 58
+  domestic_normal: 57
 
 # Automatic filling: layout id -> template in templates_external2/<template>/ and value styles.
 templates_dir: templates_external2

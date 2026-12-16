@@ -59,3 +59,9 @@ templates_external/**/*.xlsx
 data/handmade/test_handmade.jsonl
 # Per-call token/cost ledger (~1 KB per 3 calls); spend is summarised in docs/decisions.md
 results/costs.jsonl
+
+# External set 2: same policy as set 1 (items and texts committed, PDFs and work files rebuilt)
+!data/external2/**
+data/external2/work/
+data/external2/exports/hm-*.pdf
+data/external2/test_external2.jsonl

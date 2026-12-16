@@ -450,4 +450,4 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   side above the items, a letter's recipient left and details right) do not count; two close
   calls (Kimai docx-company against Kimai DIN 5008, FlowPayroll against `tahirtaous`) are logged.
 - **Layout ids L21-L31** come from a new `first_layout` option (default 1, so set 1's cards keep
-  L01-L20); 200 cards at 19 per layout give 10 layouts of 19 and L31 with 10.
+  L01-L20); 198 cards at 18 per layout (11 x 18) give every layout the same number; the set-1 quotas are scaled by 0.99 (largest remainder: foreign_currency 24, domestic_normal 57).
