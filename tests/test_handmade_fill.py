@@ -364,6 +364,7 @@ def test_training_renderers_never_read_external_templates() -> None:
     for path in sources:
         text = path.read_text(encoding="utf-8")
         assert "templates_external" not in text and "handmade" not in text, path
+        assert "external2" not in text, path
 
 
 # ---------------------------------------------------------------- scan simulation

@@ -13,13 +13,15 @@ RUN_ID ?=
 SHOTS ?= 0
 DATA ?= configs/data.yaml
 VAL ?= data/val/val.jsonl
+HM_CONFIG ?= configs/handmade.yaml
+HM_ROOT ?= data/handmade
 
 define not_implemented
 	@echo "make $@: not implemented yet ($(1)). See docs/SPEC.md § Milestones." >&2
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
 
 help:  ## List targets
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -50,7 +52,7 @@ teacher-render:  ## Free-form renders by the local render teacher (Qwen3.6 on ll
 	$(UVRUN) python -m hu_invoice.generator.cli teacher-render --config configs/teacher/render_local.yaml -n $(N_RENDERS)
 
 handmade-cards:  ## Printable data cards for the hand-made test set (data/handmade/)
-	$(UVRUN) python -m hu_invoice.handmade.cli cards --config configs/handmade.yaml
+	$(UVRUN) python -m hu_invoice.handmade.cli cards --config $(HM_CONFIG) --root $(HM_ROOT)
 
 tessdata:  ## Fetch Hungarian OCR data (tessdata_fast, Apache-2.0) into .cache/tessdata, verified
 	mkdir -p .cache/tessdata
@@ -58,19 +60,19 @@ tessdata:  ## Fetch Hungarian OCR data (tessdata_fast, Apache-2.0) into .cache/t
 	test "$$(git hash-object .cache/tessdata/hun.traineddata)" = 5d24fa8e922d6b57853dcb0cc490060c76643cab
 
 handmade-fill:  ## Fill cards into templates_external/, export PDFs (Edge/Word/Excel), OCR a share
-	$(UVRUN) python -m hu_invoice.handmade.cli fill --config configs/handmade.yaml
+	$(UVRUN) python -m hu_invoice.handmade.cli fill --config $(HM_CONFIG) --root $(HM_ROOT)
 
 handmade-sample:  ## Pick the random spot-check sample of auto-filled invoices
-	$(UVRUN) python -m hu_invoice.handmade.cli sample --config configs/handmade.yaml
+	$(UVRUN) python -m hu_invoice.handmade.cli sample --config $(HM_CONFIG) --root $(HM_ROOT)
 
 handmade-extract:  ## Extract text from data/handmade/exports/ (PDF or TXT)
-	$(UVRUN) python -m hu_invoice.handmade.cli extract
+	$(UVRUN) python -m hu_invoice.handmade.cli extract --root $(HM_ROOT)
 
 handmade-review:  ## Open the local review/labeling page (http://127.0.0.1:8765)
-	$(UVRUN) python -m hu_invoice.handmade.cli review
+	$(UVRUN) python -m hu_invoice.handmade.cli review --root $(HM_ROOT)
 
 handmade-build:  ## Write data/handmade/test_handmade.jsonl from finished items
-	$(UVRUN) python -m hu_invoice.handmade.cli build
+	$(UVRUN) python -m hu_invoice.handmade.cli build --config $(HM_CONFIG) --root $(HM_ROOT)
 
 gen-data:  ## Split records into train/val/test JSONL (template + teacher renders, noise)
 	$(UVRUN) python -m hu_invoice.generator.cli gen-data --config configs/data.yaml
@@ -104,6 +106,11 @@ finetuned-test:  ## Final eval of a trained run on both test sets (RUN_ID=<id>);
 	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/test/test.jsonl --yes
 	bash scripts/with_llama_server.sh results/$(RUN_ID) \
 	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/handmade/test_handmade.jsonl --yes
+	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
+
+predict-set:  ## Serve results/<RUN_ID> and predict one set, then score (RUN_ID=<id> DATA=<jsonl>)
+	bash scripts/with_llama_server.sh results/$(RUN_ID) \
+	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data $(DATA) --yes
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
 eval:  ## Score a run (RUN=<run_id>)

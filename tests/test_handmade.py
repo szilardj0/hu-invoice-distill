@@ -318,6 +318,37 @@ def test_cli_cards_extract_build(tmp_path: Path, configs: Any) -> None:
     assert json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["items"] == 1
 
 
+def test_external2_set_name() -> None:
+    # A second set must not share the first one's file stem: predictions_<stem>.jsonl in
+    # results/<run>/ would be overwritten.
+    assert Paths(Path("data/external2"), "test_external2").test_set.name == "test_external2.jsonl"
+    assert Paths(Path("data/handmade")).test_set.name == "test_handmade.jsonl"
+
+
+def test_external2_config_loads() -> None:
+    cfg = load_config(ROOT / "configs/external2.yaml", HandmadeConfig)
+    assert cfg.test_set_name == "test_external2"
+    assert cfg.index_offset == 2_000_000 and cfg.templates_dir == Path("templates_external2")
+    assert cfg.seed == 20261216 and cfg.scan_rate == 0.5 and cfg.layouts == {}
+    assert load_config(ROOT / "configs/handmade.yaml", HandmadeConfig).test_set_name == (
+        "test_handmade"
+    )
+
+
+def test_cli_build_uses_config_set_name(tmp_path: Path, configs: Any) -> None:
+    small, _ = configs
+    config = tmp_path / "ext2.yaml"
+    data = small.model_dump(mode="json") | {"test_set_name": "test_external2"}
+    data["generation_config"] = str(ROOT / "configs/generation.yaml")
+    config.write_text(json.dumps(data), encoding="utf-8")
+    root = tmp_path / "ext2"
+    root.mkdir()
+    result = runner.invoke(cli.app, ["build", "--config", str(config), "--root", str(root)])
+    assert result.exit_code == 0, result.output
+    assert (root / "test_external2.jsonl").exists()
+    assert not (root / "test_handmade.jsonl").exists()
+
+
 def test_alt_text_rescues_values_split_by_layout(invoice_data: dict[str, Any]) -> None:
     split = GOOD_EMAIL.replace("Szoftverfejlesztés", "Szoftver-\nfejlesztés")
     invoice_data["line_items"][0]["description"] = "Szoftver-fejlesztés"

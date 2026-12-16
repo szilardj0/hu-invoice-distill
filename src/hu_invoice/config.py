@@ -231,6 +231,9 @@ class HandmadeConfig(_Config):
     tesseract_path: Path = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
     # Language data outside the install (None: Tesseract's own tessdata folder).
     tessdata_dir: Path | None = None
+    # File stem of the finished set; it names results/<run>/predictions_<stem>.jsonl, so two
+    # external sets must not share it.
+    test_set_name: str = "test_handmade"
 
 
 class LoraConfig(_Config):

@@ -51,7 +51,7 @@ def cards(
     """Write printable data cards and one item file per card (existing items are kept)."""
     cfg = _config(config, seed)
     gen = load_config(cfg.generation_config, GenerationConfig)
-    paths = Paths(root)
+    paths = Paths(root, cfg.test_set_name)
     made = make_cards(cfg, gen)
     root.mkdir(parents=True, exist_ok=True)
     paths.exports.mkdir(exist_ok=True)
@@ -127,7 +127,7 @@ def fill(
 ) -> None:
     """Fill cards into their layout's template, export to PDF, extract text, scan + OCR a share."""
     cfg = _config(config, seed)
-    paths = Paths(root)
+    paths = Paths(root, cfg.test_set_name)
     ocr = None
     if has_language(cfg.tesseract_path, "hun", cfg.tessdata_dir):
         tesseract, tessdata = cfg.tesseract_path, cfg.tessdata_dir
@@ -153,14 +153,20 @@ def sample(
 ) -> None:
     """Pick the random spot-check sample (tops up to spot_check_size; picks stay picked)."""
     cfg = _config(config, seed)
-    chosen = sample_spot_checks(Paths(root), cfg.spot_check_size, cfg.seed)
+    chosen = sample_spot_checks(Paths(root, cfg.test_set_name), cfg.spot_check_size, cfg.seed)
     typer.echo(f"Spot-check sample: {len(chosen)} items: {', '.join(chosen)}")
 
 
 @app.command()
-def build(root: RootOpt = DEFAULT_ROOT) -> None:
-    """Write test_handmade.jsonl from every finished item; report the rest."""
-    paths = Paths(root)
+def build(
+    config: ConfigOpt = DEFAULT_CONFIG,
+    seed: Annotated[int | None, typer.Option(help="Unused: building is deterministic.")] = None,
+    root: RootOpt = DEFAULT_ROOT,
+) -> None:
+    """Write <test_set_name>.jsonl (the config's set name) from every finished item."""
+    del seed  # every CLI takes --seed (CLAUDE.md)
+    cfg = _config(config, None)
+    paths = Paths(root, cfg.test_set_name)
     rows, manifest = build_rows(paths, _tools(paths))
     write_jsonl(paths.test_set, rows)
     (root / "MANIFEST.json").write_text(

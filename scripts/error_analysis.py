@@ -30,7 +30,11 @@ PARTY_IDS = (
     "seller.bank_account",
     "invoice_number",
 )
-DATA = {"test": "data/test/test.jsonl", "test_handmade": "data/handmade/test_handmade.jsonl"}
+DATA = {
+    "test": "data/test/test.jsonl",
+    "test_handmade": "data/handmade/test_handmade.jsonl",
+    "test_external2": "data/external2/test_external2.jsonl",
+}
 
 app = typer.Typer(add_completion=False)
 
@@ -99,7 +103,7 @@ def categorize(row: dict[str, Any], raw: str | None) -> set[str]:
 def main(
     run: Annotated[str, typer.Option(help="Run id under results/.")],
     set_name: Annotated[
-        str, typer.Option("--set", help="test or test_handmade.")
+        str, typer.Option("--set", help="test, test_handmade or test_external2.")
     ] = "test_handmade",
     sample: Annotated[int, typer.Option(help="Count a random sample of this many failures.")] = 0,
     seed: Annotated[int, typer.Option(help="Seed of the sample.")] = 0,
