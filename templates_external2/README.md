@@ -39,7 +39,7 @@ Layout upper bound by names: 9 + 0 + 3 + 1 + 1 + 1 + 1 + 1 = 17; the realistic c
 near-copy check and the "fillable and exportable offline" check is lower. Office-format files
 in repo 1 (DOCX/XLSX/ODS) are already in the GitHub repository, so they need no manual saving.
 
-### Requested downloads (waiting for the user's permission, nothing fetched yet)
+### Requested downloads (approved by the user and done on 2026-12-16, see below)
 
 Each is `git clone --depth 1 https://github.com/<repo>.git .cache/external2_downloads/<owner>__<repo>/`
 (whole shallow clone, git-ignored, treated as untrusted data, no code run). Sizes are the API upper
@@ -56,3 +56,63 @@ bound (full history); the working tree is smaller.
 
 Total for repos 1 and 3 to 8: at most 3361 KB (about 3.3 MB). Including the archived Keleo
 repository (39 KB, no templates, not requested): 3400 KB.
+
+### Downloads (Step 2, 2026-12-16)
+
+The user approved the seven shallow clones above (Keleo was not requested). Each was cloned with
+`git clone --depth 1` into `.cache/external2_downloads/<owner>__<repo>/`; every head commit is the
+one recorded in Step 1. Working-tree sizes without `.git`: kimai 1905 KB, nirajrajgor 1817 KB,
+barbosa89 489 KB, Invoicebus 3708 KB, FlowPayroll 37 KB, sahrullahh 117 KB, vinay20045 32 KB.
+Nothing from the clones was run; files were only read (Python with `-I`, scripts outside the
+download folder).
+
+### Selection log (Step 3, round 1)
+
+Rule (fixed in the design spec before downloading): (a) an invoice layout; (b) not a near copy
+of any of the 22 templates in `templates_external/` (including the unused `word4`, `excel3`) or
+of an already accepted one; (c) permissive license; (d) fillable and exportable offline. Applied
+in the candidate order of the table above, stop at 12. For (b), set 1 was compared from one
+rendered export per template (`word4` and `excel3` from their unfilled originals) and the
+candidates from their screenshots or markup. "Near copy" is read as set 1 read it when it set
+`word4` and `excel3` aside: the same blocks in the same places with the same distinctive design
+features and table shape, differing only in styling or wording. Sharing a generic convention
+(parties side by side above an item table, or the German letter convention of recipient left and
+details right) is not enough. For (d), styling that is not in the repository and would have to be
+downloaded or built counts as not exportable offline; a remote font, a remote logo or a barcode
+script may be dropped, since the layout does not depend on them (as in set 1). All candidates are
+MIT, so (c) never decides.
+
+| # | Candidate | Decision | Reason |
+|---|---|---|---|
+| 1 | kimai `din5008-invoice/din5008-invoice.pdf.twig` | accept | (a) yes. (b) DIN 5008 letter: header band with the seller's name, address window with a small sender line above the recipient, right-aligned "label: value" details beside it, title, 5-column item table (Pos., description, unit price, quantity, total) with the totals in its footer, 3-column page footer (address, contact, bank). No set-1 template has the address window or the 3-column footer (closest: `invoiceninja-modern`, whose band holds the details and whose footer is one band). (d) HTML with inline CSS; the mPDF page header and footer sit in an HTML comment and must become ordinary elements for Edge; Twig translated to Jinja by hand. |
+| 2 | kimai `grouped-by-projects/grouped-by-projects.pdf.twig` | reject | (b) near copy of #1: the same address window with sender line, the same details block, CSS classes, positions and fold marks; it differs in the header rule and in grouping items under project headings, which a flat item list does not use. |
+| 3 | kimai `html-example/invoice.html.twig` | reject | (d) its whole stylesheet is `encore_entry_css_source('invoice')`, built by the Kimai application and not in the repository. |
+| 4 | kimai `nz-pdf/nz-invoice.pdf.twig` | reject | (d) the same: stylesheet `encore_entry_css_source('invoice-pdf')` from the Kimai build, not in the repository. |
+| 5 | kimai `nz-pdf/nz-invoice-no-desc.pdf.twig` | reject | (b) variant of #4 (only the item text differs) and (d) as #4. |
+| 6 | kimai `docx-company/company-en.docx` | accept | (a) yes. (b) Word letter: seller name in the page header, recipient with VAT ID left and Date / Service date / Invoice number / VAT ID right in one table, title, two salutation lines, 4-column item table (description, quantity, unit price, total) with net / tax / total rows, payment terms, 2-column page footer (address, bank account). Closest is #1 (same letter convention) but it has no address window, sender line, header band or 3-column footer, and it has the salutation; closest in set 1 is `word2`, which has no recipient/details pair and a bordered grid. A close call, logged as such. (d) DOCX through Word; `${...}` placeholders become docxtpl tags. |
+| 7 | kimai `docx-company/company-he.docx` | reject | (b) the Hebrew translation of #6 (same layout). |
+| 8 | kimai `docx-project/project-en.docx` | accept | (a) yes. (b) title left and date right over a rule in the page header, To / From columns with VAT IDs, a 3-column info row (invoice number, due date, account / contact / bank account), project line, 6-column table (date, activity, description, unit price, quantity, total) with subtotal / tax / total, payment terms and page number in the footer. Not like `word2` (seller alone on top, buyer and payment columns, 4-column grid) or the HTML templates of set 1. (d) DOCX through Word. |
+| 9 | kimai `xlsx-letter-de/xlsx-letter.xlsx` | accept | (a) yes (a letter invoice). (b) spreadsheet letter: sender name, recipient left and date / period / number right, title, salutation, a cost summary block instead of an item table, closing sentences, footer with address and bank, then the itemised list ("Einzelnachweise") below the footer. Unlike `excel1`-`excel4` (styled forms with the item table in the middle) and unlike #1/#6 (summary before the items, items after the footer). (d) XLSX through Excel; formulas become Jinja values. |
+| 10 | kimai `xlsx-simple/spreadsheet.xlsx` | accept | (a) yes. (b) unstyled sheet: labels in column A and values in B (customer, from, date, service date, invoice, bank account), title, 10-column item table on the grid. Nothing in set 1 is an unstyled sheet. (d) XLSX through Excel. |
+| 11 | kimai `oo-spreadsheet/open-spreadsheet.ods` | reject | (b) near copy of #10 (same rows and columns; adds three total rows). |
+| 12 | nirajrajgor `invoice1/` | (d) not met as published | (a) yes. (b) would pass: buyer top left, seller with logo top right, then a 2-column lower part (invoice number left, item table and terms right), contact footer bar. (d) its grid, tables and type base come from Bootstrap 3.3.7 on maxcdn (`<link ... bootstrap.min.css>`), which is not in the repository; without it the columns stack. Open question, see below. |
+| 13 | nirajrajgor `invoice2/` | (d) not met as published | (a) yes. (b) would pass: buyer left and seller right on a grey top, title and date, 4-column task table (description, rate, hours, total), subtotal + tax band with a dark total box, contact footer; unlike #12 and set 1. (d) as #12. |
+| 14 | nirajrajgor `invoice3/` | (d) not met as published | (a) yes. (b) would pass: logo and seller top left, title / number / date / amount due top right, service rows with prices, totals right, parties (To / From) and a note at the bottom; no set-1 template puts the parties at the bottom. (d) as #12. |
+| 15 | barbosa89 `invoice.bs3.html` | (d) not met as published | (a) yes. (b) would pass: grey sidebar on the left (number, dates, terms, payment methods, QR code), main column with From / To, text, item table, totals and signature; no set-1 template has a sidebar. (d) Bootstrap 3.3.7 from maxcdn, not in the repository (the two images are local). |
+| 16 | barbosa89 `invoice.bs4.html`, `invoice.bs5.html` | reject | (b) the same design as #15 on Bootstrap 4 and 5 (and (d): Bootstrap from a CDN). `index.html` is a demo page built at run time by the Tailwind browser script from unpkg: (d). |
+| 17 | Invoicebus `src/template/template.html` | reject | (d) its styling exists only as SCSS (`template.scss`, `mobile.scss`, six theme partials); `template.html` links `template.css`, which a Grunt build makes and which is not in the repository. The six themes are colour variants of one layout (b). |
+| 18 | FlowPayroll `templates/invoice-template.html` | accept | (a) yes. (b) title with seller name left and number / issue / due dates right over a coloured rule, provider and customer columns, 4-column table (description, quantity, unit price, amount), totals table right, payment-details box, terms line, footer. Closest in set 1 is `tahirtaous` (also header, parties, table, totals, payment box), but that one has boxed party panels with headings, a bordered table and two boxes side by side; a close call, logged as such. (d) a single HTML file with inline CSS. The Markdown files are not HTML layouts. |
+| 19 | sahrullahh `index.html` | reject | (b) near copy of `sparksuite`: logo left with "Invoice # / Created / Due" right, seller left and buyer right, 2-column item table (description, amount), totals right. |
+| 20 | sahrullahh `invoice-production/invoice.html` | reject | (b) the same file as #19. |
+| 21 | vinay20045 `make_invoice.html` | accept | (a) yes. (b) buyer left and seller right in a monospace font, rule, info line with date and number, then one bordered box split in two: the item table (no., description, unit rate, units, cost) on the left and a "label : value" totals column on the right. No set-1 template sets totals beside the items. (d) one HTML file; the values are filled in by its own script from a settings form, which is replaced by Jinja tags; the remote font and the barcode script (CDN) are dropped. |
+
+Result of round 1: **7 accepted** (#1, #6, #8, #9, #10, #18, #21), fewer than the 8 the spec
+requires, so the adaptation has not started (spec: stop below 8 only after reporting it).
+
+Open question for the user: #12-#15 fail (d) only because their Bootstrap 3.3.7 stylesheet is
+loaded from a CDN. All four use the same file; it is in the official repository
+`twbs/bootstrap` (MIT) at tag `v3.3.7` (commit 0b9c4a4007c44201dce9a6cc1a38407005c26c86) as
+`dist/css/bootstrap.min.css` (121200 bytes, git blob ed3905e0e0c91d4ed7d8aa14412dffeb038745ff;
+`LICENSE` 1085 bytes). With permission to download those two files, the four templates would be
+exportable offline with their own stylesheets and would be accepted (11 in all), each carrying a
+local copy of the file. Otherwise further sources are needed for the eighth template.
