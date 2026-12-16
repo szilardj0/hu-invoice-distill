@@ -7,12 +7,17 @@ seen and unseen layouts separately. Noise is decided per record, in every split.
 """
 
 import random
-from collections.abc import Mapping, Sequence
+from collections import Counter
+from collections.abc import Callable, Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from typing import Any
 
-from hu_invoice.config import DataConfig, NoiseConfig
+from PIL import Image
+
+from hu_invoice.config import DataConfig, NoiseConfig, OcrNoiseConfig
 from hu_invoice.generator.noise import maybe_add_noise
+from hu_invoice.generator.ocr_noise import ocr_params, ocr_text, selected_for_ocr
 from hu_invoice.generator.records import GeneratedRecord
 from hu_invoice.generator.render import (
     EXTRA_TEMPLATES,
@@ -87,8 +92,14 @@ def build_sample(
     pools: TemplatePools,
     cfg: DataConfig,
     noise_cfg: NoiseConfig,
+    ocr_cfg: OcrNoiseConfig | None = None,
 ) -> dict[str, Any]:
-    """One JSONL row: input text, gold invoice and the facts the eval breaks results down by."""
+    """One JSONL row: input text, gold invoice and the facts the eval breaks results down by.
+
+    With `ocr_cfg`, a share of the records is marked for real OCR instead of synthetic noise:
+    the row keeps the clean text until `apply_ocr` replaces it, and every row gets a
+    `treatment`. Without it, rows are exactly the v1 rows.
+    """
     if teacher_row is not None:
         clean = str(teacher_row["text"])
         meta = {
@@ -113,7 +124,10 @@ def build_sample(
             "number_style": rendered.number_style,
             "date_style": rendered.date_style,
         }
+    use_ocr = ocr_cfg is not None and selected_for_ocr(record.record_id, ocr_cfg)
     noised = maybe_add_noise(clean, record.record_id, noise_cfg)
+    if use_ocr:  # OCR samples get no synthetic noise
+        noised = type(noised)(text=clean, ops=("ocr",))
     row: dict[str, Any] = {
         "id": f"{split}-{record.record_id}",
         "record_id": record.record_id,
@@ -125,5 +139,62 @@ def build_sample(
     }
     if noised.ops:  # lets the "without noise" ablation train on the same records, clean
         row["clean_text"] = clean
+    if ocr_cfg is not None:
+        row["treatment"] = "ocr" if use_ocr else "synthetic_noise" if noised.ops else "clean"
+        if use_ocr:
+            params = ocr_params(record.record_id, ocr_cfg)
+            row["ocr"] = {
+                "font": params.font.name,
+                "size_pt": params.font.size_pt,
+                "dpi": params.scan.dpi,
+                "angle": params.scan.angle,
+                "blur": params.scan.blur,
+                "noise": params.scan.noise,
+                "jpeg_quality": params.scan.jpeg_quality,
+            }
     row["invoice"] = record.invoice.model_dump(mode="json")
     return row
+
+
+def apply_ocr(
+    rows: list[dict[str, Any]],
+    cfg: OcrNoiseConfig,
+    run_ocr: Callable[[Image.Image], str],
+    noise_cfg: NoiseConfig,
+) -> Counter[str]:
+    """Replace the text of every `treatment == "ocr"` row with its OCR read-back, in place.
+
+    A sample whose OCR raises (Tesseract missing, failing or timing out) or returns less than
+    `cfg.min_char_ratio` of the clean text's characters reverts to its non-OCR version (the
+    seeded synthetic noise, or clean) and is flagged `ocr_dropped`; the run goes on. Returns
+    how many rows ended as OCR and how many were dropped.
+    """
+    targets = [r for r in rows if r.get("treatment") == "ocr"]
+
+    def read(row: dict[str, Any]) -> str | None:
+        try:
+            text = ocr_text(row["clean_text"], ocr_params(row["record_id"], cfg), cfg, run_ocr)
+        except Exception:  # CalledProcessError, TimeoutExpired, OSError, ...: all mean "no OCR"
+            return None
+        return text if len(text) >= cfg.min_char_ratio * len(row["clean_text"]) else None
+
+    with ThreadPoolExecutor(max_workers=cfg.workers) as pool:
+        results = list(pool.map(read, targets))  # in row order: no dependence on timing
+
+    counts: Counter[str] = Counter({"ocr": 0, "ocr_dropped": 0})
+    for row, text in zip(targets, results, strict=True):
+        if text is not None:
+            row["text"] = text
+            counts["ocr"] += 1
+            continue
+        clean = row["clean_text"]
+        noised = maybe_add_noise(clean, row["record_id"], noise_cfg)
+        row["text"] = noised.text
+        row["noise_ops"] = list(noised.ops)
+        row["treatment"] = "synthetic_noise" if noised.ops else "clean"
+        row["ocr_dropped"] = True
+        del row["ocr"]
+        if not noised.ops:
+            del row["clean_text"]
+        counts["ocr_dropped"] += 1
+    return counts

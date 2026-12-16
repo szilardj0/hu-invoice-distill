@@ -6,6 +6,7 @@ interrupted run resumes where it stopped.
 
 import hashlib
 import random
+import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -83,7 +84,9 @@ def ocr_text(
     cfg: OcrNoiseConfig,
     run_ocr: Callable[[Image.Image], str],
 ) -> str:
-    key = hashlib.sha256((text + repr(params)).encode("utf-8")).hexdigest()
+    # The OCR engine and its language data are part of the key: new data must not reuse old text.
+    ident = f"{params!r}|{cfg.tesseract_path}|{cfg.tessdata_dir}"
+    key = hashlib.sha256(f"{text}\0{ident}".encode()).hexdigest()
     cached = cfg.cache_dir / f"{key}.txt"
     if cached.exists():
         return cached.read_text(encoding="utf-8")
@@ -93,7 +96,7 @@ def ocr_text(
     ]
     result = clean_ocr_text("\n".join(texts))
     cfg.cache_dir.mkdir(parents=True, exist_ok=True)
-    tmp = Path(f"{cached}.tmp")
+    tmp = Path(f"{cached}.{uuid.uuid4().hex}.tmp")  # unique: workers may race on one key
     tmp.write_bytes(result.encode("utf-8"))
     tmp.replace(cached)
     return result

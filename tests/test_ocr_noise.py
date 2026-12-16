@@ -101,3 +101,44 @@ def test_missing_font_rejected(tmp_path: Path) -> None:
             fonts=[FontConfig(name="Nope", path=tmp_path / "nope.ttf", size_pt=10)],
             tesseract_path=Path("tesseract"),
         )
+
+
+def test_cache_key_includes_tessdata(tmp_path: Path) -> None:
+    cfg = make_cfg(tmp_path)
+    params = ocr_params("rec-1", cfg)
+    count = 0
+
+    def fake(image: Image.Image) -> str:
+        nonlocal count
+        count += 1
+        return "text"
+
+    ocr_text("egy sor", params, cfg, fake)
+    ocr_text("egy sor", params, cfg, fake)
+    assert count == 1
+    other = cfg.model_copy(update={"tessdata_dir": tmp_path / "newer_tessdata"})
+    ocr_text("egy sor", params, other, fake)
+    assert count == 2  # other language data: no stale reuse
+
+
+def test_cache_write_uses_a_unique_temp_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    cfg = make_cfg(tmp_path)
+    params = ocr_params("rec-1", cfg)
+    written: list[Path] = []
+    real = Path.write_bytes
+
+    def spy(self: Path, data: bytes) -> int:
+        written.append(self)
+        return real(self, data)
+
+    monkeypatch.setattr(Path, "write_bytes", spy)
+    for _ in range(2):
+        ocr_text("egy sor", params, cfg, lambda image: "text")
+        for f in cfg.cache_dir.glob("*.txt"):
+            f.unlink()  # force a second write of the same key
+    assert len(written) == 2
+    assert written[0] != written[1]
+    assert all(p.name.endswith(".tmp") for p in written)
+    assert not list(cfg.cache_dir.glob("*.tmp"))

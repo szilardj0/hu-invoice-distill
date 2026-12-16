@@ -152,6 +152,14 @@ class DataConfig(_Config):
     test_unseen_share: float = Rate
     out_dir: Path = Path("data")
     leakage: LeakageConfig = LeakageConfig()
+    # v2 options (all off by default, so v1 output is unchanged):
+    extra_templates: list[str] = Field(default_factory=list)  # ids from render.EXTRA_TEMPLATES
+    ocr_config: Path | None = None  # an OcrNoiseConfig YAML: a share of samples is real OCR
+    write_splits: list[Literal["train", "val", "test"]] = Field(
+        default=["train", "val", "test"], min_length=1
+    )
+    # The synthetic test set the leakage check reads; None: out_dir/test/test.jsonl.
+    test_path: Path | None = None
 
 
 class FontConfig(_Config):

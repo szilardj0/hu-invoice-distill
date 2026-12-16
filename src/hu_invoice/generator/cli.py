@@ -7,6 +7,7 @@ import re
 from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -16,13 +17,20 @@ from hu_invoice.config import (
     DataConfig,
     GenerationConfig,
     NoiseConfig,
+    OcrNoiseConfig,
     TeacherConfig,
     load_config,
 )
 from hu_invoice.generator.io import read_records, write_jsonl
 from hu_invoice.generator.records import GeneratedRecord, generate_record, generate_records
 from hu_invoice.generator.render import TEMPLATES, render
-from hu_invoice.generator.splits import SPLITS, assign_splits, build_sample, template_pools
+from hu_invoice.generator.splits import (
+    SPLITS,
+    apply_ocr,
+    assign_splits,
+    build_sample,
+    template_pools,
+)
 from hu_invoice.generator.teacher_render import (
     PROMPT_VERSION,
     build_request,
@@ -30,6 +38,7 @@ from hu_invoice.generator.teacher_render import (
     clean_text,
 )
 from hu_invoice.leakage import best_matches, shingles, similar_pairs
+from hu_invoice.scan import ocr
 from hu_invoice.teacher import Teacher, TeacherError, call_cost
 from hu_invoice.validators import validate_invoice
 from hu_invoice.value_presence import missing_values
@@ -377,18 +386,30 @@ def gen_data(
     records = list(read_records(cfg.records))
     split_of = assign_splits([r.record_id for r in records], cfg.val_size, cfg.test_size, cfg.seed)
     teacher = _teacher_rows(cfg)
-    pools = template_pools(cfg.test_only_templates)
+    pools = template_pools(cfg.test_only_templates, cfg.extra_templates)
+    ocr_cfg = load_config(cfg.ocr_config, OcrNoiseConfig) if cfg.ocr_config else None
 
-    rows: dict[str, list[dict[str, Any]]] = {s: [] for s in SPLITS}
+    rows: dict[str, list[dict[str, Any]]] = {s: [] for s in SPLITS if s in cfg.write_splits}
     for record in records:
         split = split_of[record.record_id]
-        row = build_sample(record, split, teacher.get(record.record_id), pools, cfg, noise_cfg)
+        if split not in rows:
+            continue
+        row = build_sample(
+            record, split, teacher.get(record.record_id), pools, cfg, noise_cfg, ocr_cfg
+        )
         # Template renders must show every label value; teacher renders were checked already.
         if row["source"] == "template":
             missing = missing_values(record.invoice, row.get("clean_text", row["text"]))
             if missing:
                 raise typer.BadParameter(f"{record.record_id} / {row['template_id']}: {missing}")
         rows[split].append(row)
+
+    ocr_counts: dict[str, Counter[str]] = {}
+    if ocr_cfg is not None:
+        run_ocr = partial(ocr, tesseract=ocr_cfg.tesseract_path, tessdata_dir=ocr_cfg.tessdata_dir)
+        for split, split_rows in rows.items():
+            ocr_counts[split] = apply_ocr(split_rows, ocr_cfg, run_ocr, noise_cfg)
+            typer.echo(f"{split}: OCR {dict(ocr_counts[split])}")
 
     summary: dict[str, Any] = {}
     for split, split_rows in rows.items():
@@ -403,6 +424,11 @@ def gen_data(
             "noisy": sum(bool(r["noise_ops"]) for r in split_rows),
             "currency": dict(sorted(Counter(r["invoice"]["currency"] for r in split_rows).items())),
         }
+        if ocr_cfg is not None:
+            summary[split]["by_treatment"] = dict(
+                sorted(Counter(r["treatment"] for r in split_rows).items())
+            )
+            summary[split]["ocr_dropped"] = ocr_counts[split]["ocr_dropped"]
     manifest = {
         "config": config.as_posix(),
         "seed": cfg.seed,
@@ -413,6 +439,11 @@ def gen_data(
         "test_only_templates": sorted(cfg.test_only_templates),
         "splits": summary,
     }
+    if ocr_cfg is not None:
+        manifest["extra_templates"] = list(cfg.extra_templates)
+        manifest["ocr_config_sha256"] = hashlib.sha256(
+            ocr_cfg.model_dump_json().encode()
+        ).hexdigest()
     _write_manifest(cfg.out_dir / "MANIFEST_splits.json", manifest)
     typer.echo(
         ", ".join(f"{s}: {v['n']}" for s, v in summary.items())
@@ -437,7 +468,7 @@ def check_leakage(
     cfg = load_config(config, DataConfig)
     lk = cfg.leakage
     seen = [r for s in ("train", "val") for r in _read_jsonl(_split_path(cfg.out_dir, s))]
-    test_sets = {"test": _split_path(cfg.out_dir, "test")}
+    test_sets = {"test": cfg.test_path or _split_path(cfg.out_dir, "test")}
     for extra in lk.extra_test_sets:
         if extra.exists():
             test_sets[extra.stem] = extra
