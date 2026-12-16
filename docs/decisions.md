@@ -402,8 +402,11 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
     invoice keeps a "%"); the teacher infers 27% from net and VAT, the student writes KBAET or FAD.
     The synthetic OCR noise of the train split never touches "%", so the student never saw this.
     It is also most of the consistency gap (82 line VAT mismatches vs the teacher's 4).
-  - Student-specific: in USD/EUR invoices with a decimal point ("843.42"), the student reads the
-    dot as a thousands separator, as Hungarian notation does.
+  - Student-specific: in scanned EUR/USD invoices Tesseract drops the decimal comma
+    ("843,42 EUR" becomes "84342 EUR"); the student copies the number, the teacher recovers it
+    from the totals. All four sampled cases are scanned and use comma layouts. (An earlier
+    version of this entry blamed dot-decimal notation; reading the OCR text showed otherwise.)
+    So both student-specific weaknesses have one cause: the student never saw real OCR output.
   These findings come from the test set, so any change of training data made because of them is
   post hoc and needs an independent set of new layouts to be judged without bias.
 - **Date format in decoding (post hoc).** Re-ran the three pre-registered students with
