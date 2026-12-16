@@ -1,0 +1,14 @@
+{{ "=" * 64 }}
+{% for line in party_lines(seller, None, split_address=False) %}
+{{ (line | center(64)).rstrip() }}
+{% endfor %}
+{{ "=" * 64 }}
+
+{{ title }} – {{ inv.invoice_number }}
+
+{{ two_columns(party_lines(buyer, None, split_address=False), meta_lines(["issue", "delivery", "due", "payment", "currency"]), gap=12) }}
+
+{{ table(["desc", "qty", "unit", "price", "net", "rate", "vat", "gross"], sep=" | ") }}
+
+{{ two_columns([L.total_net ~ ":", L.total_vat ~ ":", L.total_gross ~ ":"], [total_net ~ " " ~ cur, total_vat ~ " " ~ cur, total_gross ~ " " ~ cur], gap=3) }}
+{% include "_footer.j2" %}

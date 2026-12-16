@@ -6,7 +6,7 @@ import pytest
 
 from hu_invoice.config import DataConfig, GenerationConfig, NoiseConfig, load_config
 from hu_invoice.generator.records import GeneratedRecord, generate_records
-from hu_invoice.generator.render import TEMPLATES
+from hu_invoice.generator.render import EXTRA_TEMPLATES, TEMPLATES
 from hu_invoice.generator.splits import (
     assign_splits,
     build_sample,
@@ -19,6 +19,13 @@ from hu_invoice.value_presence import missing_values
 ROOT = Path(__file__).parents[1]
 CFG = load_config(ROOT / "configs" / "data.yaml", DataConfig)
 NOISE = load_config(ROOT / "configs" / "noise.yaml", NoiseConfig)
+V1_TEST_ONLY = ["classic_footer_bank", "two_col_buyer_first", "export_fixed", "letter_numbered"]
+V1_SEEN_IDS = [
+    "classic_a", "classic_b", "classic_boxed", "classic_vat_summary",
+    "two_col_header", "two_col_meta_right", "receipt_narrow", "receipt_compact",
+    "export_kv", "export_csv", "export_pipe", "letter_freelancer", "letter_email",
+]  # fmt: skip
+EXTRA_IDS = [t.template_id for t in EXTRA_TEMPLATES]
 IDS = [f"rec-{i:06d}" for i in range(100)]
 
 
@@ -118,3 +125,18 @@ def test_teacher_render_replaces_the_template(records: list[GeneratedRecord]) ->
     assert row["family"] == "teacher"
     assert row["unseen_layout"] is False
     assert row.get("clean_text", row["text"]) == teacher_row["text"]
+
+
+def test_v1_pools_unchanged() -> None:
+    assert [t.template_id for t in template_pools(V1_TEST_ONLY).seen] == V1_SEEN_IDS
+    assert [t.template_id for t in template_pools(V1_TEST_ONLY).unseen] == V1_TEST_ONLY
+
+
+def test_extra_pool() -> None:
+    pools = template_pools(V1_TEST_ONLY, EXTRA_IDS)
+    assert [t.template_id for t in pools.seen] == [*V1_SEEN_IDS, *EXTRA_IDS]
+    assert [t.template_id for t in pools.unseen] == V1_TEST_ONLY
+    with pytest.raises(ValueError, match="unknown extra"):
+        template_pools(V1_TEST_ONLY, ["nope"])
+    with pytest.raises(ValueError, match="unknown extra"):
+        template_pools(V1_TEST_ONLY, ["classic_a"])  # a v1 template is not an extra

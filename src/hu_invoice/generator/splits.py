@@ -14,7 +14,12 @@ from typing import Any
 from hu_invoice.config import DataConfig, NoiseConfig
 from hu_invoice.generator.noise import maybe_add_noise
 from hu_invoice.generator.records import GeneratedRecord
-from hu_invoice.generator.render import TEMPLATES, TEMPLATES_BY_ID, TemplateSpec, render
+from hu_invoice.generator.render import (
+    EXTRA_TEMPLATES,
+    TEMPLATES,
+    TemplateSpec,
+    render,
+)
 
 SPLITS = ("train", "val", "test")
 TEACHER_FAMILY = "teacher"
@@ -48,11 +53,18 @@ class TemplatePools:
     unseen: tuple[TemplateSpec, ...]
 
 
-def template_pools(test_only: Sequence[str]) -> TemplatePools:
-    unknown = sorted(set(test_only) - set(TEMPLATES_BY_ID))
+def template_pools(test_only: Sequence[str], extra: Sequence[str] = ()) -> TemplatePools:
+    """Seen and unseen layouts. `extra` ids (from EXTRA_TEMPLATES) are appended to the seen
+    pool, after the v1 templates, so the v1 pools keep their content and order."""
+    unknown = sorted(set(test_only) - {t.template_id for t in TEMPLATES})
     if unknown:
         raise ValueError(f"unknown test-only templates: {unknown}")
+    extras = {t.template_id: t for t in EXTRA_TEMPLATES}
+    bad = sorted(set(extra) - set(extras))
+    if bad:
+        raise ValueError(f"unknown extra templates: {bad}")
     seen = tuple(t for t in TEMPLATES if t.template_id not in test_only)
+    seen += tuple(extras[i] for i in dict.fromkeys(extra))
     if not seen:
         raise ValueError("every template is test-only: training would see no layout")
     return TemplatePools(seen, tuple(t for t in TEMPLATES if t.template_id in test_only))

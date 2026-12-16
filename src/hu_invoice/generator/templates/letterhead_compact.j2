@@ -1,0 +1,10 @@
+{{ party_lines(seller, None, split_address=False) | join(" | ") }}
+{{ "-" * 40 }}
+{{ title }}
+
+{{ two_columns(party_lines(buyer, None, split_address=False), meta_lines(["number", "issue", "due", "delivery", "payment", "currency"]), gap=8) }}
+
+{{ table(["desc", "qty", "unit", "price", "rate", "net", "vat", "gross"], sep="   ") }}
+
+{{ L.total_gross }}: {{ total_gross }} {{ cur }}   ({{ L.total_net }} {{ total_net }} + {{ L.total_vat }} {{ total_vat }})
+{% include "_footer.j2" %}
