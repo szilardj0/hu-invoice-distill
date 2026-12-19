@@ -44,7 +44,9 @@ def write_cmp(
     path.write_text(json.dumps(body), encoding="utf-8")
 
 
-def write_metrics(root: Path, run: str, scanned: dict[str, tuple[int, float, float]]) -> None:
+def write_metrics(
+    root: Path, run: str, scanned: dict[str, tuple[int, float, float]], vat: float = 0.9
+) -> None:
     br = {
         k: {
             "n": n,
@@ -53,12 +55,55 @@ def write_metrics(root: Path, run: str, scanned: dict[str, tuple[int, float, flo
             "hallucination_rate": 0.1,
             "fully_correct": fa / 2,
             "consistency": 0.5,
+            "per_item_field": {"vat_rate": vat if k == "scanned" else 1.0},
         }
         for k, (n, fa, f1) in scanned.items()
     }
+    top = {
+        "json_validity": 1.0,
+        "field_accuracy": 0.8,
+        "line_items": {"f1": 0.7},
+        "fully_correct": 0.3,
+        "consistency": 0.6,
+        "hallucination_rate": 0.05,
+        "per_item_field": {"vat_rate": vat / 2 + 0.5},
+        "breakdowns": {"scanned": br},
+    }
     path = root / run / "metrics_test_external2.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps({"breakdowns": {"scanned": br}}), encoding="utf-8")
+    path.write_text(json.dumps(top), encoding="utf-8")
+
+
+def write_error_analysis(
+    root: Path, run: str, swaps: tuple[int, int], mism: tuple[int, int]
+) -> None:
+    """swaps and VAT-line mismatches as (pdf, scanned); 10 invoices and 20 gold lines per group."""
+
+    def group(sw: int, mi: int) -> dict[str, object]:
+        cats = {"seller and buyer swapped": sw, "VAT percentage read as an exemption code": mi}
+        return {
+            "invoices": 10,
+            "failed": 5,
+            "categories": cats,
+            "vat_rate_line_mismatches": mi,
+            "gold_lines": 20,
+        }
+
+    body = {
+        "run": run,
+        "counted": 10,
+        "failed": 10,
+        "categories": {
+            "seller and buyer swapped": sum(swaps),
+            "VAT percentage read as an exemption code": sum(mism),
+        },
+        "vat_rate_line_mismatches": sum(mism),
+        "gold_lines": 40,
+        "by_scanned": {"pdf": group(swaps[0], mism[0]), "scanned": group(swaps[1], mism[1])},
+    }
+    path = root / "error_analysis" / f"{run}__test_external2.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(body), encoding="utf-8")
 
 
 def populate(
@@ -81,10 +126,20 @@ def populate(
             ratio={"field_accuracy": rep_v2[i]},
         )  # fmt: skip
         write_metrics(root, v1, {"pdf": (10, 0.9, 0.8), "scanned": (10, 0.7, 0.6)})
-        write_metrics(root, v2, {"pdf": (10, 0.92, 0.82), "scanned": (10, 0.8 + i / 100, 0.7)})
+        write_metrics(
+            root, v2, {"pdf": (10, 0.92, 0.82), "scanned": (10, 0.8 + i / 100, 0.7)}, vat=0.95
+        )
+        write_error_analysis(root, v1, (i, 4 + i), (0, 10 + i))
+        write_error_analysis(root, v2, (i + 2, 2 * i), (0, 1))
         write_cmp(root, v2, v1, "test", diff={"line_items_f1": (0.01 * (i + 1), 0.0)})
         if post_hoc:
             write_cmp(root, v2, v1, "test_handmade", diff={"line_items_f1": (0.02 * (i + 1), 0.0)})
+    write_teacher(root)
+
+
+def write_teacher(root: Path) -> None:
+    write_metrics(root, "teacher_gptoss120b_v2", {"pdf": (10, 0.9, 0.8), "scanned": (10, 0.8, 0.7)})
+    write_error_analysis(root, "teacher_gptoss120b_v2", (3, 7), (0, 6))
 
 
 GOOD = [(0.02, 0.001), (0.01, 0.002), (0.03, 0.004)]
@@ -163,6 +218,52 @@ def test_secondary_and_breakdown(mod: ModuleType, tmp_path: Path) -> None:
     }
     assert scanned["v2"]["scanned"]["fully_correct"]["mean"] == pytest.approx(0.405)
     assert scanned["v1"]["pdf"]["hallucination_rate"]["mean"] == pytest.approx(0.1)
+
+
+def test_absolute_table(mod: ModuleType, tmp_path: Path) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    arms = mod.build(tmp_path, 0, None)["absolute"]["arms"]
+    # v1 vat 0.9 -> overall 0.95 for every seed; v2 vat 0.95 -> 0.975; teacher 0.9 -> 0.95
+    assert arms["v1"]["mean_std"]["vat_rate_accuracy"]["mean"] == pytest.approx(0.95)
+    assert arms["v1"]["mean_std"]["vat_rate_accuracy"]["std"] == pytest.approx(0.0)
+    assert arms["v2"]["mean_std"]["vat_rate_accuracy"]["mean"] == pytest.approx(0.975)
+    assert arms["v2"]["mean_std"]["line_items_f1"]["mean"] == pytest.approx(0.7)
+    assert arms["teacher"]["mean_std"]["fully_correct"] == {"mean": 0.3, "std": None}
+    assert set(arms["v1"]["runs"]) == {mod.v1_run(s) for s in SEEDS}
+
+
+def test_targeted_secondaries(mod: ModuleType, tmp_path: Path) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    arms = mod.build(tmp_path, 0, None)["secondary"]["targeted"]["arms"]
+    v1 = arms["v1"]["mean_std"]
+    # v1 swaps per seed: pdf 0,1,2; scanned 4,5,6; overall 4,6,8
+    assert v1["pdf"]["swaps"] == {"mean": 1.0, "std": pytest.approx(1.0)}
+    assert v1["scanned"]["swaps"]["mean"] == pytest.approx(5.0)
+    assert v1["overall"]["swaps"]["mean"] == pytest.approx(6.0)
+    # v1 scanned VAT mismatches 10, 11, 12 of 20 lines
+    assert v1["scanned"]["vat_rate_line_mismatches"]["mean"] == pytest.approx(11.0)
+    assert v1["scanned"]["vat_rate_accuracy"]["mean"] == pytest.approx(0.9)
+    assert v1["pdf"]["vat_rate_accuracy"]["mean"] == pytest.approx(1.0)
+    assert v1["overall"]["gold_lines"]["mean"] == 40
+    v2 = arms["v2"]["mean_std"]
+    assert v2["scanned"]["vat_rate_line_mismatches"] == {"mean": 1.0, "std": 0.0}
+    assert v2["scanned"]["vat_exemption_misreads"]["mean"] == 1.0
+    assert v2["scanned"]["vat_rate_accuracy"]["mean"] == pytest.approx(0.95)
+    assert v2["pdf"]["swaps"]["mean"] == pytest.approx(3.0)
+    teacher = arms["teacher"]["mean_std"]
+    assert teacher["scanned"]["swaps"] == {"mean": 7, "std": None}
+    assert teacher["overall"]["swaps"]["mean"] == 10
+    assert arms["teacher"]["runs"]["teacher_gptoss120b_v2"]["seed"] is None
+
+
+def test_sampled_error_analysis_rejected(mod: ModuleType, tmp_path: Path) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    path = tmp_path / "error_analysis" / f"{mod.v1_run(SEEDS[0])}__test_external2.json"
+    body = json.loads(path.read_text(encoding="utf-8"))
+    body["counted"] = 3
+    path.write_text(json.dumps(body), encoding="utf-8")
+    with pytest.raises(mod.InputError, match="sample"):
+        mod.build(tmp_path, 0, None)
 
 
 def test_post_hoc_present_and_absent(mod: ModuleType, tmp_path: Path) -> None:

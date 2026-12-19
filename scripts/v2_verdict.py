@@ -9,6 +9,9 @@ Reads the paired-bootstrap comparison files written by `make compare` and applie
   threshold 0.95, non-strict (one verdict per arm);
 - secondary: the other difference metrics (v2 vs v1) and the scanned/unscanned breakdown;
 - secondary regression check: v2 vs v1 on the synthetic `test` set (required);
+- secondary, targeted (what the v2 data was built to fix): item `vat_rate` accuracy, line
+  VAT-rate mismatch counts, and seller/buyer swap counts, per arm (mean +- std over seeds,
+  teacher single value), overall and per scanned/pdf group; plus the absolute per-arm table;
 - post hoc (labelled): v2 vs v1 on `test_handmade`, when its files exist.
 
 The ci95_low mean/std in the output summarise per-seed lower bounds, not a CI of the mean.
@@ -56,6 +59,28 @@ def v1_run(seed: int) -> str:
 
 def v2_run(seed: int) -> str:
     return f"qwen3.5-2b_v2_s{seed}"
+
+
+ABSOLUTE_METRICS = (
+    "json_validity",
+    "field_accuracy",
+    "line_items_f1",
+    "fully_correct",
+    "consistency",
+    "hallucination_rate",
+    "vat_rate_accuracy",
+)
+SWAP = "seller and buyer swapped"
+EXEMPTION = "VAT percentage read as an exemption code"
+
+
+def arm_runs() -> dict[str, list[tuple[int | None, str]]]:
+    """Arm -> [(seed, run id)]; the teacher is one run without a seed."""
+    return {
+        "v1": [(seed, v1_run(seed)) for seed in SEEDS],
+        "v2": [(seed, v2_run(seed)) for seed in SEEDS],
+        "teacher": [(None, TEACHER)],
+    }
 
 
 def mean_std(values: list[Any]) -> dict[str, float | None]:
@@ -226,6 +251,106 @@ def scanned_breakdown(reader: Reader) -> dict[str, Any]:
     return {"set": SET2, "runs": runs, "arm_mean_std": arms}
 
 
+def _metric_values(m: dict[str, Any]) -> dict[str, Any]:
+    """The absolute metrics of one metrics file (or one breakdown cell)."""
+    return {
+        "json_validity": m["json_validity"],
+        "field_accuracy": m["field_accuracy"],
+        "line_items_f1": m["line_items"]["f1"],
+        "fully_correct": m.get("fully_correct"),
+        "consistency": m.get("consistency"),
+        "hallucination_rate": m.get("hallucination_rate"),
+        "vat_rate_accuracy": m["per_item_field"]["vat_rate"],
+    }
+
+
+def _arm_summary(per_run: list[dict[str, Any]]) -> dict[str, Any]:
+    keys = per_run[0].keys()
+    return {k: mean_std([r[k] for r in per_run]) for k in keys}
+
+
+def absolute_table(reader: Reader) -> dict[str, Any]:
+    """Mean +- std per arm of the headline metrics on set 2, read from the metrics files."""
+    arms: dict[str, Any] = {}
+    for arm, runs in arm_runs().items():
+        per_run = {}
+        for _, run in runs:
+            metrics = reader.read(reader.results / run / f"metrics_{SET2}.json")
+            assert metrics is not None
+            per_run[run] = _metric_values(metrics)
+        arms[arm] = {
+            "runs": per_run,
+            "mean_std": _arm_summary(list(per_run.values())),
+        }
+    return {"set": SET2, "arms": arms}
+
+
+def _error_counts(analysis: dict[str, Any], run: str) -> dict[str, Any]:
+    """Swap / exemption / VAT-line counts of one error-analysis file, overall and per group."""
+    if analysis["counted"] != analysis["failed"]:
+        raise InputError(f"error analysis of {run} counts a sample, not all failures")
+
+    def cell(categories: dict[str, int], mismatches: int, lines: int) -> dict[str, Any]:
+        return {
+            "swaps": categories.get(SWAP, 0),
+            "vat_exemption_misreads": categories.get(EXEMPTION, 0),
+            "vat_rate_line_mismatches": mismatches,
+            "gold_lines": lines,
+        }
+
+    overall = cell(
+        analysis["categories"], analysis["vat_rate_line_mismatches"], analysis["gold_lines"]
+    )
+    groups = {
+        g: cell(c["categories"], c["vat_rate_line_mismatches"], c["gold_lines"])
+        for g, c in analysis["by_scanned"].items()
+    }
+    return {"overall": overall, "scanned": groups}
+
+
+def targeted_secondaries(reader: Reader) -> dict[str, Any]:
+    """vat_rate accuracy, line VAT-rate mismatches and seller/buyer swaps, per arm and group.
+
+    Accuracy comes from the metrics files; the counts come from `scripts/error_analysis.py`
+    output (`make error-analysis`), which counts invoices (swaps, exemption misreads) and gold
+    lines (VAT-rate mismatches) exactly from the predictions, with the same matching the vat_rate
+    metric uses. `vat_exemption_misreads` counts invoices with a "%" rate read as an exemption.
+    """
+    arms: dict[str, Any] = {}
+    for arm, runs in arm_runs().items():
+        per_run: dict[str, Any] = {}
+        for seed, run in runs:
+            metrics = reader.read(reader.results / run / f"metrics_{SET2}.json")
+            analysis = reader.read(reader.results / "error_analysis" / f"{run}__{SET2}.json")
+            assert metrics is not None and analysis is not None
+            counts = _error_counts(analysis, run)
+            cells = {"overall": counts["overall"], **counts["scanned"]}
+            accuracy = {"overall": metrics["per_item_field"]["vat_rate"]}
+            for g, cellm in metrics["breakdowns"]["scanned"].items():
+                accuracy[g] = cellm["per_item_field"]["vat_rate"]
+            per_run[run] = {
+                "seed": seed,
+                "groups": {
+                    g: {"vat_rate_accuracy": accuracy[g], **cells[g]}
+                    for g in cells
+                    if g in accuracy
+                },
+            }
+        members = list(per_run.values())
+        labels = sorted(set.intersection(*(set(m["groups"]) for m in members)))
+        arms[arm] = {
+            "runs": per_run,
+            "mean_std": {
+                g: {
+                    k: mean_std([m["groups"][g][k] for m in members])
+                    for k in members[0]["groups"][g]
+                }
+                for g in labels
+            },
+        }
+    return {"set": SET2, "arms": arms}
+
+
 def build(results: Path, seed: int, config: str | None) -> dict[str, Any]:
     reader = Reader(results)
     prim = primary(reader)
@@ -235,6 +360,7 @@ def build(results: Path, seed: int, config: str | None) -> dict[str, Any]:
         "comparison": "v2 vs v1, difference",
         "metrics": _difference_table(reader, SET2, SECONDARY_METRICS, required=True),
         "scanned_breakdown": scanned_breakdown(reader),
+        "targeted": targeted_secondaries(reader),
         "synthetic_test": {
             "set": SYNTHETIC_SET,
             "comparison": "v2 vs v1, difference (regression check)",
@@ -255,6 +381,7 @@ def build(results: Path, seed: int, config: str | None) -> dict[str, Any]:
         "seeds": list(SEEDS),
         "primary": prim,
         "replication": repl,
+        "absolute": absolute_table(reader),
         "secondary": secondary,
         "post_hoc": {"labelled_post_hoc": True, "sets": post_hoc},
         "note": (
