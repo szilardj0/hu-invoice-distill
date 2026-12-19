@@ -493,20 +493,31 @@ Numbers from `results/verdicts/v2.json` (`scripts/v2_verdict.py`); mean ± std o
 - **Replication — shown for both arms.** Field-accuracy ratio to the teacher: v1 1.005 ± 0.006
   (lowest lower bound 0.983), v2 1.025 ± 0.004 (lowest lower bound 1.005); threshold 0.95.
 
-**Absolute numbers on set 2:**
+**Absolute numbers on set 2** (generated from `results/verdicts/v2.json`, key `absolute`):
 
-| | field acc. | line-item F1 | fully correct | consistency | hallucination |
-|---|---|---|---|---|---|
-| v1 (3 seeds) | 0.894 ± 0.005 | 0.853 ± 0.014 | 0.291 ± 0.019 | 0.532 ± 0.026 | 0.071 ± 0.005 |
-| v2 (3 seeds) | 0.912 ± 0.004 | 0.915 ± 0.004 | 0.392 ± 0.016 | 0.841 ± 0.036 | 0.046 ± 0.003 |
-| teacher (1 run) | 0.890 | 0.901 | 0.256 | 0.728 | 0.052 |
+| | JSON valid | field acc. | line-item F1 | fully correct | consistency | hallucination | item VAT-rate acc. |
+|---|---|---|---|---|---|---|---|
+| v1 (3 seeds) | 1.000 ± 0.000 | 0.894 ± 0.005 | 0.853 ± 0.014 | 0.291 ± 0.019 | 0.532 ± 0.026 | 0.071 ± 0.005 | 0.852 ± 0.018 |
+| v2 (3 seeds) | 0.998 ± 0.003 | 0.912 ± 0.004 | 0.915 ± 0.004 | 0.391 ± 0.016 | 0.841 ± 0.036 | 0.046 ± 0.003 | 0.933 ± 0.006 |
+| teacher (1 run) | 0.974 | 0.890 | 0.901 | 0.256 | 0.728 | 0.052 | 0.872 |
 
 **Secondary.** The gain is in the scanned half: scanned line-item F1 0.744 → 0.854, scanned
 consistency 0.280 → 0.755, scanned fully correct 0.041 → 0.195; on clean PDFs the arms are close
-(line-item F1 0.986 → 0.992). Error analysis (seed 20261215, `results/error_analysis/`): "VAT
-percentage read as an exemption code" falls from 20 to 0, so real-OCR training fixed the "%"
-failure it was built for. **Seller/buyer swaps rose from 29 to 38**: the label-less letterhead
-layouts did not fix party roles and may have made them worse; this is the main open weakness.
+(line-item F1 0.986 → 0.992). Targeted secondaries (`secondary.targeted` in `v2.json`; counts from
+`results/error_analysis/` for all seven runs, exact, not sampled):
+
+| set 2 | item VAT-rate acc. (all / scanned) | line VAT-rate mismatches (of 640 / 363 scanned lines) | "%" read as exemption code (invoices) | seller/buyer swaps (all / pdf / scanned) |
+|---|---|---|---|---|
+| v1 (3 seeds) | 0.852 ± 0.018 / 0.738 ± 0.031 | 95.0 ± 11.3 / 95.0 ± 11.3 | 11.7 ± 8.0 | 30.3 ± 3.2 / 11.7 ± 2.5 / 18.7 ± 1.5 |
+| v2 (3 seeds) | 0.933 ± 0.006 / 0.882 ± 0.011 | 43.0 ± 4.0 / 43.0 ± 4.0 | 0.0 ± 0.0 | 37.7 ± 1.5 / 14.7 ± 1.5 / 23.0 ± 1.0 |
+| teacher (1 run) | 0.872 / 0.782 | 82 / 79 | 1 | 31 / 10 / 21 |
+
+All line VAT-rate mismatches are on scanned invoices (0 on PDFs for both students). Real-OCR
+training roughly halved them and removed the "VAT percentage read as an exemption code" failure it
+was built for (v1 seeds: 20, 11 and 4 invoices; v2: 0 in all three). **Seller/buyer swaps rose in
+every v2 seed** (v1 29, 28, 34; v2 38, 39, 36), on PDFs and on scanned invoices alike: the
+label-less letterhead layouts did not fix party roles and may have made them worse, and v2 now
+swaps more often than the teacher (31). This is the main open weakness.
 JSON validity: v2 produced one schema-invalid output (seed 20261217), v1 none.
 Synthetic test (regression check): v2 minus v1 line-item F1 −0.0006 ± 0.0006, field accuracy
 +0.001 ± 0.002 — no meaningful regression.
