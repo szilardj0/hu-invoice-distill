@@ -19,6 +19,42 @@
     "other": 4,
     "decimal point dropped": 3
   },
+  "vat_rate_line_mismatches": 108,
+  "gold_lines": 640,
+  "by_scanned": {
+    "pdf": {
+      "invoices": 89,
+      "failed": 33,
+      "categories": {
+        "name or identifier": 14,
+        "seller and buyer swapped": 12,
+        "address": 12,
+        "item quantity or amounts": 3,
+        "other": 2
+      },
+      "vat_rate_line_mismatches": 0,
+      "gold_lines": 277
+    },
+    "scanned": {
+      "invoices": 106,
+      "failed": 101,
+      "categories": {
+        "item quantity or amounts": 64,
+        "name or identifier": 43,
+        "address": 41,
+        "item description": 34,
+        "VAT percentage read as an exemption code": 20,
+        "seller and buyer swapped": 17,
+        "line items merged, split or missed": 12,
+        "date": 11,
+        "invoice type": 5,
+        "decimal point dropped": 3,
+        "other": 2
+      },
+      "vat_rate_line_mismatches": 108,
+      "gold_lines": 363
+    }
+  },
   "examples": {
     "address": [
       "hm-001",

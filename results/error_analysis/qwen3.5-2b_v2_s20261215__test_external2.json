@@ -17,6 +17,41 @@
     "other": 2,
     "invoice type": 1
   },
+  "vat_rate_line_mismatches": 43,
+  "gold_lines": 640,
+  "by_scanned": {
+    "pdf": {
+      "invoices": 89,
+      "failed": 37,
+      "categories": {
+        "seller and buyer swapped": 16,
+        "name or identifier": 12,
+        "address": 7,
+        "item quantity or amounts": 5,
+        "other": 1,
+        "item description": 1
+      },
+      "vat_rate_line_mismatches": 0,
+      "gold_lines": 277
+    },
+    "scanned": {
+      "invoices": 106,
+      "failed": 85,
+      "categories": {
+        "item quantity or amounts": 38,
+        "item description": 30,
+        "name or identifier": 30,
+        "address": 29,
+        "seller and buyer swapped": 22,
+        "line items merged, split or missed": 11,
+        "date": 9,
+        "other": 1,
+        "invoice type": 1
+      },
+      "vat_rate_line_mismatches": 43,
+      "gold_lines": 363
+    }
+  },
   "examples": {
     "address": [
       "hm-001",

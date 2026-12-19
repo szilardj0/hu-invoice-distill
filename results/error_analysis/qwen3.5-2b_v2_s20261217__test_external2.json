@@ -1,0 +1,120 @@
+{
+  "run": "qwen3.5-2b_v2_s20261217",
+  "set": "test_external2",
+  "config": "configs\\data.yaml",
+  "invoices": 195,
+  "failed": 116,
+  "counted": 116,
+  "sample_seed": null,
+  "categories": {
+    "address": 45,
+    "item quantity or amounts": 36,
+    "seller and buyer swapped": 36,
+    "name or identifier": 31,
+    "item description": 28,
+    "date": 11,
+    "line items merged, split or missed": 11,
+    "other": 3,
+    "invoice type": 2,
+    "schema-invalid output": 1
+  },
+  "vat_rate_line_mismatches": 47,
+  "gold_lines": 640,
+  "by_scanned": {
+    "pdf": {
+      "invoices": 89,
+      "failed": 30,
+      "categories": {
+        "seller and buyer swapped": 13,
+        "address": 12,
+        "name or identifier": 6,
+        "item quantity or amounts": 1,
+        "item description": 1,
+        "date": 1
+      },
+      "vat_rate_line_mismatches": 0,
+      "gold_lines": 277
+    },
+    "scanned": {
+      "invoices": 106,
+      "failed": 86,
+      "categories": {
+        "item quantity or amounts": 35,
+        "address": 33,
+        "item description": 27,
+        "name or identifier": 25,
+        "seller and buyer swapped": 23,
+        "line items merged, split or missed": 11,
+        "date": 10,
+        "other": 3,
+        "invoice type": 2,
+        "schema-invalid output": 1
+      },
+      "vat_rate_line_mismatches": 47,
+      "gold_lines": 363
+    }
+  },
+  "examples": {
+    "other": [
+      "hm-001",
+      "hm-068",
+      "hm-085"
+    ],
+    "item description": [
+      "hm-002",
+      "hm-003",
+      "hm-004",
+      "hm-005",
+      "hm-006"
+    ],
+    "name or identifier": [
+      "hm-002",
+      "hm-024",
+      "hm-041",
+      "hm-091",
+      "hm-094"
+    ],
+    "item quantity or amounts": [
+      "hm-003",
+      "hm-007",
+      "hm-016",
+      "hm-036",
+      "hm-055"
+    ],
+    "seller and buyer swapped": [
+      "hm-006",
+      "hm-021",
+      "hm-023",
+      "hm-026",
+      "hm-027"
+    ],
+    "date": [
+      "hm-007",
+      "hm-136",
+      "hm-143",
+      "hm-153",
+      "hm-161"
+    ],
+    "address": [
+      "hm-019",
+      "hm-024",
+      "hm-025",
+      "hm-030",
+      "hm-046"
+    ],
+    "schema-invalid output": [
+      "hm-156"
+    ],
+    "line items merged, split or missed": [
+      "hm-156",
+      "hm-162",
+      "hm-181",
+      "hm-184",
+      "hm-185"
+    ],
+    "invoice type": [
+      "hm-156",
+      "hm-157"
+    ]
+  }
+}

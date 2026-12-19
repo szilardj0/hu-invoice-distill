@@ -20,7 +20,52 @@
     "decimal point dropped": 1,
     "other": 1
   },
+  "vat_rate_line_mismatches": 82,
+  "gold_lines": 640,
+  "by_scanned": {
+    "pdf": {
+      "invoices": 89,
+      "failed": 44,
+      "categories": {
+        "address": 21,
+        "name or identifier": 16,
+        "item quantity or amounts": 11,
+        "seller and buyer swapped": 10,
+        "item description": 1,
+        "date": 1,
+        "other": 1
+      },
+      "vat_rate_line_mismatches": 3,
+      "gold_lines": 277
+    },
+    "scanned": {
+      "invoices": 106,
+      "failed": 101,
+      "categories": {
+        "item quantity or amounts": 50,
+        "name or identifier": 44,
+        "address": 41,
+        "item description": 26,
+        "seller and buyer swapped": 21,
+        "line items merged, split or missed": 18,
+        "date": 11,
+        "schema-invalid output": 5,
+        "invoice type": 2,
+        "VAT percentage read as an exemption code": 1,
+        "decimal point dropped": 1
+      },
+      "vat_rate_line_mismatches": 79,
+      "gold_lines": 363
+    }
+  },
   "examples": {
+    "name or identifier": [
+      "hm-001",
+      "hm-006",
+      "hm-007",
+      "hm-022",
+      "hm-024"
+    ],
     "item quantity or amounts": [
       "hm-001",
       "hm-003",
@@ -34,13 +79,6 @@
       "hm-006",
       "hm-009",
       "hm-014"
-    ],
-    "name or identifier": [
-      "hm-001",
-      "hm-006",
-      "hm-007",
-      "hm-022",
-      "hm-024"
     ],
     "item description": [
       "hm-002",
