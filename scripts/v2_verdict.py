@@ -8,7 +8,10 @@ Reads the paired-bootstrap comparison files written by `make compare` and applie
 - replication: v1 and v2 vs the teacher on `test_external2`, `ratio.field_accuracy`,
   threshold 0.95, non-strict (one verdict per arm);
 - secondary: the other difference metrics (v2 vs v1) and the scanned/unscanned breakdown;
-- post hoc (labelled): v2 vs v1 on `test` and `test_handmade`, when those files exist.
+- secondary regression check: v2 vs v1 on the synthetic `test` set (required);
+- post hoc (labelled): v2 vs v1 on `test_handmade`, when its files exist.
+
+The ci95_low mean/std in the output summarise per-seed lower bounds, not a CI of the mean.
 
     uv run python scripts/v2_verdict.py
 """
@@ -28,8 +31,10 @@ from hu_invoice.verdict import verdict
 SEEDS = (20261215, 20261216, 20261217)
 TEACHER = "teacher_gptoss120b_v2"
 SET2 = "test_external2"
-POST_HOC_SETS = ("test", "test_handmade")
+SYNTHETIC_SET = "test"
+POST_HOC_SETS = ("test_handmade",)
 METRICS = ("json_validity", "field_accuracy", "line_items_f1", "fully_correct", "consistency")
+OPTIONAL_CELL_METRICS = ("hallucination_rate", "fully_correct", "consistency")
 SECONDARY_METRICS = tuple(m for m in METRICS if m != "line_items_f1")
 PRIMARY_THRESHOLD = 0.0
 REPLICATION_THRESHOLD = 0.95
@@ -37,7 +42,11 @@ REPLICATION_THRESHOLD = 0.95
 app = typer.Typer(add_completion=False, help=__doc__)
 
 
-class MissingFileError(Exception):
+class InputError(Exception):
+    """An input file is missing or unusable."""
+
+
+class MissingFileError(InputError):
     """A required input file does not exist."""
 
 
@@ -49,8 +58,10 @@ def v2_run(seed: int) -> str:
     return f"qwen3.5-2b_v2_s{seed}"
 
 
-def mean_std(values: list[float]) -> dict[str, float | None]:
+def mean_std(values: list[Any]) -> dict[str, float | None]:
     """Mean and sample standard deviation (ddof=1; None for a single value)."""
+    if any(v is None for v in values):
+        return {"mean": None, "std": None}
     return {
         "mean": statistics.fmean(values),
         "std": statistics.stdev(values) if len(values) > 1 else None,
@@ -74,15 +85,30 @@ class Reader:
         loaded: dict[str, Any] = json.loads(data.decode("utf-8"))
         return loaded
 
-    def comparison(
-        self, cand: str, base: str, set_name: str, required: bool = True
-    ) -> dict[str, Any] | None:
+    def comparison(self, cand: str, base: str, set_name: str) -> dict[str, Any]:
+        """A comparison file that must exist."""
         path = self.results / "comparisons" / f"{cand}__vs__{base}__{set_name}.json"
-        return self.read(path, required)
+        data = self.read(path, required=True)
+        if data is None:
+            raise MissingFileError(f"required input file not found: {path}")
+        return data
+
+    def optional_comparison(self, cand: str, base: str, set_name: str) -> dict[str, Any] | None:
+        path = self.results / "comparisons" / f"{cand}__vs__{base}__{set_name}.json"
+        return self.read(path, required=False)
 
 
 def _entry(seed: int, cand: str, base: str, kind: str, metric: str, cmp: dict[str, Any]) -> Any:
     cell = cmp[kind][metric]
+    if cell is None or cell.get("ci95") is None:  # e.g. a ratio against a zero baseline
+        return {
+            "seed": seed,
+            "candidate": cand,
+            "baseline": base,
+            "estimate": None,
+            "ci95_low": None,
+            "ci95_high": None,
+        }
     low, high = cell["ci95"]
     return {
         "seed": seed,
@@ -97,6 +123,12 @@ def _entry(seed: int, cand: str, base: str, kind: str, metric: str, cmp: dict[st
 def _summarize(entries: list[dict[str, Any]], threshold: float, strict: bool) -> dict[str, Any]:
     estimates = [e["estimate"] for e in entries]
     lows = [e["ci95_low"] for e in entries]
+    if any(v is None for v in estimates + lows):
+        bad = [e["seed"] for e in entries if e["estimate"] is None or e["ci95_low"] is None]
+        raise InputError(
+            f"null estimate or interval in a verdict metric (candidate {entries[0]['candidate']}"
+            f" vs {entries[0]['baseline']}, seeds {bad}): the verdict cannot be computed"
+        )
     return {
         "threshold": threshold,
         "strict": strict,
@@ -111,7 +143,6 @@ def primary(reader: Reader) -> dict[str, Any]:
     entries = []
     for seed in SEEDS:
         cmp = reader.comparison(v2_run(seed), v1_run(seed), SET2)
-        assert cmp is not None
         entries.append(_entry(seed, v2_run(seed), v1_run(seed), "difference", "line_items_f1", cmp))
     out = _summarize(entries, PRIMARY_THRESHOLD, strict=True)
     return {"metric": "difference.line_items_f1", "set": SET2, **out}
@@ -123,7 +154,6 @@ def replication(reader: Reader) -> dict[str, Any]:
         entries = []
         for seed in SEEDS:
             cmp = reader.comparison(run(seed), TEACHER, SET2)
-            assert cmp is not None
             entries.append(_entry(seed, run(seed), TEACHER, "ratio", "field_accuracy", cmp))
         arms[arm] = _summarize(entries, REPLICATION_THRESHOLD, strict=False)
     return {"metric": "ratio.field_accuracy", "set": SET2, "arms": arms}
@@ -134,7 +164,10 @@ def _difference_table(
 ) -> dict[str, Any] | None:
     cmps = []
     for seed in SEEDS:
-        cmp = reader.comparison(v2_run(seed), v1_run(seed), set_name, required)
+        if required:
+            cmp: dict[str, Any] | None = reader.comparison(v2_run(seed), v1_run(seed), set_name)
+        else:
+            cmp = reader.optional_comparison(v2_run(seed), v1_run(seed), set_name)
         if cmp is None:
             return None
         cmps.append(cmp)
@@ -153,11 +186,15 @@ def _difference_table(
 
 
 def _breakdown_cell(cell: dict[str, Any]) -> dict[str, Any]:
-    return {
+    out = {
         "n": cell["n"],
         "field_accuracy": cell["field_accuracy"],
         "line_items_f1": cell["line_items"]["f1"],
     }
+    for key in OPTIONAL_CELL_METRICS:
+        if key in cell:
+            out[key] = cell[key]
+    return out
 
 
 def scanned_breakdown(reader: Reader) -> dict[str, Any]:
@@ -166,7 +203,6 @@ def scanned_breakdown(reader: Reader) -> dict[str, Any]:
         for seed in SEEDS:
             name = run(seed)
             metrics = reader.read(reader.results / name / f"metrics_{SET2}.json")
-            assert metrics is not None
             runs[name] = {
                 "arm": arm,
                 "seed": seed,
@@ -181,7 +217,8 @@ def scanned_breakdown(reader: Reader) -> dict[str, Any]:
         arms[arm] = {
             label: {
                 metric: mean_std([r["scanned"][label][metric] for r in members])
-                for metric in ("field_accuracy", "line_items_f1")
+                for metric in ("field_accuracy", "line_items_f1", *OPTIONAL_CELL_METRICS)
+                if all(metric in r["scanned"][label] for r in members)
             }
             for label in labels
             if all(label in r["scanned"] for r in members)
@@ -198,6 +235,11 @@ def build(results: Path, seed: int, config: str | None) -> dict[str, Any]:
         "comparison": "v2 vs v1, difference",
         "metrics": _difference_table(reader, SET2, SECONDARY_METRICS, required=True),
         "scanned_breakdown": scanned_breakdown(reader),
+        "synthetic_test": {
+            "set": SYNTHETIC_SET,
+            "comparison": "v2 vs v1, difference (regression check)",
+            "metrics": _difference_table(reader, SYNTHETIC_SET, METRICS, required=True),
+        },
     }
     post_hoc: dict[str, Any] = {}
     for set_name in POST_HOC_SETS:
@@ -215,6 +257,10 @@ def build(results: Path, seed: int, config: str | None) -> dict[str, Any]:
         "replication": repl,
         "secondary": secondary,
         "post_hoc": {"labelled_post_hoc": True, "sets": post_hoc},
+        "note": (
+            "ci95_low mean/std summarise the per-seed lower bounds; they are not a confidence "
+            "interval of the mean. Std is the sample std (ddof=1) over seeds."
+        ),
         "files_read": dict(sorted(reader.files.items())),
     }
 
@@ -228,7 +274,7 @@ def main(
 ) -> None:
     try:
         report = build(results, seed, str(config) if config else None)
-    except MissingFileError as exc:
+    except InputError as exc:
         typer.echo(f"error: {exc}", err=True)
         raise typer.Exit(1) from exc
     target = out or results / "verdicts" / "v2.json"

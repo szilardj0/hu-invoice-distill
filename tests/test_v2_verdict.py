@@ -46,7 +46,14 @@ def write_cmp(
 
 def write_metrics(root: Path, run: str, scanned: dict[str, tuple[int, float, float]]) -> None:
     br = {
-        k: {"n": n, "field_accuracy": fa, "line_items": {"f1": f1}}
+        k: {
+            "n": n,
+            "field_accuracy": fa,
+            "line_items": {"f1": f1},
+            "hallucination_rate": 0.1,
+            "fully_correct": fa / 2,
+            "consistency": 0.5,
+        }
         for k, (n, fa, f1) in scanned.items()
     }
     path = root / run / "metrics_test_external2.json"
@@ -75,8 +82,9 @@ def populate(
         )  # fmt: skip
         write_metrics(root, v1, {"pdf": (10, 0.9, 0.8), "scanned": (10, 0.7, 0.6)})
         write_metrics(root, v2, {"pdf": (10, 0.92, 0.82), "scanned": (10, 0.8 + i / 100, 0.7)})
+        write_cmp(root, v2, v1, "test", diff={"line_items_f1": (0.01 * (i + 1), 0.0)})
         if post_hoc:
-            write_cmp(root, v2, v1, "test", diff={"line_items_f1": (0.01 * (i + 1), 0.0)})
+            write_cmp(root, v2, v1, "test_handmade", diff={"line_items_f1": (0.02 * (i + 1), 0.0)})
 
 
 GOOD = [(0.02, 0.001), (0.01, 0.002), (0.03, 0.004)]
@@ -145,16 +153,73 @@ def test_secondary_and_breakdown(mod: ModuleType, tmp_path: Path) -> None:
     assert cellv["std"] == pytest.approx(statistics.stdev([0.80, 0.81, 0.82]))
     assert scanned["v1"]["pdf"]["line_items_f1"]["std"] == pytest.approx(0.0)
     run = sec["scanned_breakdown"]["runs"]["qwen3.5-2b_v2_s20261216"]
-    assert run["scanned"]["scanned"] == {"n": 10, "field_accuracy": 0.81, "line_items_f1": 0.7}
+    assert run["scanned"]["scanned"] == {
+        "n": 10,
+        "field_accuracy": 0.81,
+        "line_items_f1": 0.7,
+        "hallucination_rate": 0.1,
+        "fully_correct": 0.405,
+        "consistency": 0.5,
+    }
+    assert scanned["v2"]["scanned"]["fully_correct"]["mean"] == pytest.approx(0.405)
+    assert scanned["v1"]["pdf"]["hallucination_rate"]["mean"] == pytest.approx(0.1)
 
 
 def test_post_hoc_present_and_absent(mod: ModuleType, tmp_path: Path) -> None:
     populate(tmp_path, mod, GOOD, REP_OK, REP_OK, post_hoc=True)
     ph = mod.build(tmp_path, 0, None)["post_hoc"]
     assert ph["labelled_post_hoc"] is True
-    test = ph["sets"]["test"]["metrics"]["line_items_f1"]
-    assert test["estimate"]["mean"] == pytest.approx(0.02)
+    hm = ph["sets"]["test_handmade"]["metrics"]["line_items_f1"]
+    assert hm["estimate"]["mean"] == pytest.approx(0.04)
+    assert "test" not in ph["sets"]
+    sec = mod.build(tmp_path, 0, None)["secondary"]["synthetic_test"]
+    assert sec["metrics"]["line_items_f1"]["estimate"]["mean"] == pytest.approx(0.02)
+
+
+def test_post_hoc_absent_is_optional(mod: ModuleType, tmp_path: Path) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    ph = mod.build(tmp_path, 0, None)["post_hoc"]
     assert ph["sets"]["test_handmade"] == {"available": False}
+
+
+def test_missing_synthetic_test_comparison_fails(mod: ModuleType, tmp_path: Path) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    gone = next((tmp_path / "comparisons").glob("*_v2_s20261217__vs__*__test.json"))
+    gone.unlink()
+    with pytest.raises(mod.MissingFileError, match=r"__test\.json"):
+        mod.build(tmp_path, 0, None)
+
+
+def test_null_ratio_in_secondary_recorded_but_replication_fails(
+    mod: ModuleType, tmp_path: Path
+) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    v1, v2 = mod.v1_run(SEEDS[0]), mod.v2_run(SEEDS[0])
+    path = tmp_path / "comparisons" / f"{v2}__vs__{v1}__test.json"
+    body = json.loads(path.read_text(encoding="utf-8"))
+    body["ratio"]["fully_correct"] = None
+    path.write_text(json.dumps(body), encoding="utf-8")
+    assert mod.build(tmp_path, 0, None)["primary"]["verdict"] == "shown"
+    teacher = tmp_path / "comparisons" / f"{v1}__vs__teacher_gptoss120b_v2__test_external2.json"
+    body = json.loads(teacher.read_text(encoding="utf-8"))
+    body["ratio"]["field_accuracy"] = None
+    teacher.write_text(json.dumps(body), encoding="utf-8")
+    with pytest.raises(mod.InputError, match="null estimate"):
+        mod.build(tmp_path, 0, None)
+    res = CliRunner().invoke(mod.app, ["--results", str(tmp_path)])
+    assert res.exit_code == 1 and "null estimate" in res.output
+
+
+def test_null_difference_in_table_gives_null_summary(mod: ModuleType, tmp_path: Path) -> None:
+    populate(tmp_path, mod, GOOD, REP_OK, REP_OK)
+    v1, v2 = mod.v1_run(SEEDS[1]), mod.v2_run(SEEDS[1])
+    path = tmp_path / "comparisons" / f"{v2}__vs__{v1}__test_external2.json"
+    body = json.loads(path.read_text(encoding="utf-8"))
+    body["difference"]["consistency"] = None
+    path.write_text(json.dumps(body), encoding="utf-8")
+    cons = mod.build(tmp_path, 0, None)["secondary"]["metrics"]["consistency"]
+    assert cons["per_seed"][1]["estimate"] is None
+    assert cons["estimate"] == {"mean": None, "std": None}
 
 
 def test_missing_required_file_names_it(mod: ModuleType, tmp_path: Path) -> None:
@@ -182,6 +247,7 @@ def test_cli_writes_output_with_hashes(mod: ModuleType, tmp_path: Path) -> None:
     )
     assert report["files_read"][some] == hashlib.sha256(Path(some).read_bytes()).hexdigest()
     assert report["seed"] == 3 and report["config"] == "x.yaml"
+    assert "not a confidence interval" in report["note"]
 
 
 def test_cli_missing_file_errors(mod: ModuleType, tmp_path: Path) -> None:
