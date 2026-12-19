@@ -11,7 +11,10 @@ MODEL ?=
 CONFIG ?= configs/train/qlora_base.yaml
 RUN_ID ?=
 SHOTS ?= 0
+# DATA is a data CONFIG (check-leakage only); JSONL paths are SET_PATH (predict-set) and VAL.
 DATA ?= configs/data.yaml
+SET_PATH ?=
+SERVE_RUN ?=
 VAL ?= data/val/val.jsonl
 HM_CONFIG ?= configs/handmade.yaml
 HM_ROOT ?= data/handmade
@@ -21,10 +24,10 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
 
 help:  ## List targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
 setup:  ## Install dependencies and git hooks
 	$(UV) sync
@@ -108,15 +111,22 @@ finetuned-test:  ## Final eval of a trained run on both test sets (RUN_ID=<id>);
 	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/handmade/test_handmade.jsonl --yes
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
-predict-set:  ## Serve results/<RUN_ID> and predict one set, then score (RUN_ID=<id> DATA=<jsonl>)
-	bash scripts/with_llama_server.sh results/$(RUN_ID) \
-	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data $(DATA) --yes
+predict-set:  ## Serve a GGUF, predict one set, score (RUN_ID=<id> SET_PATH=<jsonl> [SERVE_RUN=<run whose GGUF to serve, default RUN_ID>])
+	@test -n "$(RUN_ID)" -a -n "$(SET_PATH)" || { echo "predict-set needs RUN_ID=<id> SET_PATH=<jsonl>" >&2; exit 2; }
+	bash scripts/with_llama_server.sh results/$(or $(SERVE_RUN),$(RUN_ID)) \
+	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data $(SET_PATH) --yes
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
+
+eval-set2:  ## Whole v2 evaluation on external set 2: predictions, compares, error analysis, verdict (GPU, ~hours)
+	bash scripts/eval_set2.sh
+
+verdict-v2:  ## Pre-registered v2 verdicts -> results/verdicts/v2.json (reads existing results only)
+	$(UVRUN) python scripts/v2_verdict.py
 
 eval:  ## Score a run (RUN=<run_id>)
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN)
 
-compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> SET=test|test_handmade|val)
+compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> SET=test|test_handmade|test_external2|val)
 	$(UVRUN) python -m hu_invoice.infer compare --baseline $(BASE) --candidate $(CAND) --set $(SET)
 
 error-analysis:  ## Categorize a run's failures (RUN=<run_id> [SET=test_handmade] [SAMPLE=50])
