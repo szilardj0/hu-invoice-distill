@@ -1,0 +1,40 @@
+{
+  "model": {
+    "name": "qwen3.5-2b_s20261216",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "model": "qwen3.5-2b_s20261216",
+    "api_key_env": null,
+    "seed": 20261209,
+    "params": {
+      "temperature": 0,
+      "max_tokens": 4096,
+      "seed": 20261209,
+      "chat_template_kwargs": {
+        "enable_thinking": false
+      }
+    },
+    "billed_price": {
+      "input": "0",
+      "output": "0"
+    },
+    "requests_per_minute": null,
+    "structured_output": true,
+    "date_format": true,
+    "concurrency": 4,
+    "timeout_s": 600.0,
+    "max_retries": 3,
+    "max_retry_wait_s": 120.0,
+    "cache_dir": ".cache\\teacher",
+    "cache_salt": "gguf=9835894e30e72cf1fc0b87cdff0ec6a71171e4612f632d9223e8a3487d536988 server_args=",
+    "cost_log": "results\\costs.jsonl"
+  },
+  "prompt_version": "extract-v2",
+  "data": "data/external2/test_external2.jsonl",
+  "data_sha256": "004105e17f60f6fc59e5902dc325c0b258cafe2e92254cb1d58eebc73cf27dec",
+  "items": 195,
+  "completed": 195,
+  "shots": 0,
+  "shot_ids": [],
+  "seed": 20261209,
+  "stopped_early": null
+}

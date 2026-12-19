@@ -1,0 +1,78 @@
+{
+  "run": "qwen3.5-2b_v2_s20261215",
+  "set": "test_external2",
+  "config": "configs\\data.yaml",
+  "invoices": 195,
+  "failed": 122,
+  "counted": 122,
+  "sample_seed": null,
+  "categories": {
+    "item quantity or amounts": 43,
+    "name or identifier": 42,
+    "seller and buyer swapped": 38,
+    "address": 36,
+    "item description": 31,
+    "line items merged, split or missed": 11,
+    "date": 9,
+    "other": 2,
+    "invoice type": 1
+  },
+  "examples": {
+    "address": [
+      "hm-001",
+      "hm-019",
+      "hm-024",
+      "hm-025",
+      "hm-030"
+    ],
+    "item description": [
+      "hm-002",
+      "hm-003",
+      "hm-004",
+      "hm-005",
+      "hm-006"
+    ],
+    "item quantity or amounts": [
+      "hm-003",
+      "hm-007",
+      "hm-016",
+      "hm-036",
+      "hm-055"
+    ],
+    "name or identifier": [
+      "hm-006",
+      "hm-009",
+      "hm-019",
+      "hm-024",
+      "hm-029"
+    ],
+    "date": [
+      "hm-007",
+      "hm-140",
+      "hm-143",
+      "hm-162",
+      "hm-168"
+    ],
+    "seller and buyer swapped": [
+      "hm-021",
+      "hm-023",
+      "hm-026",
+      "hm-027",
+      "hm-028"
+    ],
+    "other": [
+      "hm-085",
+      "hm-119"
+    ],
+    "line items merged, split or missed": [
+      "hm-156",
+      "hm-162",
+      "hm-181",
+      "hm-184",
+      "hm-185"
+    ],
+    "invoice type": [
+      "hm-157"
+    ]
+  }
+}

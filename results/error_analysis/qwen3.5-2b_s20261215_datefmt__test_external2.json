@@ -1,0 +1,98 @@
+{
+  "run": "qwen3.5-2b_s20261215_datefmt",
+  "set": "test_external2",
+  "config": "configs\\data.yaml",
+  "invoices": 195,
+  "failed": 134,
+  "counted": 134,
+  "sample_seed": null,
+  "categories": {
+    "item quantity or amounts": 67,
+    "name or identifier": 57,
+    "address": 53,
+    "item description": 34,
+    "seller and buyer swapped": 29,
+    "VAT percentage read as an exemption code": 20,
+    "line items merged, split or missed": 12,
+    "date": 11,
+    "invoice type": 5,
+    "other": 4,
+    "decimal point dropped": 3
+  },
+  "examples": {
+    "address": [
+      "hm-001",
+      "hm-007",
+      "hm-022",
+      "hm-024",
+      "hm-040"
+    ],
+    "item quantity or amounts": [
+      "hm-001",
+      "hm-003",
+      "hm-004",
+      "hm-005",
+      "hm-007"
+    ],
+    "invoice type": [
+      "hm-002",
+      "hm-148",
+      "hm-157",
+      "hm-185",
+      "hm-198"
+    ],
+    "decimal point dropped": [
+      "hm-002",
+      "hm-085",
+      "hm-193"
+    ],
+    "item description": [
+      "hm-002",
+      "hm-003",
+      "hm-004",
+      "hm-005",
+      "hm-006"
+    ],
+    "name or identifier": [
+      "hm-006",
+      "hm-019",
+      "hm-021",
+      "hm-022",
+      "hm-025"
+    ],
+    "date": [
+      "hm-007",
+      "hm-136",
+      "hm-143",
+      "hm-161",
+      "hm-162"
+    ],
+    "seller and buyer swapped": [
+      "hm-023",
+      "hm-026",
+      "hm-028",
+      "hm-032",
+      "hm-033"
+    ],
+    "VAT percentage read as an exemption code": [
+      "hm-040",
+      "hm-043",
+      "hm-045",
+      "hm-050",
+      "hm-051"
+    ],
+    "line items merged, split or missed": [
+      "hm-061",
+      "hm-156",
+      "hm-162",
+      "hm-181",
+      "hm-184"
+    ],
+    "other": [
+      "hm-068",
+      "hm-081",
+      "hm-125",
+      "hm-127"
+    ]
+  }
+}

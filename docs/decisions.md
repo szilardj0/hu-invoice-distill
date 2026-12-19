@@ -479,3 +479,46 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   reviewed (40 random + 3 flagged), 0 label changes. No change to the shared extraction code.
 - **Leakage check passed** for `configs/data.yaml` and `configs/data_v2.yaml` with
   `test_external2` included: 0 shared records, labels or near duplicates.
+
+## 2026-12-19 — v2 training data: pre-registered verdicts on external set 2
+
+Seven runs on `test_external2` (195 invoices, 11 layouts unseen by both students, 106 scanned):
+v1 arms `qwen3.5-2b_s<seed>_datefmt`, v2 runs `qwen3.5-2b_v2_s<seed>` (seeds 20261215-17) and the
+teacher `teacher_gptoss120b_v2`. No output on set 2 was looked at before all seven were scored.
+Numbers from `results/verdicts/v2.json` (`scripts/v2_verdict.py`); mean ± std over the 3 seeds.
+
+**Pre-registered verdicts (SPEC §8, fixed 2026-12-16):**
+- **Primary — Improvement shown.** Line-item F1, v2 minus v1 per matched seed: +0.050, +0.083,
+  +0.055 (mean +0.063 ± 0.018); every 95% lower bound is above 0 (0.030, 0.060, 0.032).
+- **Replication — shown for both arms.** Field-accuracy ratio to the teacher: v1 1.005 ± 0.006
+  (lowest lower bound 0.983), v2 1.025 ± 0.004 (lowest lower bound 1.005); threshold 0.95.
+
+**Absolute numbers on set 2:**
+
+| | field acc. | line-item F1 | fully correct | consistency | hallucination |
+|---|---|---|---|---|---|
+| v1 (3 seeds) | 0.894 ± 0.005 | 0.853 ± 0.014 | 0.291 ± 0.019 | 0.532 ± 0.026 | 0.071 ± 0.005 |
+| v2 (3 seeds) | 0.912 ± 0.004 | 0.915 ± 0.004 | 0.392 ± 0.016 | 0.841 ± 0.036 | 0.046 ± 0.003 |
+| teacher (1 run) | 0.890 | 0.901 | 0.256 | 0.728 | 0.052 |
+
+**Secondary.** The gain is in the scanned half: scanned line-item F1 0.744 → 0.854, scanned
+consistency 0.280 → 0.755, scanned fully correct 0.041 → 0.195; on clean PDFs the arms are close
+(line-item F1 0.986 → 0.992). Error analysis (seed 20261215, `results/error_analysis/`): "VAT
+percentage read as an exemption code" falls from 20 to 0, so real-OCR training fixed the "%"
+failure it was built for. **Seller/buyer swaps rose from 29 to 38**: the label-less letterhead
+layouts did not fix party roles and may have made them worse; this is the main open weakness.
+JSON validity: v2 produced one schema-invalid output (seed 20261217), v1 none.
+Synthetic test (regression check): v2 minus v1 line-item F1 −0.0006 ± 0.0006, field accuracy
++0.001 ± 0.002 — no meaningful regression.
+
+**Post hoc (not pre-registered, set 1 is the set the v2 data choices were made after):** on
+`test_handmade` v2 minus v1 line-item F1 +0.041 ± 0.015, field accuracy +0.012 ± 0.008.
+
+**Caveat on "students beat the teacher".** The ratios above 1 compare greedy students with one
+T=1 teacher run that also has 5 schema-invalid outputs on set 2; the replication rule asks only
+for ≥ 0.95, and the claim to report is "matches the teacher", not "beats it". Leakage checks for
+set 2 passed for both training sets (0 shared records, labels or near duplicates).
+
+**Val sanity (Task 5, not used for choices):** v2 on v1 val field accuracy 0.9997, line-item F1
+0.9986 (v1: 0.9998 / 0.9991); on v2 val (with OCR rows) 0.9955 / 0.9949. The v2 val run uses a
+copy named `val_v2.jsonl` because outputs are keyed by the data file's stem.
