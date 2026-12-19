@@ -93,7 +93,15 @@ def make_handler(
         def log_message(self, format: str, *args: Any) -> None:
             return  # keep the console quiet
 
+        body_read = False
+
+        def _read_body(self) -> bytes:
+            self.body_read = True
+            return self.rfile.read(int(self.headers.get("Content-Length", 0)))
+
         def _send(self, status: int, body: bytes, kind: str = "application/json") -> None:
+            if not self.body_read:
+                self._read_body()  # drain it: replying without reading resets the socket on Windows
             self.send_response(status)
             self.send_header("Content-Type", f"{kind}; charset=utf-8")
             self.send_header("Content-Length", str(len(body)))
@@ -130,9 +138,8 @@ def make_handler(
             if item_id is None:
                 self._json(404, {"error": "not found"})
                 return
-            length = int(self.headers.get("Content-Length", 0))
             try:
-                body = json.loads(self.rfile.read(length) or b"{}")
+                body = json.loads(self._read_body() or b"{}")
             except json.JSONDecodeError:
                 self._json(400, {"error": "invalid JSON"})
                 return
