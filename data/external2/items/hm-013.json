@@ -1,0 +1,97 @@
+{
+  "id": "hm-013",
+  "source": "card",
+  "layout": "L21",
+  "category": "foreign_currency",
+  "record_id": "rec-2000003",
+  "notes": [
+    "Az áthárított adó forintban: 634 574 Ft (MNB árfolyam: 1 EUR = 383,47 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-8265",
+    "invoice_type": "normal",
+    "issue_date": "2024-02-28",
+    "delivery_date": "2024-02-25",
+    "due_date": "2024-03-07",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Alföld Menedzsment Kft.",
+      "tax_number": "30236093-2-13",
+      "eu_vat_number": null,
+      "address": "2600 Vác, Zrínyi Miklós utca 108.",
+      "bank_account": "11453268-81938078"
+    },
+    "buyer": {
+      "name": "Kelemen és Társa Kft.",
+      "tax_number": "10584253-2-07",
+      "eu_vat_number": null,
+      "address": "2400 Dunaújváros, Fő utca 78. 5/3.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 5,
+        "unit": "fő",
+        "unit_price_net": 17.71,
+        "vat_rate": "27",
+        "net_amount": 88.55,
+        "vat_amount": 23.91,
+        "gross_amount": 112.46
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 257.38,
+        "vat_rate": "27",
+        "net_amount": 514.76,
+        "vat_amount": 138.99,
+        "gross_amount": 653.75
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 1661.62,
+        "vat_rate": "27",
+        "net_amount": 4984.86,
+        "vat_amount": 1345.91,
+        "gross_amount": 6330.77
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 90.13,
+        "vat_rate": "27",
+        "net_amount": 540.78,
+        "vat_amount": 146.01,
+        "gross_amount": 686.79
+      }
+    ],
+    "total_net": 6128.95,
+    "total_vat": 1654.82,
+    "total_gross": 7783.77
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.3014483575153375,
+      "blur": 0.7633185054069054,
+      "noise": 0.0465761312039802,
+      "jpeg_quality": 44
+    },
+    "label": "60b4b37c98047698"
+  },
+  "spot_check": false,
+  "excluded": false
+}

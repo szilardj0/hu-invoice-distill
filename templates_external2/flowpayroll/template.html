@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+	<base href="{{ base_href }}" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Számla</title>
+<style>
+  :root { --ink:#0f172a; --mute:#64748b; --border:#e2e8f0; --brand:#53CF6F; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.6 -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--ink); max-width: 800px; margin: 40px auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--brand); padding-bottom: 16px; }
+  h1 { font-size: 32px; letter-spacing: -0.02em; margin: 0; }
+  .muted { color: var(--mute); }
+  .meta { text-align: right; font-size: 13px; }
+  .cols { display: flex; justify-content: space-between; gap: 24px; margin: 24px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 16px 0; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+  th { background: #f8fafc; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--mute); }
+  td.num, th.num { text-align: right; }
+  .totals { margin-left: auto; width: 280px; }
+  .totals td { border: none; padding: 6px 12px; }
+  .grand { font-size: 18px; font-weight: 700; border-top: 2px solid var(--ink) !important; }
+  .pay { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  .warn { border-left: 4px solid #f59e0b; background: #fffbeb; padding: 10px 14px; border-radius: 4px; font-size: 13px; }
+  footer { margin-top: 40px; font-size: 11px; color: var(--mute); border-top: 1px solid var(--border); padding-top: 12px; }
+  @media print { body { margin: 0; } }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>{{ title }}</h1>
+      <div class="muted">{{ seller.name }}</div>
+    </div>
+    <div class="meta">
+      <div><strong>{{ invoice_number }}</strong></div>
+      <div class="muted">Kelt: {{ issue_date }}</div>
+      {% if delivery_date %}<div class="muted">Teljesítés: {{ delivery_date }}</div>{% endif %}
+      {% if due_date %}<div class="muted">Fizetési határidő: {{ due_date }}</div>{% endif %}
+    </div>
+  </header>
+
+  <div class="cols">
+    <div>
+      <div class="muted">Szolgáltató</div>
+      {{ seller.name }}<br />
+      {% for line in seller.address_lines %}{{ line }}<br />{% endfor %}{% if seller.tax_number %}Adószám: {{ seller.tax_number }}<br />{% endif %}{% if seller.eu_vat_number %}Közösségi adószám: {{ seller.eu_vat_number }}<br />{% endif %}
+    </div>
+    <div>
+      <div class="muted">Vevő</div>
+      {{ buyer.name }}<br />
+      {% for line in buyer.address_lines %}{{ line }}<br />{% endfor %}{% if buyer.tax_number %}Adószám: {{ buyer.tax_number }}<br />{% endif %}{% if buyer.eu_vat_number %}Közösségi adószám: {{ buyer.eu_vat_number }}<br />{% endif %}{% if buyer.bank_account %}Bankszámla: {{ buyer.bank_account }}<br />{% endif %}
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Megnevezés</th><th class="num">Menny.</th><th class="num">Egységár</th><th class="num">Összeg</th></tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr><td>{{ item.description }}<br /><span class="muted">ÁFA {{ item.vat_rate }}{% if item.vat %}: {{ item.vat }}{% endif %}{% if item.gross %} · bruttó: {{ item.gross }}{% endif %}</span></td><td class="num">{{ item.quantity }} {{ item.unit or "" }}</td><td class="num">{{ item.unit_price }}</td><td class="num">{{ item.net }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <table class="totals">
+    <tr><td>Nettó összesen</td><td class="num">{{ total_net }}</td></tr>
+    <tr><td>ÁFA</td><td class="num">{{ total_vat }}</td></tr>
+    <tr class="grand"><td>Fizetendő</td><td class="num">{{ total_gross }} {{ currency }}</td></tr>
+  </table>
+
+  <div class="pay">
+    <strong>Fizetési adatok</strong>
+    {% if seller.bank_account %}<p><strong>Bankszámla:</strong> {{ seller.bank_account }}</p>{% endif %}
+    {% if payment %}<p><strong>Fizetési mód:</strong> {{ payment }}</p>{% endif %}
+  </div>
+
+  {% if notes %}<p class="muted">{% for n in notes %}{{ n }}<br />{% endfor %}</p>{% endif %}
+
+  <footer>
+    {{ seller.name }}{% if seller.address %} · {{ seller.address }}{% endif %}
+  </footer>
+</body>
+</html>

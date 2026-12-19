@@ -232,7 +232,10 @@ def compare(
     baseline: Annotated[str, typer.Option(help="Reference run, e.g. the teacher.")],
     candidate: Annotated[str, typer.Option(help="Run compared with it, e.g. a student.")],
     data_set: Annotated[
-        str, typer.Option("--set", help="Set both runs predicted: test, test_handmade, val.")
+        str,
+        typer.Option(
+            "--set", help="Set both runs predicted: test, test_handmade, test_external2, val."
+        ),
     ],
     seed: Annotated[int | None, typer.Option(help="Bootstrap seed (default 0).")] = None,
     results: Annotated[Path, typer.Option(help="Results root.")] = Path("results"),

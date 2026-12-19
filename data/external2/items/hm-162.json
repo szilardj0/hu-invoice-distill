@@ -1,0 +1,107 @@
+{
+  "id": "hm-162",
+  "source": "card",
+  "layout": "L29",
+  "category": "foreign_currency",
+  "record_id": "rec-2000053",
+  "notes": [
+    "Adómentes termékexport (Áfa tv. 98. §)."
+  ],
+  "invoice": {
+    "invoice_number": "2026-000894",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-17",
+    "delivery_date": "2026-03-17",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "USD",
+    "seller": {
+      "name": "Vadrózsa Catering Kft.",
+      "tax_number": "25809961-2-42",
+      "eu_vat_number": "HU25809961",
+      "address": "1051 Budapest, Bajcsy-Zsilinszky út 43.",
+      "bank_account": "HU11120710493755317900000000"
+    },
+    "buyer": {
+      "name": "Thamesford Components Ltd",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "14 Riverside Way, Reading RG1 8AA, Egyesült Királyság",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Elektronikai modul",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 362.55,
+        "vat_rate": "EAM",
+        "net_amount": 362.55,
+        "vat_amount": 0,
+        "gross_amount": 362.55
+      },
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 55.89,
+        "vat_rate": "EAM",
+        "net_amount": 223.56,
+        "vat_amount": 0,
+        "gross_amount": 223.56
+      },
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 3,
+        "unit": "tekercs",
+        "unit_price_net": 31.67,
+        "vat_rate": "EAM",
+        "net_amount": 95.01,
+        "vat_amount": 0,
+        "gross_amount": 95.01
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 8.77,
+        "vat_rate": "EAM",
+        "net_amount": 8.77,
+        "vat_amount": 0,
+        "gross_amount": 8.77
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 62,
+        "unit": "kg",
+        "unit_price_net": 1.78,
+        "vat_rate": "EAM",
+        "net_amount": 110.36,
+        "vat_amount": 0,
+        "gross_amount": 110.36
+      }
+    ],
+    "total_net": 800.25,
+    "total_vat": 0,
+    "total_gross": 800.25
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 0.09972870230128095,
+      "blur": 0.9744584625911736,
+      "noise": 0.1015771097836986,
+      "jpeg_quality": 48
+    },
+    "label": "e99ec88db6c0d97c"
+  },
+  "spot_check": false,
+  "excluded": false
+}

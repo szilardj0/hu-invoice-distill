@@ -1,0 +1,46 @@
+Munkal
+Takács és Társa Kft.
+
+Vevő: Balázs Kereskedelmi Kft.
+
+Vevő címe: 1046 Budapest, Zrínyi Miklós utca 18.
+
+Vevő adószáma: 14517815-2-41
+
+Vevő közösségi adószái HU14517815
+
+Eladó: 8800 Nagykanizsa, Rózsa utca 3.
+
+Eladó adószáma: 14264878-1-20
+
+Kelt: 2025.06.04.
+
+Teljesítés: 2025.06.02.
+
+Számlaszám: INV-2025-8501
+
+Fizetési határidő: 2025.06.19.
+
+Fizetési mód: Átutalás
+
+Pénznem: Et
+
+Bankszámla: 12024528-53219570
+
+Számla
+
+Ssz. Megnevezés Mennyiség Egység Nettó egységár . ÁFAkulcs — Nettó ÁFA Bruttó
+
+1 Üzleti terv készítése 1) db 609 300 AAM 609 300 0 609 300
+2 Adóbevallás elkészítése 12 db 72900 AAM 874 800 [0] 874 800
+63 Pénzügyi tanácsadás 10 óra 29 300 AAM 293 000 [0 293 000
+4 Bérszámfejtés 2 fő 5 860 AAM 11720 (0) 11720
+Nettó összesen: 1 788 820
+
+ÁFA összesen: 0
+
+Fizetendő: 1 788 820 Ft
+
+Alanyi adómentes.
+
+1. oldal

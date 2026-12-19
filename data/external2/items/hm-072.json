@@ -1,0 +1,83 @@
+{
+  "id": "hm-072",
+  "source": "card",
+  "layout": "L24",
+  "category": "storno",
+  "record_id": "rec-2000203",
+  "notes": [
+    "Az eredeti számla sorszáma: INV-2026-0603"
+  ],
+  "invoice": {
+    "invoice_number": "INV-2026-0696",
+    "invoice_type": "storno",
+    "issue_date": "2026-02-20",
+    "delivery_date": "2026-02-18",
+    "due_date": "2026-02-28",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fülöp Balázs e.v.",
+      "tax_number": "65318126-2-43",
+      "eu_vat_number": null,
+      "address": "1147 Budapest, Kölcsey utca 104.",
+      "bank_account": "11402420-98040009"
+    },
+    "buyer": {
+      "name": "Boros Tibor",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2600 Vác, Széchenyi tér 153.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": -2,
+        "unit": "hó",
+        "unit_price_net": 235000,
+        "vat_rate": "27",
+        "net_amount": -470000,
+        "vat_amount": -126900,
+        "gross_amount": -596900
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": -3,
+        "unit": "db",
+        "unit_price_net": 170200,
+        "vat_rate": "27",
+        "net_amount": -510600,
+        "vat_amount": -137862,
+        "gross_amount": -648462
+      }
+    ],
+    "total_net": -980600,
+    "total_vat": -264762,
+    "total_gross": -1245362
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "8032e9e9b814e31a"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.8256486027021512,
+      "blur": 0.30143125386826963,
+      "noise": 0.09946486199173087,
+      "jpeg_quality": 55
+    },
+    "label": "ffad0a77f2238a66"
+  },
+  "spot_check": true,
+  "excluded": false
+}

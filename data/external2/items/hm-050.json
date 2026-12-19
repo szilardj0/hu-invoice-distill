@@ -1,0 +1,65 @@
+{
+  "id": "hm-050",
+  "source": "card",
+  "layout": "L23",
+  "category": "private_buyer",
+  "record_id": "rec-2000051",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-PRM-2024-678",
+    "invoice_type": "normal",
+    "issue_date": "2024-12-18",
+    "delivery_date": "2024-12-11",
+    "due_date": "2025-01-17",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehérló Kereskedelmi Kft.",
+      "tax_number": "13044842-2-03",
+      "eu_vat_number": "HU13044842",
+      "address": "6500 Baja, Bajcsy-Zsilinszky út 72. 8/25.",
+      "bank_account": "10864335-86062579-04517244"
+    },
+    "buyer": {
+      "name": "Gál Katalin",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Kazinczy utca 11.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 4470,
+        "vat_rate": "5",
+        "net_amount": 8940,
+        "vat_amount": 447,
+        "gross_amount": 9387
+      }
+    ],
+    "total_net": 8940,
+    "total_vat": 447,
+    "total_gross": 9387
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.26589557978291856,
+      "blur": 0.6776462996153569,
+      "noise": 0.09564257960331637,
+      "jpeg_quality": 42
+    },
+    "label": "f3f329e2cc136a6a"
+  },
+  "spot_check": false,
+  "excluded": false
+}

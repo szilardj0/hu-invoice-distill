@@ -1,0 +1,91 @@
+{
+  "id": "hm-040",
+  "source": "card",
+  "layout": "L23",
+  "category": "missing_optional",
+  "record_id": "rec-2000076",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "HSZ202604614",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-11",
+    "delivery_date": "2026-04-04",
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Hajnal Étterem Kft.",
+      "tax_number": "11466772-2-05",
+      "eu_vat_number": null,
+      "address": "3527 Miskolc, Vörösmarty tér 52.",
+      "bank_account": "10121870-62642734"
+    },
+    "buyer": {
+      "name": "Somogyi és Társa Bt.",
+      "tax_number": "28024211-2-10",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üdítőital",
+        "quantity": 42,
+        "unit": null,
+        "unit_price_net": 844,
+        "vat_rate": "5",
+        "net_amount": 35448,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 52400,
+        "vat_rate": "27",
+        "net_amount": 52400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 4540,
+        "vat_rate": "5",
+        "net_amount": 9080,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 96928,
+    "total_vat": 16374,
+    "total_gross": 113302
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "23100e60daf2a952"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -1.3579573154063636,
+      "blur": 0.7472676796314084,
+      "noise": 0.11088874013621156,
+      "jpeg_quality": 43
+    },
+    "label": "3f2d8d17ecac27c5"
+  },
+  "spot_check": true,
+  "excluded": false
+}

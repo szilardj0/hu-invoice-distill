@@ -1,0 +1,87 @@
+{
+  "id": "hm-157",
+  "source": "card",
+  "layout": "L29",
+  "category": "storno",
+  "record_id": "rec-2000031",
+  "notes": [
+    "Az eredeti számla sorszáma: SZ-2024/01022"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/01195",
+    "invoice_type": "storno",
+    "issue_date": "2024-11-14",
+    "delivery_date": "2024-11-13",
+    "due_date": "2024-11-22",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Balog Nagykereskedelmi Kft.",
+      "tax_number": "29587498-2-20",
+      "eu_vat_number": "HU29587498",
+      "address": "8800 Nagykanizsa, Batthyány utca 13.",
+      "bank_account": "10712434-93076540"
+    },
+    "buyer": {
+      "name": "Bogdán és Társa Bt.",
+      "tax_number": "11593663-2-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Szent István körút 102.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Friss tojás",
+        "quantity": -45,
+        "unit": "db",
+        "unit_price_net": 83,
+        "vat_rate": "5",
+        "net_amount": -3735,
+        "vat_amount": -187,
+        "gross_amount": -3922
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": -1,
+        "unit": "csomag",
+        "unit_price_net": 20300,
+        "vat_rate": "27",
+        "net_amount": -20300,
+        "vat_amount": -5481,
+        "gross_amount": -25781
+      },
+      {
+        "description": "Tisztítószer",
+        "quantity": -3,
+        "unit": "l",
+        "unit_price_net": 2340,
+        "vat_rate": "27",
+        "net_amount": -7020,
+        "vat_amount": -1895,
+        "gross_amount": -8915
+      }
+    ],
+    "total_net": -31055,
+    "total_vat": -7563,
+    "total_gross": -38618
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.7799172616641278,
+      "blur": 0.8185069115602444,
+      "noise": 0.06163048889253765,
+      "jpeg_quality": 35
+    },
+    "label": "20105fa732dd0a33"
+  },
+  "spot_check": false,
+  "excluded": false
+}

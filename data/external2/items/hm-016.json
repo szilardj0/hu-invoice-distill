@@ -1,0 +1,75 @@
+{
+  "id": "hm-016",
+  "source": "card",
+  "layout": "L21",
+  "category": "private_buyer",
+  "record_id": "rec-2000146",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2024-2477",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-03",
+    "delivery_date": "2024-04-03",
+    "due_date": "2024-05-03",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Oláh és Társa Kft.",
+      "tax_number": "14719392-2-08",
+      "eu_vat_number": null,
+      "address": "9023 Győr, Táncsics Mihály utca 50.",
+      "bank_account": "11754497-81043969"
+    },
+    "buyer": {
+      "name": "Antal Norbert",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Damjanich utca 13.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 6,
+        "unit": "raklaphely",
+        "unit_price_net": 5570,
+        "vat_rate": "27",
+        "net_amount": 33420,
+        "vat_amount": 9023,
+        "gross_amount": 42443
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 74,
+        "unit": "km",
+        "unit_price_net": 430,
+        "vat_rate": "27",
+        "net_amount": 31820,
+        "vat_amount": 8591,
+        "gross_amount": 40411
+      }
+    ],
+    "total_net": 65240,
+    "total_vat": 17614,
+    "total_gross": 82854
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.8570514662516306,
+      "blur": 0.8869458684758618,
+      "noise": 0.07392125977047334,
+      "jpeg_quality": 69
+    },
+    "label": "139842a304c87742"
+  },
+  "spot_check": false,
+  "excluded": false
+}

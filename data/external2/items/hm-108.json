@@ -1,0 +1,59 @@
+{
+  "id": "hm-108",
+  "source": "card",
+  "layout": "L26",
+  "category": "missing_optional",
+  "record_id": "rec-2000080",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2024/06029",
+    "invoice_type": "normal",
+    "issue_date": "2024-06-07",
+    "delivery_date": "2024-06-07",
+    "due_date": null,
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Tölgy Consulting és Szolgáltató Kft.",
+      "tax_number": "29307849-2-43",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Somló Consulting Bt.",
+      "tax_number": "28156657-2-41",
+      "eu_vat_number": null,
+      "address": "1112 Budapest, Ady Endre utca 22.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 51600,
+        "vat_rate": "27",
+        "net_amount": 103200,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 103200,
+    "total_vat": 27864,
+    "total_gross": 131064
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "55b95082d8c2e083"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,97 @@
+{
+  "id": "hm-082",
+  "source": "card",
+  "layout": "L25",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000311",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "BKS202401882",
+    "invoice_type": "normal",
+    "issue_date": "2024-06-13",
+    "delivery_date": "2024-06-13",
+    "due_date": "2024-06-13",
+    "payment_method": "other",
+    "currency": "USD",
+    "seller": {
+      "name": "Hajnal Catering Kft.",
+      "tax_number": "34199318-2-43",
+      "eu_vat_number": "HU34199318",
+      "address": "1228 Budapest, Dózsa György út 74. 5/2.",
+      "bank_account": "10815283-74991734-76803020"
+    },
+    "buyer": {
+      "name": "Rheinkiesel Logistik GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE570235115",
+      "address": "Hafenstraße 7, 68159 Mannheim, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Marketing tanácsadás",
+        "quantity": 3.25,
+        "unit": "óra",
+        "unit_price_net": 42.99,
+        "vat_rate": "EUFAD37",
+        "net_amount": 139.72,
+        "vat_amount": 0,
+        "gross_amount": 139.72
+      },
+      {
+        "description": "Fordítás",
+        "quantity": 4,
+        "unit": "oldal",
+        "unit_price_net": 24.26,
+        "vat_rate": "EUFAD37",
+        "net_amount": 97.04,
+        "vat_amount": 0,
+        "gross_amount": 97.04
+      },
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 69.55,
+        "vat_rate": "EUFAD37",
+        "net_amount": 69.55,
+        "vat_amount": 0,
+        "gross_amount": 69.55
+      },
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 12.5,
+        "unit": "óra",
+        "unit_price_net": 49.83,
+        "vat_rate": "EUFAD37",
+        "net_amount": 622.88,
+        "vat_amount": 0,
+        "gross_amount": 622.88
+      }
+    ],
+    "total_net": 929.19,
+    "total_vat": 0,
+    "total_gross": 929.19
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.291477134694371,
+      "blur": 0.604957736679772,
+      "noise": 0.10956972350995148,
+      "jpeg_quality": 59
+    },
+    "label": "f2aff44f45856b54"
+  },
+  "spot_check": false,
+  "excluded": false
+}

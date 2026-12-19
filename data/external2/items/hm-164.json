@@ -1,0 +1,72 @@
+{
+  "id": "hm-164",
+  "source": "card",
+  "layout": "L30",
+  "category": "storno",
+  "record_id": "rec-2000421",
+  "notes": [
+    "Az eredeti számla sorszáma: INV-2024-5316",
+    "Az áthárított adó forintban: -21 225 Ft (MNB árfolyam: 1 EUR = 389,24 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-5484",
+    "invoice_type": "storno",
+    "issue_date": "2024-06-11",
+    "delivery_date": "2024-06-11",
+    "due_date": "2024-08-10",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kocsis Edit e.v.",
+      "tax_number": "91690445-2-28",
+      "eu_vat_number": null,
+      "address": "9023 Győr, Bem József utca 6.",
+      "bank_account": "10922482-46653095"
+    },
+    "buyer": {
+      "name": "Biró Dávid",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1116 Budapest, Béke utca 36.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rakodási díj",
+        "quantity": -12,
+        "unit": "óra",
+        "unit_price_net": 16.2,
+        "vat_rate": "27",
+        "net_amount": -194.4,
+        "vat_amount": -52.49,
+        "gross_amount": -246.89
+      },
+      {
+        "description": "Raktározás",
+        "quantity": -1,
+        "unit": "raklaphely",
+        "unit_price_net": 7.54,
+        "vat_rate": "27",
+        "net_amount": -7.54,
+        "vat_amount": -2.04,
+        "gross_amount": -9.58
+      }
+    ],
+    "total_net": -201.94,
+    "total_vat": -54.53,
+    "total_gross": -256.47
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "c423bb10891e4f8e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

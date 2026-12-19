@@ -7,7 +7,7 @@ Layout under the root directory (data/handmade/ by default):
     exports/<id>.pdf    what the user exported from a tool (.pdf or .txt)
     texts/<id>.txt      text extracted from the export (input of the test set)
     items/<id>.json     label + review state of one invoice
-    test_handmade.jsonl the finished test set (from `handmade build`)
+    <test_set_name>.jsonl the finished test set (from `handmade build`; test_handmade by default)
 
 Ids are hm-001... for card invoices and own-001... for invoices the user made up.
 """
@@ -35,6 +35,7 @@ EXPORT_SUFFIXES = (".pdf", ".txt")
 @dataclass(frozen=True)
 class Paths:
     root: Path
+    test_set_name: str = "test_handmade"
 
     @property
     def cards(self) -> Path:
@@ -58,7 +59,7 @@ class Paths:
 
     @property
     def test_set(self) -> Path:
-        return self.root / "test_handmade.jsonl"
+        return self.root / f"{self.test_set_name}.jsonl"
 
     def item(self, item_id: str) -> Path:
         return self.items / f"{item_id}.json"

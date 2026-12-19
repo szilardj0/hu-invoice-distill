@@ -1,0 +1,20 @@
+Vevő                                                                                            Kovács és Társa Bt.
+Biró Zsófia                                                                                                1214 Budapest,
+6800 Hódmezővásárhely,                                                                                 Mártírok útja 27.
+Liget sor 22.                                                                                    Adószám: 28442796-2-43
+                                                                                        Bankszámla: 11472966-28775632
+
+                                                                                                 Kelt: 2025. október 1.
+Érvénytelenítő számla (sztornó)                                                     Teljesítés: 2025. szeptember 28.
+                                                                                Fizetési határidő: 2025. október 1.
+                                                                                             Számlaszám: INV-2025-6716
+ Ssz.            Megnevezés               Egységár        Menny.        Nettó       Fizetési mód       : Készpénz
+   1   Gyógytorna                               7420    -20 alkalom    -148400
+       ÁFA TAM: 0 · bruttó: -148400                                                 Nettó              : -857800
+   2   Lakásbérleti díj                      398900            -1 hó   -398900      összesen(+)
+       ÁFA TAM: 0 · bruttó: -398900                                                 ÁFA(+)             : 0
+   3   Fogorvosi kezelés                     103500      -3 alkalom    -310500
+       ÁFA TAM: 0 · bruttó: -310500                                                 FIZETENDŐ(=)       : -857800 Ft
+
+                                         Tárgyi adómentes (Áfa tv. 85. §).
+                                    Az eredeti számla sorszáma: INV-2025-6540

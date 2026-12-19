@@ -1,0 +1,139 @@
+{
+  "id": "hm-126",
+  "source": "card",
+  "layout": "L27",
+  "category": "long",
+  "record_id": "rec-2000072",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2026-009878",
+    "invoice_type": "normal",
+    "issue_date": "2026-01-03",
+    "delivery_date": "2026-01-03",
+    "due_date": null,
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sándor Tanácsadó Kft.",
+      "tax_number": "12551644-2-11",
+      "eu_vat_number": null,
+      "address": "2500 Esztergom, Béke utca 114.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Szabó Logisztikai Kft.",
+      "tax_number": "30407819-2-41",
+      "eu_vat_number": "HU30407819",
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Könyvelési díj",
+        "quantity": 10,
+        "unit": null,
+        "unit_price_net": 93300,
+        "vat_rate": "27",
+        "net_amount": 933000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 4,
+        "unit": null,
+        "unit_price_net": 100400,
+        "vat_rate": "27",
+        "net_amount": 401600,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 6,
+        "unit": null,
+        "unit_price_net": 5990,
+        "vat_rate": "27",
+        "net_amount": 35940,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 8,
+        "unit": null,
+        "unit_price_net": 54000,
+        "vat_rate": "27",
+        "net_amount": 432000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 3,
+        "unit": null,
+        "unit_price_net": 19500,
+        "vat_rate": "27",
+        "net_amount": 58500,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 504000,
+        "vat_rate": "27",
+        "net_amount": 504000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 10,
+        "unit": null,
+        "unit_price_net": 8680,
+        "vat_rate": "27",
+        "net_amount": 86800,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Szállás",
+        "quantity": 4,
+        "unit": null,
+        "unit_price_net": 43300,
+        "vat_rate": "18",
+        "net_amount": 173200,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 5,
+        "unit": null,
+        "unit_price_net": 3160,
+        "vat_rate": "27",
+        "net_amount": 15800,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 2640840,
+    "total_vat": 697439,
+    "total_gross": 3338279
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "87d436ad0c61c68c"
+  },
+  "spot_check": false,
+  "excluded": false
+}

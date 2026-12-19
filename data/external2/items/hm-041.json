@@ -1,0 +1,65 @@
+{
+  "id": "hm-041",
+  "source": "card",
+  "layout": "L23",
+  "category": "domestic_normal",
+  "record_id": "rec-2000147",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-BKS-2024-5385",
+    "invoice_type": "normal",
+    "issue_date": "2024-02-04",
+    "delivery_date": "2024-02-04",
+    "due_date": "2024-02-12",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Somogyi Ferenc e.v.",
+      "tax_number": "91473848-2-41",
+      "eu_vat_number": null,
+      "address": "1158 Budapest, Petőfi Sándor utca 145.",
+      "bank_account": "12061363-75797322"
+    },
+    "buyer": {
+      "name": "Lukács Balázs e.v.",
+      "tax_number": "73640286-2-37",
+      "eu_vat_number": null,
+      "address": "7100 Szekszárd, Vasút utca 1.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Tisztítószer",
+        "quantity": 6,
+        "unit": "l",
+        "unit_price_net": 3280,
+        "vat_rate": "27",
+        "net_amount": 19680,
+        "vat_amount": 5314,
+        "gross_amount": 24994
+      }
+    ],
+    "total_net": 19680,
+    "total_vat": 5314,
+    "total_gross": 24994
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.41398175168512,
+      "blur": 0.9003912600001782,
+      "noise": 0.11920723219163706,
+      "jpeg_quality": 71
+    },
+    "label": "3f4a4d8b85b4194d"
+  },
+  "spot_check": false,
+  "excluded": false
+}

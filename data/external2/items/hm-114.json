@@ -1,0 +1,105 @@
+{
+  "id": "hm-114",
+  "source": "card",
+  "layout": "L27",
+  "category": "domestic_normal",
+  "record_id": "rec-2000020",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "VSZ202404537",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-17",
+    "delivery_date": "2024-05-17",
+    "due_date": "2024-05-25",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehérló Nagykereskedelmi Kft.",
+      "tax_number": "33441698-2-06",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Jókai Mór utca 2.",
+      "bank_account": "12059568-36311693"
+    },
+    "buyer": {
+      "name": "Fekete Tibor e.v.",
+      "tax_number": "62747949-2-30",
+      "eu_vat_number": null,
+      "address": "3300 Eger, Vasút utca 55.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 14400,
+        "vat_rate": "5",
+        "net_amount": 14400,
+        "vat_amount": 720,
+        "gross_amount": 15120
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 2,
+        "unit": "doboz",
+        "unit_price_net": 12400,
+        "vat_rate": "27",
+        "net_amount": 24800,
+        "vat_amount": 6696,
+        "gross_amount": 31496
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 1,
+        "unit": "pár",
+        "unit_price_net": 2120,
+        "vat_rate": "27",
+        "net_amount": 2120,
+        "vat_amount": 572,
+        "gross_amount": 2692
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 11600,
+        "vat_rate": "5",
+        "net_amount": 11600,
+        "vat_amount": 580,
+        "gross_amount": 12180
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 2,
+        "unit": "kg",
+        "unit_price_net": 3990,
+        "vat_rate": "5",
+        "net_amount": 7980,
+        "vat_amount": 399,
+        "gross_amount": 8379
+      }
+    ],
+    "total_net": 60900,
+    "total_vat": 8967,
+    "total_gross": 69867
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.7831011690837539,
+      "blur": 0.6789720395709434,
+      "noise": 0.06389186508873755,
+      "jpeg_quality": 45
+    },
+    "label": "ec3927a29cf57d5d"
+  },
+  "spot_check": false,
+  "excluded": false
+}

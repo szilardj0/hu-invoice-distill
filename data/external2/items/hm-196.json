@@ -1,0 +1,125 @@
+{
+  "id": "hm-196",
+  "source": "card",
+  "layout": "L31",
+  "category": "domestic_normal",
+  "record_id": "rec-2000056",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK/2025/2799",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-23",
+    "delivery_date": "2025-10-23",
+    "due_date": null,
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Platán Nagykereskedelmi Bt.",
+      "tax_number": "22713391-2-11",
+      "eu_vat_number": "HU22713391",
+      "address": "2800 Tatabánya, Táncsics Mihály utca 110.",
+      "bank_account": "12027631-77654683"
+    },
+    "buyer": {
+      "name": "Szűcs Sándor e.v.",
+      "tax_number": "75844125-2-41",
+      "eu_vat_number": null,
+      "address": "1183 Budapest, Batthyány utca 5.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Napilap",
+        "quantity": 162,
+        "unit": "db",
+        "unit_price_net": 381,
+        "vat_rate": "0",
+        "net_amount": 61722,
+        "vat_amount": 0,
+        "gross_amount": 61722
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 61,
+        "unit": "db",
+        "unit_price_net": 61,
+        "vat_rate": "5",
+        "net_amount": 3721,
+        "vat_amount": 186,
+        "gross_amount": 3907
+      },
+      {
+        "description": "Sertéskaraj",
+        "quantity": 1,
+        "unit": "kg",
+        "unit_price_net": 2450,
+        "vat_rate": "5",
+        "net_amount": 2450,
+        "vat_amount": 123,
+        "gross_amount": 2573
+      },
+      {
+        "description": "Fénymásolópapír A4",
+        "quantity": 4,
+        "unit": "doboz",
+        "unit_price_net": 14500,
+        "vat_rate": "27",
+        "net_amount": 58000,
+        "vat_amount": 15660,
+        "gross_amount": 73660
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 3,
+        "unit": "csomag",
+        "unit_price_net": 4510,
+        "vat_rate": "27",
+        "net_amount": 13530,
+        "vat_amount": 3653,
+        "gross_amount": 17183
+      },
+      {
+        "description": "Munkavédelmi kesztyű",
+        "quantity": 1,
+        "unit": "pár",
+        "unit_price_net": 1950,
+        "vat_rate": "27",
+        "net_amount": 1950,
+        "vat_amount": 527,
+        "gross_amount": 2477
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 10500,
+        "vat_rate": "5",
+        "net_amount": 10500,
+        "vat_amount": 525,
+        "gross_amount": 11025
+      }
+    ],
+    "total_net": 151873,
+    "total_vat": 20674,
+    "total_gross": 172547
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 0.7722307625743214,
+      "blur": 0.5231572967149533,
+      "noise": 0.10984871011511188,
+      "jpeg_quality": 44
+    },
+    "label": "7b80f9cb48585569"
+  },
+  "spot_check": false,
+  "excluded": false
+}

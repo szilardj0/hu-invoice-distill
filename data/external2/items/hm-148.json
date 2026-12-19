@@ -1,0 +1,107 @@
+{
+  "id": "hm-148",
+  "source": "card",
+  "layout": "L29",
+  "category": "vat_exempt",
+  "record_id": "rec-2000011",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "ABC202406418",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-18",
+    "delivery_date": "2024-07-15",
+    "due_date": "2024-08-02",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Mészáros Építő Kft.",
+      "tax_number": "25206131-1-41",
+      "eu_vat_number": null,
+      "address": "1037 Budapest, Petőfi Sándor utca 128. 6/2.",
+      "bank_account": "10181874-30289731-30605308"
+    },
+    "buyer": {
+      "name": "Varga Judit e.v.",
+      "tax_number": "78774571-2-25",
+      "eu_vat_number": null,
+      "address": "3525 Miskolc, Petőfi Sándor utca 70.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Cement 25 kg",
+        "quantity": 6,
+        "unit": "zsák",
+        "unit_price_net": 3120,
+        "vat_rate": "AAM",
+        "net_amount": 18720,
+        "vat_amount": 0,
+        "gross_amount": 18720
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 6,
+        "unit": "m2",
+        "unit_price_net": 13600,
+        "vat_rate": "AAM",
+        "net_amount": 81600,
+        "vat_amount": 0,
+        "gross_amount": 81600
+      },
+      {
+        "description": "Kőműves munka",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 11300,
+        "vat_rate": "AAM",
+        "net_amount": 56500,
+        "vat_amount": 0,
+        "gross_amount": 56500
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 7620,
+        "vat_rate": "AAM",
+        "net_amount": 15240,
+        "vat_amount": 0,
+        "gross_amount": 15240
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 3700,
+        "vat_rate": "AAM",
+        "net_amount": 7400,
+        "vat_amount": 0,
+        "gross_amount": 7400
+      }
+    ],
+    "total_net": 179460,
+    "total_vat": 0,
+    "total_gross": 179460
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.3537019665106054,
+      "blur": 0.7619837215478216,
+      "noise": 0.11433972182908961,
+      "jpeg_quality": 47
+    },
+    "label": "43096fc88467ae5a"
+  },
+  "spot_check": false,
+  "excluded": false
+}

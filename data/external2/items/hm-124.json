@@ -1,0 +1,77 @@
+{
+  "id": "hm-124",
+  "source": "card",
+  "layout": "L27",
+  "category": "storno",
+  "record_id": "rec-2000000",
+  "notes": [
+    "Az eredeti számla sorszáma: DTK202509764"
+  ],
+  "invoice": {
+    "invoice_number": "DTK202509878",
+    "invoice_type": "storno",
+    "issue_date": "2025-05-05",
+    "delivery_date": "2025-05-05",
+    "due_date": "2025-05-20",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sándor Szaküzlet Kft.",
+      "tax_number": "36423134-2-05",
+      "eu_vat_number": "HU36423134",
+      "address": "3530 Miskolc, Arany János utca 47. 7/16.",
+      "bank_account": "10185706-76797277"
+    },
+    "buyer": {
+      "name": "Alföld Futár Kft.",
+      "tax_number": "30270529-2-17",
+      "eu_vat_number": null,
+      "address": "7100 Szekszárd, Hunyadi János utca 83.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Sertéskaraj",
+        "quantity": -12.5,
+        "unit": "kg",
+        "unit_price_net": 3780,
+        "vat_rate": "5",
+        "net_amount": -47250,
+        "vat_amount": -2363,
+        "gross_amount": -49613
+      },
+      {
+        "description": "Kávéfőző",
+        "quantity": -1,
+        "unit": "db",
+        "unit_price_net": 64100,
+        "vat_rate": "27",
+        "net_amount": -64100,
+        "vat_amount": -17307,
+        "gross_amount": -81407
+      }
+    ],
+    "total_net": -111350,
+    "total_vat": -19670,
+    "total_gross": -131020
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 0.8422560950465869,
+      "blur": 0.38929076738308827,
+      "noise": 0.09535242114145892,
+      "jpeg_quality": 35
+    },
+    "label": "001c693fe246ee95"
+  },
+  "spot_check": false,
+  "excluded": false
+}

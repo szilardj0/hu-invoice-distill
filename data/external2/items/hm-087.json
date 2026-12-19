@@ -1,0 +1,75 @@
+{
+  "id": "hm-087",
+  "source": "card",
+  "layout": "L25",
+  "category": "missing_optional",
+  "record_id": "rec-2000246",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC/2024/9128",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-08",
+    "delivery_date": "2024-05-05",
+    "due_date": "2024-06-22",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Varga és Társa Bt.",
+      "tax_number": "33848507-2-06",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "10753297-31381213"
+    },
+    "buyer": {
+      "name": "Biró Szaküzlet Kft.",
+      "tax_number": "21998894-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Béke utca 150.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kenyér",
+        "quantity": 152,
+        "unit": null,
+        "unit_price_net": 1520,
+        "vat_rate": "18",
+        "net_amount": 231040,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Friss tojás",
+        "quantity": 139,
+        "unit": null,
+        "unit_price_net": 120,
+        "vat_rate": "5",
+        "net_amount": 16680,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 247720,
+    "total_vat": 42421,
+    "total_gross": 290141
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.10756923969695,
+      "blur": 0.46300987974633956,
+      "noise": 0.11301522418932816,
+      "jpeg_quality": 54
+    },
+    "label": "a660de3748e14446"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,33 @@
+Vevő
+Arany Konyha Kft.
+1194 Budapest,
+Rózsa utca 69.
+Adószám: 29031461-2-43
+Közösségi adószám: HU29031461
+Pintér Kereskedelmi Bt.
+1171 Budapest,
+Béke utca 95.
+Adószám: 36299311-2-43
+Bankszámla: 10402362-87331857
+SZÁMLA
+Kelt: 2024. augusztus 6.
+Teljesítés: 2024. augusztus 5.
+Fizetési határidő: 2024. augusztus 6.
+Számlaszám: E-BKS-2024-5753
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Vényköteles gyógyszer ÁFA 5%: 650 · bruttó: 13650 6500 2 db 13000
+2 Kávéfőző ÁFA 27%: 530388 · bruttó: 2494788 163700 12 db 1964400
+3 Szakkönyv ÁFA 5%: 4260 · bruttó: 89460 14200 6 db 85200
+4 Napilap ÁFA 0%: 0 · bruttó: 16020 445 36 db 16020
+5 Sertéskaraj ÁFA 5%: 2950 · bruttó: 61950 2950 20 kg 59000
+6 Fénymásolópapír A4 ÁFA 27%: 2438 · bruttó: 11468 9030 1 doboz 9030
+7 Friss tojás ÁFA 5%: 394 · bruttó: 8279 83 95 db 7885
+8 Kenyér ÁFA 18%: 20110 · bruttó: 131830 1140 98 kg 111720
+9 Munkavédelmi kesztyű ÁFA 27%: 11664 · bruttó: 54864 2160 20 pár 43200
+Fizetési mód :Kártya
+
+Nettó
+összesen(+) :2309455
+ÁFA(+) :572854
+
+FIZETENDŐ(=) :2882309 Ft

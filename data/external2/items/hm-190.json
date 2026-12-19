@@ -1,0 +1,85 @@
+{
+  "id": "hm-190",
+  "source": "card",
+  "layout": "L31",
+  "category": "domestic_normal",
+  "record_id": "rec-2000143",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "DTK/2026/2707",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-11",
+    "delivery_date": "2026-03-10",
+    "due_date": "2026-03-11",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bogdán Anna e.v.",
+      "tax_number": "89665707-2-30",
+      "eu_vat_number": null,
+      "address": "3300 Eger, Deák Ferenc tér 71.",
+      "bank_account": "11466538-23305928"
+    },
+    "buyer": {
+      "name": "Pintér Péter e.v.",
+      "tax_number": "86157225-2-26",
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Rákóczi út 132.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rendezvény catering",
+        "quantity": 20,
+        "unit": "fő",
+        "unit_price_net": 11100,
+        "vat_rate": "5",
+        "net_amount": 222000,
+        "vat_amount": 11100,
+        "gross_amount": 233100
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 112,
+        "unit": "db",
+        "unit_price_net": 612,
+        "vat_rate": "5",
+        "net_amount": 68544,
+        "vat_amount": 3427,
+        "gross_amount": 71971
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 1,
+        "unit": "adag",
+        "unit_price_net": 3280,
+        "vat_rate": "5",
+        "net_amount": 3280,
+        "vat_amount": 164,
+        "gross_amount": 3444
+      }
+    ],
+    "total_net": 293824,
+    "total_vat": 14691,
+    "total_gross": 308515
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 1.3826942070622774,
+      "blur": 0.6796594886282814,
+      "noise": 0.08300412925547043,
+      "jpeg_quality": 41
+    },
+    "label": "6aac54db14755149"
+  },
+  "spot_check": false,
+  "excluded": false
+}

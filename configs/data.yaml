@@ -20,3 +20,4 @@ leakage:
   report_threshold: 0.5
   extra_test_sets:
     - data/handmade/test_handmade.jsonl
+    - data/external2/test_external2.jsonl

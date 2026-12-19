@@ -16,6 +16,7 @@ from hu_invoice.generator.records import GeneratedRecord
 from hu_invoice.generator.render import render
 from hu_invoice.handmade import cli
 from hu_invoice.handmade.cards import card_html, make_cards, select_records
+from hu_invoice.handmade.fill import find_template
 from hu_invoice.handmade.server import make_handler
 from hu_invoice.handmade.store import (
     Paths,
@@ -78,6 +79,8 @@ def test_cards_are_deterministic_and_grouped_by_layout(
     assert [c.record.record_id for c in cards] == [c.record.record_id for c in make_cards(cfg, gen)]
     assert [c.card_id for c in cards] == [f"hm-{i:03d}" for i in range(1, 9)]
     assert [c.layout for c in cards] == ["L01"] * 3 + ["L02"] * 3 + ["L03"] * 2
+    second = make_cards(cfg.model_copy(update={"first_layout": 21}), gen)
+    assert [c.layout for c in second] == ["L21"] * 3 + ["L22"] * 3 + ["L23"] * 2
 
 
 def test_card_shows_values_and_marks_missing_ones(
@@ -316,6 +319,43 @@ def test_cli_cards_extract_build(tmp_path: Path, configs: Any) -> None:
     rows = [json.loads(s) for s in paths.test_set.read_text(encoding="utf-8").splitlines()]
     assert [(r["id"], r["tool"]) for r in rows] == [("hm-001", "Word")]
     assert json.loads((root / "MANIFEST.json").read_text(encoding="utf-8"))["items"] == 1
+
+
+def test_external2_set_name() -> None:
+    # A second set must not share the first one's file stem: predictions_<stem>.jsonl in
+    # results/<run>/ would be overwritten.
+    assert Paths(Path("data/external2"), "test_external2").test_set.name == "test_external2.jsonl"
+    assert Paths(Path("data/handmade")).test_set.name == "test_handmade.jsonl"
+
+
+def test_external2_config_loads() -> None:
+    cfg = load_config(ROOT / "configs/external2.yaml", HandmadeConfig)
+    assert cfg.test_set_name == "test_external2"
+    assert cfg.index_offset == 2_000_000 and cfg.templates_dir == Path("templates_external2")
+    assert cfg.seed == 20261216 and cfg.scan_rate == 0.5
+    # Every card lands on a layout with a template (L21...), each template exists once.
+    cards = sum(cfg.quotas.values())
+    used = {f"L{i // cfg.cards_per_layout + cfg.first_layout:02d}" for i in range(cards)}
+    assert used == set(cfg.layouts) and len(cfg.layouts) == 11
+    for spec in cfg.layouts.values():
+        assert find_template(ROOT / cfg.templates_dir, spec.template)[1].exists()
+    assert load_config(ROOT / "configs/handmade.yaml", HandmadeConfig).test_set_name == (
+        "test_handmade"
+    )
+
+
+def test_cli_build_uses_config_set_name(tmp_path: Path, configs: Any) -> None:
+    small, _ = configs
+    config = tmp_path / "ext2.yaml"
+    data = small.model_dump(mode="json") | {"test_set_name": "test_external2"}
+    data["generation_config"] = str(ROOT / "configs/generation.yaml")
+    config.write_text(json.dumps(data), encoding="utf-8")
+    root = tmp_path / "ext2"
+    root.mkdir()
+    result = runner.invoke(cli.app, ["build", "--config", str(config), "--root", str(root)])
+    assert result.exit_code == 0, result.output
+    assert (root / "test_external2.jsonl").exists()
+    assert not (root / "test_handmade.jsonl").exists()
 
 
 def test_alt_text_rescues_values_split_by_layout(invoice_data: dict[str, Any]) -> None:

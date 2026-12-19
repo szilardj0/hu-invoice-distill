@@ -1,0 +1,98 @@
+{
+  "baseline": "qwen3.5-2b_s20261216_datefmt",
+  "candidate": "qwen3.5-2b_v2_s20261216",
+  "set": "test",
+  "seed": 0,
+  "n": 500,
+  "a": {
+    "json_validity": 1.0,
+    "field_accuracy": 0.9987,
+    "line_items_f1": 0.9984,
+    "fully_correct": 0.976,
+    "consistency": 0.992
+  },
+  "b": {
+    "json_validity": 1.0,
+    "field_accuracy": 1.0,
+    "line_items_f1": 0.9983,
+    "fully_correct": 0.984,
+    "consistency": 0.998
+  },
+  "difference": {
+    "json_validity": {
+      "estimate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "field_accuracy": {
+      "estimate": 0.0013,
+      "ci95": [
+        0.0001,
+        0.0032
+      ]
+    },
+    "line_items_f1": {
+      "estimate": -0.0001,
+      "ci95": [
+        -0.0018,
+        0.0011
+      ]
+    },
+    "fully_correct": {
+      "estimate": 0.008,
+      "ci95": [
+        -0.004,
+        0.02
+      ]
+    },
+    "consistency": {
+      "estimate": 0.006,
+      "ci95": [
+        0.0,
+        0.014
+      ]
+    }
+  },
+  "ratio": {
+    "json_validity": {
+      "estimate": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    },
+    "field_accuracy": {
+      "estimate": 1.0013,
+      "ci95": [
+        1.0001,
+        1.0032
+      ]
+    },
+    "line_items_f1": {
+      "estimate": 0.9999,
+      "ci95": [
+        0.9982,
+        1.0011
+      ]
+    },
+    "fully_correct": {
+      "estimate": 1.0082,
+      "ci95": [
+        0.9959,
+        1.0207
+      ]
+    },
+    "consistency": {
+      "estimate": 1.006,
+      "ci95": [
+        1.0,
+        1.0142
+      ]
+    }
+  },
+  "fully_correct_only_a": 3,
+  "fully_correct_only_b": 7,
+  "mcnemar_p": 0.34375
+}

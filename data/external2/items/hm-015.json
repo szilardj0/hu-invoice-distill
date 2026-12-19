@@ -1,0 +1,61 @@
+{
+  "id": "hm-015",
+  "source": "card",
+  "layout": "L21",
+  "category": "vat_exempt",
+  "record_id": "rec-2000026",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "E-MTX-2024-7338",
+    "invoice_type": "normal",
+    "issue_date": "2024-06-10",
+    "delivery_date": "2024-06-07",
+    "due_date": "2024-08-09",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sárga Rigó Web és Szolgáltató Kft.",
+      "tax_number": "29091324-2-11",
+      "eu_vat_number": null,
+      "address": "2500 Esztergom, Zrínyi Miklós utca 122.",
+      "bank_account": "16243215-75885531"
+    },
+    "buyer": {
+      "name": "Papp és Társa Bt.",
+      "tax_number": "20769774-2-13",
+      "eu_vat_number": null,
+      "address": "2100 Gödöllő, Madách Imre utca 115.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Nyelvóra",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 9750,
+        "vat_rate": "TAM",
+        "net_amount": 9750,
+        "vat_amount": 0,
+        "gross_amount": 9750
+      }
+    ],
+    "total_net": 9750,
+    "total_vat": 0,
+    "total_gross": 9750
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "156f8db8696e90ee"
+  },
+  "spot_check": false,
+  "excluded": false
+}

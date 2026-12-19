@@ -1,0 +1,105 @@
+{
+  "id": "hm-155",
+  "source": "card",
+  "layout": "L29",
+  "category": "missing_optional",
+  "record_id": "rec-2000135",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-002566",
+    "invoice_type": "normal",
+    "issue_date": "2025-11-21",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Pintér Adatkezelő Kft.",
+      "tax_number": "14733741-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Batthyány utca 103.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Duna Áruház Kft.",
+      "tax_number": "10345962-2-13",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 33300,
+        "vat_rate": "27",
+        "net_amount": 33300,
+        "vat_amount": 8991,
+        "gross_amount": 42291
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 178000,
+        "vat_rate": "27",
+        "net_amount": 178000,
+        "vat_amount": 48060,
+        "gross_amount": 226060
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 6,
+        "unit": "hó",
+        "unit_price_net": 71600,
+        "vat_rate": "27",
+        "net_amount": 429600,
+        "vat_amount": 115992,
+        "gross_amount": 545592
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 3,
+        "unit": "hó",
+        "unit_price_net": 19400,
+        "vat_rate": "27",
+        "net_amount": 58200,
+        "vat_amount": 15714,
+        "gross_amount": 73914
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 4.5,
+        "unit": "óra",
+        "unit_price_net": 14400,
+        "vat_rate": "27",
+        "net_amount": 64800,
+        "vat_amount": 17496,
+        "gross_amount": 82296
+      }
+    ],
+    "total_net": 763900,
+    "total_vat": 206253,
+    "total_gross": 970153
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.7019658460968003,
+      "blur": 0.6619048064736377,
+      "noise": 0.0952051908031302,
+      "jpeg_quality": 41
+    },
+    "label": "25db11247fd28663"
+  },
+  "spot_check": false,
+  "excluded": false
+}

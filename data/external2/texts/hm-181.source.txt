@@ -1,0 +1,24 @@
+Vevő
+Magyar Erzsébet e.v.
+1088 Budapest,
+Ady Endre utca 149.
+Adószám: 68806590-2-41
+Gulyás Szállítmányozó Kft.
+7400 Kaposvár,
+Petőfi Sándor utca 10.
+Adószám: 34014620-2-14
+Bankszámla: 10437618-99735911-16628722
+SZÁMLA
+Kelt: 2024. szeptember 16.
+Teljesítés: 2024. szeptember 9.
+Fizetési határidő: 2024. szeptember 24.
+Számlaszám: E-VSZ-2024-6310
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Raktározás ÁFA 27% 2550 3 7650
+2 Rakodási díj ÁFA 27% 6140 3 18420
+3 Kiszállítás ÁFA 27% 20300 8 162400
+Nettó
+összesen(+) :188470
+ÁFA(+) :50887
+
+FIZETENDŐ(=) :239357 Ft

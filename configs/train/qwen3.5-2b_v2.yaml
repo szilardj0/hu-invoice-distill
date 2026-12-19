@@ -1,0 +1,23 @@
+# Primary student (docs/decisions.md, 2026-12-14): unsloth/Qwen3.5-2B on the full train split.
+# Final numbers are three seeds of this config (make train ... SEED=<s>), mean +/- std.
+# Hyperparameters are SPEC section 7's starting values; the controlled pilot (2k rows, one epoch)
+# reached 92.4% fully correct on val with them. Two epochs is the middle of SPEC's 2-3 range.
+# LoRA on the 16-bit base: Unsloth advises against 4-bit QLoRA for Qwen3.5 (large quantization error).
+seed: 20261215
+base_model: unsloth/Qwen3.5-2B
+student_config: configs/students/qwen3.5-2b_datefmt.yaml
+train_data: data/v2/train/train.jsonl
+leakage_manifest: data/v2/MANIFEST_leakage.json
+load_in_4bit: false
+chat_template_kwargs: {enable_thinking: false}
+max_seq_length: 4096
+train_size: null  # all 9000 rows
+epochs: 2
+lora: {r: 16, alpha: 32, dropout: 0.05}
+learning_rate: 2.0e-4
+lr_scheduler: cosine
+warmup_ratio: 0.03
+per_device_batch_size: 1
+gradient_accumulation_steps: 16
+packing: false
+checkpoint_steps: 100  # about 18 minutes on the RTX 3060; resume with RESUME=1

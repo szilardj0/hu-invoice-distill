@@ -1,0 +1,67 @@
+{
+  "id": "hm-079",
+  "source": "card",
+  "layout": "L25",
+  "category": "advance",
+  "record_id": "rec-2000378",
+  "notes": [
+    "Adómentes termékexport (Áfa tv. 98. §)."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-6771",
+    "invoice_type": "advance",
+    "issue_date": "2024-10-11",
+    "delivery_date": "2024-10-11",
+    "due_date": null,
+    "payment_method": "card",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kocsis Digitál Kft.",
+      "tax_number": "14578762-2-05",
+      "eu_vat_number": null,
+      "address": "3525 Miskolc, Zrínyi Miklós utca 125.",
+      "bank_account": "10914148-30405044"
+    },
+    "buyer": {
+      "name": "Thamesford Components Ltd",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "14 Riverside Way, Reading RG1 8AA, Egyesült Királyság",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 1954.59,
+        "vat_rate": "EAM",
+        "net_amount": 1954.59,
+        "vat_amount": 0,
+        "gross_amount": 1954.59
+      }
+    ],
+    "total_net": 1954.59,
+    "total_vat": 0,
+    "total_gross": 1954.59
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 0.6169035898419781,
+      "blur": 0.31891304045251095,
+      "noise": 0.08943095187430711,
+      "jpeg_quality": 53
+    },
+    "label": "23d14a7e73307377"
+  },
+  "spot_check": false,
+  "excluded": false
+}

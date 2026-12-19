@@ -1,0 +1,61 @@
+{
+  "id": "hm-078",
+  "source": "card",
+  "layout": "L25",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000087",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/00110",
+    "invoice_type": "normal",
+    "issue_date": "2024-08-17",
+    "delivery_date": "2024-08-09",
+    "due_date": "2024-08-17",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fülöp Kisker Kft.",
+      "tax_number": "11464079-2-06",
+      "eu_vat_number": "HU11464079",
+      "address": "6800 Hódmezővásárhely, Béke utca 86.",
+      "bank_account": "10707131-34569947-69017598"
+    },
+    "buyer": {
+      "name": "Tatranský Obchod s.r.o.",
+      "tax_number": null,
+      "eu_vat_number": "SK9319749100",
+      "address": "Hlavná 18, 040 01 Košice, Szlovákia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Elektronikai modul",
+        "quantity": 4,
+        "unit": "db",
+        "unit_price_net": 30100,
+        "vat_rate": "KBAET",
+        "net_amount": 120400,
+        "vat_amount": 0,
+        "gross_amount": 120400
+      }
+    ],
+    "total_net": 120400,
+    "total_vat": 0,
+    "total_gross": 120400
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "546bcc0dfb1b485d"
+  },
+  "spot_check": false,
+  "excluded": false
+}

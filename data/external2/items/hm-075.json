@@ -1,0 +1,87 @@
+{
+  "id": "hm-075",
+  "source": "card",
+  "layout": "L25",
+  "category": "foreign_currency",
+  "record_id": "rec-2000229",
+  "notes": [
+    "Az áthárított adó forintban: 87 552 Ft (MNB árfolyam: 1 USD = 352,42 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "2025-000630",
+    "invoice_type": "normal",
+    "issue_date": "2025-04-01",
+    "delivery_date": "2025-03-31",
+    "due_date": "2025-04-16",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Platán Consulting Bt.",
+      "tax_number": "35766571-2-17",
+      "eu_vat_number": null,
+      "address": "7100 Szekszárd, Arany János utca 138.",
+      "bank_account": "11457231-96032116"
+    },
+    "buyer": {
+      "name": "Takács István",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6726 Szeged, Ipari park 151. 6/2.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 20,
+        "unit": "fő",
+        "unit_price_net": 8.21,
+        "vat_rate": "27",
+        "net_amount": 164.2,
+        "vat_amount": 44.33,
+        "gross_amount": 208.53
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 83.02,
+        "vat_rate": "27",
+        "net_amount": 83.02,
+        "vat_amount": 22.42,
+        "gross_amount": 105.44
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 4.5,
+        "unit": "óra",
+        "unit_price_net": 149.53,
+        "vat_rate": "27",
+        "net_amount": 672.89,
+        "vat_amount": 181.68,
+        "gross_amount": 854.57
+      }
+    ],
+    "total_net": 920.11,
+    "total_vat": 248.43,
+    "total_gross": 1168.54
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -1.0218026430300746,
+      "blur": 0.3524829019562761,
+      "noise": 0.11456408889843173,
+      "jpeg_quality": 41
+    },
+    "label": "b48a4fd3cba4b6c6"
+  },
+  "spot_check": false,
+  "excluded": false
+}

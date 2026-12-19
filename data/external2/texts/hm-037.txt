@@ -1,0 +1,65 @@
+Számla                                                                                                   Kelt: 2025. július 28.
+
+
+Vevő                                                                                     Eladó
+Vass Kisker Kft.                                                                         Sárga Rigó Rendszerház Kft.
+1012 Budapest,                                                                           1049 Budapest,
+Ipari park 118.                                                                          Kazinczy utca 112.
+Adószám: 34281332-2-                                                                     Adószám: 20137278-1-43
+42
+
+Számlaszám: 2025-000901                              Fizetés                             Bankszámla
+Teljesítés: 2025. július 23.                         Fizetési mód: Banki átutalás        HU42104674718242581572718237
+Fizetési határidő: 2025. augusztus 12.               Pénznem: Ft
+
+Alanyi adómentes.
+
+
+Ssz.               ÁFA                  Megnevezés                                        Egységár      Mennyiség              Nettó ár
+
+1                  AAM: 0               Rendszerüzemeltetés                                  95500              2 hó             191000
+                   bruttó 191000
+
+2                  AAM: 0               Monitor 27"                                          65500             12 db             786000
+                   bruttó 786000
+
+3                  AAM: 0               Informatikai tanácsadás                              26800             6 óra             160800
+                   bruttó 160800
+
+4                  AAM: 0               Szoftverfejlesztés                                   23700            12 óra             284400
+                   bruttó 284400
+
+5                  AAM: 0               Webtárhely-szolgáltatás                              19400              2 hó              38800
+                   bruttó 38800
+
+                                                                                                   Nettó összesen           1461000 Ft
+
+                                                                                                                 ÁFA                 0 Ft
+
+                                                                                                          Fizetendő         1461000 Ft
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ Köszönjük megrendelését!                                                                                                   Oldal 1 / 1

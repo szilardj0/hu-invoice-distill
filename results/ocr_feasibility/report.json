@@ -1,0 +1,39 @@
+{
+  "seed": 20261216,
+  "n": 100,
+  "data": "data\\train\\train.jsonl",
+  "percent_tokens": 279,
+  "percent_kept": 0,
+  "percent_loss": 1.0,
+  "percent_loss_examples": [
+    {
+      "record_id": "rec-000853",
+      "token": "27 %"
+    },
+    {
+      "record_id": "rec-000853",
+      "token": "27 %"
+    },
+    {
+      "record_id": "rec-004956",
+      "token": "27%"
+    }
+  ],
+  "comma_amounts": 144,
+  "comma_kept": 125,
+  "comma_loss": 0.13194444444444445,
+  "comma_loss_examples": [
+    {
+      "record_id": "rec-000692",
+      "token": "6,11"
+    },
+    {
+      "record_id": "rec-000692",
+      "token": "9,33"
+    },
+    {
+      "record_id": "rec-006821",
+      "token": "0,28"
+    }
+  ]
+}

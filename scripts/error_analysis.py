@@ -30,7 +30,11 @@ PARTY_IDS = (
     "seller.bank_account",
     "invoice_number",
 )
-DATA = {"test": "data/test/test.jsonl", "test_handmade": "data/handmade/test_handmade.jsonl"}
+DATA = {
+    "test": "data/test/test.jsonl",
+    "test_handmade": "data/handmade/test_handmade.jsonl",
+    "test_external2": "data/external2/test_external2.jsonl",
+}
 
 app = typer.Typer(add_completion=False)
 
@@ -95,11 +99,51 @@ def categorize(row: dict[str, Any], raw: str | None) -> set[str]:
     return found or {"other"}
 
 
+def group_of(row: dict[str, Any]) -> str | None:
+    """The scanned/pdf group of an invoice (the breakdown used in the metrics files)."""
+    return None if "scanned" not in row else ("scanned" if row["scanned"] else "pdf")
+
+
+def vat_rate_line_mismatches(row: dict[str, Any], raw: str | None) -> tuple[int, int]:
+    """(gold lines whose vat_rate was not matched, gold lines), as the vat_rate metric counts."""
+    gold = row["invoice"] if isinstance(row["invoice"], dict) else json.loads(row["invoice"])
+    score = score_one(gold, raw)
+    return score.gold_items - score.item_field_hits["vat_rate"], score.gold_items
+
+
+def by_group(
+    rows: dict[str, dict[str, Any]],
+    preds: dict[str, str | None],
+    failed: dict[str, set[str]],
+) -> dict[str, Any]:
+    """Invoice, failure, category and VAT-rate line counts per scanned/pdf group."""
+    groups: dict[str, dict[str, Any]] = {}
+    for i, row in rows.items():
+        g = group_of(row)
+        if g is None:
+            continue
+        cell = groups.setdefault(
+            g,
+            {"invoices": 0, "failed": 0, "categories": Counter(), "vat_rate_line_mismatches": 0},
+        )
+        cell["invoices"] += 1
+        miss, total = vat_rate_line_mismatches(row, preds[i])
+        cell["vat_rate_line_mismatches"] += miss
+        cell["gold_lines"] = cell.get("gold_lines", 0) + total
+        if i in failed:
+            cell["failed"] += 1
+            cell["categories"].update(failed[i])
+    return {
+        g: {**c, "categories": dict(c["categories"].most_common())}
+        for g, c in sorted(groups.items())
+    }
+
+
 @app.command()
 def main(
     run: Annotated[str, typer.Option(help="Run id under results/.")],
     set_name: Annotated[
-        str, typer.Option("--set", help="test or test_handmade.")
+        str, typer.Option("--set", help="test, test_handmade or test_external2.")
     ] = "test_handmade",
     sample: Annotated[int, typer.Option(help="Count a random sample of this many failures.")] = 0,
     seed: Annotated[int, typer.Option(help="Seed of the sample.")] = 0,
@@ -131,6 +175,11 @@ def main(
         "counted": len(ids),
         "sample_seed": seed if sample else None,
         "categories": dict(counts.most_common()),
+        "vat_rate_line_mismatches": sum(
+            vat_rate_line_mismatches(rows[i], preds[i])[0] for i in rows
+        ),
+        "gold_lines": sum(vat_rate_line_mismatches(rows[i], preds[i])[1] for i in rows),
+        "by_scanned": by_group(rows, preds, failed),
         "examples": {c: [i for i in ids if c in failed[i]][:5] for c in counts},
     }
     out = results / "error_analysis" / f"{run}__{set_name}.json"

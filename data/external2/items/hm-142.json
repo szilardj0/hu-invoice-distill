@@ -1,0 +1,103 @@
+{
+  "id": "hm-142",
+  "source": "card",
+  "layout": "L28",
+  "category": "vat_exempt",
+  "record_id": "rec-2000081",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2025/05470",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-07",
+    "delivery_date": "2025-03-06",
+    "due_date": "2025-04-06",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Horváth és Társa Bt.",
+      "tax_number": "35552505-1-11",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Ipari park 150.",
+      "bank_account": "10896602-74087905"
+    },
+    "buyer": {
+      "name": "Pintér Attila e.v.",
+      "tax_number": "99109583-2-24",
+      "eu_vat_number": null,
+      "address": "5600 Békéscsaba, Szent István körút 68.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 20,
+        "unit": "raklaphely",
+        "unit_price_net": 4450,
+        "vat_rate": "AAM",
+        "net_amount": 89000,
+        "vat_amount": 0,
+        "gross_amount": 89000
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 177,
+        "unit": "km",
+        "unit_price_net": 395,
+        "vat_rate": "AAM",
+        "net_amount": 69915,
+        "vat_amount": 0,
+        "gross_amount": 69915
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 3,
+        "unit": "alkalom",
+        "unit_price_net": 12900,
+        "vat_rate": "AAM",
+        "net_amount": 38700,
+        "vat_amount": 0,
+        "gross_amount": 38700
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 12.5,
+        "unit": "óra",
+        "unit_price_net": 9680,
+        "vat_rate": "AAM",
+        "net_amount": 121000,
+        "vat_amount": 0,
+        "gross_amount": 121000
+      }
+    ],
+    "total_net": 318615,
+    "total_vat": 0,
+    "total_gross": 318615
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "e0a1c3ca72531d86"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.5840310452849777,
+      "blur": 0.40907822423139667,
+      "noise": 0.11243831009490532,
+      "jpeg_quality": 53
+    },
+    "label": "b432e9c119198351"
+  },
+  "spot_check": true,
+  "excluded": false
+}

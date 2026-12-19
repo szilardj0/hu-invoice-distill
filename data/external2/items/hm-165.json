@@ -1,0 +1,65 @@
+{
+  "id": "hm-165",
+  "source": "card",
+  "layout": "L30",
+  "category": "domestic_normal",
+  "record_id": "rec-2000040",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-003547",
+    "invoice_type": "normal",
+    "issue_date": "2025-04-27",
+    "delivery_date": "2025-04-27",
+    "due_date": "2025-05-27",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Gál és Társa Kft.",
+      "tax_number": "15183376-2-13",
+      "eu_vat_number": "HU15183376",
+      "address": "2000 Szentendre, Béke utca 21. 2/19.",
+      "bank_account": "12096712-09645932-24644631"
+    },
+    "buyer": {
+      "name": "Balázs és Társa Bt.",
+      "tax_number": "31053114-2-14",
+      "eu_vat_number": "HU31053114",
+      "address": "7400 Kaposvár, Kölcsey utca 6.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Könyvelési díj",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 55700,
+        "vat_rate": "27",
+        "net_amount": 55700,
+        "vat_amount": 15039,
+        "gross_amount": 70739
+      }
+    ],
+    "total_net": 55700,
+    "total_vat": 15039,
+    "total_gross": 70739
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.8779257647638913,
+      "blur": 0.5953749824324502,
+      "noise": 0.05858254547449,
+      "jpeg_quality": 68
+    },
+    "label": "02e403190d16f499"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,83 @@
+{
+  "id": "hm-178",
+  "source": "card",
+  "layout": "L30",
+  "category": "foreign_currency",
+  "record_id": "rec-2000191",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "E-VSZ-2024-4876",
+    "invoice_type": "normal",
+    "issue_date": "2024-02-01",
+    "delivery_date": "2024-01-29",
+    "due_date": "2024-02-09",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Balaton Szoftver Kft.",
+      "tax_number": "32944727-2-42",
+      "eu_vat_number": null,
+      "address": "1228 Budapest, Kazinczy utca 119.",
+      "bank_account": "HU24117243807899061000000000"
+    },
+    "buyer": {
+      "name": "Lakeshore Supply LLC",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2200 Lakeview Ave, Chicago, IL 60614, USA",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 1.5,
+        "unit": "óra",
+        "unit_price_net": 54.85,
+        "vat_rate": "HO",
+        "net_amount": 82.28,
+        "vat_amount": 0,
+        "gross_amount": 82.28
+      },
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 3,
+        "unit": "alkalom",
+        "unit_price_net": 1979.47,
+        "vat_rate": "HO",
+        "net_amount": 5938.41,
+        "vat_amount": 0,
+        "gross_amount": 5938.41
+      }
+    ],
+    "total_net": 6020.69,
+    "total_vat": 0,
+    "total_gross": 6020.69
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "b28d02710c7d7e29"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.19203246895754233,
+      "blur": 0.6274053477607351,
+      "noise": 0.11202534196097588,
+      "jpeg_quality": 51
+    },
+    "label": "8f8803304df89d08"
+  },
+  "spot_check": true,
+  "excluded": false
+}

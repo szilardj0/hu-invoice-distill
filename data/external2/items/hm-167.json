@@ -1,0 +1,101 @@
+{
+  "id": "hm-167",
+  "source": "card",
+  "layout": "L30",
+  "category": "foreign_currency",
+  "record_id": "rec-2000095",
+  "notes": [
+    "Adómentes termékexport (Áfa tv. 98. §)."
+  ],
+  "invoice": {
+    "invoice_number": "KSZ/2024/7443",
+    "invoice_type": "normal",
+    "issue_date": "2024-08-07",
+    "delivery_date": "2024-08-07",
+    "due_date": "2024-09-06",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Pál Könyvelő Kft.",
+      "tax_number": "28505594-2-42",
+      "eu_vat_number": null,
+      "address": "1154 Budapest, Dózsa György út 137. 8/16.",
+      "bank_account": "HU40104592098774090100000000"
+    },
+    "buyer": {
+      "name": "Limmat Präzision AG",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Seestrasse 88, 8002 Zürich, Svájc",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 96.29,
+        "vat_rate": "EAM",
+        "net_amount": 962.9,
+        "vat_amount": 0,
+        "gross_amount": 962.9
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 394.27,
+        "vat_rate": "EAM",
+        "net_amount": 788.54,
+        "vat_amount": 0,
+        "gross_amount": 788.54
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 10.01,
+        "vat_rate": "EAM",
+        "net_amount": 120.12,
+        "vat_amount": 0,
+        "gross_amount": 120.12
+      },
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 3,
+        "unit": "tekercs",
+        "unit_price_net": 26.31,
+        "vat_rate": "EAM",
+        "net_amount": 78.93,
+        "vat_amount": 0,
+        "gross_amount": 78.93
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 193,
+        "unit": "kg",
+        "unit_price_net": 1.24,
+        "vat_rate": "EAM",
+        "net_amount": 239.32,
+        "vat_amount": 0,
+        "gross_amount": 239.32
+      }
+    ],
+    "total_net": 2189.81,
+    "total_vat": 0,
+    "total_gross": 2189.81
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "ac17023aa7d04893"
+  },
+  "spot_check": false,
+  "excluded": false
+}

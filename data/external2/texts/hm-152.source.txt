@@ -1,0 +1,73 @@
+SZÁMLA
+SORSZÁM
+SZ-2026/05647
+KELT
+2026.02.23.
+TELJESÍTÉS
+2026.02.18.
+FIZETÉSI HATÁRIDŐ
+2026.03.10.
+FIZETÉSI FELTÉTELEK
+Fizetési mód: Banki átutalás
+Pénznem: Ft
+UTALÁSI ADATOK
+BANKSZÁMLASZÁM
+16211993-97865662-45021544
+
+ELADÓ:
+Rába Építőipari Kft.
+5000 Szolnok,
+Arany János utca 78.
+Adószám: 12737828-2-16
+VEVŐ:
+Zöldmező Építő Kft.
+1029 Budapest,
+Szabadság tér 75. 3/25.
+Adószám: 14190946-2-41
+Közösségi adószám:
+HU14190946
+MEGNEVEZÉS EGYSÉGÁRMENNY. NETTÓ
+Villanyszerelési munka
+ÁFA 27%: 1 890 · bruttó: 8 890
+7 000 1 óra 7 000
+Burkolás
+ÁFA 27%: 7 128 · bruttó: 33 528
+13 200 2 m2 26 400
+Kőműves munka
+ÁFA 27%: 18 995 · bruttó: 89 345
+9 380 7,5 óra 70 350
+Festés, mázolás
+ÁFA 27%: 11 146 · bruttó: 52 426
+3 440 12 m2 41 280
+Kerámia burkolólap
+ÁFA 27%: 29 808 · bruttó: 140 208
+13 800 8 m2 110 400
+Konténeres sittszállítás
+ÁFA 27%: 70 389 · bruttó: 331 089
+86 900 3
+alkalom
+260 700
+Állványbérlés
+ÁFA 27%: 11 556 · bruttó: 54 356
+21 400 2 nap 42 800
+Gipszkarton lap
+ÁFA 27%: 1 247 · bruttó: 5 867
+4 620 1 db 4 620
+Cement 25 kg
+ÁFA 27%: 8 813 · bruttó: 41 453
+2 720 12 zsák 32 640
+Rába
+Építőipari
+Kft.
+Ha kérdése van a számlával kapcsolatban, forduljon hozzánk
+bizalommal.
+Köszönjük!
+Üzleti terv készítése
+ÁFA 27%: 663 336 · bruttó: 3 120 136
+614 200 4 db 2 456 800
+NETTÓ ÖSSZESEN 3 052 990
+ÁFA 824 308
+FIZETENDŐ 3 877 298
+Ft
+Rába Építőipari Kft.
+kiállító

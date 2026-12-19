@@ -1,0 +1,85 @@
+{
+  "id": "hm-181",
+  "source": "card",
+  "layout": "L31",
+  "category": "missing_optional",
+  "record_id": "rec-2000134",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-VSZ-2024-6310",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-16",
+    "delivery_date": "2024-09-09",
+    "due_date": "2024-09-24",
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Gulyás Szállítmányozó Kft.",
+      "tax_number": "34014620-2-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Petőfi Sándor utca 10.",
+      "bank_account": "10437618-99735911-16628722"
+    },
+    "buyer": {
+      "name": "Magyar Erzsébet e.v.",
+      "tax_number": "68806590-2-41",
+      "eu_vat_number": null,
+      "address": "1088 Budapest, Ady Endre utca 149.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": 3,
+        "unit": null,
+        "unit_price_net": 2550,
+        "vat_rate": "27",
+        "net_amount": 7650,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 3,
+        "unit": null,
+        "unit_price_net": 6140,
+        "vat_rate": "27",
+        "net_amount": 18420,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 8,
+        "unit": null,
+        "unit_price_net": 20300,
+        "vat_rate": "27",
+        "net_amount": 162400,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 188470,
+    "total_vat": 50887,
+    "total_gross": 239357
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.6455785499806305,
+      "blur": 0.3293565749586065,
+      "noise": 0.09679615617196964,
+      "jpeg_quality": 67
+    },
+    "label": "ae42520e75cbe431"
+  },
+  "spot_check": false,
+  "excluded": false
+}

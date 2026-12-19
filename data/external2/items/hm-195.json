@@ -1,0 +1,88 @@
+{
+  "id": "hm-195",
+  "source": "card",
+  "layout": "L31",
+  "category": "storno",
+  "record_id": "rec-2000348",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §).",
+    "Az eredeti számla sorszáma: INV-2025-6540"
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-6716",
+    "invoice_type": "storno",
+    "issue_date": "2025-10-01",
+    "delivery_date": "2025-09-28",
+    "due_date": "2025-10-01",
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kovács és Társa Bt.",
+      "tax_number": "28442796-2-43",
+      "eu_vat_number": null,
+      "address": "1214 Budapest, Mártírok útja 27.",
+      "bank_account": "11472966-28775632"
+    },
+    "buyer": {
+      "name": "Biró Zsófia",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6800 Hódmezővásárhely, Liget sor 22.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gyógytorna",
+        "quantity": -20,
+        "unit": "alkalom",
+        "unit_price_net": 7420,
+        "vat_rate": "TAM",
+        "net_amount": -148400,
+        "vat_amount": 0,
+        "gross_amount": -148400
+      },
+      {
+        "description": "Lakásbérleti díj",
+        "quantity": -1,
+        "unit": "hó",
+        "unit_price_net": 398900,
+        "vat_rate": "TAM",
+        "net_amount": -398900,
+        "vat_amount": 0,
+        "gross_amount": -398900
+      },
+      {
+        "description": "Fogorvosi kezelés",
+        "quantity": -3,
+        "unit": "alkalom",
+        "unit_price_net": 103500,
+        "vat_rate": "TAM",
+        "net_amount": -310500,
+        "vat_amount": 0,
+        "gross_amount": -310500
+      }
+    ],
+    "total_net": -857800,
+    "total_vat": 0,
+    "total_gross": -857800
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.6121566570449218,
+      "blur": 0.7769787777618055,
+      "noise": 0.06014352144744814,
+      "jpeg_quality": 42
+    },
+    "label": "4cbdfc8c96d2a13a"
+  },
+  "spot_check": false,
+  "excluded": false
+}

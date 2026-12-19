@@ -1,0 +1,145 @@
+{
+  "id": "hm-058",
+  "source": "card",
+  "layout": "L24",
+  "category": "long",
+  "record_id": "rec-2000115",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-BKS-2024-893",
+    "invoice_type": "normal",
+    "issue_date": "2024-12-01",
+    "delivery_date": "2024-12-01",
+    "due_date": "2024-12-09",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Juhász Judit e.v.",
+      "tax_number": "79776411-2-27",
+      "eu_vat_number": null,
+      "address": "8000 Székesfehérvár, Kazinczy utca 157. 7/8.",
+      "bank_account": "10314579-73706575"
+    },
+    "buyer": {
+      "name": "Pintér Tamás",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Széchenyi tér 60.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 13300,
+        "vat_rate": "27",
+        "net_amount": 79800,
+        "vat_amount": 21546,
+        "gross_amount": 101346
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 26800,
+        "vat_rate": "27",
+        "net_amount": 26800,
+        "vat_amount": 7236,
+        "gross_amount": 34036
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 119100,
+        "vat_rate": "27",
+        "net_amount": 595500,
+        "vat_amount": 160785,
+        "gross_amount": 756285
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 8950,
+        "vat_rate": "5",
+        "net_amount": 8950,
+        "vat_amount": 448,
+        "gross_amount": 9398
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 113000,
+        "vat_rate": "27",
+        "net_amount": 1356000,
+        "vat_amount": 366120,
+        "gross_amount": 1722120
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 29100,
+        "vat_rate": "27",
+        "net_amount": 29100,
+        "vat_amount": 7857,
+        "gross_amount": 36957
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 66900,
+        "vat_rate": "27",
+        "net_amount": 66900,
+        "vat_amount": 18063,
+        "gross_amount": 84963
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 404800,
+        "vat_rate": "27",
+        "net_amount": 404800,
+        "vat_amount": 109296,
+        "gross_amount": 514096
+      },
+      {
+        "description": "Laptop",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 515600,
+        "vat_rate": "27",
+        "net_amount": 2578000,
+        "vat_amount": 696060,
+        "gross_amount": 3274060
+      }
+    ],
+    "total_net": 5145850,
+    "total_vat": 1387411,
+    "total_gross": 6533261
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 1.2485566825597765,
+      "blur": 0.9381155166971742,
+      "noise": 0.10763552328184556,
+      "jpeg_quality": 39
+    },
+    "label": "adf44625bbdd5715"
+  },
+  "spot_check": false,
+  "excluded": false
+}

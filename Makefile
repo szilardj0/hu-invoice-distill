@@ -11,16 +11,23 @@ MODEL ?=
 CONFIG ?= configs/train/qlora_base.yaml
 RUN_ID ?=
 SHOTS ?= 0
+# DATA is a data CONFIG (check-leakage only); JSONL paths are SET_PATH (predict-set) and VAL.
+DATA ?= configs/data.yaml
+SET_PATH ?=
+SERVE_RUN ?=
+VAL ?= data/val/val.jsonl
+HM_CONFIG ?= configs/handmade.yaml
+HM_ROOT ?= data/handmade
 
 define not_implemented
 	@echo "make $@: not implemented yet ($(1)). See docs/SPEC.md § Milestones." >&2
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data check-leakage baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
 
 help:  ## List targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
+	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
 
 setup:  ## Install dependencies and git hooks
 	$(UV) sync
@@ -48,7 +55,7 @@ teacher-render:  ## Free-form renders by the local render teacher (Qwen3.6 on ll
 	$(UVRUN) python -m hu_invoice.generator.cli teacher-render --config configs/teacher/render_local.yaml -n $(N_RENDERS)
 
 handmade-cards:  ## Printable data cards for the hand-made test set (data/handmade/)
-	$(UVRUN) python -m hu_invoice.handmade.cli cards --config configs/handmade.yaml
+	$(UVRUN) python -m hu_invoice.handmade.cli cards --config $(HM_CONFIG) --root $(HM_ROOT)
 
 tessdata:  ## Fetch Hungarian OCR data (tessdata_fast, Apache-2.0) into .cache/tessdata, verified
 	mkdir -p .cache/tessdata
@@ -56,25 +63,28 @@ tessdata:  ## Fetch Hungarian OCR data (tessdata_fast, Apache-2.0) into .cache/t
 	test "$$(git hash-object .cache/tessdata/hun.traineddata)" = 5d24fa8e922d6b57853dcb0cc490060c76643cab
 
 handmade-fill:  ## Fill cards into templates_external/, export PDFs (Edge/Word/Excel), OCR a share
-	$(UVRUN) python -m hu_invoice.handmade.cli fill --config configs/handmade.yaml
+	$(UVRUN) python -m hu_invoice.handmade.cli fill --config $(HM_CONFIG) --root $(HM_ROOT)
 
 handmade-sample:  ## Pick the random spot-check sample of auto-filled invoices
-	$(UVRUN) python -m hu_invoice.handmade.cli sample --config configs/handmade.yaml
+	$(UVRUN) python -m hu_invoice.handmade.cli sample --config $(HM_CONFIG) --root $(HM_ROOT)
 
 handmade-extract:  ## Extract text from data/handmade/exports/ (PDF or TXT)
-	$(UVRUN) python -m hu_invoice.handmade.cli extract
+	$(UVRUN) python -m hu_invoice.handmade.cli extract --root $(HM_ROOT)
 
 handmade-review:  ## Open the local review/labeling page (http://127.0.0.1:8765)
-	$(UVRUN) python -m hu_invoice.handmade.cli review
+	$(UVRUN) python -m hu_invoice.handmade.cli review --root $(HM_ROOT)
 
 handmade-build:  ## Write data/handmade/test_handmade.jsonl from finished items
-	$(UVRUN) python -m hu_invoice.handmade.cli build
+	$(UVRUN) python -m hu_invoice.handmade.cli build --config $(HM_CONFIG) --root $(HM_ROOT)
 
 gen-data:  ## Split records into train/val/test JSONL (template + teacher renders, noise)
 	$(UVRUN) python -m hu_invoice.generator.cli gen-data --config configs/data.yaml
 
-check-leakage:  ## Fail if a test item shares a record/label with train+val or is a near duplicate
-	$(UVRUN) python -m hu_invoice.generator.cli check-leakage --config configs/data.yaml
+gen-data-v2:  ## v2 splits into data/v2/: letterhead templates + real-OCR share (~1 h of OCR)
+	$(UVRUN) python -m hu_invoice.generator.cli gen-data --config configs/data_v2.yaml
+
+check-leakage:  ## Fail if a test item shares a record/label with train+val or is a near duplicate (DATA=<config>)
+	$(UVRUN) python -m hu_invoice.generator.cli check-leakage --config $(DATA)
 
 baseline:  ## Zero-/few-shot eval on both test sets (MODEL=<config> RUN_ID=<id> [SHOTS=0])
 	$(UVRUN) python -m hu_invoice.infer predict --model-config $(MODEL) --run-id $(RUN_ID) --shots $(SHOTS) --data data/test/test.jsonl
@@ -89,9 +99,9 @@ train: check-leakage  ## Fine-tune a student, then export GGUF (CONFIG=<yaml> RU
 	$(UVRUN) --group train python -m hu_invoice.train train --config $(CONFIG) --run-id $(RUN_ID) $(if $(SEED),--seed $(SEED)) $(if $(RESUME),--resume)
 	$(UVRUN) --group train python -m hu_invoice.train export-gguf --run-id $(RUN_ID)
 
-finetuned-val:  ## Serve a trained run on llama-server and score it on val (RUN_ID=<id>)
+finetuned-val:  ## Serve a trained run on llama-server and score it on val (RUN_ID=<id> [VAL=<jsonl>])
 	bash scripts/with_llama_server.sh results/$(RUN_ID) \
-	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/val/val.jsonl --yes
+	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data $(VAL) --yes
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
 finetuned-test:  ## Final eval of a trained run on both test sets (RUN_ID=<id>); never for choices
@@ -101,10 +111,22 @@ finetuned-test:  ## Final eval of a trained run on both test sets (RUN_ID=<id>);
 	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data data/handmade/test_handmade.jsonl --yes
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
 
+predict-set:  ## Serve a GGUF, predict one set, score (RUN_ID=<id> SET_PATH=<jsonl> [SERVE_RUN=<run whose GGUF to serve, default RUN_ID>])
+	@test -n "$(RUN_ID)" -a -n "$(SET_PATH)" || { echo "predict-set needs RUN_ID=<id> SET_PATH=<jsonl>" >&2; exit 2; }
+	bash scripts/with_llama_server.sh results/$(or $(SERVE_RUN),$(RUN_ID)) \
+	  $(UVRUN) python -m hu_invoice.infer predict --model-config results/$(RUN_ID)/serve.yaml --run-id $(RUN_ID) --data $(SET_PATH) --yes
+	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)
+
+eval-set2:  ## Whole v2 evaluation on external set 2: predictions, compares, error analysis, verdict (GPU, ~hours)
+	bash scripts/eval_set2.sh
+
+verdict-v2:  ## Pre-registered v2 verdicts -> results/verdicts/v2.json (reads existing results only)
+	$(UVRUN) python scripts/v2_verdict.py
+
 eval:  ## Score a run (RUN=<run_id>)
 	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN)
 
-compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> SET=test|test_handmade|val)
+compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> SET=test|test_handmade|test_external2|val)
 	$(UVRUN) python -m hu_invoice.infer compare --baseline $(BASE) --candidate $(CAND) --set $(SET)
 
 error-analysis:  ## Categorize a run's failures (RUN=<run_id> [SET=test_handmade] [SAMPLE=50])

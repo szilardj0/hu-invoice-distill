@@ -1,0 +1,328 @@
+body{
+	font-family: 'Montserrat', sans-serif;
+}
+hr{
+	margin-top: 10px;
+	margin-bottom: 10px;
+}
+
+.invoice{
+	position: relative;
+	background-color: #f5f5f5;
+}
+.bg-color{
+	background-color: #9575CD;
+	position: absolute;
+	height: 350px;  /* Addition of 100px of invoice-wrapper and min-height of invoice-top */
+	top: 0;
+    left: 0;
+    right: 0;
+}
+.invoice-wrapper{
+	margin-top: 100px;
+	margin-bottom: 30px;
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 900px;
+	box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
+}
+
+.invoice-top{
+	background-color: #f5f5f5;
+	min-height: 250px;
+	max-height: 250px;
+	overflow: hidden;
+	padding: 40px 60px;
+}
+
+.invoice-top-left .logo{
+	width: auto;
+	height: auto;
+	max-width: 190px;
+	max-height: 80px;
+	object-fit: contain;
+}
+.invoice-top-left h1{
+	font-size: 24px;
+	letter-spacing: 1.5px;
+}
+.invoice-top-left h5{
+	font-size: 14px;
+	color: rgba(0,0,0,0.30);
+}
+
+.invoice-top-right{
+	text-align: right;
+}
+.invoice-top-right h4{
+	font-size: 20px;
+}
+.invoice-top-right h6{
+	color: rgba(0,0,0,0.30);
+	font-size: 14px;
+	margin-top: 15px;
+}
+.invoice-top-right h3{
+	color: rgba(0,0,0,0.30);
+	font-size: 14px;
+	margin-top: 15px;
+}
+.invoice-top-right .amount{
+	color: rgba(0, 200, 83, 0.95);
+	font-size: 16px;
+	margin-top: 40px;
+}
+
+.invoice-bottom{
+	background-color: #ffffff;
+	padding: 5px 60px 30px;
+}
+
+.invoice-bottom .service-title{
+	font-size: 18px;
+}
+.invoice-bottom .service-subtitle{
+	font-size: 12px;
+	color: rgba(0,0,0, 0.70);
+	font-weight: 400;
+}
+.invoice-bottom .service-price{
+	font-size: 16px;
+	color: rgba(0, 200, 83, 0.55);
+	text-align: right;
+}
+.invoice-bottom .price-info{
+	font-size: 12px;
+	color: rgba(0,0,0,0.30);
+	text-align: right;
+}
+
+.sub-total, .sub-total-price{
+	margin-top: 30px !important;
+}
+.sub-total, .discount{
+	color: rgba(0,0,0,0.4);
+	text-align: right;
+	font-size: 13px;
+}
+.sub-total-price, .discount-price{
+	font-size: 16px;
+	color: #333;
+	margin-top: 10px;
+	text-align: right;
+}
+.total-due{
+	text-align: right;
+	font-size: 13px;
+	color: #333;
+}
+.total-due-price{
+	color: rgba(0, 200, 83, 0.95);
+	font-size: 18px;
+	text-align: right;
+}
+/* money values stay on one line and never break mid-number (the discount's
+   leading "-" and the editable fields' word-break are both wrap opportunities) */
+.service-price, .sub-total-price, .discount-price, .total-due-price{ white-space: nowrap; }
+
+.footer{
+	background-color: #fafafa;
+	padding: 50px 50px;
+}
+.client-address h6{
+	color: rgba(0,0,0,0.3);
+	font-size: 15px;
+}
+.client-address h2{
+	color: #222;
+	font-size: 16px;
+}
+.client-address h4{
+	font-size: 13px;
+	color: rgba(0,0,0,0.4);
+	line-height: 1.65;
+	font-weight: 400;
+}
+
+.our-address h6{
+	color: rgba(0,0,0,0.3);
+	font-size: 15px;
+}
+.our-address h2{
+	color: #222;
+	font-size: 16px;
+}
+.our-address h4{
+	font-size: 13px;
+	color: rgba(0,0,0,0.4);
+	line-height: 1.65;
+	font-weight: 400;
+}
+
+.note h6{
+	color: rgba(0,0,0,0.3);
+	font-size: 15px;
+}
+.note p{
+	color: rgba(0,0,0,0.4);
+	margin-top: 20px;
+}
+/* ===================================================================
+   EDIT MODE — screen-only tooling. Stripped entirely on print so the
+   exported PDF is the clean invoice, identical to the original design.
+   =================================================================== */
+
+/* make sure the colored areas render in the printed PDF */
+.bg-color, .footer{
+	-webkit-print-color-adjust: exact;
+	print-color-adjust: exact;
+}
+
+/* --- sticky top bar: back-nav (left) + edit controls (right) --- */
+.edit-bar{
+	position: sticky;
+	top: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 10px 18px;
+	background-color: #323149;
+	color: #fff;
+	font-family: 'Montserrat', sans-serif;
+	box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+.eb-back{
+	color: #fff;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.eb-back:hover, .eb-back:focus{ color: #fff; text-decoration: underline; }
+.eb-spacer{ flex: 1 1 auto; }
+.eb-controls{ display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.eb-controls label{
+	display: inline-flex; align-items: center; gap: 6px;
+	margin: 0; font-size: 12px; font-weight: 600; color: #d7d7e0;
+}
+.eb-controls select{
+	font-family: inherit; font-size: 13px; color: #323149;
+	height: 32px; box-sizing: border-box;
+	padding: 4px 6px; border: 1px solid #fff; border-radius: 4px; background: #fff;
+}
+/* keep the native file input fully hidden — only the styled "Upload logo" button shows */
+#logoFile{ display: none !important; }
+.eb-btn{
+	display: inline-flex; align-items: center; justify-content: center;
+	height: 32px; box-sizing: border-box;
+	font-family: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+	padding: 0 14px; border-radius: 4px;
+	border: 1px solid rgba(255,255,255,0.6); background: transparent; color: #fff;
+}
+.eb-btn:hover{ background: rgba(255,255,255,0.12); }
+.eb-btn.primary{ background: #fff; color: #323149; border-color: #fff; }
+.eb-btn.primary:hover{ background: #f0f0f5; }
+.eb-btn:active{ transform: translateY(1px); }
+
+/* --- print-tips popover: points out the browser print-dialog options --- */
+.print-tips{ position: relative; display: inline-flex; align-items: center; }
+.eb-info{
+	width: 22px; height: 22px; padding: 0;
+	display: inline-flex; align-items: center; justify-content: center;
+	font-family: inherit; font-size: 12px; font-weight: 700; cursor: help;
+	color: #d7d7e0; background: transparent;
+	border: 1px solid rgba(255,255,255,0.6); border-radius: 50%;
+}
+.eb-info:hover, .eb-info:focus{ color: #fff; border-color: #fff; outline: none; }
+.print-tips-pop{
+	display: none;
+	position: absolute; top: calc(100% + 12px); right: 0;
+	width: 270px; padding: 10px 12px;
+	font-size: 12px; font-weight: 400; line-height: 1.5; text-align: left;
+	color: #323149; background: #fff; border-radius: 6px;
+	box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+}
+.print-tips:hover .print-tips-pop,
+.eb-info:focus + .print-tips-pop{ display: block; }
+
+/* --- "this is editable" hint strip --- */
+.edit-hint{
+	margin: 0;
+	padding: 7px 18px;
+	text-align: center;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 12px;
+	color: #8a7600;
+	background: #fffbe6;
+	border-bottom: 1px solid #f3ead0;
+}
+
+/* --- inline-edit affordances --- */
+[contenteditable="true"]{
+	outline: none; cursor: text; border-radius: 3px;
+	transition: background .15s, box-shadow .15s;
+	word-break: break-word; /* long custom labels wrap instead of escaping their container */
+}
+[contenteditable="true"]:hover{ box-shadow: 0 0 0 1px #cfcfd8 inset; }
+[contenteditable="true"]:focus{ background: #fffbe6; box-shadow: 0 0 0 1px #e0c200 inset; }
+/* an emptied label must stay clickable — keep its line height with a nbsp */
+[contenteditable="true"]:empty::before{ content: "\00a0"; }
+/* uppercase design labels keep their look even if retyped in lowercase */
+.uc{ text-transform: uppercase; }
+
+/* --- per-service delete control (right gutter) --- */
+.service-row{ position: relative; }
+.service-row .row-delete{
+	position: absolute; right: -28px; top: 16px;
+	width: 18px; height: 18px; padding: 0; line-height: 16px; text-align: center;
+	border: none; border-radius: 50%; background: #e74c3c; color: #fff;
+	font-size: 13px; cursor: pointer; opacity: 0; transition: opacity .15s;
+}
+.service-row:hover .row-delete{ opacity: 1; }
+
+/* --- "add service" control (screen only) --- */
+.add-service-wrap{ margin: 4px 0 0; }
+.add-service{
+	display: inline-block;
+	padding: 5px 12px;
+	font-family: 'Montserrat', sans-serif; font-size: 13px; font-weight: 600;
+	color: #323149; background: transparent;
+	border: 1px dashed #b9b9c4; border-radius: 4px; cursor: pointer;
+}
+.add-service:hover{ background: #f3f3f6; border-color: #323149; }
+
+/* --- print: drop all tooling, deliver the clean invoice --- */
+@page{ margin: 12mm; }
+@media print{
+	.edit-bar, .edit-hint{ display: none !important; }
+	.row-delete, .add-service-wrap{ display: none !important; }
+	[contenteditable="true"]:hover,
+	[contenteditable="true"]:focus{ background: none !important; box-shadow: none !important; }
+
+	/* Bootstrap's sm/md grid needs a ≥768px viewport, but an A4 page prints
+	   narrower — the columns would stack and push the invoice onto a second
+	   page. Re-apply the desktop column widths for print. */
+	.col-sm-2, .col-sm-3, .col-sm-4, .col-sm-6, .col-sm-8, .col-sm-9, .col-sm-10,
+	.col-md-3, .col-md-5{ float: left; }
+	.col-sm-2{ width: 16.66666667%; }
+	.col-sm-3{ width: 25%; }
+	.col-sm-4{ width: 33.33333333%; }
+	.col-sm-6{ width: 50%; }
+	.col-sm-8{ width: 66.66666667%; }
+	.col-sm-9{ width: 75%; }
+	.col-sm-10{ width: 83.33333333%; }
+	.col-md-3{ width: 25%; }
+	.col-md-5{ width: 41.66666667%; }
+	.col-md-offset-1{ margin-left: 8.33333333%; }
+
+	/* Give long contact details more room without changing the screen layout. */
+	.footer .col-md-3{ width: 30%; }
+	.footer .col-md-5{ width: 40%; }
+	.footer .col-md-offset-1{ margin-left: 0; }
+
+	/* the 100px top margin is screen decoration (purple band) — on paper it
+	   pushes the footer onto a second page */
+	.invoice-wrapper{ margin: 0 auto; box-shadow: none; }
+}

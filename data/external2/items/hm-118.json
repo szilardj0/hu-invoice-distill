@@ -1,0 +1,71 @@
+{
+  "id": "hm-118",
+  "source": "card",
+  "layout": "L27",
+  "category": "domestic_normal",
+  "record_id": "rec-2000154",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-000281",
+    "invoice_type": "normal",
+    "issue_date": "2025-10-29",
+    "delivery_date": "2025-10-29",
+    "due_date": "2025-11-13",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sárga Rigó Áruház Kft.",
+      "tax_number": "33470900-2-41",
+      "eu_vat_number": null,
+      "address": "1101 Budapest, Béke utca 149. 2/15.",
+      "bank_account": "10868827-67715189"
+    },
+    "buyer": {
+      "name": "Bakony Nagykereskedelmi Kft.",
+      "tax_number": "32696974-2-07",
+      "eu_vat_number": null,
+      "address": "8000 Székesfehérvár, Rákóczi út 81.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Friss tojás",
+        "quantity": 193,
+        "unit": "db",
+        "unit_price_net": 81,
+        "vat_rate": "5",
+        "net_amount": 15633,
+        "vat_amount": 782,
+        "gross_amount": 16415
+      }
+    ],
+    "total_net": 15633,
+    "total_vat": 782,
+    "total_gross": 16415
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "9ecb207d0e05ae2f"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-2",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.0179970869046961,
+      "blur": 0.5735929643213937,
+      "noise": 0.10546591014913523,
+      "jpeg_quality": 57
+    },
+    "label": "906889a3e47c92cb"
+  },
+  "spot_check": true,
+  "excluded": false
+}

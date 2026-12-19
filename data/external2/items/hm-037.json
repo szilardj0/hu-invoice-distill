@@ -1,0 +1,101 @@
+{
+  "id": "hm-037",
+  "source": "card",
+  "layout": "L23",
+  "category": "vat_exempt",
+  "record_id": "rec-2000100",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "2025-000901",
+    "invoice_type": "normal",
+    "issue_date": "2025-07-28",
+    "delivery_date": "2025-07-23",
+    "due_date": "2025-08-12",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Sárga Rigó Rendszerház Kft.",
+      "tax_number": "20137278-1-43",
+      "eu_vat_number": null,
+      "address": "1049 Budapest, Kazinczy utca 112.",
+      "bank_account": "HU42104674718242581572718237"
+    },
+    "buyer": {
+      "name": "Vass Kisker Kft.",
+      "tax_number": "34281332-2-42",
+      "eu_vat_number": null,
+      "address": "1012 Budapest, Ipari park 118.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 95500,
+        "vat_rate": "AAM",
+        "net_amount": 191000,
+        "vat_amount": 0,
+        "gross_amount": 191000
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 65500,
+        "vat_rate": "AAM",
+        "net_amount": 786000,
+        "vat_amount": 0,
+        "gross_amount": 786000
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 26800,
+        "vat_rate": "AAM",
+        "net_amount": 160800,
+        "vat_amount": 0,
+        "gross_amount": 160800
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 12,
+        "unit": "óra",
+        "unit_price_net": 23700,
+        "vat_rate": "AAM",
+        "net_amount": 284400,
+        "vat_amount": 0,
+        "gross_amount": 284400
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 19400,
+        "vat_rate": "AAM",
+        "net_amount": 38800,
+        "vat_amount": 0,
+        "gross_amount": 38800
+      }
+    ],
+    "total_net": 1461000,
+    "total_vat": 0,
+    "total_gross": 1461000
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "e87a13308e0ef8e0"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,75 @@
+{
+  "id": "hm-091",
+  "source": "card",
+  "layout": "L26",
+  "category": "private_buyer",
+  "record_id": "rec-2000064",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2025/05568",
+    "invoice_type": "normal",
+    "issue_date": "2025-05-28",
+    "delivery_date": "2025-05-28",
+    "due_date": "2025-06-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Tisza Web Bt.",
+      "tax_number": "36132131-2-07",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Rózsa utca 123. 7/22.",
+      "bank_account": "12083985-15337215-96728874"
+    },
+    "buyer": {
+      "name": "Pál Orsolya",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1129 Budapest, Bajcsy-Zsilinszky út 148. 4/13.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 232400,
+        "vat_rate": "27",
+        "net_amount": 232400,
+        "vat_amount": 62748,
+        "gross_amount": 295148
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 10,
+        "unit": "óra",
+        "unit_price_net": 31700,
+        "vat_rate": "27",
+        "net_amount": 317000,
+        "vat_amount": 85590,
+        "gross_amount": 402590
+      }
+    ],
+    "total_net": 549400,
+    "total_vat": 148338,
+    "total_gross": 697738
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "e7db89138ce5a96b"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "6f950a739c71686f"
+  },
+  "spot_check": true,
+  "excluded": false
+}

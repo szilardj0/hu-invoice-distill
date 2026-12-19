@@ -1,0 +1,71 @@
+{
+  "id": "hm-146",
+  "source": "card",
+  "layout": "L29",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000180",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "BKS/2025/4729",
+    "invoice_type": "normal",
+    "issue_date": "2025-07-23",
+    "delivery_date": "2025-07-23",
+    "due_date": "2025-07-31",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Bakony Futár és Szolgáltató Kft.",
+      "tax_number": "24060596-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Vörösmarty tér 148. 8/28.",
+      "bank_account": "10112188-87018446"
+    },
+    "buyer": {
+      "name": "Lakeshore Supply LLC",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "2200 Lakeview Ave, Chicago, IL 60614, USA",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 3.25,
+        "unit": "óra",
+        "unit_price_net": 21700,
+        "vat_rate": "HO",
+        "net_amount": 70525,
+        "vat_amount": 0,
+        "gross_amount": 70525
+      },
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 263000,
+        "vat_rate": "HO",
+        "net_amount": 263000,
+        "vat_amount": 0,
+        "gross_amount": 263000
+      }
+    ],
+    "total_net": 333525,
+    "total_vat": 0,
+    "total_gross": 333525
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "dbe367a5cd09f0e8"
+  },
+  "spot_check": false,
+  "excluded": false
+}

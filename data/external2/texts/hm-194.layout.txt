@@ -1,0 +1,33 @@
+Vevő                                                                                         Zöldmező Szoftver Kft.
+Dráva Pénzügyi Bt.                                                                                          6001 Kecskemét,
+1109 Budapest,                                                                                     Zrínyi Miklós utca 58.
+Madách Imre utca 60.                                                                               Adószám: 34504736-1-03
+Adószám: 15802042-2-43                                                        Bankszámla: 11448893-97008362-30330431
+
+                                                                                                    Kelt: 2024. július 9.
+SZÁMLA                                                                                       Teljesítés: 2024. július 7.
+                                                                              Fizetési határidő: 2024. augusztus 23.
+                                                                                               Számlaszám: SZ-2024/03461
+ Ssz.              Megnevezés                 Egységár      Menny.       Nettó
+   1   Internet-hozzáférés                         30100        10 hó     301000
+       ÁFA AAM: 0 · bruttó: 301000
+   2   Hálózati switch                            142700         1 db     142700
+       ÁFA AAM: 0 · bruttó: 142700
+   3   Irodai szoftverlicenc                      126800        20 db    2536000
+       ÁFA AAM: 0 · bruttó: 2536000
+   4   Rendszerüzemeltetés                        400800         2 hó     801600      Fizetési mód       : Átutalás
+       ÁFA AAM: 0 · bruttó: 801600
+   5   Szoftverfejlesztés                          14900    3,25 óra        48425     Nettó              : 9649725
+       ÁFA AAM: 0 · bruttó: 48425                                                     összesen(+)
+   6   Webtárhely-szolgáltatás                     14900         8 hó     119200      ÁFA(+)             : 0
+       ÁFA AAM: 0 · bruttó: 119200
+   7   Adatmentés felhőben                         59400         2 hó     118800      FIZETENDŐ(=)       : 9649725 Ft
+       ÁFA AAM: 0 · bruttó: 118800
+   8   Informatikai tanácsadás                     28200        2 óra       56400
+       ÁFA AAM: 0 · bruttó: 56400
+   9   Monitor 27"                                136600        20 db    2732000
+       ÁFA AAM: 0 · bruttó: 2732000
+  10   Laptop                                     349200         8 db    2793600
+       ÁFA AAM: 0 · bruttó: 2793600
+
+                                                     Alanyi adómentes.

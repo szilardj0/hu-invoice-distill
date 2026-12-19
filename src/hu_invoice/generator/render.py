@@ -61,7 +61,15 @@ TEMPLATES = (
     TemplateSpec("letter_email", "letter"),
     TemplateSpec("letter_numbered", "letter"),
 )
-TEMPLATES_BY_ID = {t.template_id: t for t in TEMPLATES}
+# Layouts for the v2 training data. Kept out of TEMPLATES on purpose: rendering, the template
+# choice per record and the rng sequence of the v1 data depend on that tuple. They join the
+# training pool only when a data config lists them as extras.
+EXTRA_TEMPLATES = (
+    TemplateSpec("letterhead_left_buyer", "letterhead"),
+    TemplateSpec("letterhead_window", "letterhead"),
+    TemplateSpec("letterhead_compact", "letterhead"),
+)
+TEMPLATES_BY_ID = {t.template_id: t for t in (*TEMPLATES, *EXTRA_TEMPLATES)}
 
 
 @dataclass(frozen=True)
@@ -184,8 +192,9 @@ class _Context:
 
     # ---- blocks
 
-    def party_lines(self, p: Party, label: str, *, split_address: bool = True) -> list[str]:
-        out = [f"{label}:", p.name]
+    def party_lines(self, p: Party, label: str | None, *, split_address: bool = True) -> list[str]:
+        """The party's lines; `label=None` leaves out the label line (letterhead layouts)."""
+        out = [p.name] if label is None else [f"{label}:", p.name]
         if p.address:
             head, sep, tail = p.address.partition(", ")
             out += [head + sep.rstrip(), tail] if split_address and sep else [p.address]
@@ -197,7 +206,7 @@ class _Context:
             out.append(f"{self.L['bank_account']}: {self.account(p.bank_account)}")
         return out
 
-    def party(self, p: Party, label: str, split_address: bool = True) -> str:
+    def party(self, p: Party, label: str | None, split_address: bool = True) -> str:
         return "\n".join(self.party_lines(p, label, split_address=split_address))
 
     def meta_lines(self, keys: Sequence[str], kv: str = ": ") -> list[str]:

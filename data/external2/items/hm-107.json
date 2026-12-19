@@ -1,0 +1,125 @@
+{
+  "id": "hm-107",
+  "source": "card",
+  "layout": "L26",
+  "category": "missing_optional",
+  "record_id": "rec-2000193",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC202605555",
+    "invoice_type": "normal",
+    "issue_date": "2026-08-26",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Somló Digitál Kft.",
+      "tax_number": "15084820-2-41",
+      "eu_vat_number": null,
+      "address": "1166 Budapest, Jókai Mór utca 34.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Kocsis Kereskedelmi és Szolgáltató Kft.",
+      "tax_number": "31912426-2-06",
+      "eu_vat_number": null,
+      "address": "6726 Szeged, Kazinczy utca 142. 4/1.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 5,
+        "unit": null,
+        "unit_price_net": 23800,
+        "vat_rate": "27",
+        "net_amount": 119000,
+        "vat_amount": 32130,
+        "gross_amount": 151130
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 6,
+        "unit": null,
+        "unit_price_net": 27600,
+        "vat_rate": "27",
+        "net_amount": 165600,
+        "vat_amount": 44712,
+        "gross_amount": 210312
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 149900,
+        "vat_rate": "27",
+        "net_amount": 149900,
+        "vat_amount": 40473,
+        "gross_amount": 190373
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 20,
+        "unit": null,
+        "unit_price_net": 149600,
+        "vat_rate": "27",
+        "net_amount": 2992000,
+        "vat_amount": 807840,
+        "gross_amount": 3799840
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 8,
+        "unit": null,
+        "unit_price_net": 90500,
+        "vat_rate": "27",
+        "net_amount": 724000,
+        "vat_amount": 195480,
+        "gross_amount": 919480
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 8,
+        "unit": null,
+        "unit_price_net": 56800,
+        "vat_rate": "27",
+        "net_amount": 454400,
+        "vat_amount": 122688,
+        "gross_amount": 577088
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 2,
+        "unit": null,
+        "unit_price_net": 37300,
+        "vat_rate": "5",
+        "net_amount": 74600,
+        "vat_amount": 3730,
+        "gross_amount": 78330
+      }
+    ],
+    "total_net": 4679500,
+    "total_vat": 1247053,
+    "total_gross": 5926553
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.0627131611255725,
+      "blur": 0.4757666246237583,
+      "noise": 0.0952885472211903,
+      "jpeg_quality": 63
+    },
+    "label": "b0f31dc997d20d9e"
+  },
+  "spot_check": false,
+  "excluded": false
+}

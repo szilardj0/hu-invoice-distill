@@ -1,0 +1,44 @@
+Munkal
+
+Hajnal Catering Kft.
+Vevő: Rheinkiesel Logistik GmbH
+Vevő címe: Hafenstrate 7, 68159 Mannheim, Németország
+
+Vevő közösségi adószái DE570235115
+
+Eladó: 1228 Budapest, Dózsa György út 74. 5/2.
+
+Eladó adószáma: 34199318-2-43
+
+Közösségi adószám: — HU34199318
+
+Kelt: 2024.06.13.
+
+Teljesítés: 2024.06.13.
+
+Számlaszám: BKS202401882
+
+Fizetési határidő: 2024.06.13.
+
+Fizetési mód: Egyéb
+
+Pénznem: USD
+
+Bankszámla: 10815283-74991734-76803020
+
+Számla
+
+Ssz. Megnevezés Mennyiség Egység Nettó egységár . ÁFAkulcs — Nettó ÁFA Bruttó
+1 Marketing tanácsadás 325 óra 4299 EUFAD37  139,72 0,00 139,72
+2 Fordítás 4 oldal 2426 EUFAD37  97,04 0,00 97,04
+6) Mérnöki tervezés 1 óra 69,55 EUFAD37 — 69,55 0,00 69,55
+4 Szoftverfejlesztési szolgáltatás 125 óra 4983 EUFAD37  622,88 0,00 622,88
+Nettó összesen: 929,19
+
+ÁFA összesen: 0,00
+
+Fizetendő: 929,19 USD
+
+Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti.
+
+1. oldal

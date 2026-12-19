@@ -1,0 +1,107 @@
+{
+  "id": "hm-068",
+  "source": "card",
+  "layout": "L24",
+  "category": "foreign_currency",
+  "record_id": "rec-2000187",
+  "notes": [
+    "Adómentes Közösségen belüli termékértékesítés (Áfa tv. 89. §)."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/04012",
+    "invoice_type": "normal",
+    "issue_date": "2024-12-23",
+    "delivery_date": "2024-12-23",
+    "due_date": "2025-02-06",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Arany Burkoló Bt.",
+      "tax_number": "25287495-2-13",
+      "eu_vat_number": "HU25287495",
+      "address": "2030 Érd, Ady Endre utca 156. 8/27.",
+      "bank_account": "12078895-96373042"
+    },
+    "buyer": {
+      "name": "Rheinkiesel Logistik GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE058248993",
+      "address": "Hafenstraße 7, 68159 Mannheim, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Ipari alkatrész",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 123.01,
+        "vat_rate": "KBAET",
+        "net_amount": 738.06,
+        "vat_amount": 0,
+        "gross_amount": 738.06
+      },
+      {
+        "description": "Csomagolóanyag",
+        "quantity": 2,
+        "unit": "tekercs",
+        "unit_price_net": 13.98,
+        "vat_rate": "KBAET",
+        "net_amount": 27.96,
+        "vat_amount": 0,
+        "gross_amount": 27.96
+      },
+      {
+        "description": "Elektronikai modul",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 286.97,
+        "vat_rate": "KBAET",
+        "net_amount": 1721.82,
+        "vat_amount": 0,
+        "gross_amount": 1721.82
+      },
+      {
+        "description": "Acélprofil",
+        "quantity": 43,
+        "unit": "kg",
+        "unit_price_net": 2.9,
+        "vat_rate": "KBAET",
+        "net_amount": 124.7,
+        "vat_amount": 0,
+        "gross_amount": 124.7
+      },
+      {
+        "description": "Fa raklap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 11.26,
+        "vat_rate": "KBAET",
+        "net_amount": 22.52,
+        "vat_amount": 0,
+        "gross_amount": 22.52
+      }
+    ],
+    "total_net": 2635.06,
+    "total_vat": 0,
+    "total_gross": 2635.06
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -1.0233344098463089,
+      "blur": 0.6010596296560211,
+      "noise": 0.06469648500388694,
+      "jpeg_quality": 41
+    },
+    "label": "cd3dacb8e81311cc"
+  },
+  "spot_check": false,
+  "excluded": false
+}

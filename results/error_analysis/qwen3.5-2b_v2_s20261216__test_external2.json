@@ -1,0 +1,115 @@
+{
+  "run": "qwen3.5-2b_v2_s20261216",
+  "set": "test_external2",
+  "config": "configs\\data.yaml",
+  "invoices": 195,
+  "failed": 118,
+  "counted": 118,
+  "sample_seed": null,
+  "categories": {
+    "address": 41,
+    "item quantity or amounts": 39,
+    "seller and buyer swapped": 39,
+    "name or identifier": 30,
+    "item description": 28,
+    "date": 12,
+    "line items merged, split or missed": 11,
+    "other": 2,
+    "invoice type": 2
+  },
+  "vat_rate_line_mismatches": 39,
+  "gold_lines": 640,
+  "by_scanned": {
+    "pdf": {
+      "invoices": 89,
+      "failed": 33,
+      "categories": {
+        "seller and buyer swapped": 15,
+        "address": 11,
+        "name or identifier": 10,
+        "item quantity or amounts": 3,
+        "other": 1,
+        "item description": 1,
+        "date": 1
+      },
+      "vat_rate_line_mismatches": 0,
+      "gold_lines": 277
+    },
+    "scanned": {
+      "invoices": 106,
+      "failed": 85,
+      "categories": {
+        "item quantity or amounts": 36,
+        "address": 30,
+        "item description": 27,
+        "seller and buyer swapped": 24,
+        "name or identifier": 20,
+        "line items merged, split or missed": 11,
+        "date": 11,
+        "invoice type": 2,
+        "other": 1
+      },
+      "vat_rate_line_mismatches": 39,
+      "gold_lines": 363
+    }
+  },
+  "examples": {
+    "item quantity or amounts": [
+      "hm-001",
+      "hm-003",
+      "hm-007",
+      "hm-016",
+      "hm-036"
+    ],
+    "item description": [
+      "hm-002",
+      "hm-003",
+      "hm-004",
+      "hm-005",
+      "hm-006"
+    ],
+    "line items merged, split or missed": [
+      "hm-003",
+      "hm-156",
+      "hm-181",
+      "hm-184",
+      "hm-185"
+    ],
+    "name or identifier": [
+      "hm-006",
+      "hm-024",
+      "hm-027",
+      "hm-029",
+      "hm-041"
+    ],
+    "date": [
+      "hm-007",
+      "hm-136",
+      "hm-143",
+      "hm-149",
+      "hm-153"
+    ],
+    "address": [
+      "hm-019",
+      "hm-024",
+      "hm-025",
+      "hm-030",
+      "hm-031"
+    ],
+    "seller and buyer swapped": [
+      "hm-021",
+      "hm-023",
+      "hm-026",
+      "hm-028",
+      "hm-032"
+    ],
+    "other": [
+      "hm-058",
+      "hm-127"
+    ],
+    "invoice type": [
+      "hm-145",
+      "hm-157"
+    ]
+  }
+}

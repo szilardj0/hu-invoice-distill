@@ -1,0 +1,155 @@
+{
+  "id": "hm-187",
+  "source": "card",
+  "layout": "L31",
+  "category": "long",
+  "record_id": "rec-2000217",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-MTX-2026-9976",
+    "invoice_type": "normal",
+    "issue_date": "2026-04-20",
+    "delivery_date": "2026-04-17",
+    "due_date": "2026-04-28",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Papp és Társa Bt.",
+      "tax_number": "29779347-2-42",
+      "eu_vat_number": "HU29779347",
+      "address": "1035 Budapest, Rózsa utca 7. 8/25.",
+      "bank_account": "12002243-88428422"
+    },
+    "buyer": {
+      "name": "Katona Informatikai Bt.",
+      "tax_number": "17266642-2-02",
+      "eu_vat_number": null,
+      "address": "7623 Pécs, Jókai Mór utca 80.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 1,
+        "unit": "üveg",
+        "unit_price_net": 12100,
+        "vat_rate": "27",
+        "net_amount": 12100,
+        "vat_amount": 3267,
+        "gross_amount": 15367
+      },
+      {
+        "description": "Szállás",
+        "quantity": 20,
+        "unit": "éj",
+        "unit_price_net": 47400,
+        "vat_rate": "18",
+        "net_amount": 948000,
+        "vat_amount": 170640,
+        "gross_amount": 1118640
+      },
+      {
+        "description": "Teremhasználat",
+        "quantity": 12,
+        "unit": "óra",
+        "unit_price_net": 54300,
+        "vat_rate": "27",
+        "net_amount": 651600,
+        "vat_amount": 175932,
+        "gross_amount": 827532
+      },
+      {
+        "description": "Sör 0,5 l",
+        "quantity": 184,
+        "unit": "db",
+        "unit_price_net": 756,
+        "vat_rate": "27",
+        "net_amount": 139104,
+        "vat_amount": 37558,
+        "gross_amount": 176662
+      },
+      {
+        "description": "Rendezvény catering",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 10900,
+        "vat_rate": "5",
+        "net_amount": 10900,
+        "vat_amount": 545,
+        "gross_amount": 11445
+      },
+      {
+        "description": "Üdítőital",
+        "quantity": 175,
+        "unit": "db",
+        "unit_price_net": 676,
+        "vat_rate": "5",
+        "net_amount": 118300,
+        "vat_amount": 5915,
+        "gross_amount": 124215
+      },
+      {
+        "description": "Kávé",
+        "quantity": 119,
+        "unit": "db",
+        "unit_price_net": 592,
+        "vat_rate": "5",
+        "net_amount": 70448,
+        "vat_amount": 3522,
+        "gross_amount": 73970
+      },
+      {
+        "description": "Helyben fogyasztott menü",
+        "quantity": 20,
+        "unit": "adag",
+        "unit_price_net": 4560,
+        "vat_rate": "5",
+        "net_amount": 91200,
+        "vat_amount": 4560,
+        "gross_amount": 95760
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 65,
+        "unit": "km",
+        "unit_price_net": 516,
+        "vat_rate": "27",
+        "net_amount": 33540,
+        "vat_amount": 9056,
+        "gross_amount": 42596
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 4930,
+        "vat_rate": "27",
+        "net_amount": 14790,
+        "vat_amount": 3993,
+        "gross_amount": 18783
+      }
+    ],
+    "total_net": 2089982,
+    "total_vat": 414988,
+    "total_gross": 2504970
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.22594975056905442,
+      "blur": 0.4443787716893866,
+      "noise": 0.041584437653683845,
+      "jpeg_quality": 52
+    },
+    "label": "493871074e2000a8"
+  },
+  "spot_check": false,
+  "excluded": false
+}

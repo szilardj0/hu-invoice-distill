@@ -1,0 +1,45 @@
+# External set 2: a second, independent external-template test set built with the same pipeline
+# as configs/handmade.yaml (own seed, record range, templates and set name). 198 cards (the
+# set-1 quotas scaled by 0.99) over the 11 accepted templates (templates_external2/README.md).
+seed: 20261216
+generation_config: configs/generation.yaml
+index_offset: 2000000
+max_line_items: 10       # keeps typing time per card reasonable
+cards_per_layout: 18     # 11 layouts x 18 = 198 cards, every layout gets the same number
+first_layout: 21         # layout ids L21... (set 1 uses L01-L20)
+quotas:                  # filled in this order (rarest first); sums to 198
+  storno: 12
+  modifying: 10
+  advance: 10
+  foreign_currency: 24
+  foreign_buyer: 20
+  vat_exempt: 15
+  long: 15
+  missing_optional: 20
+  private_buyer: 15
+  domestic_normal: 57
+
+# Automatic filling: layout id -> template in templates_external2/<template>/ and value styles.
+templates_dir: templates_external2
+test_set_name: test_external2   # names data/external2/test_external2.jsonl and the predictions files
+# Number styles cycle space_comma, dot_comma, plain_comma, plain_dot; date styles cycle
+# dotted, spaced, long, iso (in candidate order of the selection log).
+layouts:
+  L21: {template: kimai-din5008, number_style: space_comma, date_style: dotted}
+  L22: {template: kimai-docx-company, number_style: dot_comma, date_style: spaced}
+  L23: {template: kimai-docx-project, number_style: plain_comma, date_style: long}
+  L24: {template: kimai-xlsx-letter, number_style: plain_dot, date_style: iso}
+  L25: {template: kimai-xlsx-simple, number_style: space_comma, date_style: dotted}
+  L26: {template: nirajrajgor-1, number_style: dot_comma, date_style: spaced}
+  L27: {template: nirajrajgor-2, number_style: plain_comma, date_style: long}
+  L28: {template: nirajrajgor-3, number_style: plain_dot, date_style: iso}
+  L29: {template: barbosa89, number_style: space_comma, date_style: dotted}
+  L30: {template: flowpayroll, number_style: dot_comma, date_style: spaced}
+  L31: {template: vinay20045, number_style: plain_comma, date_style: long}
+scan_rate: 0.5          # share of filled invoices that go through simulated scan + Tesseract OCR
+spot_check_size: 40     # random auto-accepted invoices reviewed by hand; the error rate is reported
+edge_path: "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+tesseract_path: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+# hun.traineddata from github.com/tesseract-ocr/tessdata_fast (Apache-2.0, git blob
+# 5d24fa8e922d6b57853dcb0cc490060c76643cab), the variant the Windows installer ships.
+tessdata_dir: .cache/tessdata

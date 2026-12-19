@@ -169,3 +169,80 @@ def test_check_leakage_catches_a_near_duplicate_text_in_an_extra_test_set(setup:
     entry = json.loads((data / "MANIFEST_leakage.json").read_text())["test_sets"]["missing"]
     assert entry["shared_records"] == entry["shared_labels"] == []
     assert entry["closest"][0]["train_val"] == train[0]["id"]
+
+
+def test_write_splits_train_val_only(setup: Path) -> None:
+    cfg = yaml.safe_load(setup.read_text(encoding="utf-8"))
+    cfg["write_splits"] = ["train", "val"]
+    setup.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    result = _gen(setup)
+    assert result.exit_code == 0, result.output
+    data = setup.parent / "data"
+    assert not (data / "test").exists()
+    manifest = json.loads((data / "MANIFEST_splits.json").read_text(encoding="utf-8"))
+    assert set(manifest["splits"]) == {"train", "val"}
+    assert len(_read(data / "train" / "train.jsonl")) == 42  # same split as with all three
+
+
+def test_leakage_uses_test_path(setup: Path) -> None:
+    _gen(setup)
+    data = setup.parent / "data"
+    train = _read(data / "train" / "train.jsonl")
+    # The synthetic test file lives elsewhere; out_dir has none.
+    elsewhere = setup.parent / "elsewhere" / "synthetic_test.jsonl"
+    write_jsonl(elsewhere, [train[0]])
+    (data / "test" / "test.jsonl").unlink()
+    cfg = yaml.safe_load(setup.read_text(encoding="utf-8"))
+    cfg["test_path"] = str(elsewhere)
+    setup.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    result = _check(setup)
+    assert result.exit_code == 1  # the copied training item is found in the file test_path names
+    entry = json.loads((data / "MANIFEST_leakage.json").read_text())["test_sets"]["test"]
+    assert entry["path"].endswith("synthetic_test.jsonl")
+    assert entry["shared_records"] == [train[0]["id"]]
+
+
+def test_gen_data_with_ocr_share_and_fallback(setup: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """All samples go to OCR; a fake Tesseract fails for some, which fall back and are counted."""
+    ocr_yaml = setup.parent / "ocr.yaml"
+    ocr_yaml.write_text(
+        yaml.safe_dump(
+            {
+                "seed": 3,
+                "sample_rate": 1.0,
+                "fonts": [{"name": "Arial", "path": "C:/Windows/Fonts/arial.ttf", "size_pt": 10}],
+                "cache_dir": str(setup.parent / "ocr_cache"),
+                "tesseract_path": "tesseract",
+                "workers": 1,
+            }
+        ),
+        encoding="utf-8",
+    )
+    if not Path("C:/Windows/Fonts/arial.ttf").exists():
+        pytest.skip("needs Arial")
+    cfg = yaml.safe_load(setup.read_text(encoding="utf-8"))
+    cfg.update(
+        ocr_config=str(ocr_yaml),
+        write_splits=["train", "val"],
+        extra_templates=["letterhead_compact"],
+    )
+    setup.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    calls = 0
+
+    def fake_ocr(image: Any, **kw: Any) -> str:
+        nonlocal calls
+        calls += 1
+        return "x" if calls % 2 else "szöveg " * 3000
+
+    monkeypatch.setattr(cli, "ocr", fake_ocr)
+    result = _gen(setup)
+    assert result.exit_code == 0, result.output
+    data = setup.parent / "data"
+    manifest = json.loads((data / "MANIFEST_splits.json").read_text(encoding="utf-8"))
+    for split in ("train", "val"):
+        info = manifest["splits"][split]
+        assert sum(info["by_treatment"].values()) == info["n"]
+        assert info["by_treatment"].get("ocr", 0) + info["ocr_dropped"] == info["n"]  # rate 1.0
+        rows = _read(data / split / f"{split}.jsonl")
+        assert sum(bool(r.get("ocr_dropped")) for r in rows) == info["ocr_dropped"]
+    assert manifest["splits"]["train"]["ocr_dropped"] + manifest["splits"]["val"]["ocr_dropped"] > 0

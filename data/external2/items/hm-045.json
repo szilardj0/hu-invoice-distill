@@ -1,0 +1,71 @@
+{
+  "id": "hm-045",
+  "source": "card",
+  "layout": "L23",
+  "category": "domestic_normal",
+  "record_id": "rec-2000065",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "2025-009852",
+    "invoice_type": "normal",
+    "issue_date": "2025-11-04",
+    "delivery_date": "2025-10-28",
+    "due_date": "2025-12-04",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Orsós és Társa Bt.",
+      "tax_number": "15024321-2-13",
+      "eu_vat_number": null,
+      "address": "2000 Szentendre, Zrínyi Miklós utca 141.",
+      "bank_account": "10162011-36371862"
+    },
+    "buyer": {
+      "name": "Duna Burkoló Kft.",
+      "tax_number": "32278334-2-05",
+      "eu_vat_number": null,
+      "address": "3525 Miskolc, Bajcsy-Zsilinszky út 154.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 857300,
+        "vat_rate": "27",
+        "net_amount": 5143800,
+        "vat_amount": 1388826,
+        "gross_amount": 6532626
+      }
+    ],
+    "total_net": 5143800,
+    "total_vat": 1388826,
+    "total_gross": 6532626
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "b68a478d3ed3379e"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.029884409312697,
+      "blur": 0.7862145887241347,
+      "noise": 0.07783172470249575,
+      "jpeg_quality": 43
+    },
+    "label": "6b88bf9491daa32a"
+  },
+  "spot_check": true,
+  "excluded": false
+}

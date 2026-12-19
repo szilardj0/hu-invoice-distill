@@ -1,0 +1,93 @@
+{
+  "id": "hm-197",
+  "source": "card",
+  "layout": "L31",
+  "category": "foreign_currency",
+  "record_id": "rec-2000124",
+  "notes": [
+    "Az áthárított adó forintban: 923 696 Ft (MNB árfolyam: 1 USD = 358,94 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "E-HSZ-2024-8569",
+    "invoice_type": "normal",
+    "issue_date": "2024-03-18",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "USD",
+    "seller": {
+      "name": "Arany Tanácsadó Kft.",
+      "tax_number": "19060655-2-20",
+      "eu_vat_number": "HU19060655",
+      "address": "8900 Zalaegerszeg, Kazinczy utca 128.",
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Király és Társa Bt.",
+      "tax_number": "14331899-2-19",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Könyvelési díj",
+        "quantity": 20,
+        "unit": "hó",
+        "unit_price_net": 361.24,
+        "vat_rate": "27",
+        "net_amount": 7224.8,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 966.87,
+        "vat_rate": "27",
+        "net_amount": 1933.74,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 62.09,
+        "vat_rate": "27",
+        "net_amount": 372.54,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 9531.08,
+    "total_vat": 2573.4,
+    "total_gross": 12104.48
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "6391bc0ebae00931"
+    }
+  ],
+  "comment": "Checker warning: currency next to another label; USD readable in the input. OCR damaged some line items (label stays the record): kept.",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.13106904637338923,
+      "blur": 0.36065229868609155,
+      "noise": 0.08856019562744107,
+      "jpeg_quality": 68
+    },
+    "label": "97d840fd60de5b8e"
+  },
+  "spot_check": true,
+  "excluded": false
+}

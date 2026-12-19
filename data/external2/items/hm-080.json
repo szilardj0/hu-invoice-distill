@@ -1,0 +1,97 @@
+{
+  "id": "hm-080",
+  "source": "card",
+  "layout": "L25",
+  "category": "vat_exempt",
+  "record_id": "rec-2000032",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-8501",
+    "invoice_type": "normal",
+    "issue_date": "2025-06-04",
+    "delivery_date": "2025-06-02",
+    "due_date": "2025-06-19",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Takács és Társa Kft.",
+      "tax_number": "14264878-1-20",
+      "eu_vat_number": null,
+      "address": "8800 Nagykanizsa, Rózsa utca 3.",
+      "bank_account": "12024528-53219570"
+    },
+    "buyer": {
+      "name": "Balázs Kereskedelmi Kft.",
+      "tax_number": "14517815-2-41",
+      "eu_vat_number": "HU14517815",
+      "address": "1046 Budapest, Zrínyi Miklós utca 18.",
+      "bank_account": "12081866-97097400"
+    },
+    "line_items": [
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 609300,
+        "vat_rate": "AAM",
+        "net_amount": 609300,
+        "vat_amount": 0,
+        "gross_amount": 609300
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 12,
+        "unit": "db",
+        "unit_price_net": 72900,
+        "vat_rate": "AAM",
+        "net_amount": 874800,
+        "vat_amount": 0,
+        "gross_amount": 874800
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 10,
+        "unit": "óra",
+        "unit_price_net": 29300,
+        "vat_rate": "AAM",
+        "net_amount": 293000,
+        "vat_amount": 0,
+        "gross_amount": 293000
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 2,
+        "unit": "fő",
+        "unit_price_net": 5860,
+        "vat_rate": "AAM",
+        "net_amount": 11720,
+        "vat_amount": 0,
+        "gross_amount": 11720
+      }
+    ],
+    "total_net": 1788820,
+    "total_vat": 0,
+    "total_gross": 1788820
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -0.47494007660719584,
+      "blur": 0.5767313189923233,
+      "noise": 0.08606561002752139,
+      "jpeg_quality": 52
+    },
+    "label": "348aed632579b19f"
+  },
+  "spot_check": false,
+  "excluded": false
+}

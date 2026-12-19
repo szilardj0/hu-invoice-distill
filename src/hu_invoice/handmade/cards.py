@@ -82,7 +82,7 @@ def make_cards(cfg: HandmadeConfig, gen: GenerationConfig) -> list[Card]:
         cards.append(
             Card(
                 card_id=f"hm-{i + 1:03d}",
-                layout=f"L{i // cfg.cards_per_layout + 1:02d}",
+                layout=f"L{i // cfg.cards_per_layout + cfg.first_layout:02d}",
                 category=category,
                 record=record,
                 payment_text=payment,

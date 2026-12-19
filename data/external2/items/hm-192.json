@@ -1,0 +1,67 @@
+{
+  "id": "hm-192",
+  "source": "card",
+  "layout": "L31",
+  "category": "foreign_currency",
+  "record_id": "rec-2000221",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-2193",
+    "invoice_type": "normal",
+    "issue_date": "2024-11-10",
+    "delivery_date": "2024-11-05",
+    "due_date": "2024-12-10",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Pintér és Társa Bt.",
+      "tax_number": "31352059-2-16",
+      "eu_vat_number": "HU31352059",
+      "address": "5000 Szolnok, Batthyány utca 36.",
+      "bank_account": "HU65117621335087756610514458"
+    },
+    "buyer": {
+      "name": "Carpatica Comerț S.R.L.",
+      "tax_number": null,
+      "eu_vat_number": "RO44368023",
+      "address": "Strada Memorandumului 9, 400114 Cluj-Napoca, Románia",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 40.45,
+        "vat_rate": "EUFAD37",
+        "net_amount": 121.35,
+        "vat_amount": 0,
+        "gross_amount": 121.35
+      }
+    ],
+    "total_net": 121.35,
+    "total_vat": 0,
+    "total_gross": 121.35
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.0283189178976233,
+      "blur": 0.3857932494264029,
+      "noise": 0.11026935471503826,
+      "jpeg_quality": 42
+    },
+    "label": "e27a181eef2ec4ca"
+  },
+  "spot_check": false,
+  "excluded": false
+}

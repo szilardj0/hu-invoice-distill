@@ -1,0 +1,139 @@
+{
+  "id": "hm-094",
+  "source": "card",
+  "layout": "L26",
+  "category": "long",
+  "record_id": "rec-2000129",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-VSZ-2025-2870",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-24",
+    "delivery_date": "2025-03-21",
+    "due_date": "2025-05-08",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Lukács Éva e.v.",
+      "tax_number": "65051980-2-27",
+      "eu_vat_number": "HU65051980",
+      "address": "8019 Székesfehérvár, Liget sor 107. 7/4.",
+      "bank_account": "11679376-47723445"
+    },
+    "buyer": {
+      "name": "Farkas Kereskedelmi és Szolgáltató Bt.",
+      "tax_number": "22212247-2-41",
+      "eu_vat_number": null,
+      "address": "1109 Budapest, Zrínyi Miklós utca 63.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Laptop",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 618300,
+        "vat_rate": "27",
+        "net_amount": 12366000,
+        "vat_amount": 3338820,
+        "gross_amount": 15704820
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 27900,
+        "vat_rate": "27",
+        "net_amount": 27900,
+        "vat_amount": 7533,
+        "gross_amount": 35433
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 188000,
+        "vat_rate": "27",
+        "net_amount": 188000,
+        "vat_amount": 50760,
+        "gross_amount": 238760
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 112100,
+        "vat_rate": "27",
+        "net_amount": 560500,
+        "vat_amount": 151335,
+        "gross_amount": 711835
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 22100,
+        "vat_rate": "27",
+        "net_amount": 44200,
+        "vat_amount": 11934,
+        "gross_amount": 56134
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 77300,
+        "vat_rate": "27",
+        "net_amount": 77300,
+        "vat_amount": 20871,
+        "gross_amount": 98171
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 112100,
+        "vat_rate": "27",
+        "net_amount": 224200,
+        "vat_amount": 60534,
+        "gross_amount": 284734
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 26800,
+        "vat_rate": "5",
+        "net_amount": 26800,
+        "vat_amount": 1340,
+        "gross_amount": 28140
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 24700,
+        "vat_rate": "27",
+        "net_amount": 49400,
+        "vat_amount": 13338,
+        "gross_amount": 62738
+      }
+    ],
+    "total_net": 13564300,
+    "total_vat": 3656465,
+    "total_gross": 17220765
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "7a5952082115836c"
+  },
+  "spot_check": false,
+  "excluded": false
+}

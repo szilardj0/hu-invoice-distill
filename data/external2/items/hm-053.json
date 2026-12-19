@@ -1,0 +1,141 @@
+{
+  "id": "hm-053",
+  "source": "card",
+  "layout": "L23",
+  "category": "modifying",
+  "record_id": "rec-2000326",
+  "notes": [
+    "Az eredeti számla sorszáma: SZ-2024/09800"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/09872",
+    "invoice_type": "modifying",
+    "issue_date": "2024-12-15",
+    "delivery_date": "2024-12-12",
+    "due_date": "2025-01-14",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Somogyi Logisztikai Kft.",
+      "tax_number": "31631587-2-14",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Zrínyi Miklós utca 89.",
+      "bank_account": "10175295-74450497"
+    },
+    "buyer": {
+      "name": "Takács Könyvelő Kft.",
+      "tax_number": "21357929-2-12",
+      "eu_vat_number": null,
+      "address": "3100 Salgótarján, Ady Endre utca 81.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raktározás",
+        "quantity": -6,
+        "unit": "raklaphely",
+        "unit_price_net": 5860,
+        "vat_rate": "27",
+        "net_amount": -35160,
+        "vat_amount": -9493,
+        "gross_amount": -44653
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": -0.5,
+        "unit": "óra",
+        "unit_price_net": 7950,
+        "vat_rate": "27",
+        "net_amount": -3975,
+        "vat_amount": -1073,
+        "gross_amount": -5048
+      },
+      {
+        "description": "Raklap",
+        "quantity": -4,
+        "unit": "db",
+        "unit_price_net": 3600,
+        "vat_rate": "27",
+        "net_amount": -14400,
+        "vat_amount": -3888,
+        "gross_amount": -18288
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": -57,
+        "unit": "km",
+        "unit_price_net": 488,
+        "vat_rate": "27",
+        "net_amount": -27816,
+        "vat_amount": -7510,
+        "gross_amount": -35326
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": -20,
+        "unit": "alkalom",
+        "unit_price_net": 26800,
+        "vat_rate": "27",
+        "net_amount": -536000,
+        "vat_amount": -144720,
+        "gross_amount": -680720
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": -1,
+        "unit": "csomag",
+        "unit_price_net": 3810,
+        "vat_rate": "27",
+        "net_amount": -3810,
+        "vat_amount": -1029,
+        "gross_amount": -4839
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": -3,
+        "unit": "db",
+        "unit_price_net": 2490,
+        "vat_rate": "27",
+        "net_amount": -7470,
+        "vat_amount": -2017,
+        "gross_amount": -9487
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": -12,
+        "unit": "hó",
+        "unit_price_net": 10500,
+        "vat_rate": "27",
+        "net_amount": -126000,
+        "vat_amount": -34020,
+        "gross_amount": -160020
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 17600,
+        "vat_rate": "5",
+        "net_amount": 35200,
+        "vat_amount": 1760,
+        "gross_amount": 36960
+      }
+    ],
+    "total_net": -719431,
+    "total_vat": -201990,
+    "total_gross": -921421
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "3bf89ac72c95bfdf"
+  },
+  "spot_check": false,
+  "excluded": false
+}

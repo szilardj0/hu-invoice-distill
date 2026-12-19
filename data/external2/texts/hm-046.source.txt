@@ -1,0 +1,48 @@
+SZÁMLA  Kelt: 2024. november 11.
+Köszönjük megrendelését! Oldal 1 / 1
+
+
+Vevő
+Carpatica Comerț S.R.L.
+Strada Memorandumului
+9,
+400114 Cluj-Napoca,
+Románia
+  Eladó
+Simon Szoftver és Szolgáltató Kft.
+1112 Budapest,
+Béke utca 128.
+
+Közösségi adószám:
+RO18757199
+ Adószám: 18349214-2-42
+Közösségi adószám: HU18349214
+
+Számlaszám: 2024-001782
+Teljesítés: 2024. november 8.
+Fizetési határidő: 2024. november 11.
+Fizetés
+Fizetési mód: Egyéb
+Pénznem: Ft
+Bankszámla
+HU37107983396711950700000000
+
+Fordított adózás, a teljesítés helye más tagállam.
+
+
+Ssz. ÁFA Megnevezés Egységár Mennyiség Nettó ár
+1 EUFADE: 0
+bruttó 37000
+Szoftverfejlesztési szolgáltatás 18500 2 óra 37000
+2 EUFADE: 0
+bruttó 17240
+Fordítás 8620 2 oldal 17240
+3 EUFADE: 0
+bruttó 84900
+Marketing tanácsadás 28300 3 óra 84900
+4 EUFADE: 0
+bruttó 94800
+Mérnöki tervezés 23700 4 óra 94800
+ Nettó összesen 233940 Ft
+ ÁFA 0 Ft
+ Fizetendő 233940 Ft

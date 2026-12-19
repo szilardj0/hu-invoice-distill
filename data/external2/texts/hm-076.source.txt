@@ -1,0 +1,21 @@
+ Munka1
+Duna Logisztikai Kft.
+Vevő: Balázs János
+Vevő címe: 8200 Veszprém, Bem József utca 130.
+Eladó:
+Eladó adószáma: 29487817-2-13
+Kelt: 2024.11.27.
+Teljesítés: 2024.11.26.
+Számlaszám: 2024-008397
+Fizetési határidő: 2025.01.11.
+Fizetési mód: Banki átutalás
+Pénznem: Ft
+SZÁMLA
+Ssz. Megnevezés Mennyiség Egység Nettó egységár ÁFA kulcs Nettó ÁFA Bruttó
+1 Raktározás 4 raklaphely 4 240 27% 16 960
+2 Rakodási díj 5 óra 9 780 27% 48 900
+3 Kiszállítás 1 alkalom 15 400 27% 15 400
+Nettó összesen: 81 260
+ÁFA összesen: 21 940
+Fizetendő: 103 200 Ft
+ 1. oldal

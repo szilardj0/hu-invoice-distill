@@ -1,0 +1,61 @@
+Helyesbítő számla  Kelt: 2024. december 15.
+Köszönjük megrendelését! Oldal 1 / 1
+
+
+Vevő
+Takács Könyvelő Kft.
+3100 Salgótarján,
+Ady Endre utca 81.
+  Eladó
+Somogyi Logisztikai Kft.
+8600 Siófok,
+Zrínyi Miklós utca 89.
+Adószám: 21357929-2-
+12
+ Adószám: 31631587-2-14
+
+Számlaszám: SZ-2024/09872
+Teljesítés: 2024. december 12.
+Fizetési határidő: 2025. január 14.
+Fizetés
+Fizetési mód: Átutalás
+Pénznem: Ft
+Bankszámla
+10175295-74450497
+
+Az eredeti számla sorszáma: SZ-2024/09800
+
+
+Ssz. ÁFA Megnevezés Egységár Mennyiség Nettó ár
+1 27%: -9493
+bruttó -44653
+Raktározás 5860 -6
+raklaphely
+-35160
+2 27%: -1073
+bruttó -5048
+Rakodási díj 7950 -0,5 óra -3975
+3 27%: -3888
+bruttó -18288
+Raklap 3600 -4 db -14400
+4 27%: -7510
+bruttó -35326
+Belföldi fuvardíj 488 -57 km -27816
+5 27%: -144720
+bruttó -680720
+Kiszállítás 26800 -20 alkalom -536000
+6 27%: -1029
+bruttó -4839
+Futárszolgálat 3810 -1 csomag -3810
+7 27%: -2017
+bruttó -9487
+Gipszkarton lap 2490 -3 db -7470
+8 27%: -34020
+bruttó -160020
+Adatmentés felhőben 10500 -12 hó -126000
+9 5%: 1760
+bruttó 36960
+Szakkönyv 17600 2 db 35200
+ Nettó összesen -719431 Ft
+ ÁFA -201990 Ft
+ Fizetendő -921421 Ft

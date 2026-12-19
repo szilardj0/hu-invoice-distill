@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import Any, Literal, TypeVar
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Scenario = Literal[
     "domestic",
@@ -152,6 +152,43 @@ class DataConfig(_Config):
     test_unseen_share: float = Rate
     out_dir: Path = Path("data")
     leakage: LeakageConfig = LeakageConfig()
+    # v2 options (all off by default, so v1 output is unchanged):
+    extra_templates: list[str] = Field(default_factory=list)  # ids from render.EXTRA_TEMPLATES
+    ocr_config: Path | None = None  # an OcrNoiseConfig YAML: a share of samples is real OCR
+    write_splits: list[Literal["train", "val", "test"]] = Field(
+        default=["train", "val", "test"], min_length=1
+    )
+    # The synthetic test set the leakage check reads; None: out_dir/test/test.jsonl.
+    test_path: Path | None = None
+
+
+class FontConfig(_Config):
+    """A font the OCR-noise pass rasterizes text with."""
+
+    name: str
+    path: Path
+    size_pt: int = Field(ge=1)
+
+    @field_validator("path")
+    @classmethod
+    def _exists(cls, path: Path) -> Path:
+        if not path.is_file():
+            raise ValueError(f"font file not found: {path}")
+        return path
+
+
+class OcrNoiseConfig(_Config):
+    """Training text rendered, scanned and read back by Tesseract (generator/ocr_noise.py)."""
+
+    seed: int
+    sample_rate: float = Rate
+    fonts: list[FontConfig] = Field(min_length=1)
+    # An OCR result shorter than this share of the clean text's characters counts as a failure.
+    min_char_ratio: float = Field(default=0.5, ge=0, le=1)
+    workers: int = Field(default=4, ge=1)
+    cache_dir: Path = Path(".cache/ocr_noise")
+    tesseract_path: Path
+    tessdata_dir: Path | None = None
 
 
 HandmadeCategory = Literal[
@@ -183,6 +220,8 @@ class HandmadeConfig(_Config):
     index_offset: int = Field(ge=1_000_000)
     max_line_items: int = Field(ge=1)
     cards_per_layout: int = Field(ge=1)
+    # Number of the first layout id (L01 by default); a second set numbers on (L21...).
+    first_layout: int = Field(default=1, ge=1)
     # Cards per category, filled rarest first; the total is the number of cards.
     quotas: dict[HandmadeCategory, int]
     # Automatic filling (handmade/fill.py): layout id -> third-party template and its styles.
@@ -194,6 +233,9 @@ class HandmadeConfig(_Config):
     tesseract_path: Path = Path("C:/Program Files/Tesseract-OCR/tesseract.exe")
     # Language data outside the install (None: Tesseract's own tessdata folder).
     tessdata_dir: Path | None = None
+    # File stem of the finished set; it names results/<run>/predictions_<stem>.jsonl, so two
+    # external sets must not share it.
+    test_set_name: str = "test_handmade"
 
 
 class LoraConfig(_Config):

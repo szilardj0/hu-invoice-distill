@@ -1,0 +1,62 @@
+Helyesbítő számla                                                                                Kelt: 2024. december 15.
+
+
+Vevő                                                                                      Eladó
+Takács Könyvelő Kft.                                                                      Somogyi Logisztikai Kft.
+3100 Salgótarján,                                                                         8600 Siófok,
+Ady Endre utca 81.                                                                        Zrínyi Miklós utca 89.
+Adószám: 21357929-2-                                                                      Adószám: 31631587-2-14
+12
+
+Számlaszám: SZ-2024/09872                            Fizetés                              Bankszámla
+Teljesítés: 2024. december 12.                       Fizetési mód: Átutalás               10175295-74450497
+Fizetési határidő: 2025. január 14.                  Pénznem: Ft
+
+Az eredeti számla sorszáma: SZ-2024/09800
+
+
+Ssz.               ÁFA                  Megnevezés                                         Egységár      Mennyiség              Nettó ár
+
+1                  27%: -9493           Raktározás                                             5860                 -6            -35160
+                   bruttó -44653                                                                          raklaphely
+
+2                  27%: -1073           Rakodási díj                                           7950          -0,5 óra               -3975
+                   bruttó -5048
+
+3                  27%: -3888           Raklap                                                 3600             -4 db             -14400
+                   bruttó -18288
+
+4                  27%: -7510           Belföldi fuvardíj                                        488          -57 km              -27816
+                   bruttó -35326
+
+5                  27%: -144720         Kiszállítás                                           26800     -20 alkalom              -536000
+                   bruttó -680720
+
+6                  27%: -1029           Futárszolgálat                                         3810       -1 csomag                 -3810
+                   bruttó -4839
+
+7                  27%: -2017           Gipszkarton lap                                        2490             -3 db               -7470
+                   bruttó -9487
+
+8                  27%: -34020          Adatmentés felhőben                                   10500           -12 hó             -126000
+                   bruttó -160020
+
+9                  5%: 1760             Szakkönyv                                             17600              2 db              35200
+                   bruttó 36960
+
+                                                                                                    Nettó összesen           -719431 Ft
+
+                                                                                                                  ÁFA        -201990 Ft
+
+                                                                                                          Fizetendő          -921421 Ft
+
+
+
+
+
+
+
+
+
+
+ Köszönjük megrendelését!                                                                                                    Oldal 1 / 1

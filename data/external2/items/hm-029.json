@@ -1,0 +1,62 @@
+{
+  "id": "hm-029",
+  "source": "card",
+  "layout": "L22",
+  "category": "modifying",
+  "record_id": "rec-2000083",
+  "notes": [
+    "A teljesítés helye harmadik ország.",
+    "Az eredeti számla sorszáma: 2026-004438"
+  ],
+  "invoice": {
+    "invoice_number": "2026-004461",
+    "invoice_type": "modifying",
+    "issue_date": "2026-04-07",
+    "delivery_date": "2026-03-30",
+    "due_date": "2026-04-22",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Mátra Vendéglátó Kft.",
+      "tax_number": "20232799-2-03",
+      "eu_vat_number": null,
+      "address": "6500 Baja, Bajcsy-Zsilinszky út 52. 2/4.",
+      "bank_account": "10753572-17986352-15152414"
+    },
+    "buyer": {
+      "name": "Limmat Präzision AG",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Seestrasse 88, 8002 Zürich, Svájc",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 2,
+        "unit": "alkalom",
+        "unit_price_net": 769100,
+        "vat_rate": "HO",
+        "net_amount": 1538200,
+        "vat_amount": 0,
+        "gross_amount": 1538200
+      }
+    ],
+    "total_net": 1538200,
+    "total_vat": 0,
+    "total_gross": 1538200
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "0a24265d33ccfdad"
+  },
+  "spot_check": false,
+  "excluded": false
+}

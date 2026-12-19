@@ -1,0 +1,81 @@
+{
+  "id": "hm-170",
+  "source": "card",
+  "layout": "L30",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000123",
+  "notes": [
+    "Fordított adózás, a teljesítés helye más tagállam."
+  ],
+  "invoice": {
+    "invoice_number": "PRM202402040",
+    "invoice_type": "normal",
+    "issue_date": "2024-10-20",
+    "delivery_date": "2024-10-20",
+    "due_date": null,
+    "payment_method": "cash",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fehérló Burkoló Bt.",
+      "tax_number": "34649552-2-08",
+      "eu_vat_number": "HU34649552",
+      "address": "9400 Sopron, Hunyadi János utca 103.",
+      "bank_account": "11403359-13770169-29372766"
+    },
+    "buyer": {
+      "name": "Steirerwerk Technik GmbH",
+      "tax_number": null,
+      "eu_vat_number": "ATU21039412",
+      "address": "Annenstraße 34, 8020 Graz, Ausztria",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Szoftverfejlesztési szolgáltatás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 21700,
+        "vat_rate": "EUFADE",
+        "net_amount": 21700,
+        "vat_amount": 0,
+        "gross_amount": 21700
+      },
+      {
+        "description": "Mérnöki tervezés",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 35300,
+        "vat_rate": "EUFADE",
+        "net_amount": 282400,
+        "vat_amount": 0,
+        "gross_amount": 282400
+      },
+      {
+        "description": "Fordítás",
+        "quantity": 5,
+        "unit": "oldal",
+        "unit_price_net": 6460,
+        "vat_rate": "EUFADE",
+        "net_amount": 32300,
+        "vat_amount": 0,
+        "gross_amount": 32300
+      }
+    ],
+    "total_net": 336400,
+    "total_vat": 0,
+    "total_gross": 336400
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "a2a9846d8a30fa73"
+  },
+  "spot_check": false,
+  "excluded": false
+}

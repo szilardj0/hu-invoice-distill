@@ -1,0 +1,107 @@
+{
+  "id": "hm-141",
+  "source": "card",
+  "layout": "L28",
+  "category": "vat_exempt",
+  "record_id": "rec-2000102",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2026/00283",
+    "invoice_type": "normal",
+    "issue_date": "2026-01-12",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Király Zsófia e.v.",
+      "tax_number": "86682978-2-33",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": "11686640-96467682-85886122"
+    },
+    "buyer": {
+      "name": "Sándor Krisztina e.v.",
+      "tax_number": "91819594-2-42",
+      "eu_vat_number": null,
+      "address": "1094 Budapest, Batthyány utca 97.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Felnőttképzési tanfolyam",
+        "quantity": 8,
+        "unit": "fő",
+        "unit_price_net": 103800,
+        "vat_rate": "TAM",
+        "net_amount": 830400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Nyelvóra",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 11200,
+        "vat_rate": "TAM",
+        "net_amount": 33600,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Fogorvosi kezelés",
+        "quantity": 5,
+        "unit": "alkalom",
+        "unit_price_net": 115000,
+        "vat_rate": "TAM",
+        "net_amount": 575000,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Lakásbérleti díj",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 356700,
+        "vat_rate": "TAM",
+        "net_amount": 713400,
+        "vat_amount": null,
+        "gross_amount": null
+      },
+      {
+        "description": "Gyógytorna",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 7370,
+        "vat_rate": "TAM",
+        "net_amount": 7370,
+        "vat_amount": null,
+        "gross_amount": null
+      }
+    ],
+    "total_net": 2159770,
+    "total_vat": 0,
+    "total_gross": 2159770
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "eefbc625b7f49c6f"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-3",
+    "kind": "html",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "919900f63a233bf5"
+  },
+  "spot_check": true,
+  "excluded": false
+}

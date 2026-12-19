@@ -1,0 +1,77 @@
+{
+  "id": "hm-025",
+  "source": "card",
+  "layout": "L22",
+  "category": "foreign_currency",
+  "record_id": "rec-2000238",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2024-3997",
+    "invoice_type": "normal",
+    "issue_date": "2024-05-28",
+    "delivery_date": "2024-05-28",
+    "due_date": "2024-06-27",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Vadrózsa Tetőfedő Kft.",
+      "tax_number": "32850749-2-15",
+      "eu_vat_number": null,
+      "address": "4400 Nyíregyháza, Batthyány utca 78.",
+      "bank_account": "16221806-46338118"
+    },
+    "buyer": {
+      "name": "Limmat Präzision AG",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "Seestrasse 88, 8002 Zürich, Svájc",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 4,
+        "unit": "alkalom",
+        "unit_price_net": 1326.67,
+        "vat_rate": "HO",
+        "net_amount": 5306.68,
+        "vat_amount": 0,
+        "gross_amount": 5306.68
+      },
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 34.25,
+        "vat_rate": "HO",
+        "net_amount": 34.25,
+        "vat_amount": 0,
+        "gross_amount": 34.25
+      }
+    ],
+    "total_net": 5340.93,
+    "total_vat": 0,
+    "total_gross": 5340.93
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": -0.631348915799189,
+      "blur": 0.4849106075009463,
+      "noise": 0.06032610067216443,
+      "jpeg_quality": 50
+    },
+    "label": "733a45b2a15cedd7"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,132 @@
+{
+  "run": "teacher_gptoss120b_v2",
+  "set": "test_external2",
+  "config": "configs\\data.yaml",
+  "invoices": 195,
+  "failed": 145,
+  "counted": 145,
+  "sample_seed": null,
+  "categories": {
+    "address": 62,
+    "item quantity or amounts": 61,
+    "name or identifier": 60,
+    "seller and buyer swapped": 31,
+    "item description": 27,
+    "line items merged, split or missed": 18,
+    "date": 12,
+    "schema-invalid output": 5,
+    "invoice type": 2,
+    "VAT percentage read as an exemption code": 1,
+    "decimal point dropped": 1,
+    "other": 1
+  },
+  "vat_rate_line_mismatches": 82,
+  "gold_lines": 640,
+  "by_scanned": {
+    "pdf": {
+      "invoices": 89,
+      "failed": 44,
+      "categories": {
+        "address": 21,
+        "name or identifier": 16,
+        "item quantity or amounts": 11,
+        "seller and buyer swapped": 10,
+        "item description": 1,
+        "date": 1,
+        "other": 1
+      },
+      "vat_rate_line_mismatches": 3,
+      "gold_lines": 277
+    },
+    "scanned": {
+      "invoices": 106,
+      "failed": 101,
+      "categories": {
+        "item quantity or amounts": 50,
+        "name or identifier": 44,
+        "address": 41,
+        "item description": 26,
+        "seller and buyer swapped": 21,
+        "line items merged, split or missed": 18,
+        "date": 11,
+        "schema-invalid output": 5,
+        "invoice type": 2,
+        "VAT percentage read as an exemption code": 1,
+        "decimal point dropped": 1
+      },
+      "vat_rate_line_mismatches": 79,
+      "gold_lines": 363
+    }
+  },
+  "examples": {
+    "name or identifier": [
+      "hm-001",
+      "hm-006",
+      "hm-007",
+      "hm-022",
+      "hm-024"
+    ],
+    "item quantity or amounts": [
+      "hm-001",
+      "hm-003",
+      "hm-005",
+      "hm-006",
+      "hm-013"
+    ],
+    "address": [
+      "hm-001",
+      "hm-002",
+      "hm-006",
+      "hm-009",
+      "hm-014"
+    ],
+    "item description": [
+      "hm-002",
+      "hm-003",
+      "hm-004",
+      "hm-005",
+      "hm-006"
+    ],
+    "line items merged, split or missed": [
+      "hm-007",
+      "hm-016",
+      "hm-069",
+      "hm-072",
+      "hm-156"
+    ],
+    "seller and buyer swapped": [
+      "hm-021",
+      "hm-027",
+      "hm-028",
+      "hm-032",
+      "hm-033"
+    ],
+    "schema-invalid output": [
+      "hm-043",
+      "hm-058",
+      "hm-156",
+      "hm-169",
+      "hm-185"
+    ],
+    "VAT percentage read as an exemption code": [
+      "hm-043"
+    ],
+    "decimal point dropped": [
+      "hm-085"
+    ],
+    "date": [
+      "hm-136",
+      "hm-143",
+      "hm-145",
+      "hm-146",
+      "hm-149"
+    ],
+    "invoice type": [
+      "hm-148",
+      "hm-157"
+    ],
+    "other": [
+      "hm-158"
+    ]
+  }
+}

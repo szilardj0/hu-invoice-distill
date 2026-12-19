@@ -164,7 +164,7 @@
   - `HandmadeConfig.test_set_name: str = "test_handmade"`; `Paths(root: Path, test_set_name: str = "test_handmade")`, `Paths.test_set = root / f"{test_set_name}.jsonl"`; every CLI command builds `Paths(root, cfg.test_set_name)`.
   - `verdict.Verdict = Literal["shown", "not_shown", "none"]`; `verdict(estimates: Sequence[float], lower_bounds: Sequence[float], threshold: float, strict: bool = True) -> Verdict` — `"shown"` if every lower bound beats the threshold, else `"not_shown"` if the mean estimate beats it, else `"none"`; "beats" is `>` when `strict`, `>=` otherwise (the v1 replication rule uses `>= 0.95`).
   - `scripts/error_analysis.py` `DATA` gains `"test_external2": "data/external2/test_external2.jsonl"`.
-  - Makefile: `HM_CONFIG ?= configs/handmade.yaml`, `HM_ROOT ?= data/handmade` used by all `handmade-*` targets; new `predict-set` target (`RUN_ID=`, `DATA=`) that serves `results/$(RUN_ID)` and predicts `$(DATA)` then scores.
+  - Makefile: `HM_CONFIG ?= configs/handmade.yaml`, `HM_ROOT ?= data/handmade` used by all `handmade-*` targets; new `predict-set` target (`RUN_ID=`, `SET_PATH=`, optional `SERVE_RUN=`) that serves a GGUF and predicts `$(SET_PATH)` then scores.
   - `configs/external2.yaml`: copy of `configs/handmade.yaml` with `seed: 20261216`, `index_offset: 2000000`, `templates_dir: templates_external2`, `scan_rate: 0.5`, `test_set_name: test_external2`, `layouts: {}` (filled in Task 7), quotas to be scaled in Task 8.
   - `.gitignore`: `.cache/external2_downloads/`.
 - [ ] **Step 1:** Tests:
@@ -213,7 +213,7 @@
 **Interfaces:**
 - Consumes: Task 6's `verdict()`, `make predict-set`, `make compare`, `make error-analysis SET=test_external2`; runs from Tasks 5 and 8; v1 arm = `qwen3.5-2b_s<seed>_datefmt` (existing serve.yaml with `date_format: true`).
 
-- [ ] **Step 1:** Predict set 2 with the three v1 arms and the three v2 runs: `make predict-set RUN_ID=<run> DATA=data/external2/test_external2.jsonl`. v2 runs also on `data/test/test.jsonl` and `data/handmade/test_handmade.jsonl` (the latter post hoc).
+- [ ] **Step 1:** Predict set 2 with the three v1 arms and the three v2 runs: `make predict-set RUN_ID=<run> SET_PATH=data/external2/test_external2.jsonl` (v1 arms: add `SERVE_RUN=qwen3.5-2b_s<seed>`; the whole sequence is `make eval-set2`). v2 runs also on `data/test/test.jsonl` and `data/handmade/test_handmade.jsonl` (the latter post hoc).
 - [ ] **Step 2:** Teacher on set 2: run `infer predict` with `configs/teacher/extract_groq.yaml` and run id `teacher_gptoss120b_v2` (same run, new set file), without `--yes`; show the user the printed estimate (~200 calls, ~$1.2) and wait for approval before confirming.
 - [ ] **Step 3:** `make compare` for: each v2 vs its v1 seed on `test_external2` and `test`; each v1 and v2 vs the teacher on `test_external2`; each v2 vs v1 on `test_handmade` (post hoc).
 - [ ] **Step 4:** Write `scripts/v2_verdict.py` (Typer, `--config` unused/recorded, `--seed`): reads the comparison JSONs, applies `verdict()` (primary: `difference.line_items_f1`, threshold 0, strict; replication: `ratio.field_accuracy`, threshold 0.95, non-strict), adds secondary metrics and the scanned/unscanned breakdown from each run's `metrics_test_external2.json` (`breakdowns.scanned`), writes `results/verdicts/v2.json`. Run it.

@@ -1,0 +1,157 @@
+{
+  "id": "hm-102",
+  "source": "card",
+  "layout": "L26",
+  "category": "vat_exempt",
+  "record_id": "rec-2000070",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "PRM202606083",
+    "invoice_type": "normal",
+    "issue_date": "2026-02-06",
+    "delivery_date": "2026-02-05",
+    "due_date": "2026-02-21",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Kőris Szállítmányozó Kft.",
+      "tax_number": "28163385-1-14",
+      "eu_vat_number": null,
+      "address": "7400 Kaposvár, Szabadság tér 100.",
+      "bank_account": "11722845-17628206-81444676"
+    },
+    "buyer": {
+      "name": "Kelemen Éva e.v.",
+      "tax_number": "76452330-2-42",
+      "eu_vat_number": "HU76452330",
+      "address": "1182 Budapest, Vörösmarty tér 59. 4/15.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Raklap",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 2530,
+        "vat_rate": "AAM",
+        "net_amount": 2530,
+        "vat_amount": 0,
+        "gross_amount": 2530
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 5,
+        "unit": "óra",
+        "unit_price_net": 9900,
+        "vat_rate": "AAM",
+        "net_amount": 49500,
+        "vat_amount": 0,
+        "gross_amount": 49500
+      },
+      {
+        "description": "Futárszolgálat",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 2760,
+        "vat_rate": "AAM",
+        "net_amount": 2760,
+        "vat_amount": 0,
+        "gross_amount": 2760
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 2,
+        "unit": "alkalom",
+        "unit_price_net": 22000,
+        "vat_rate": "AAM",
+        "net_amount": 44000,
+        "vat_amount": 0,
+        "gross_amount": 44000
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 52,
+        "unit": "km",
+        "unit_price_net": 370,
+        "vat_rate": "AAM",
+        "net_amount": 19240,
+        "vat_amount": 0,
+        "gross_amount": 19240
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 3,
+        "unit": "raklaphely",
+        "unit_price_net": 2990,
+        "vat_rate": "AAM",
+        "net_amount": 8970,
+        "vat_amount": 0,
+        "gross_amount": 8970
+      },
+      {
+        "description": "Kenyér",
+        "quantity": 11,
+        "unit": "kg",
+        "unit_price_net": 1270,
+        "vat_rate": "AAM",
+        "net_amount": 13970,
+        "vat_amount": 0,
+        "gross_amount": 13970
+      },
+      {
+        "description": "Szállás",
+        "quantity": 6,
+        "unit": "éj",
+        "unit_price_net": 62500,
+        "vat_rate": "AAM",
+        "net_amount": 375000,
+        "vat_amount": 0,
+        "gross_amount": 375000
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 1,
+        "unit": "üveg",
+        "unit_price_net": 14100,
+        "vat_rate": "AAM",
+        "net_amount": 14100,
+        "vat_amount": 0,
+        "gross_amount": 14100
+      },
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 718800,
+        "vat_rate": "AAM",
+        "net_amount": 1437600,
+        "vat_amount": 0,
+        "gross_amount": 1437600
+      }
+    ],
+    "total_net": 1967670,
+    "total_vat": 0,
+    "total_gross": 1967670
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -0.750920060341691,
+      "blur": 0.46601004223838605,
+      "noise": 0.049141839126221255,
+      "jpeg_quality": 35
+    },
+    "label": "4d0656fed5228a6a"
+  },
+  "spot_check": false,
+  "excluded": false
+}

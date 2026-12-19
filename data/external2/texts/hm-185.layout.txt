@@ -1,0 +1,19 @@
+Vevő                                                                                         Balaton Fuvarozó Bt.
+Napfény Informatikai Kft.                                                                            3100 Salgótarján,
+8000 Székesfehérvár,                                                                          Kölcsey utca 130. 3/19.
+Szent István körút 114. 2/13.                                                                  Adószám: 13179669-2-12
+Adószám: 35180124-2-07
+
+                                                                                                Kelt: 2026. június 3.
+SZÁMLA                                                                                   Teljesítés: 2026. május 26.
+                                                                            Fizetési határidő: 2026. augusztus 2.
+                                                                                              Számlaszám: 2026-003463
+ Ssz.          Megnevezés             Egységár          Menny.          Nettó
+   1   Belföldi fuvardíj                      330               85 km    28050
+       ÁFA 27%                                                                     Nettó             : 82560
+   2   Futárszolgálat                        2120          12 csomag     25440     összesen(+)
+       ÁFA 27%                                                                     ÁFA(+)            : 22292
+   3   Rakodási díj                          6970               3 óra    20910
+       ÁFA 27%                                                                     FIZETENDŐ(=)      : 104852 Ft
+   4   Raktározás                            4080      2 raklaphely       8160
+       ÁFA 27%

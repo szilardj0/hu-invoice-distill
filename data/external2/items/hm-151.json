@@ -1,0 +1,61 @@
+{
+  "id": "hm-151",
+  "source": "card",
+  "layout": "L29",
+  "category": "vat_exempt",
+  "record_id": "rec-2000105",
+  "notes": [
+    "Tárgyi adómentes (Áfa tv. 85. §)."
+  ],
+  "invoice": {
+    "invoice_number": "2025-008993",
+    "invoice_type": "normal",
+    "issue_date": "2025-05-12",
+    "delivery_date": "2025-05-04",
+    "due_date": "2025-06-11",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Vincze és Társa Bt.",
+      "tax_number": "11147877-2-13",
+      "eu_vat_number": "HU11147877",
+      "address": "2000 Szentendre, Széchenyi tér 132.",
+      "bank_account": "16298112-93403559"
+    },
+    "buyer": {
+      "name": "Nagy és Társa Bt.",
+      "tax_number": "14995789-2-18",
+      "eu_vat_number": null,
+      "address": "9700 Szombathely, Béke utca 145. 8/30.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Felnőttképzési tanfolyam",
+        "quantity": 5,
+        "unit": "fő",
+        "unit_price_net": 214300,
+        "vat_rate": "TAM",
+        "net_amount": 1071500,
+        "vat_amount": 0,
+        "gross_amount": 1071500
+      }
+    ],
+    "total_net": 1071500,
+    "total_vat": 0,
+    "total_gross": 1071500
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "barbosa89",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "10929ee084db5442"
+  },
+  "spot_check": false,
+  "excluded": false
+}

@@ -1,0 +1,65 @@
+{
+  "id": "hm-070",
+  "source": "card",
+  "layout": "L24",
+  "category": "advance",
+  "record_id": "rec-2000392",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-DTK-2024-668",
+    "invoice_type": "advance",
+    "issue_date": "2024-02-01",
+    "delivery_date": "2024-01-31",
+    "due_date": "2024-04-01",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Fekete és Társa Kft.",
+      "tax_number": "14757781-2-42",
+      "eu_vat_number": null,
+      "address": "1099 Budapest, Ady Endre utca 39. 2/5.",
+      "bank_account": "10115758-37430968"
+    },
+    "buyer": {
+      "name": "Pásztor Anna",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "1239 Budapest, Batthyány utca 21. 6/22.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 288600,
+        "vat_rate": "27",
+        "net_amount": 288600,
+        "vat_amount": 77922,
+        "gross_amount": 366522
+      }
+    ],
+    "total_net": 288600,
+    "total_vat": 77922,
+    "total_gross": 366522
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.1547715784665389,
+      "blur": 0.4450675517329278,
+      "noise": 0.07799285591230508,
+      "jpeg_quality": 59
+    },
+    "label": "86a4d04c600c1b31"
+  },
+  "spot_check": false,
+  "excluded": false
+}

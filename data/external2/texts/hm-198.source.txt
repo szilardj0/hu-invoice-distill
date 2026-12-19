@@ -1,0 +1,21 @@
+Vevő
+Molnár Sándor
+Balogh Ferenc e.v.
+9023 Győr,
+Damjanich utca 44. 4/19.
+Adószám: 81795958-1-28
+Bankszámla: 16206016-32794302
+Előlegszámla
+Kelt: 2025. január 6.
+Teljesítés: 2025. január 6.
+Számlaszám: INV-2025-5918
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Előleg a megrendelés alapján ÁFA AAM: 0 · bruttó: 323300 323300 1 323300
+Fizetési mód :Kompenzáció
+
+Nettó
+összesen(+) :323300
+ÁFA(+) :0
+
+FIZETENDŐ(=) :323300 Ft
+Alanyi adómentes.

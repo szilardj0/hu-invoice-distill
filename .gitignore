@@ -53,7 +53,15 @@ data/handmade/exports/hm-*.pdf
 # their SOURCE.md and scripts/adapt_office_templates.py are committed instead
 templates_external/**/*.docx
 templates_external/**/*.xlsx
+# Third-party template repositories downloaded for external set 2 (untrusted data)
+.cache/external2_downloads/
 # Built from the committed items and texts by `make handmade-build`
 data/handmade/test_handmade.jsonl
 # Per-call token/cost ledger (~1 KB per 3 calls); spend is summarised in docs/decisions.md
 results/costs.jsonl
+
+# External set 2: same policy as set 1 (items and texts committed, PDFs and work files rebuilt)
+!data/external2/**
+data/external2/work/
+data/external2/exports/hm-*.pdf
+data/external2/test_external2.jsonl

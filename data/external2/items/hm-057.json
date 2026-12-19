@@ -1,0 +1,61 @@
+{
+  "id": "hm-057",
+  "source": "card",
+  "layout": "L24",
+  "category": "foreign_currency",
+  "record_id": "rec-2000090",
+  "notes": [
+    "Az áthárított adó forintban: 3 461 Ft (MNB árfolyam: 1 USD = 387,17 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/09940",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-12",
+    "delivery_date": "2024-09-07",
+    "due_date": "2024-09-20",
+    "payment_method": "bank_transfer",
+    "currency": "USD",
+    "seller": {
+      "name": "Szilágyi Erzsébet e.v.",
+      "tax_number": "99469124-2-38",
+      "eu_vat_number": "HU99469124",
+      "address": "9700 Szombathely, Petőfi Sándor utca 133. 6/5.",
+      "bank_account": "10494626-06321817-17499143"
+    },
+    "buyer": {
+      "name": "Budai Kereskedelmi Kft.",
+      "tax_number": "20382375-2-42",
+      "eu_vat_number": null,
+      "address": "1125 Budapest, Zrínyi Miklós utca 147.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 5,
+        "unit": "csomag",
+        "unit_price_net": 6.62,
+        "vat_rate": "27",
+        "net_amount": 33.1,
+        "vat_amount": 8.94,
+        "gross_amount": 42.04
+      }
+    ],
+    "total_net": 33.1,
+    "total_vat": 8.94,
+    "total_gross": 42.04
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": false,
+    "scan_params": null,
+    "label": "6820ef69ab71407c"
+  },
+  "spot_check": false,
+  "excluded": false
+}

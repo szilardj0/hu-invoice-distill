@@ -1,0 +1,67 @@
+{
+  "id": "hm-198",
+  "source": "card",
+  "layout": "L31",
+  "category": "advance",
+  "record_id": "rec-2000021",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2025-5918",
+    "invoice_type": "advance",
+    "issue_date": "2025-01-06",
+    "delivery_date": "2025-01-06",
+    "due_date": null,
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Balogh Ferenc e.v.",
+      "tax_number": "81795958-1-28",
+      "eu_vat_number": null,
+      "address": "9023 Győr, Damjanich utca 44. 4/19.",
+      "bank_account": "16206016-32794302"
+    },
+    "buyer": {
+      "name": "Molnár Sándor",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 323300,
+        "vat_rate": "AAM",
+        "net_amount": 323300,
+        "vat_amount": 0,
+        "gross_amount": 323300
+      }
+    ],
+    "total_net": 323300,
+    "total_vat": 0,
+    "total_gross": 323300
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 1.3424717144248732,
+      "blur": 0.36487314041511076,
+      "noise": 0.08088703918812418,
+      "jpeg_quality": 55
+    },
+    "label": "5b0a58db76aafd08"
+  },
+  "spot_check": false,
+  "excluded": false
+}

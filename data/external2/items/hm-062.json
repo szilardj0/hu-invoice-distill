@@ -1,0 +1,95 @@
+{
+  "id": "hm-062",
+  "source": "card",
+  "layout": "L24",
+  "category": "missing_optional",
+  "record_id": "rec-2000039",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2026/06035",
+    "invoice_type": "normal",
+    "issue_date": "2026-11-07",
+    "delivery_date": null,
+    "due_date": null,
+    "payment_method": null,
+    "currency": "HUF",
+    "seller": {
+      "name": "Pál Kereskedelmi Bt.",
+      "tax_number": "37358723-2-20",
+      "eu_vat_number": null,
+      "address": null,
+      "bank_account": null
+    },
+    "buyer": {
+      "name": "Balaton Adatkezelő Bt.",
+      "tax_number": "33020330-2-42",
+      "eu_vat_number": null,
+      "address": "1234 Budapest, Petőfi Sándor utca 104.",
+      "bank_account": "11452621-11355524-53017196"
+    },
+    "line_items": [
+      {
+        "description": "Kenyér",
+        "quantity": 20,
+        "unit": null,
+        "unit_price_net": 1060,
+        "vat_rate": "18",
+        "net_amount": 21200,
+        "vat_amount": 3816,
+        "gross_amount": 25016
+      },
+      {
+        "description": "Napilap",
+        "quantity": 134,
+        "unit": null,
+        "unit_price_net": 333,
+        "vat_rate": "0",
+        "net_amount": 44622,
+        "vat_amount": 0,
+        "gross_amount": 44622
+      },
+      {
+        "description": "Vényköteles gyógyszer",
+        "quantity": 5,
+        "unit": null,
+        "unit_price_net": 21600,
+        "vat_rate": "0",
+        "net_amount": 108000,
+        "vat_amount": 0,
+        "gross_amount": 108000
+      },
+      {
+        "description": "Szakkönyv",
+        "quantity": 1,
+        "unit": null,
+        "unit_price_net": 7160,
+        "vat_rate": "5",
+        "net_amount": 7160,
+        "vat_amount": 358,
+        "gross_amount": 7518
+      }
+    ],
+    "total_net": 180982,
+    "total_vat": 4174,
+    "total_gross": 185156
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": 1.238612469307765,
+      "blur": 0.8936923929077154,
+      "noise": 0.11086035014348183,
+      "jpeg_quality": 62
+    },
+    "label": "7ef680cebb90ff8f"
+  },
+  "spot_check": false,
+  "excluded": false
+}

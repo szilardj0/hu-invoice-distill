@@ -1,0 +1,59 @@
+{
+  "id": "hm-172",
+  "source": "card",
+  "layout": "L30",
+  "category": "domestic_normal",
+  "record_id": "rec-2000122",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2024-2324",
+    "invoice_type": "normal",
+    "issue_date": "2024-09-07",
+    "delivery_date": "2024-09-07",
+    "due_date": "2024-09-15",
+    "payment_method": "other",
+    "currency": "HUF",
+    "seller": {
+      "name": "Deák János e.v.",
+      "tax_number": "73115289-2-43",
+      "eu_vat_number": null,
+      "address": "1128 Budapest, Kazinczy utca 103. 3/28.",
+      "bank_account": "12035418-03458354"
+    },
+    "buyer": {
+      "name": "Szalai és Társa Bt.",
+      "tax_number": "25592579-2-41",
+      "eu_vat_number": null,
+      "address": "1069 Budapest, Ipari park 4.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kávé",
+        "quantity": 115,
+        "unit": "db",
+        "unit_price_net": 706,
+        "vat_rate": "5",
+        "net_amount": 81190,
+        "vat_amount": 4060,
+        "gross_amount": 85250
+      }
+    ],
+    "total_net": 81190,
+    "total_vat": 4060,
+    "total_gross": 85250
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": false,
+    "scan_params": null,
+    "label": "a48e07601bf8e2a4"
+  },
+  "spot_check": false,
+  "excluded": false
+}

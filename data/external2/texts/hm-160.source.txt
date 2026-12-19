@@ -1,0 +1,52 @@
+ÉRVÉNYTELENÍTŐ
+SZÁMLA
+(SZTORNÓ)
+SORSZÁM
+INV-2024-1224
+KELT
+2024.12.15.
+TELJESÍTÉS
+2024.12.15.
+FIZETÉSI FELTÉTELEK
+Fizetési mód: Készpénz
+Pénznem: EUR
+UTALÁSI ADATOK
+BANKSZÁMLASZÁM
+HU09108056933688385100000000
+Bogdán Építőipari
+Kft.
+
+Ha kérdése van a számlával kapcsolatban,
+forduljon hozzánk bizalommal.
+Köszönjük!
+ELADÓ:
+Bogdán
+Építőipari Kft.
+1096 Budapest,
+Vörösmarty tér 86.
+Adószám: 30801316-2-
+43
+VEVŐ:
+Török
+Adatkezelő
+Kft.
+8900 Zalaegerszeg,
+Mártírok útja 141. 2/20.
+Adószám: 18031096-2-
+20
+Az eredeti számla sorszáma: INV-2024-1194
+Az áthárított adó forintban: -6 909 Ft (MNB árfolyam: 1
+EUR = 400,99 Ft)
+MEGNEVEZÉS EGYSÉGÁRMENNY. NETTÓ
+Kőműves munka
+ÁFA 27%: -17,23 · bruttó:
+-81,03
+25,52 -2,5
+óra
+-63,80
+NETTÓ ÖSSZESEN -63,80
+ÁFA -17,23
+FIZETENDŐ -81,03
+EUR
+Bogdán Építőipari Kft.
+kiállító

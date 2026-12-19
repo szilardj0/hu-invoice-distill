@@ -1,0 +1,121 @@
+{
+  "id": "hm-009",
+  "source": "card",
+  "layout": "L21",
+  "category": "private_buyer",
+  "record_id": "rec-2000008",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "INV-2026-1107",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-29",
+    "delivery_date": "2026-03-27",
+    "due_date": "2026-03-29",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Délibáb Szoftver Kft.",
+      "tax_number": "35016326-2-08",
+      "eu_vat_number": null,
+      "address": "9400 Sopron, Madách Imre utca 46.",
+      "bank_account": "HU75120070352176743720777648"
+    },
+    "buyer": {
+      "name": "Rácz Balázs",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "6500 Baja, Fő utca 60.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Monitor 27\"",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 148900,
+        "vat_rate": "27",
+        "net_amount": 148900,
+        "vat_amount": 40203,
+        "gross_amount": 189103
+      },
+      {
+        "description": "Laptop",
+        "quantity": 5,
+        "unit": "db",
+        "unit_price_net": 398600,
+        "vat_rate": "27",
+        "net_amount": 1993000,
+        "vat_amount": 538110,
+        "gross_amount": 2531110
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 20,
+        "unit": "hó",
+        "unit_price_net": 26100,
+        "vat_rate": "27",
+        "net_amount": 522000,
+        "vat_amount": 140940,
+        "gross_amount": 662940
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 22200,
+        "vat_rate": "27",
+        "net_amount": 22200,
+        "vat_amount": 5994,
+        "gross_amount": 28194
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 3,
+        "unit": "óra",
+        "unit_price_net": 16600,
+        "vat_rate": "27",
+        "net_amount": 49800,
+        "vat_amount": 13446,
+        "gross_amount": 63246
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 12,
+        "unit": "hó",
+        "unit_price_net": 401300,
+        "vat_rate": "27",
+        "net_amount": 4815600,
+        "vat_amount": 1300212,
+        "gross_amount": 6115812
+      }
+    ],
+    "total_net": 7551500,
+    "total_vat": 2038905,
+    "total_gross": 9590405
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "0e43ceeddc89dd37"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 1.0174961667266795,
+      "blur": 0.5802421210571069,
+      "noise": 0.045154224562426536,
+      "jpeg_quality": 54
+    },
+    "label": "b9925095c53bdfa5"
+  },
+  "spot_check": true,
+  "excluded": false
+}

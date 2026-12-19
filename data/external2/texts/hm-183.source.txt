@@ -1,0 +1,27 @@
+Vevő
+Rába Szaküzlet Kft.
+1213 Budapest,
+Mártírok útja 9.
+Adószám: 29133903-2-41
+Közösségi adószám: HU29133903
+Sárga Rigó Rendszerház Kft.
+2100 Gödöllő,
+Szent István körút 145.
+Adószám: 14942994-2-13
+Közösségi adószám: HU14942994
+Bankszámla: 10111118-90519650-38868268
+SZTORNÓ SZÁMLA
+Kelt: 2024. december 26.
+Teljesítés: 2024. december 26.
+Fizetési határidő: 2025. január 3.
+Számlaszám: INV-2024-7393
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Hálózati switch ÁFA 27%: -42363 · bruttó: -199263 156900 -1 db -156900
+Fizetési mód :Banki átutalás
+
+Nettó
+összesen(+) :-156900
+ÁFA(+) :-42363
+
+FIZETENDŐ(=) :-199263 Ft
+Az eredeti számla sorszáma: INV-2024-7343

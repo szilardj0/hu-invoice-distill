@@ -1,0 +1,32 @@
+SZÁMLA
+Fehérló Burkoló Bt.
+PRM202402040
+Kelt: 2024. 10. 20.
+Teljesítés: 2024. 10. 20.
+Szolgáltató
+Fehérló Burkoló Bt.
+9400 Sopron,
+Hunyadi János utca 103.
+Adószám: 34649552-2-08
+Közösségi adószám: HU34649552
+Vevő
+Steirerwerk Technik GmbH
+Annenstraße 34,
+8020 Graz, Ausztria
+Közösségi adószám: ATU21039412
+MEGNEVEZÉS MENNY. EGYSÉGÁR ÖSSZEG
+Szoftverfejlesztési szolgáltatás
+ÁFA EUFADE: 0 · bruttó: 21.700
+1 óra 21.700 21.700
+Mérnöki tervezés
+ÁFA EUFADE: 0 · bruttó: 282.400 8 óra 35.300 282.400
+Fordítás
+ÁFA EUFADE: 0 · bruttó: 32.300 5 oldal 6.460 32.300
+Nettó összesen 336.400
+ÁFA 0
+Fizetendő 336.400 Ft
+Fizetési adatok
+Bankszámla: 11403359-13770169-29372766
+Fizetési mód: Készpénz
+Fordított adózás, a teljesítés helye más tagállam.
+Fehérló Burkoló Bt. · 9400 Sopron, Hunyadi János utca 103.

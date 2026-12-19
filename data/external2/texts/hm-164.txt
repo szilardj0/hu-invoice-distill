@@ -1,0 +1,50 @@
+                                                                                                                INV-2024-5484
+Érvénytelenítő számla (sztornó)                                                                               Kelt: 2024. 06. 11.
+Kocsis Edit e.v.                                                                                         Teljesítés: 2024. 06. 11.
+                                                                                                 Fizetési határidő: 2024. 08. 10.
+
+
+
+Szolgáltató                                                                                                    Vevő
+Kocsis Edit e.v.                                                                                               Biró Dávid
+9023 Győr,                                                                                                     1116 Budapest,
+Bem József utca 6.                                                                                             Béke utca 36.
+Adószám: 91690445-2-28
+
+
+
+  MEGNEVEZÉS                                                               MENNY.               EGYSÉGÁR              ÖSSZEG
+
+  Rakodási díj                                                              -12 óra                  16,20            -194,40
+  ÁFA 27%: -52,49 · bruttó: -246,89
+
+
+  Raktározás                                                         -1 raklaphely                     7,54              -7,54
+  ÁFA 27%: -2,04 · bruttó: -9,58
+
+
+                                                                               Nettó összesen                         -201,94
+
+                                                                               ÁFA                                     -54,53
+
+                                                                               Fizetendő                   -256,47 EUR
+
+
+
+   Fizetési adatok
+
+   Bankszámla: 10922482-46653095
+
+   Fizetési mód: Banki átutalás
+
+
+
+
+Az eredeti számla sorszáma: INV-2024-5316
+Az áthárított adó forintban: -21 225 Ft (MNB árfolyam: 1 EUR = 389,24 Ft)
+
+
+
+
+
+Kocsis Edit e.v. · 9023 Győr, Bem József utca 6.

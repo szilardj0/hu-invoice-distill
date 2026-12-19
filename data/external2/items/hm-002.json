@@ -1,0 +1,67 @@
+{
+  "id": "hm-002",
+  "source": "card",
+  "layout": "L21",
+  "category": "advance",
+  "record_id": "rec-2000323",
+  "notes": [
+    "Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti."
+  ],
+  "invoice": {
+    "invoice_number": "INV-2026-7050",
+    "invoice_type": "advance",
+    "issue_date": "2026-01-06",
+    "delivery_date": "2026-01-06",
+    "due_date": "2026-01-14",
+    "payment_method": "other",
+    "currency": "USD",
+    "seller": {
+      "name": "Gál Generálkivitelező Bt.",
+      "tax_number": "20141549-2-07",
+      "eu_vat_number": "HU20141549",
+      "address": "2400 Dunaújváros, Rákóczi út 56.",
+      "bank_account": "HU26108004925323263600000000"
+    },
+    "buyer": {
+      "name": "Rheinkiesel Logistik GmbH",
+      "tax_number": null,
+      "eu_vat_number": "DE215638482",
+      "address": "Hafenstraße 7, 68159 Mannheim, Németország",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Előleg a megrendelés alapján",
+        "quantity": 1,
+        "unit": "alkalom",
+        "unit_price_net": 1143.11,
+        "vat_rate": "EUFAD37",
+        "net_amount": 1143.11,
+        "vat_amount": 0,
+        "gross_amount": 1143.11
+      }
+    ],
+    "total_net": 1143.11,
+    "total_vat": 0,
+    "total_gross": 1143.11
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-din5008",
+    "kind": "html",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 0.974513580107919,
+      "blur": 0.7071680806643089,
+      "noise": 0.08823052583851812,
+      "jpeg_quality": 47
+    },
+    "label": "7404eac6a33f18bc"
+  },
+  "spot_check": false,
+  "excluded": false
+}

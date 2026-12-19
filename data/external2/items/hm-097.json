@@ -1,0 +1,75 @@
+{
+  "id": "hm-097",
+  "source": "card",
+  "layout": "L26",
+  "category": "domestic_normal",
+  "record_id": "rec-2000024",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "KSZ/2024/1620",
+    "invoice_type": "normal",
+    "issue_date": "2024-04-29",
+    "delivery_date": "2024-04-28",
+    "due_date": "2024-05-29",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Alföld Étterem Kft.",
+      "tax_number": "21330845-2-07",
+      "eu_vat_number": "HU21330845",
+      "address": "2400 Dunaújváros, Damjanich utca 67.",
+      "bank_account": "10448955-26227449"
+    },
+    "buyer": {
+      "name": "Győri és Társa Kft.",
+      "tax_number": "18251593-2-20",
+      "eu_vat_number": null,
+      "address": "8900 Zalaegerszeg, Liget sor 159.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 10,
+        "unit": "üveg",
+        "unit_price_net": 10400,
+        "vat_rate": "27",
+        "net_amount": 104000,
+        "vat_amount": 28080,
+        "gross_amount": 132080
+      },
+      {
+        "description": "Kávé",
+        "quantity": 90,
+        "unit": "db",
+        "unit_price_net": 466,
+        "vat_rate": "5",
+        "net_amount": 41940,
+        "vat_amount": 2097,
+        "gross_amount": 44037
+      }
+    ],
+    "total_net": 145940,
+    "total_vat": 30177,
+    "total_gross": 176117
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "nirajrajgor-1",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.2885047364404092,
+      "blur": 0.4124323069351163,
+      "noise": 0.09530172131970605,
+      "jpeg_quality": 69
+    },
+    "label": "ff3a96de68fd5a30"
+  },
+  "spot_check": false,
+  "excluded": false
+}

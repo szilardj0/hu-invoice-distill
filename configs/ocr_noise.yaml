@@ -1,0 +1,14 @@
+# Real OCR noise for the v2 training data: text -> image -> scan degradation -> Tesseract.
+seed: 20261216
+sample_rate: 0.25
+fonts:
+  - {name: Consolas, path: C:/Windows/Fonts/consola.ttf, size_pt: 9}
+  - {name: Consolas, path: C:/Windows/Fonts/consola.ttf, size_pt: 10}
+  - {name: Courier New, path: C:/Windows/Fonts/cour.ttf, size_pt: 10}
+  - {name: Arial, path: C:/Windows/Fonts/arial.ttf, size_pt: 10}
+  - {name: Times New Roman, path: C:/Windows/Fonts/times.ttf, size_pt: 11}
+min_char_ratio: 0.5
+workers: 4
+cache_dir: .cache/ocr_noise
+tesseract_path: "C:/Program Files/Tesseract-OCR/tesseract.exe"
+tessdata_dir: .cache/tessdata

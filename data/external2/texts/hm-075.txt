@@ -1,0 +1,39 @@
+Munkal
+
+Platán Consulting Bt.
+
+Vevő: Takács István
+
+Vevő címe: 6726 Szeged, Ipari park 151. 6/2.
+
+Eladó: 7100 Szekszárd, Arany János utca 138.
+
+Eladó adószáma: 35766571-2-17
+
+Kelt: 2025.04.01.
+
+Teljesítés: 2025.03.31.
+
+Számlaszám: 2025-000630
+
+Fizetési határidő: 2025.04.16.
+
+Fizetési mód: Átutalás
+
+Pénznem: USD
+
+Bankszámla: 11457231-96032116
+
+SZÁMLA
+
+Ssz. Megnevezés Mennyiség Egység Nettó egységár . ÁFA kulcs — Nettó ÁFA Bruttó
+1 Bérszámfejtés 20 fő 8,21 279 164,20 4433 208,53
+2 Pénzügyi tanácsadás 1 óra 83,02 279 83,02 22.42 10544
+7) Jogi tanácsadás 45 óra 149,53 279 672,89 181,68 854,57
+Nettó összesen: 920,11
+ÁFA összesen: 24843
+Fizetendő: 1 168,54 USD
+
+Az áthárított adó forintban: 87 552 Ft (MNB árfolyam: 1 USD - 35242 Ft)
+
+1. oldal

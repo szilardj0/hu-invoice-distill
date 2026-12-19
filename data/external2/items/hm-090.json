@@ -1,0 +1,149 @@
+{
+  "id": "hm-090",
+  "source": "card",
+  "layout": "L25",
+  "category": "long",
+  "record_id": "rec-2000138",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2026/00623",
+    "invoice_type": "normal",
+    "issue_date": "2026-03-19",
+    "delivery_date": "2026-03-19",
+    "due_date": "2026-04-18",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Gulyás Pénzügyi Kft.",
+      "tax_number": "19938659-2-41",
+      "eu_vat_number": null,
+      "address": "1191 Budapest, Ipari park 70. 7/27.",
+      "bank_account": "10729966-04389107"
+    },
+    "buyer": {
+      "name": "Fülöp Könyvelő Kft.",
+      "tax_number": "12247035-2-08",
+      "eu_vat_number": null,
+      "address": "9024 Győr, Béke utca 57.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 632100,
+        "vat_rate": "27",
+        "net_amount": 1264200,
+        "vat_amount": 341334,
+        "gross_amount": 1605534
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 10,
+        "unit": "óra",
+        "unit_price_net": 31000,
+        "vat_rate": "27",
+        "net_amount": 310000,
+        "vat_amount": 83700,
+        "gross_amount": 393700
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 4410,
+        "vat_rate": "27",
+        "net_amount": 4410,
+        "vat_amount": 1191,
+        "gross_amount": 5601
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 242100,
+        "vat_rate": "27",
+        "net_amount": 242100,
+        "vat_amount": 65367,
+        "gross_amount": 307467
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 34200,
+        "vat_rate": "27",
+        "net_amount": 684000,
+        "vat_amount": 184680,
+        "gross_amount": 868680
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 6,
+        "unit": "db",
+        "unit_price_net": 87500,
+        "vat_rate": "27",
+        "net_amount": 525000,
+        "vat_amount": 141750,
+        "gross_amount": 666750
+      },
+      {
+        "description": "Bor 0,75 l",
+        "quantity": 2,
+        "unit": "üveg",
+        "unit_price_net": 4660,
+        "vat_rate": "27",
+        "net_amount": 9320,
+        "vat_amount": 2516,
+        "gross_amount": 11836
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 17700,
+        "vat_rate": "27",
+        "net_amount": 141600,
+        "vat_amount": 38232,
+        "gross_amount": 179832
+      },
+      {
+        "description": "Napilap",
+        "quantity": 56,
+        "unit": "db",
+        "unit_price_net": 374,
+        "vat_rate": "0",
+        "net_amount": 20944,
+        "vat_amount": 0,
+        "gross_amount": 20944
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 12,
+        "unit": "km",
+        "unit_price_net": 308,
+        "vat_rate": "27",
+        "net_amount": 3696,
+        "vat_amount": 998,
+        "gross_amount": 4694
+      }
+    ],
+    "total_net": 3205270,
+    "total_vat": 859768,
+    "total_gross": 4065038
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "f6e375c0b912a228"
+  },
+  "spot_check": false,
+  "excluded": false
+}

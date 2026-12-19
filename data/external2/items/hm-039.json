@@ -1,0 +1,129 @@
+{
+  "id": "hm-039",
+  "source": "card",
+  "layout": "L23",
+  "category": "long",
+  "record_id": "rec-2000071",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-BKS-2026-1805",
+    "invoice_type": "normal",
+    "issue_date": "2026-06-22",
+    "delivery_date": "2026-06-22",
+    "due_date": "2026-06-30",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Alföld Tetőfedő Bt.",
+      "tax_number": "38355204-2-41",
+      "eu_vat_number": "HU38355204",
+      "address": "1224 Budapest, Bajcsy-Zsilinszky út 50.",
+      "bank_account": "10836024-59929668-11256058"
+    },
+    "buyer": {
+      "name": "Oláh Nóra e.v.",
+      "tax_number": "82489151-2-41",
+      "eu_vat_number": "HU82489151",
+      "address": "1131 Budapest, Dózsa György út 58. 8/7.",
+      "bank_account": "11605386-43913818-82825781"
+    },
+    "line_items": [
+      {
+        "description": "Festés, mázolás",
+        "quantity": 10,
+        "unit": "m2",
+        "unit_price_net": 2940,
+        "vat_rate": "27",
+        "net_amount": 29400,
+        "vat_amount": 7938,
+        "gross_amount": 37338
+      },
+      {
+        "description": "Burkolás",
+        "quantity": 4,
+        "unit": "m2",
+        "unit_price_net": 10600,
+        "vat_rate": "27",
+        "net_amount": 42400,
+        "vat_amount": 11448,
+        "gross_amount": 53848
+      },
+      {
+        "description": "Kőműves munka",
+        "quantity": 4,
+        "unit": "óra",
+        "unit_price_net": 9890,
+        "vat_rate": "27",
+        "net_amount": 39560,
+        "vat_amount": 10681,
+        "gross_amount": 50241
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 2,
+        "unit": "db",
+        "unit_price_net": 2990,
+        "vat_rate": "27",
+        "net_amount": 5980,
+        "vat_amount": 1615,
+        "gross_amount": 7595
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": 1,
+        "unit": "zsák",
+        "unit_price_net": 3410,
+        "vat_rate": "27",
+        "net_amount": 3410,
+        "vat_amount": 921,
+        "gross_amount": 4331
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 6,
+        "unit": "óra",
+        "unit_price_net": 8080,
+        "vat_rate": "27",
+        "net_amount": 48480,
+        "vat_amount": 13090,
+        "gross_amount": 61570
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 6,
+        "unit": "nap",
+        "unit_price_net": 19500,
+        "vat_rate": "27",
+        "net_amount": 117000,
+        "vat_amount": 31590,
+        "gross_amount": 148590
+      },
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 4,
+        "unit": "alkalom",
+        "unit_price_net": 67500,
+        "vat_rate": "27",
+        "net_amount": 270000,
+        "vat_amount": 72900,
+        "gross_amount": 342900
+      }
+    ],
+    "total_net": 556230,
+    "total_vat": 150183,
+    "total_gross": 706413
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-project",
+    "kind": "docx",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": false,
+    "scan_params": null,
+    "label": "20c2dfc1a6599b86"
+  },
+  "spot_check": false,
+  "excluded": false
+}

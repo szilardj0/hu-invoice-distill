@@ -1,0 +1,109 @@
+{
+  "id": "hm-086",
+  "source": "card",
+  "layout": "L25",
+  "category": "domestic_normal",
+  "record_id": "rec-2000063",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "ABC/2025/5071",
+    "invoice_type": "normal",
+    "issue_date": "2025-09-27",
+    "delivery_date": "2025-09-24",
+    "due_date": "2025-10-05",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Lukács Balázs e.v.",
+      "tax_number": "75883340-2-22",
+      "eu_vat_number": null,
+      "address": "7623 Pécs, Deák Ferenc tér 154.",
+      "bank_account": "11673208-71048358"
+    },
+    "buyer": {
+      "name": "Szivárvány Fuvarozó és Szolgáltató Kft.",
+      "tax_number": "32843303-2-42",
+      "eu_vat_number": null,
+      "address": "1031 Budapest, Damjanich utca 105. 2/17.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Üzleti terv készítése",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 648000,
+        "vat_rate": "27",
+        "net_amount": 12960000,
+        "vat_amount": 3499200,
+        "gross_amount": 16459200
+      },
+      {
+        "description": "Jogi tanácsadás",
+        "quantity": 1,
+        "unit": "óra",
+        "unit_price_net": 53100,
+        "vat_rate": "27",
+        "net_amount": 53100,
+        "vat_amount": 14337,
+        "gross_amount": 67437
+      },
+      {
+        "description": "Könyvelési díj",
+        "quantity": 6,
+        "unit": "hó",
+        "unit_price_net": 101800,
+        "vat_rate": "27",
+        "net_amount": 610800,
+        "vat_amount": 164916,
+        "gross_amount": 775716
+      },
+      {
+        "description": "Bérszámfejtés",
+        "quantity": 1,
+        "unit": "fő",
+        "unit_price_net": 6030,
+        "vat_rate": "27",
+        "net_amount": 6030,
+        "vat_amount": 1628,
+        "gross_amount": 7658
+      },
+      {
+        "description": "Adóbevallás elkészítése",
+        "quantity": 3,
+        "unit": "db",
+        "unit_price_net": 37200,
+        "vat_rate": "27",
+        "net_amount": 111600,
+        "vat_amount": 30132,
+        "gross_amount": 141732
+      },
+      {
+        "description": "Pénzügyi tanácsadás",
+        "quantity": 8,
+        "unit": "óra",
+        "unit_price_net": 19800,
+        "vat_rate": "27",
+        "net_amount": 158400,
+        "vat_amount": 42768,
+        "gross_amount": 201168
+      }
+    ],
+    "total_net": 13899930,
+    "total_vat": 3752981,
+    "total_gross": 17652911
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-simple",
+    "kind": "xlsx",
+    "number_style": "space_comma",
+    "date_style": "dotted",
+    "scan": false,
+    "scan_params": null,
+    "label": "2ae4df50c843b930"
+  },
+  "spot_check": false,
+  "excluded": false
+}

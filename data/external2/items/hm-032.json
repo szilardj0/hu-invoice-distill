@@ -1,0 +1,101 @@
+{
+  "id": "hm-032",
+  "source": "card",
+  "layout": "L22",
+  "category": "domestic_normal",
+  "record_id": "rec-2000075",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "E-ABC-2025-2921",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-14",
+    "delivery_date": "2025-03-14",
+    "due_date": "2025-03-14",
+    "payment_method": "card",
+    "currency": "HUF",
+    "seller": {
+      "name": "Duna Informatikai és Szolgáltató Nyrt.",
+      "tax_number": "18444144-2-05",
+      "eu_vat_number": null,
+      "address": "3530 Miskolc, Szabadság tér 15. 3/22.",
+      "bank_account": "11722395-19674849"
+    },
+    "buyer": {
+      "name": "Galamb Tetőfedő Bt.",
+      "tax_number": "25803965-2-11",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Ady Endre utca 17. 8/13.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Monitor 27\"",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 66300,
+        "vat_rate": "27",
+        "net_amount": 530400,
+        "vat_amount": 143208,
+        "gross_amount": 673608
+      },
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 6,
+        "unit": "hó",
+        "unit_price_net": 21200,
+        "vat_rate": "5",
+        "net_amount": 127200,
+        "vat_amount": 6360,
+        "gross_amount": 133560
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 123200,
+        "vat_rate": "27",
+        "net_amount": 123200,
+        "vat_amount": 33264,
+        "gross_amount": 156464
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 13600,
+        "vat_rate": "27",
+        "net_amount": 13600,
+        "vat_amount": 3672,
+        "gross_amount": 17272
+      }
+    ],
+    "total_net": 794400,
+    "total_vat": 186504,
+    "total_gross": 980904
+  },
+  "checks": [
+    {
+      "step": 1,
+      "date": "2026-12-16",
+      "fingerprint": "e77781246068cbed"
+    }
+  ],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 1.1229622922427973,
+      "blur": 0.7965853797869091,
+      "noise": 0.06772252081064159,
+      "jpeg_quality": 41
+    },
+    "label": "ead1cc00c33a1891"
+  },
+  "spot_check": true,
+  "excluded": false
+}

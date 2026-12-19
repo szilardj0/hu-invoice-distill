@@ -1,0 +1,147 @@
+{
+  "id": "hm-036",
+  "source": "card",
+  "layout": "L22",
+  "category": "foreign_currency",
+  "record_id": "rec-2000133",
+  "notes": [
+    "Az áthárított adó forintban: 126 544 Ft (MNB árfolyam: 1 EUR = 406,58 Ft)"
+  ],
+  "invoice": {
+    "invoice_number": "MTX202500782",
+    "invoice_type": "normal",
+    "issue_date": "2025-03-05",
+    "delivery_date": "2025-02-28",
+    "due_date": "2025-04-19",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Kristály Trans Kft.",
+      "tax_number": "18726761-2-07",
+      "eu_vat_number": null,
+      "address": "8019 Székesfehérvár, Szabadság tér 102.",
+      "bank_account": "HU85120623887253564600000000"
+    },
+    "buyer": {
+      "name": "Orsós Zoltán e.v.",
+      "tax_number": "60664367-2-34",
+      "eu_vat_number": null,
+      "address": "8600 Siófok, Béke utca 118.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Futárszolgálat",
+        "quantity": 1,
+        "unit": "csomag",
+        "unit_price_net": 7.87,
+        "vat_rate": "27",
+        "net_amount": 7.87,
+        "vat_amount": 2.12,
+        "gross_amount": 9.99
+      },
+      {
+        "description": "Raktározás",
+        "quantity": 1,
+        "unit": "raklaphely",
+        "unit_price_net": 14.72,
+        "vat_rate": "27",
+        "net_amount": 14.72,
+        "vat_amount": 3.97,
+        "gross_amount": 18.69
+      },
+      {
+        "description": "Raklap",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 11.82,
+        "vat_rate": "27",
+        "net_amount": 94.56,
+        "vat_amount": 25.53,
+        "gross_amount": 120.09
+      },
+      {
+        "description": "Belföldi fuvardíj",
+        "quantity": 49,
+        "unit": "km",
+        "unit_price_net": 1.07,
+        "vat_rate": "27",
+        "net_amount": 52.43,
+        "vat_amount": 14.16,
+        "gross_amount": 66.59
+      },
+      {
+        "description": "Rakodási díj",
+        "quantity": 20,
+        "unit": "óra",
+        "unit_price_net": 21.65,
+        "vat_rate": "27",
+        "net_amount": 433,
+        "vat_amount": 116.91,
+        "gross_amount": 549.91
+      },
+      {
+        "description": "Kiszállítás",
+        "quantity": 12,
+        "unit": "alkalom",
+        "unit_price_net": 23.32,
+        "vat_rate": "27",
+        "net_amount": 279.84,
+        "vat_amount": 75.56,
+        "gross_amount": 355.4
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 1,
+        "unit": "hó",
+        "unit_price_net": 194.65,
+        "vat_rate": "27",
+        "net_amount": 194.65,
+        "vat_amount": 52.56,
+        "gross_amount": 247.21
+      },
+      {
+        "description": "Kávé",
+        "quantity": 93,
+        "unit": "db",
+        "unit_price_net": 2.38,
+        "vat_rate": "5",
+        "net_amount": 221.34,
+        "vat_amount": 11.07,
+        "gross_amount": 232.41
+      },
+      {
+        "description": "Irodaszer csomag",
+        "quantity": 2,
+        "unit": "csomag",
+        "unit_price_net": 17.34,
+        "vat_rate": "27",
+        "net_amount": 34.68,
+        "vat_amount": 9.36,
+        "gross_amount": 44.04
+      }
+    ],
+    "total_net": 1333.09,
+    "total_vat": 311.24,
+    "total_gross": 1644.33
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-docx-company",
+    "kind": "docx",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 300,
+      "angle": 1.1000726390625308,
+      "blur": 0.9939063856942632,
+      "noise": 0.10604167566437087,
+      "jpeg_quality": 65
+    },
+    "label": "af1b47268cf7b819"
+  },
+  "spot_check": false,
+  "excluded": false
+}

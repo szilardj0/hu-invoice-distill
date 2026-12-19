@@ -417,3 +417,119 @@ Short log of non-obvious choices and why, 2–3 lines each. Newest at the bottom
   test set unchanged within 0.1 point. So the constraint removes the invalid outputs and nothing
   else; the consistency gap is the VAT-percentage OCR problem above, not dates. The pre-registered
   numbers stay the headline; these are reported next to them as a post-hoc decoding change.
+- **OCR-noise feasibility gate (v2).** Rasterized the clean text of 100 seeded template-source
+  train rows (Consolas/Courier New/Arial/Times, 200-300 dpi, default scan profile) and read
+  them with real Tesseract (`scripts/ocr_feasibility.py`, `results/ocr_feasibility/report.json`).
+  Percent tokens: 279, none survived (loss 100%, gate 20%; Tesseract writes "272" for "27%").
+  Decimal-comma amounts: 144, 125 kept (loss 13.2%, gate 5%). Gate passed with the default
+  profile, so no `scan_profile` option was added.
+
+## 2026-12-16 — v2 training data built
+
+- **v2 splits (`make gen-data-v2`, `data/v2/`).** Same 9,000 train / 500 val records as v1; the
+  synthetic test set is v1's. Real OCR on 25% of rows: train 2,252 OCR rows kept and 29 dropped
+  (1.3%; Tesseract output under half the clean text, so the row kept its non-OCR version), val
+  121 kept and 2 dropped. Treatments in train: clean 5,061, OCR 2,252, synthetic noise 1,687.
+- **The letterhead family takes ~15% of rows** (train 1,323 of 9,000; val 74): a record's
+  template is drawn uniformly from the seen pool, which grew from 13 to 16 templates, so the
+  three new layouts get 3/16 of template-rendered rows and every other family a little less.
+  Accepted rather than down-weighted: the pool rule is the v1 rule, and changing the draw would
+  add a second knob to a recipe that should differ from v1 only in its data sources.
+- **Leakage check passed** (`make check-leakage DATA=configs/data_v2.yaml`): 0 shared records,
+  labels or near duplicates against the synthetic test set and external set 1; external set 2
+  is checked once it exists.
+
+## 2026-12-16 — external set 2 templates
+
+- **11 templates accepted** under the pre-registered rule (log: `templates_external2/README.md`).
+  Four of them load Bootstrap 3.3.7 from a CDN; with the user's approval the stylesheet came
+  from `twbs/bootstrap@v3.3.7` (size and git blob verified) and each of those templates carries
+  a local copy, so exports stay offline and use the templates' own styling.
+- **"Near copy" was read as set 1 read it** for `word4`/`excel3`: the same blocks in the same
+  places with the same distinctive features and table shape. Shared conventions (parties side by
+  side above the items, a letter's recipient left and details right) do not count; two close
+  calls (Kimai docx-company against Kimai DIN 5008, FlowPayroll against `tahirtaous`) are logged.
+- **Layout ids L21-L31** come from a new `first_layout` option (default 1, so set 1's cards keep
+  L01-L20); 198 cards at 18 per layout (11 x 18) give every layout the same number; the set-1 quotas are scaled by 0.99 (largest remainder: foreign_currency 24, domestic_normal 57).
+
+## 2026-12-16 — external set 2 built
+
+- **195 invoices from 11 new layouts (L21-L31)**, 106 scanned (54%). 198 cards were filled and
+  exported (109 OCR'd); the checker dropped 3 (`problems`): hm-059 and hm-062 (L24) and hm-080
+  (L25), all because the buyer's bank account is not printed by the template.
+- **L25 template fix (first build had dropped 11 of 18).** `kimai-xlsx-simple` put the buyer name
+  and address in adjacent cells of one row; the extractor joined them without a separator
+  ("Vevő: Tatranský Obchod s.r.o.Hlavná 18, ...") and clipped long names at the cell width, and
+  long item descriptions wrapped mid-word, so the checker could not find the values. The name
+  was present but glued or clipped, not left out. Fix before any model saw set 2: address on its
+  own row ("Vevő címe"), columns B/E/F widened (`scripts/adapt_external2_templates.py`, recorded in
+  the template's SOURCE.md); the 18 L25 cards were refilled with the same scan choice per card
+  and only hm-080 remains dropped (17 of 18 kept).
+  The one L25 spot-check item (hm-073) was re-read and re-reviewed on the new text. Set size
+  195, layouts 16-18 items each.
+- **Spot check by Claude (the user does no manual data work):** 40 random auto-accepted items
+  compared with their model input (OCR text for scanned ones): 0 labels changed, 0 excluded
+  (error rate 0/40). OCR damaged single values in several scanned items (e.g. hm-118 net
+  amount, hm-136 notes block, hm-152 a quantity, hm-178 a unit price); as in set 1 the label stays
+  the record.
+- **L26 date split** (`nirajrajgor-1`, pypdf splits a right-aligned date containing "11"): only
+  1 item was affected (hm-101, warning "2026. 06. 1"). Handled in the normal path: reviewed like a
+  spot-check item (the input reads every date) and kept. Two more warning items (hm-130, hm-197,
+  "value next to another label") got the same review and were kept, so the manifest counts 43
+  reviewed (40 random + 3 flagged), 0 label changes. No change to the shared extraction code.
+- **Leakage check passed** for `configs/data.yaml` and `configs/data_v2.yaml` with
+  `test_external2` included: 0 shared records, labels or near duplicates.
+
+## 2026-12-19 — v2 training data: pre-registered verdicts on external set 2
+
+Seven runs on `test_external2` (195 invoices, 11 layouts unseen by both students, 106 scanned):
+v1 arms `qwen3.5-2b_s<seed>_datefmt`, v2 runs `qwen3.5-2b_v2_s<seed>` (seeds 20261215-17) and the
+teacher `teacher_gptoss120b_v2`. No output on set 2 was looked at before all seven were scored.
+Numbers from `results/verdicts/v2.json` (`scripts/v2_verdict.py`); mean ± std over the 3 seeds.
+
+**Pre-registered verdicts (SPEC §8, fixed 2026-12-16):**
+- **Primary — Improvement shown.** Line-item F1, v2 minus v1 per matched seed: +0.050, +0.083,
+  +0.055 (mean +0.063 ± 0.018); every 95% lower bound is above 0 (0.030, 0.060, 0.032).
+- **Replication — shown for both arms.** Field-accuracy ratio to the teacher: v1 1.005 ± 0.006
+  (lowest lower bound 0.983), v2 1.025 ± 0.004 (lowest lower bound 1.005); threshold 0.95.
+
+**Absolute numbers on set 2** (generated from `results/verdicts/v2.json`, key `absolute`):
+
+| | JSON valid | field acc. | line-item F1 | fully correct | consistency | hallucination | item VAT-rate acc. |
+|---|---|---|---|---|---|---|---|
+| v1 (3 seeds) | 1.000 ± 0.000 | 0.894 ± 0.005 | 0.853 ± 0.014 | 0.291 ± 0.019 | 0.532 ± 0.026 | 0.071 ± 0.005 | 0.852 ± 0.018 |
+| v2 (3 seeds) | 0.998 ± 0.003 | 0.912 ± 0.004 | 0.915 ± 0.004 | 0.391 ± 0.016 | 0.841 ± 0.036 | 0.046 ± 0.003 | 0.933 ± 0.006 |
+| teacher (1 run) | 0.974 | 0.890 | 0.901 | 0.256 | 0.728 | 0.052 | 0.872 |
+
+**Secondary.** The gain is in the scanned half: scanned line-item F1 0.744 → 0.854, scanned
+consistency 0.280 → 0.755, scanned fully correct 0.041 → 0.195; on clean PDFs the arms are close
+(line-item F1 0.986 → 0.992). Targeted secondaries (`secondary.targeted` in `v2.json`; counts from
+`results/error_analysis/` for all seven runs, exact, not sampled):
+
+| set 2 | item VAT-rate acc. (all / scanned) | line VAT-rate mismatches (of 640 / 363 scanned lines) | "%" read as exemption code (invoices) | seller/buyer swaps (all / pdf / scanned) |
+|---|---|---|---|---|
+| v1 (3 seeds) | 0.852 ± 0.018 / 0.738 ± 0.031 | 95.0 ± 11.3 / 95.0 ± 11.3 | 11.7 ± 8.0 | 30.3 ± 3.2 / 11.7 ± 2.5 / 18.7 ± 1.5 |
+| v2 (3 seeds) | 0.933 ± 0.006 / 0.882 ± 0.011 | 43.0 ± 4.0 / 43.0 ± 4.0 | 0.0 ± 0.0 | 37.7 ± 1.5 / 14.7 ± 1.5 / 23.0 ± 1.0 |
+| teacher (1 run) | 0.872 / 0.782 | 82 / 79 | 1 | 31 / 10 / 21 |
+
+All line VAT-rate mismatches are on scanned invoices (0 on PDFs for both students). Real-OCR
+training roughly halved them and removed the "VAT percentage read as an exemption code" failure it
+was built for (v1 seeds: 20, 11 and 4 invoices; v2: 0 in all three). **Seller/buyer swaps rose in
+every v2 seed** (v1 29, 28, 34; v2 38, 39, 36), on PDFs and on scanned invoices alike: the
+label-less letterhead layouts did not fix party roles and may have made them worse, and v2 now
+swaps more often than the teacher (31). This is the main open weakness.
+JSON validity: v2 produced one schema-invalid output (seed 20261217), v1 none.
+Synthetic test (regression check): v2 minus v1 line-item F1 −0.0006 ± 0.0006, field accuracy
++0.001 ± 0.002 — no meaningful regression.
+
+**Post hoc (not pre-registered, set 1 is the set the v2 data choices were made after):** on
+`test_handmade` v2 minus v1 line-item F1 +0.041 ± 0.015, field accuracy +0.012 ± 0.008.
+
+**Caveat on "students beat the teacher".** The ratios above 1 compare greedy students with one
+T=1 teacher run that also has 5 schema-invalid outputs on set 2; the replication rule asks only
+for ≥ 0.95, and the claim to report is "matches the teacher", not "beats it". Leakage checks for
+set 2 passed for both training sets (0 shared records, labels or near duplicates).
+
+**Val sanity (Task 5, not used for choices):** v2 on v1 val field accuracy 0.9997, line-item F1
+0.9986 (v1: 0.9998 / 0.9991); on v2 val (with OCR rows) 0.9955 / 0.9949. The v2 val run uses a
+copy named `val_v2.jsonl` because outputs are keyed by the data file's stem.

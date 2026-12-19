@@ -1,0 +1,115 @@
+{
+  "id": "hm-169",
+  "source": "card",
+  "layout": "L30",
+  "category": "domestic_normal",
+  "record_id": "rec-2000038",
+  "notes": [],
+  "invoice": {
+    "invoice_number": "SZ-2026/01951",
+    "invoice_type": "normal",
+    "issue_date": "2026-10-02",
+    "delivery_date": "2026-10-01",
+    "due_date": "2026-10-17",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Zöldmező Generálkivitelező Kft.",
+      "tax_number": "38268261-2-11",
+      "eu_vat_number": null,
+      "address": "2800 Tatabánya, Rózsa utca 57.",
+      "bank_account": "10429446-13372484-34260546"
+    },
+    "buyer": {
+      "name": "Szivárvány Web Bt.",
+      "tax_number": "26404514-2-42",
+      "eu_vat_number": "HU26404514",
+      "address": "1065 Budapest, Liget sor 130.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Kőműves munka",
+        "quantity": 1.5,
+        "unit": "óra",
+        "unit_price_net": 9240,
+        "vat_rate": "27",
+        "net_amount": 13860,
+        "vat_amount": 3742,
+        "gross_amount": 17602
+      },
+      {
+        "description": "Állványbérlés",
+        "quantity": 5,
+        "unit": "nap",
+        "unit_price_net": 21500,
+        "vat_rate": "27",
+        "net_amount": 107500,
+        "vat_amount": 29025,
+        "gross_amount": 136525
+      },
+      {
+        "description": "Villanyszerelési munka",
+        "quantity": 7.5,
+        "unit": "óra",
+        "unit_price_net": 10000,
+        "vat_rate": "27",
+        "net_amount": 75000,
+        "vat_amount": 20250,
+        "gross_amount": 95250
+      },
+      {
+        "description": "Gipszkarton lap",
+        "quantity": 10,
+        "unit": "db",
+        "unit_price_net": 2850,
+        "vat_rate": "27",
+        "net_amount": 28500,
+        "vat_amount": 7695,
+        "gross_amount": 36195
+      },
+      {
+        "description": "Konténeres sittszállítás",
+        "quantity": 20,
+        "unit": "alkalom",
+        "unit_price_net": 56600,
+        "vat_rate": "27",
+        "net_amount": 1132000,
+        "vat_amount": 305640,
+        "gross_amount": 1437640
+      },
+      {
+        "description": "Cement 25 kg",
+        "quantity": 5,
+        "unit": "zsák",
+        "unit_price_net": 3340,
+        "vat_rate": "27",
+        "net_amount": 16700,
+        "vat_amount": 4509,
+        "gross_amount": 21209
+      }
+    ],
+    "total_net": 1373560,
+    "total_vat": 370861,
+    "total_gross": 1744421
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "flowpayroll",
+    "kind": "html",
+    "number_style": "dot_comma",
+    "date_style": "spaced",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": 1.4224785821173636,
+      "blur": 0.8750836038816416,
+      "noise": 0.08821352229583558,
+      "jpeg_quality": 40
+    },
+    "label": "b086a01e9c689b4a"
+  },
+  "spot_check": false,
+  "excluded": false
+}

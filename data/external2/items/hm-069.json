@@ -1,0 +1,77 @@
+{
+  "id": "hm-069",
+  "source": "card",
+  "layout": "L24",
+  "category": "foreign_buyer",
+  "record_id": "rec-2000280",
+  "notes": [
+    "A teljesítés helye harmadik ország."
+  ],
+  "invoice": {
+    "invoice_number": "2026-000129",
+    "invoice_type": "normal",
+    "issue_date": "2026-09-05",
+    "delivery_date": "2026-09-05",
+    "due_date": "2026-10-05",
+    "payment_method": "bank_transfer",
+    "currency": "EUR",
+    "seller": {
+      "name": "Veres és Társa Bt.",
+      "tax_number": "16940369-2-06",
+      "eu_vat_number": null,
+      "address": "6723 Szeged, Ipari park 129.",
+      "bank_account": "HU80117015477007431000000000"
+    },
+    "buyer": {
+      "name": "Thamesford Components Ltd",
+      "tax_number": null,
+      "eu_vat_number": null,
+      "address": "14 Riverside Way, Reading RG1 8AA, Egyesült Királyság",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Gépbeüzemelés külföldön",
+        "quantity": 4,
+        "unit": "alkalom",
+        "unit_price_net": 2788.85,
+        "vat_rate": "HO",
+        "net_amount": 11155.4,
+        "vat_amount": 0,
+        "gross_amount": 11155.4
+      },
+      {
+        "description": "Szerelési munka a helyszínen",
+        "quantity": 10,
+        "unit": "óra",
+        "unit_price_net": 30.69,
+        "vat_rate": "HO",
+        "net_amount": 306.9,
+        "vat_amount": 0,
+        "gross_amount": 306.9
+      }
+    ],
+    "total_net": 11462.3,
+    "total_vat": 0,
+    "total_gross": 11462.3
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "kimai-xlsx-letter",
+    "kind": "xlsx",
+    "number_style": "plain_dot",
+    "date_style": "iso",
+    "scan": true,
+    "scan_params": {
+      "dpi": 250,
+      "angle": -1.2758292406571023,
+      "blur": 0.758255335870837,
+      "noise": 0.060251638805855406,
+      "jpeg_quality": 68
+    },
+    "label": "65f7b83e4eb8dea3"
+  },
+  "spot_check": false,
+  "excluded": false
+}

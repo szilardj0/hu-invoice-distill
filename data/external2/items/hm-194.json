@@ -1,0 +1,157 @@
+{
+  "id": "hm-194",
+  "source": "card",
+  "layout": "L31",
+  "category": "long",
+  "record_id": "rec-2000161",
+  "notes": [
+    "Alanyi adómentes."
+  ],
+  "invoice": {
+    "invoice_number": "SZ-2024/03461",
+    "invoice_type": "normal",
+    "issue_date": "2024-07-09",
+    "delivery_date": "2024-07-07",
+    "due_date": "2024-08-23",
+    "payment_method": "bank_transfer",
+    "currency": "HUF",
+    "seller": {
+      "name": "Zöldmező Szoftver Kft.",
+      "tax_number": "34504736-1-03",
+      "eu_vat_number": null,
+      "address": "6001 Kecskemét, Zrínyi Miklós utca 58.",
+      "bank_account": "11448893-97008362-30330431"
+    },
+    "buyer": {
+      "name": "Dráva Pénzügyi Bt.",
+      "tax_number": "15802042-2-43",
+      "eu_vat_number": null,
+      "address": "1109 Budapest, Madách Imre utca 60.",
+      "bank_account": null
+    },
+    "line_items": [
+      {
+        "description": "Internet-hozzáférés",
+        "quantity": 10,
+        "unit": "hó",
+        "unit_price_net": 30100,
+        "vat_rate": "AAM",
+        "net_amount": 301000,
+        "vat_amount": 0,
+        "gross_amount": 301000
+      },
+      {
+        "description": "Hálózati switch",
+        "quantity": 1,
+        "unit": "db",
+        "unit_price_net": 142700,
+        "vat_rate": "AAM",
+        "net_amount": 142700,
+        "vat_amount": 0,
+        "gross_amount": 142700
+      },
+      {
+        "description": "Irodai szoftverlicenc",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 126800,
+        "vat_rate": "AAM",
+        "net_amount": 2536000,
+        "vat_amount": 0,
+        "gross_amount": 2536000
+      },
+      {
+        "description": "Rendszerüzemeltetés",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 400800,
+        "vat_rate": "AAM",
+        "net_amount": 801600,
+        "vat_amount": 0,
+        "gross_amount": 801600
+      },
+      {
+        "description": "Szoftverfejlesztés",
+        "quantity": 3.25,
+        "unit": "óra",
+        "unit_price_net": 14900,
+        "vat_rate": "AAM",
+        "net_amount": 48425,
+        "vat_amount": 0,
+        "gross_amount": 48425
+      },
+      {
+        "description": "Webtárhely-szolgáltatás",
+        "quantity": 8,
+        "unit": "hó",
+        "unit_price_net": 14900,
+        "vat_rate": "AAM",
+        "net_amount": 119200,
+        "vat_amount": 0,
+        "gross_amount": 119200
+      },
+      {
+        "description": "Adatmentés felhőben",
+        "quantity": 2,
+        "unit": "hó",
+        "unit_price_net": 59400,
+        "vat_rate": "AAM",
+        "net_amount": 118800,
+        "vat_amount": 0,
+        "gross_amount": 118800
+      },
+      {
+        "description": "Informatikai tanácsadás",
+        "quantity": 2,
+        "unit": "óra",
+        "unit_price_net": 28200,
+        "vat_rate": "AAM",
+        "net_amount": 56400,
+        "vat_amount": 0,
+        "gross_amount": 56400
+      },
+      {
+        "description": "Monitor 27\"",
+        "quantity": 20,
+        "unit": "db",
+        "unit_price_net": 136600,
+        "vat_rate": "AAM",
+        "net_amount": 2732000,
+        "vat_amount": 0,
+        "gross_amount": 2732000
+      },
+      {
+        "description": "Laptop",
+        "quantity": 8,
+        "unit": "db",
+        "unit_price_net": 349200,
+        "vat_rate": "AAM",
+        "net_amount": 2793600,
+        "vat_amount": 0,
+        "gross_amount": 2793600
+      }
+    ],
+    "total_net": 9649725,
+    "total_vat": 0,
+    "total_gross": 9649725
+  },
+  "checks": [],
+  "comment": "",
+  "auto": {
+    "template": "vinay20045",
+    "kind": "html",
+    "number_style": "plain_comma",
+    "date_style": "long",
+    "scan": true,
+    "scan_params": {
+      "dpi": 200,
+      "angle": -0.3983845879620884,
+      "blur": 0.3892951368855163,
+      "noise": 0.05556084388986415,
+      "jpeg_quality": 41
+    },
+    "label": "8292fb3ca303fc7b"
+  },
+  "spot_check": false,
+  "excluded": false
+}

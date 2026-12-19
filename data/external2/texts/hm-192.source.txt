@@ -1,0 +1,26 @@
+Vevő
+Carpatica Comerț S.R.L.
+Strada Memorandumului 9,
+400114 Cluj-Napoca, Románia
+Közösségi adószám: RO44368023
+Pintér és Társa Bt.
+5000 Szolnok,
+Batthyány utca 36.
+Adószám: 31352059-2-16
+Közösségi adószám: HU31352059
+Bankszámla: HU65117621335087756610514458
+SZÁMLA
+Kelt: 2024. november 10.
+Teljesítés: 2024. november 5.
+Fizetési határidő: 2024. december 10.
+Számlaszám: INV-2024-2193
+Ssz. Megnevezés Egységár Menny. Nettó
+1 Szoftverfejlesztési szolgáltatás ÁFA EUFAD37: 0 · bruttó: 121,35 40,45 3 óra 121,35
+Fizetési mód :Banki átutalás
+
+Nettó
+összesen(+) :121,35
+ÁFA(+) :0
+
+FIZETENDŐ(=) :121,35 EUR
+Fordított adózás (Áfa tv. 37. §), az adót a szolgáltatás igénybevevője fizeti.
