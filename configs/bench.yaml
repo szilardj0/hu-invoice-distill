@@ -1,0 +1,24 @@
+# Phase 7 benchmarks (SPEC §9; design: docs/superpowers/specs/2026-12-22-phase7-benchmarks-design.md).
+seed: 20261222
+data: data/external2/test_external2.jsonl
+# CPU and teacher runs use the same seeded subset of the set; GPU runs use every item.
+subset_n: 50
+# Warm-up requests come from another set, so the server's prompt cache never holds a timed item.
+warmup_data: data/val/val.jsonl
+warmup_n: 4
+# Teacher: its full set-2 run gives the token counts for the cost; prices are the config's
+# billed_price (Groq list price recorded 2026-12-12).
+teacher_config: configs/teacher/extract_groq.yaml
+teacher_run: teacher_gptoss120b_v2
+# Assumed rental price of the GPU class the student was measured on (RTX 3060 12 GB), looked up
+# 2026-12-22. The main figure is the higher listing (conservative for the student); the low
+# figure is the market median.
+gpu_rental:
+  gpu: RTX 3060 12GB
+  usd_per_hour: "0.17"
+  usd_per_hour_low: "0.062"
+  source: https://gpuperhour.com/rent/rtx-3060 (Vast.ai from $0.17/h)
+  source_low: https://computeprices.com/providers/vast/gpus/rtx-3060 (Vast.ai $0.062/h)
+  date: "2026-12-22"
+# CPU energy has no meter here: bounded by the processor's TDP (Intel i7-7700: 65 W).
+cpu_tdp_w: 65

@@ -24,7 +24,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis bench-variants bench report
 
 help:  ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -132,8 +132,14 @@ compare:  ## Paired comparison with bootstrap intervals (BASE=<run> CAND=<run> S
 error-analysis:  ## Categorize a run's failures (RUN=<run_id> [SET=test_handmade] [SAMPLE=50])
 	$(UVRUN) python scripts/error_analysis.py --run $(RUN) --set $(or $(SET),test_handmade) $(if $(SAMPLE),--sample $(SAMPLE))
 
-bench:  ## Latency / throughput / cost benchmarks
-	$(call not_implemented,Phase 7)
+bench-variants:  ## Q4_K_M and no-JSON-schema serving variants of the v2 runs (CPU, ~10 min)
+	for s in 20261215 20261216 20261217; do \
+	  $(UVRUN) python scripts/bench_variants.py q4km --run-id qwen3.5-2b_v2_s$$s && \
+	  $(UVRUN) python scripts/bench_variants.py nojson --run-id qwen3.5-2b_v2_s$$s || exit 1; \
+	done
+
+bench:  ## Latency / throughput / CPU / cost benchmarks into results/bench/ ([STEPS="gpu cpu teacher accuracy summary"]; GPU + CPU, ~hours, ~$0.08 API)
+	STEPS="$(or $(STEPS),gpu cpu teacher accuracy summary)" bash scripts/bench.sh
 
 report:  ## Regenerate README tables and charts from results/
 	$(call not_implemented,Phase 9)
