@@ -14,6 +14,7 @@ import contextlib
 import hashlib
 import json
 import platform
+import statistics
 import subprocess
 import tempfile
 import threading
@@ -238,6 +239,93 @@ def _load(out_dir: Path, label: str) -> dict[str, Any]:
     return data
 
 
+ABLATION_METRICS = ("json_validity", "field_accuracy", "line_items_f1", "fully_correct")
+
+
+def _mean_std(values: list[float]) -> dict[str, float | None]:
+    if not values:
+        return {"mean": None, "std": None}
+    std = statistics.stdev(values) if len(values) > 1 else None
+    return {"mean": statistics.fmean(values), "std": std}
+
+
+def ablations(bench: dict[str, Any], results: Path) -> dict[str, Any]:
+    """Variant minus shipped run per seed (paired bootstrap files of `make compare`), mean ± std."""
+    spec = bench.get("ablation") or {}
+    out: dict[str, Any] = {}
+    for variant in spec.get("variants", []):
+        for set_name in spec.get("sets", []):
+            per_seed: list[dict[str, Any]] = []
+            for run in spec.get("runs", []):
+                path = results / "comparisons" / f"{run}_{variant}__vs__{run}__{set_name}.json"
+                if not path.exists():
+                    continue
+                cmp = json.loads(path.read_text(encoding="utf-8"))
+                cell = {m: cmp["difference"][m] for m in ABLATION_METRICS}
+                cand = cmp["b"]
+                per_seed.append(
+                    {
+                        "run": run,
+                        "difference": cell,
+                        "variant_field_accuracy": cand.get("field_accuracy"),
+                        "file": path.as_posix(),
+                    }
+                )
+            out[f"{variant}/{set_name}"] = {
+                "seeds": len(per_seed),
+                "difference_mean_std": {
+                    m: _mean_std([p["difference"][m]["estimate"] for p in per_seed])
+                    for m in ABLATION_METRICS
+                },
+                "per_seed": per_seed,
+            }
+    return out
+
+
+def _fmt(value: float | None, digits: int = 3) -> str:
+    return "n/a" if value is None else f"{value:.{digits}f}"
+
+
+def render_markdown(summary: dict[str, Any]) -> str:
+    """The summary's tables as markdown (for docs/decisions.md and the README)."""
+    lines = [
+        "| run | items | concurrency | throughput /s | p50 s | p95 s | p50 s (50) | p95 s (50) |"
+    ]
+    lines.append("|---|---|---|---|---|---|---|---|")
+    for label, r in summary["runs"].items():
+        lines.append(
+            f"| {label} | {r['n']} | {r['concurrency']} | {_fmt(r['throughput_per_s'])} | "
+            f"{_fmt(r['p50_s'], 2)} | {_fmt(r['p95_s'], 2)} | {_fmt(r['subset_p50_s'], 2)} | "
+            f"{_fmt(r['subset_p95_s'], 2)} |"
+        )
+    t, st = summary["teacher"], summary["student"]
+    lines += [
+        "",
+        "| cost per 1,000 invoices | USD |",
+        "|---|---|",
+        f"| teacher (API list price) | {_fmt(t['usd_per_1k'], 4)} |",
+        f"| student, rented GPU at ${st['gpu_rental']['usd_per_hour']}/h | "
+        f"{_fmt(st['usd_per_1k'], 4)} |",
+        f"| student, rented GPU at ${st['gpu_rental']['usd_per_hour_low']}/h | "
+        f"{_fmt(st['usd_per_1k_low_price'], 4)} |",
+    ]
+    abl = summary.get("ablations") or {}
+    if abl:
+        lines += [
+            "",
+            "| variant / set | seeds | Δ JSON valid | Δ field acc. | Δ line-item F1 "
+            "| Δ fully correct |",
+        ]
+        lines.append("|---|---|---|---|---|---|")
+        for key, a in abl.items():
+            d = a["difference_mean_std"]
+            cells = " | ".join(
+                f"{_fmt(d[m]['mean'], 4)} ± {_fmt(d[m]['std'], 4)}" for m in ABLATION_METRICS
+            )
+            lines.append(f"| {key} | {a['seeds']} | {cells} |")
+    return "\n".join(lines) + "\n"
+
+
 @app.command()
 def summary(
     config: Annotated[Path, typer.Option(help="Benchmark config.")] = Path("configs/bench.yaml"),
@@ -346,8 +434,11 @@ def summary(
             },
             "criteria": criteria,
             "runs": table,
+            "ablations": ablations(bench, results),
         },
     )
+    written = json.loads((out_dir / "summary.json").read_text(encoding="utf-8"))
+    (out_dir / "summary.md").write_text(render_markdown(written), encoding="utf-8", newline="\n")
     typer.echo(json.dumps(criteria, indent=1, default=str)[:2000])
 
 

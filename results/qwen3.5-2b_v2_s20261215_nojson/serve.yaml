@@ -12,7 +12,7 @@ params:
   chat_template_kwargs:
     enable_thinking: false
 structured_output: false
-date_format: true
+date_format: false
 billed_price:
   input: 0
   output: 0

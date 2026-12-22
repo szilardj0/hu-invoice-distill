@@ -107,7 +107,9 @@ def nojson(
     """Serve the run's own GGUF without the JSON-schema constraint (same alias as the run)."""
     del config, seed
     variant = f"{run_id}_nojson"
-    serve = variant_serve(_base(results, run_id), variant, run_id, structured_output=False)
+    serve = variant_serve(
+        _base(results, run_id), variant, run_id, structured_output=False, date_format=False
+    )
     _write_serve(
         results / variant / "serve.yaml",
         f"# {run_id} without JSON-schema-constrained decoding (scripts/bench_variants.py nojson);\n"

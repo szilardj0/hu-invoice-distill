@@ -1,0 +1,562 @@
+{
+  "label": "cpu_q4km_c1",
+  "backend": "llama.cpp CPU only (-dev none -ngl 0 -t 4), q4km",
+  "model_config": "results/qwen3.5-2b_v2_s20261215_q4km/serve.yaml",
+  "model_config_sha256": "3c1152da847a3f6f9f5c540d899e4df6bd2549c9f35f37e6b9cceba63ccdc5a6",
+  "model": "qwen3.5-2b_v2_s20261215_q4km",
+  "cache_salt": "gguf=8eb771e977a18e47b4ebfb6efc780eefaece4c3be56cac339e558a55443fef54 server_args=",
+  "structured_output": true,
+  "prompt_version": "extract-v2",
+  "data": "data/external2/test_external2.jsonl",
+  "data_sha256": "004105e17f60f6fc59e5902dc325c0b258cafe2e92254cb1d58eebc73cf27dec",
+  "seed": 20261222,
+  "concurrency": 1,
+  "subset_only": true,
+  "n": 50,
+  "wall_s": 1705.712,
+  "throughput_per_s": 0.02931327820207977,
+  "latency": {
+    "n": 50,
+    "mean_s": 34.114184,
+    "p50_s": 29.057000000000002,
+    "p95_s": 64.180055,
+    "max_s": 69.028
+  },
+  "latency_subset": {
+    "n": 50,
+    "mean_s": 34.114184,
+    "p50_s": 29.057000000000002,
+    "p95_s": 64.180055,
+    "max_s": 69.028
+  },
+  "mean_prompt_tokens": 1467.08,
+  "mean_completion_tokens": 523.44,
+  "completion_tokens_per_s": 15.343742342096636,
+  "accuracy": {
+    "n": 50,
+    "json_validity": 1.0,
+    "field_accuracy": 0.893,
+    "line_items_f1": 0.9289,
+    "fully_correct": 0.32
+  },
+  "accuracy_subset": {
+    "n": 50,
+    "json_validity": 1.0,
+    "field_accuracy": 0.893,
+    "line_items_f1": 0.9289,
+    "fully_correct": 0.32
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26100-SP0",
+    "cpu": "Intel(R) Core(TM) i7-7700 CPU @ 3.60GHz",
+    "cpu_cores": "4",
+    "cpu_threads": "8",
+    "ram_gb": 31.9,
+    "gpu": "NVIDIA GeForce RTX 3060, 12288 MiB, 621.47"
+  },
+  "time": "2026-12-22T23:44:48",
+  "subset_ids": [
+    "hm-004",
+    "hm-014",
+    "hm-021",
+    "hm-022",
+    "hm-028",
+    "hm-031",
+    "hm-033",
+    "hm-036",
+    "hm-037",
+    "hm-039",
+    "hm-040",
+    "hm-043",
+    "hm-044",
+    "hm-049",
+    "hm-051",
+    "hm-055",
+    "hm-057",
+    "hm-058",
+    "hm-063",
+    "hm-065",
+    "hm-068",
+    "hm-090",
+    "hm-093",
+    "hm-095",
+    "hm-097",
+    "hm-103",
+    "hm-105",
+    "hm-117",
+    "hm-118",
+    "hm-120",
+    "hm-125",
+    "hm-127",
+    "hm-131",
+    "hm-133",
+    "hm-134",
+    "hm-142",
+    "hm-145",
+    "hm-146",
+    "hm-147",
+    "hm-157",
+    "hm-160",
+    "hm-170",
+    "hm-178",
+    "hm-182",
+    "hm-188",
+    "hm-189",
+    "hm-191",
+    "hm-192",
+    "hm-195",
+    "hm-197"
+  ],
+  "requests": [
+    {
+      "id": "hm-004",
+      "latency_s": 64.451,
+      "prompt_tokens": 1799,
+      "completion_tokens": 991,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-DTK-2026-7567\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-07-31\", \"delivery_date\": \"2026-07-31\", \"due_date\": \"2026-09-29\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Fekete és Társa Kft.\", \"tax_number\": \"16037182-2-06\", \"eu_vat_number\": null, \"address\": \"6720 Szeged, Fő utca 99.\", \"bank_account\": \"10929348-17136703\"}, \"buyer\": {\"name\": \"Pintér és Társa Kft.\", \"tax_number\": \"34295524-2-07\", \"eu_vat_number\": null, \"address\": \"2400 Dunaújváros, Széchenyi tér 99.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Irodai szoftverlicenc\", \"quantity\": 1, \"unit\": \"db\", \"unit_price_net\": 35000, \"vat_rate\": \"27\", \"net_amount\": 35000, \"vat_amount\": 9450, \"gross_amount\": 44450}, {\"description\": \"Webtárhely-szolgáltatás\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 25500, \"vat_rate\": \"27\", \"net_amount\": 25500, \"vat_amount\": 6885, \"gross_amount\": 32385}, {\"description\": \"Adatmentés felhőben\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 21400, \"vat_rate\": \"27\", \"net_amount\": 21400, \"vat_amount\": 5778, \"gross_amount\": 27178}, {\"description\": \"Internet-hozzáférés\", \"quantity\": 5, \"unit\": \"hó\", \"unit_price_net\": 19000, \"vat_rate\": \"5\", \"net_amount\": 95000, \"vat_amount\": 4750, \"gross_amount\": 99750}, {\"description\": \"Kávé\", \"quantity\": 3, \"unit\": \"db\", \"unit_price_net\": 304900, \"vat_rate\": \"27\", \"net_amount\": 914700, \"vat_amount\": 246969, \"gross_amount\": 1161669}, {\"description\": \"Hálózati switch\", \"quantity\": 20, \"unit\": \"db\", \"unit_price_net\": 101600, \"vat_rate\": \"27\", \"net_amount\": 2032000, \"vat_amount\": 548640, \"gross_amount\": 2580640}, {\"description\": \"Szenvedélytesztés\", \"quantity\": 1, \"unit\": \"óra\", \"unit_price_net\": 17100, \"vat_rate\": \"27\", \"net_amount\": 17100, \"vat_amount\": 4617, \"gross_amount\": 21717}, {\"description\": \"Informatikai csadár\", \"quantity\": 3, \"unit\": \"óra\", \"unit_price_net\": 33400, \"vat_rate\": \"27\", \"net_amount\": 100200, \"vat_amount\": 27054, \"gross_amount\": 127254}, {\"description\": \"Ipari gépek\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 126500, \"vat_rate\": \"27\", \"net_amount\": 253000, \"vat_amount\": 68310, \"gross_amount\": 321310}], \"total_net\": 3493900, \"total_vat\": 922453, \"total_gross\": 4416353}"
+    },
+    {
+      "id": "hm-014",
+      "latency_s": 40.3722,
+      "prompt_tokens": 1577,
+      "completion_tokens": 622,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2026/07363\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-06-19\", \"delivery_date\": \"2026-06-17\", \"due_date\": \"2026-07-19\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Magyar és Társa Kft.\", \"tax_number\": \"17933775-2-08\", \"eu_vat_number\": null, \"address\": \"9400 Sopron, Jókai Mór utca 23. 1/14.\", \"bank_account\": \"HU82108052918459605700000000\"}, \"buyer\": {\"name\": \"Balog Pénzügyi Kft.\", \"tax_number\": \"28691196-2-15\", \"eu_vat_number\": \"HU28691196\", \"address\": \"4400 Nyíregyháza, Deák Ferenc tér 66.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Kerámia burkolólap\", \"quantity\": 3, \"unit\": \"m2\", \"unit_price_net\": 21900, \"vat_rate\": \"27\", \"net_amount\": 65700, \"vat_amount\": 17739, \"gross_amount\": 83439}, {\"description\": \"Gipszkarton lap\", \"quantity\": 12, \"unit\": \"db\", \"unit_price_net\": 4040, \"vat_rate\": \"27\", \"net_amount\": 48480, \"vat_amount\": 13090, \"gross_amount\": 61570}, {\"description\": \"Festés, mázolás\", \"quantity\": 2, \"unit\": \"m2\", \"unit_price_net\": 2630, \"vat_rate\": \"FAD\", \"net_amount\": 5260, \"vat_amount\": 0, \"gross_amount\": 5260}, {\"description\": \"Konténeres sittszállítás\", \"quantity\": 6, \"unit\": \"alkalom\", \"unit_price_net\": 41100, \"vat_rate\": \"27\", \"net_amount\": 246600, \"vat_amount\": 66582, \"gross_amount\": 313182}], \"total_net\": 366040, \"total_vat\": 97411, \"total_gross\": 463451}"
+    },
+    {
+      "id": "hm-021",
+      "latency_s": 24.076,
+      "prompt_tokens": 1371,
+      "completion_tokens": 364,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-PRM-2026-5052\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-09-04\", \"delivery_date\": \"2026-09-04\", \"due_date\": \"2026-09-12\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Rába Fuvarozó Kft.\", \"tax_number\": \"11033121-2-06\", \"eu_vat_number\": null, \"address\": \"9023 Győr, Damjanich utca 69.\", \"bank_account\": \"10949425-44484433-31964681\"}, \"buyer\": {\"name\": \"Pilis Fuvarozó Zrt.\", \"tax_number\": \"14247220-2-08\", \"eu_vat_number\": null, \"address\": \"6720 Szeged, Rózsa utca 158.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Raklap\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 4610, \"vat_rate\": \"27\", \"net_amount\": 9220, \"vat_amount\": 2489, \"gross_amount\": 11709}], \"total_net\": 9220, \"total_vat\": 2489, \"total_gross\": 11709}"
+    },
+    {
+      "id": "hm-022",
+      "latency_s": 24.9656,
+      "prompt_tokens": 1403,
+      "completion_tokens": 379,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"ABC/2024/7742\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-03-31\", \"delivery_date\": \"2024-03-30\", \"due_date\": \"2024-03-31\", \"payment_method\": \"card\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Csillag Trans Kft.\", \"tax_number\": \"35657820-2-13\", \"eu_vat_number\": \"HU35657820\", \"address\": \"2030 Érd, Táncsics Mihály utca 124. 2/19.\", \"bank_account\": \"16264867-50360639\"}, \"buyer\": {\"name\": \"Nordlicht Medien GmbH\", \"tax_number\": null, \"eu_vat_number\": \"DE432367053\", \"address\": \"Speicherstraße 21, 20457 Hamburg, Németország\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Új személygépkocsi\", \"quantity\": 1, \"unit\": \"db\", \"unit_price_net\": 10227200, \"vat_rate\": \"KBAUK\", \"net_amount\": 10227200, \"vat_amount\": 0, \"gross_amount\": 10227200}], \"total_net\": 10227200, \"total_vat\": 0, \"total_gross\": 10227200}"
+    },
+    {
+      "id": "hm-028",
+      "latency_s": 23.8289,
+      "prompt_tokens": 1365,
+      "completion_tokens": 363,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"INV-2026-8088\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-07-16\", \"delivery_date\": \"2026-07-16\", \"due_date\": \"2026-07-24\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Alföld Fuvarozó Bt.\", \"tax_number\": \"15697680-2-17\", \"eu_vat_number\": null, \"address\": \"2600 Vác, Szent István körút 58.\", \"bank_account\": \"11426271-80798800\"}, \"buyer\": {\"name\": \"Fazekas Rendszerház Kft.\", \"tax_number\": \"10331574-2-13\", \"eu_vat_number\": null, \"address\": \"7100 Szekszárd, Kölcsey utca 144.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Raktározás\", \"quantity\": 10, \"unit\": \"raklaphely\", \"unit_price_net\": 2800, \"vat_rate\": \"27\", \"net_amount\": 28000, \"vat_amount\": 7560, \"gross_amount\": 35560}], \"total_net\": 28000, \"total_vat\": 7560, \"total_gross\": 35560}"
+    },
+    {
+      "id": "hm-031",
+      "latency_s": 33.0932,
+      "prompt_tokens": 1442,
+      "completion_tokens": 497,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2025-002713\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-01-24\", \"delivery_date\": \"2025-01-24\", \"due_date\": \"2025-02-08\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Arany Konyha Kft.\", \"tax_number\": \"21828911-2-20\", \"eu_vat_number\": null, \"address\": \"8800 Nagykanizsa, Fő utca 24.\", \"bank_account\": \"11796378-36713837\"}, \"buyer\": {\"name\": \"Gulyás Ferenc\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"9027 Győr, Szent István körút 80.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Sör 0,5 l\", \"quantity\": 173, \"unit\": \"db\", \"unit_price_net\": 784, \"vat_rate\": \"27\", \"net_amount\": 135632, \"vat_amount\": 36621, \"gross_amount\": 172253}, {\"description\": \"Rendezvény catering\", \"quantity\": 20, \"unit\": \"fő\", \"unit_price_net\": 8470, \"vat_rate\": \"5\", \"net_amount\": 169400, \"vat_amount\": 8470, \"gross_amount\": 177870}, {\"description\": \"Helyben fogyasztott menü\", \"quantity\": 3, \"unit\": \"adag\", \"unit_price_net\": 4110, \"vat_rate\": \"5\", \"net_amount\": 12330, \"vat_amount\": 617, \"gross_amount\": 12947}], \"total_net\": 317362, \"total_vat\": 45708, \"total_gross\": 363070}"
+    },
+    {
+      "id": "hm-033",
+      "latency_s": 22.159,
+      "prompt_tokens": 1277,
+      "completion_tokens": 314,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"KSZ/2025/4847\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-08-07\", \"delivery_date\": \"2025-08-02\", \"due_date\": null, \"payment_method\": null, \"currency\": \"HUF\", \"seller\": {\"name\": \"Budai Eszter e.v.\", \"tax_number\": \"33769664-2-42\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"buyer\": {\"name\": \"Délibáb Pénzügyi Bt.\", \"tax_number\": \"78473139-2-28\", \"eu_vat_number\": null, \"address\": \"1037 Budapest, Arany János utca 41. 1/21.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Adatmentés felhőben\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 44800, \"vat_rate\": \"27\", \"net_amount\": 44800, \"vat_amount\": null, \"gross_amount\": null}], \"total_net\": 44800, \"total_vat\": 12096, \"total_gross\": 56896}"
+    },
+    {
+      "id": "hm-036",
+      "latency_s": 63.8489,
+      "prompt_tokens": 1794,
+      "completion_tokens": 988,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"MTX202500782\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-03-05\", \"delivery_date\": \"2025-02-28\", \"due_date\": \"2025-04-19\", \"payment_method\": \"bank_transfer\", \"currency\": \"EUR\", \"seller\": {\"name\": \"Kristály Trans Kft.\", \"tax_number\": \"18726761-2-07\", \"eu_vat_number\": null, \"address\": \"8019 Székesfehérvár, Szabadság tér 102.\", \"bank_account\": \"HU85120623887253564600000000\"}, \"buyer\": {\"name\": \"Orsós Zoltán e.v.\", \"tax_number\": \"60664367-2-34\", \"eu_vat_number\": null, \"address\": \"8600 Siófok, Béke utca 118.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Futárszolgálat\", \"quantity\": 1, \"unit\": \"csomag\", \"unit_price_net\": 7.87, \"vat_rate\": \"27\", \"net_amount\": 7.87, \"vat_amount\": 2.12, \"gross_amount\": 9.99}, {\"description\": \"Raktározás\", \"quantity\": 1, \"unit\": \"raklaphely\", \"unit_price_net\": 14.72, \"vat_rate\": \"27\", \"net_amount\": 14.72, \"vat_amount\": 3.97, \"gross_amount\": 18.69}, {\"description\": \"Raklap\", \"quantity\": 8, \"unit\": \"db\", \"unit_price_net\": 11.82, \"vat_rate\": \"27\", \"net_amount\": 94.56, \"vat_amount\": 25.53, \"gross_amount\": 120.09}, {\"description\": \"Belföldi fuvardíj\", \"quantity\": 49, \"unit\": \"km\", \"unit_price_net\": 1.07, \"vat_rate\": \"27\", \"net_amount\": 52.43, \"vat_amount\": 14.16, \"gross_amount\": 66.59}, {\"description\": \"Rakodási díj\", \"quantity\": 20, \"unit\": \"óra\", \"unit_price_net\": 21.65, \"vat_rate\": \"27\", \"net_amount\": 433, \"vat_amount\": 116.91, \"gross_amount\": 549.91}, {\"description\": \"Kiszállítás\", \"quantity\": 12, \"unit\": \"alkalom\", \"unit_price_net\": 23.82, \"vat_rate\": \"27\", \"net_amount\": 285.84, \"vat_amount\": 77.18, \"gross_amount\": 363.02}, {\"description\": \"Adatmentés felhőben\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 194.65, \"vat_rate\": \"27\", \"net_amount\": 194.65, \"vat_amount\": 52.56, \"gross_amount\": 247.21}, {\"description\": \"Kávé\", \"quantity\": 93, \"unit\": \"db\", \"unit_price_net\": 2.38, \"vat_rate\": \"5\", \"net_amount\": 221.34, \"vat_amount\": 11.07, \"gross_amount\": 232.41}, {\"description\": \"Irodaszer csomag\", \"quantity\": 2, \"unit\": \"csomag\", \"unit_price_net\": 17.34, \"vat_rate\": \"27\", \"net_amount\": 34.68, \"vat_amount\": 9.36, \"gross_amount\": 44.04}], \"total_net\": 1333.09, \"total_vat\": 311.24, \"total_gross\": 1644.33}"
+    },
+    {
+      "id": "hm-037",
+      "latency_s": 42.4274,
+      "prompt_tokens": 1533,
+      "completion_tokens": 667,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2025-000901\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-07-28\", \"delivery_date\": \"2025-07-23\", \"due_date\": \"2025-08-12\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Sárga Rigó Rendszerház Kft.\", \"tax_number\": \"20137278-1-43\", \"eu_vat_number\": null, \"address\": \"1049 Budapest, Kazinczy utca 112.\", \"bank_account\": \"HU42104674718242581572718237\"}, \"buyer\": {\"name\": \"Vass Kisker Kft.\", \"tax_number\": \"34281332-2-02\", \"eu_vat_number\": null, \"address\": \"1012 Budapest, Ipari park 118.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Rendszerüzemeltetés\", \"quantity\": 2, \"unit\": \"hó\", \"unit_price_net\": 95500, \"vat_rate\": \"AAM\", \"net_amount\": 191000, \"vat_amount\": 0, \"gross_amount\": 191000}, {\"description\": \"Monitor 27\\\"\", \"quantity\": 12, \"unit\": \"db\", \"unit_price_net\": 65500, \"vat_rate\": \"AAM\", \"net_amount\": 786000, \"vat_amount\": 0, \"gross_amount\": 786000}, {\"description\": \"Informatikai tanácsadás\", \"quantity\": 6, \"unit\": \"óra\", \"unit_price_net\": 26800, \"vat_rate\": \"AAM\", \"net_amount\": 160800, \"vat_amount\": 0, \"gross_amount\": 160800}, {\"description\": \"Szoftverfejlesztés\", \"quantity\": 12, \"unit\": \"óra\", \"unit_price_net\": 23700, \"vat_rate\": \"AAM\", \"net_amount\": 284400, \"vat_amount\": 0, \"gross_amount\": 284400}, {\"description\": \"Webtárhely-szolgáltatás\", \"quantity\": 2, \"unit\": \"hó\", \"unit_price_net\": 19400, \"vat_rate\": \"AAM\", \"net_amount\": 38800, \"vat_amount\": 0, \"gross_amount\": 38800}], \"total_net\": 1461000, \"total_vat\": 0, \"total_gross\": 1461000}"
+    },
+    {
+      "id": "hm-039",
+      "latency_s": 61.8063,
+      "prompt_tokens": 1760,
+      "completion_tokens": 951,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-BKS-2026-1805\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-06-22\", \"delivery_date\": \"2026-06-22\", \"due_date\": \"2026-06-30\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Alföld Tetőfedő Bt.\", \"tax_number\": \"38355204-2-41\", \"eu_vat_number\": \"HU38355204\", \"address\": \"1224 Budapest, Bajcsy-Zsilinszky út 50.\", \"bank_account\": \"10836024-59929668-11256058\"}, \"buyer\": {\"name\": \"Oláh Nóra e.v.\", \"tax_number\": \"82489151-2-01\", \"eu_vat_number\": \"HU82489151\", \"address\": \"1131 Budapest, Dózsa György út 58. 8/7.\", \"bank_account\": \"11605386-43913818-82825781\"}, \"line_items\": [{\"description\": \"Festés, mázolás\", \"quantity\": 10, \"unit\": \"m2\", \"unit_price_net\": 2940, \"vat_rate\": \"27\", \"net_amount\": 29400, \"vat_amount\": 7938, \"gross_amount\": 37338}, {\"description\": \"Burkolás\", \"quantity\": 4, \"unit\": \"m2\", \"unit_price_net\": 10600, \"vat_rate\": \"27\", \"net_amount\": 42400, \"vat_amount\": 11448, \"gross_amount\": 53848}, {\"description\": \"Kőműves munka\", \"quantity\": 4, \"unit\": \"óra\", \"unit_price_net\": 9890, \"vat_rate\": \"27\", \"net_amount\": 39560, \"vat_amount\": 10681, \"gross_amount\": 50241}, {\"description\": \"Gipszkarton lap\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 2990, \"vat_rate\": \"27\", \"net_amount\": 5980, \"vat_amount\": 1615, \"gross_amount\": 7595}, {\"description\": \"Cement 25 kg\", \"quantity\": 1, \"unit\": \"zsák\", \"unit_price_net\": 3410, \"vat_rate\": \"27\", \"net_amount\": 3410, \"vat_amount\": 921, \"gross_amount\": 4331}, {\"description\": \"Villanyszerelési munka\", \"quantity\": 6, \"unit\": \"óra\", \"unit_price_net\": 8080, \"vat_rate\": \"27\", \"net_amount\": 48480, \"vat_amount\": 13090, \"gross_amount\": 61570}, {\"description\": \"Állványbérlés\", \"quantity\": 6, \"unit\": \"nap\", \"unit_price_net\": 19500, \"vat_rate\": \"27\", \"net_amount\": 117000, \"vat_amount\": 31590, \"gross_amount\": 148590}, {\"description\": \"Konténeres sittszállítás\", \"quantity\": 4, \"unit\": \"alkalom\", \"unit_price_net\": 67500, \"vat_rate\": \"27\", \"net_amount\": 270000, \"vat_amount\": 72900, \"gross_amount\": 342900}], \"total_net\": 556230, \"total_vat\": 150183, \"total_gross\": 706413}"
+    },
+    {
+      "id": "hm-040",
+      "latency_s": 27.1393,
+      "prompt_tokens": 1308,
+      "completion_tokens": 430,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"HSZ202604614\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-04-11\", \"delivery_date\": \"2026-04-04\", \"due_date\": null, \"payment_method\": null, \"currency\": \"HUF\", \"seller\": {\"name\": \"Hajnal Étterem Kft.\", \"tax_number\": \"11466772-2-05\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"buyer\": {\"name\": \"Somogyi és Társa Bt.\", \"tax_number\": \"28024211-2-07\", \"eu_vat_number\": null, \"address\": \"3527 Miskolc, Vörösmarty tér 52.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Üdítőital\", \"quantity\": 42, \"unit\": null, \"unit_price_net\": 844, \"vat_rate\": \"5\", \"net_amount\": 35448, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Teremhasználat\", \"quantity\": 1, \"unit\": null, \"unit_price_net\": 52400, \"vat_rate\": \"27\", \"net_amount\": 52400, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Helyben fogyasztott menü\", \"quantity\": 2, \"unit\": null, \"unit_price_net\": 4540, \"vat_rate\": \"5\", \"net_amount\": 9080, \"vat_amount\": null, \"gross_amount\": null}], \"total_net\": 96928, \"total_vat\": 16374, \"total_gross\": 113302}"
+    },
+    {
+      "id": "hm-043",
+      "latency_s": 33.6533,
+      "prompt_tokens": 1416,
+      "completion_tokens": 530,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"KSZ/2024/9434\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-05-02\", \"delivery_date\": \"2024-04-25\", \"due_date\": \"2024-06-01\", \"payment_method\": \"other\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Rába Fuvarozó Zrt.\", \"tax_number\": \"16163412-2-43\", \"eu_vat_number\": null, \"address\": \"1131 Budapest, Rózsa utca 117. 7/24.\", \"bank_account\": \"11462091-69828555\"}, \"buyer\": {\"name\": \"Sárga Rigó Szaküzlet Bt.\", \"tax_number\": \"15889010-2-0\", \"eu_vat_number\": \"HU15889010\", \"address\": \"8800 Nagykanizsa, Dózsa György út 147.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Kiszállítás\", \"quantity\": 10, \"unit\": \"alkalom\", \"unit_price_net\": 17700, \"vat_rate\": \"27\", \"net_amount\": 177000, \"vat_amount\": 47790, \"gross_amount\": 224790}, {\"description\": \"Belföldi fuvardíj\", \"quantity\": 1.5, \"unit\": \"km\", \"unit_price_net\": 433, \"vat_rate\": \"27\", \"net_amount\": 650, \"vat_amount\": 176, \"gross_amount\": 826}, {\"description\": \"Raktározás\", \"quantity\": 1, \"unit\": \"raklaphely\", \"unit_price_net\": 5730, \"vat_rate\": \"27\", \"net_amount\": 5730, \"vat_amount\": 1547, \"gross_amount\": 7277}], \"total_net\": 183380, \"total_vat\": 49513, \"total_gross\": 232893}"
+    },
+    {
+      "id": "hm-044",
+      "latency_s": 37.9444,
+      "prompt_tokens": 1482,
+      "completion_tokens": 586,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"ABC202401993\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-03-16\", \"delivery_date\": \"2024-03-14\", \"due_date\": null, \"payment_method\": \"cash\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Gulyás Krisztina e.v.\", \"tax_number\": \"71459349-2-41\", \"eu_vat_number\": null, \"address\": \"1155 Budapest, Kazinczy utca 128.\", \"bank_account\": \"10434873-93294928\"}, \"buyer\": {\"name\": \"Pásztor Szaküzlet Bt.\", \"tax_number\": \"24299558-2-0\", \"eu_vat_number\": \"HU24299558\", \"address\": \"4400 Nyíregyháza, Deák Ferenc tér 128.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Belföldi fuvardíj\", \"quantity\": 4.5, \"unit\": \"km\", \"unit_price_net\": 340, \"vat_rate\": \"27\", \"net_amount\": 1530, \"vat_amount\": 413, \"gross_amount\": 1943}, {\"description\": \"Kiszállítás\", \"quantity\": 12, \"unit\": \"alkalom\", \"unit_price_net\": 10100, \"vat_rate\": \"27\", \"net_amount\": 121200, \"vat_amount\": 32724, \"gross_amount\": 153924}, {\"description\": \"Raktározás\", \"quantity\": 1, \"unit\": \"raklaphely\", \"unit_price_net\": 4710, \"vat_rate\": \"27\", \"net_amount\": 4710, \"vat_amount\": 1272, \"gross_amount\": 5982}, {\"description\": \"Rakodási díj\", \"quantity\": 6, \"unit\": \"óra\", \"unit_price_net\": 8430, \"vat_rate\": \"27\", \"net_amount\": 50580, \"vat_amount\": 13657, \"gross_amount\": 64237}], \"total_net\": 178020, \"total_vat\": 48066, \"total_gross\": 226086}"
+    },
+    {
+      "id": "hm-049",
+      "latency_s": 38.5517,
+      "prompt_tokens": 1497,
+      "completion_tokens": 601,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2026-005985\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-08-22\", \"delivery_date\": \"2026-08-22\", \"due_date\": \"2026-08-22\", \"payment_method\": \"card\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Wisła Dystrybucja Sp. z o.o.\", \"tax_number\": \"30443378-2-13\", \"eu_vat_number\": \"HU30443378\", \"address\": \"ul. Grodzka 22, 31-006 Kraków, Lengyelország\", \"bank_account\": \"2026-005985\"}, \"buyer\": {\"name\": \"Wista Dystrybucja Sp. z o.o.\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"ul. Grodzka 22, 0.0. 2600 Vác, Hunyadi János utca 22.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Szoftverfejlesztési szolgáltatás\", \"quantity\": 1.5, \"unit\": \"óra\", \"unit_price_net\": 15700, \"vat_rate\": \"EUFAD37\", \"net_amount\": 23550, \"vat_amount\": 0, \"gross_amount\": 23550}, {\"description\": \"Fordítás\", \"quantity\": 12, \"unit\": \"oldal\", \"unit_price_net\": 8330, \"vat_rate\": \"EUFAD37\", \"net_amount\": 99960, \"vat_amount\": 0, \"gross_amount\": 99960}, {\"description\": \"Marketing tanácsadás\", \"quantity\": 3, \"unit\": \"óra\", \"unit_price_net\": 14600, \"vat_rate\": \"EUFAD37\", \"net_amount\": 43800, \"vat_amount\": 0, \"gross_amount\": 43800}, {\"description\": \"Mérnöki tervezés\", \"quantity\": 5, \"unit\": \"óra\", \"unit_price_net\": 23700, \"vat_rate\": \"EUFAD37\", \"net_amount\": 118500, \"vat_amount\": 0, \"gross_amount\": 118500}], \"total_net\": 285810, \"total_vat\": 0, \"total_gross\": 285810}"
+    },
+    {
+      "id": "hm-051",
+      "latency_s": 54.2602,
+      "prompt_tokens": 1584,
+      "completion_tokens": 861,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2025/05040\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-07-19\", \"delivery_date\": \"2025-07-11\", \"due_date\": \"2025-08-03\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Boros Szaküzlet Bt.\", \"tax_number\": \"38605365-2-42\", \"eu_vat_number\": null, \"address\": \"1212 Budapest, Bajcsy-Zsilinszky út 136.\", \"bank_account\": \"16261565-36572214\"}, \"buyer\": {\"name\": \"Bogdán Éva\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"1229 Budapest, Batthyány utca 156.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Szakkönyv\", \"quantity\": 10, \"unit\": \"db\", \"unit_price_net\": 15900, \"vat_rate\": \"5\", \"net_amount\": 159000, \"vat_amount\": 7950, \"gross_amount\": 166950}, {\"description\": \"Fénymásolópapír A4\", \"quantity\": 1, \"unit\": \"doboz\", \"unit_price_net\": 10900, \"vat_rate\": \"27\", \"net_amount\": 10900, \"vat_amount\": 2943, \"gross_amount\": 13843}, {\"description\": \"Irodaszer csomag\", \"quantity\": 1, \"unit\": \"csomag\", \"unit_price_net\": 24000, \"vat_rate\": \"27\", \"net_amount\": 24000, \"vat_amount\": 6480, \"gross_amount\": 30480}, {\"description\": \"Munkavédelmi kesztyű\", \"quantity\": 2, \"unit\": \"pár\", \"unit_price_net\": 1070, \"vat_rate\": \"27\", \"net_amount\": 2140, \"vat_amount\": 578, \"gross_amount\": 2718}, {\"description\": \"Sertéskaraj\", \"quantity\": 1, \"unit\": \"kg\", \"unit_price_net\": 2400, \"vat_rate\": \"5\", \"net_amount\": 2400, \"vat_amount\": 120, \"gross_amount\": 2520}, {\"description\": \"Friss tojás\", \"quantity\": 38, \"unit\": \"db\", \"unit_price_net\": 92, \"vat_rate\": \"5\", \"net_amount\": 3496, \"vat_amount\": 175, \"gross_amount\": 3671}, {\"description\": \"Tisztítószer\", \"quantity\": 1, \"unit\": \"l\", \"unit_price_net\": 1110, \"vat_rate\": \"27\", \"net_amount\": 1110, \"vat_amount\": 300, \"gross_amount\": 1410}, {\"description\": \"Vényköteles gyógyszer\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 24000, \"vat_rate\": \"5\", \"net_amount\": 48000, \"vat_amount\": 2400, \"gross_amount\": 50400}], \"total_net\": 251046, \"total_vat\": 20946, \"total_gross\": 271992}"
+    },
+    {
+      "id": "hm-055",
+      "latency_s": 25.444,
+      "prompt_tokens": 1425,
+      "completion_tokens": 388,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"PRM202401430\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-09-05\", \"delivery_date\": \"2024-09-02\", \"due_date\": null, \"payment_method\": \"cash\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Őrség Adatkezelő Kft.\", \"tax_number\": \"39828899-2-43\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"buyer\": {\"name\": \"Vadrózsa Consulting Kft.\", \"tax_number\": \"26612852-2-18\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"line_items\": [{\"description\": \"Hálózati switch\", \"quantity\": 1, \"unit\": \"db\", \"unit_price_net\": 229900, \"vat_rate\": \"27\", \"net_amount\": 229900, \"vat_amount\": 61973, \"gross_amount\": 291873}, {\"description\": \"Rendszerüzemeltetés\", \"quantity\": 6, \"unit\": \"hó\", \"unit_price_net\": 111300, \"vat_rate\": \"27\", \"net_amount\": 667800, \"vat_amount\": 180306, \"gross_amount\": 848106}], \"total_net\": 897700, \"total_vat\": 242379, \"total_gross\": 1140079}"
+    },
+    {
+      "id": "hm-057",
+      "latency_s": 26.7182,
+      "prompt_tokens": 1596,
+      "completion_tokens": 377,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2024/09940\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-09-12\", \"delivery_date\": \"2024-09-07\", \"due_date\": \"2024-09-20\", \"payment_method\": \"bank_transfer\", \"currency\": \"USD\", \"seller\": {\"name\": \"Szilágyi Erzsébet e.v.\", \"tax_number\": \"20382375-2-42\", \"eu_vat_number\": null, \"address\": \"9700 Szombathely, Petőfi Sándor utca 133. 6/5.\", \"bank_account\": \"10494626-06321817-17499143\"}, \"buyer\": {\"name\": \"Budai Kereskedelmi Kft.\", \"tax_number\": null, \"eu_vat_number\": \"HU99469124\", \"address\": \"1125 Budapest, Zrínyi Miklós utca 147.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Futárszolgálat\", \"quantity\": 5, \"unit\": \"csomag\", \"unit_price_net\": 6.62, \"vat_rate\": \"27\", \"net_amount\": 33.1, \"vat_amount\": 8.94, \"gross_amount\": 42.04}], \"total_net\": 33.1, \"total_vat\": 8.94, \"total_gross\": 42.04}"
+    },
+    {
+      "id": "hm-058",
+      "latency_s": 64.5248,
+      "prompt_tokens": 1794,
+      "completion_tokens": 984,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-BKS-2024-893\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-12-01\", \"delivery_date\": \"2024-12-01\", \"due_date\": \"2024-12-09\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Juhász Judit e.v.\", \"tax_number\": \"79776411-2-27\", \"eu_vat_number\": null, \"address\": \"8000 Székesfehérvár, Kazinczy utca 157. 7/8.\", \"bank_account\": \"10314579-73706575\"}, \"buyer\": {\"name\": \"Pintér Tamás\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"9700 Szombathely, Széchenyi tér 60.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Szoftverfejlesztés\", \"quantity\": 6, \"unit\": \"óra\", \"unit_price_net\": 13300, \"vat_rate\": \"27\", \"net_amount\": 79800, \"vat_amount\": 21546, \"gross_amount\": 101346}, {\"description\": \"Webtárhely-szolgáltatás\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 26800, \"vat_rate\": \"27\", \"net_amount\": 26800, \"vat_amount\": 7236, \"gross_amount\": 34036}, {\"description\": \"Irodai szoftverlicenc\", \"quantity\": 5, \"unit\": \"db\", \"unit_price_net\": 119100, \"vat_rate\": \"27\", \"net_amount\": 595500, \"vat_amount\": 160785, \"gross_amount\": 756285}, {\"description\": \"Internet-hozzáférés\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 8950, \"vat_rate\": \"5\", \"net_amount\": 8950, \"vat_amount\": 448, \"gross_amount\": 9398}, {\"description\": \"Monitor 27\\\"\", \"quantity\": 12, \"unit\": \"db\", \"unit_price_net\": 113000, \"vat_rate\": \"27\", \"net_amount\": 1356000, \"vat_amount\": 366120, \"gross_amount\": 1722120}, {\"description\": \"Informatikai tanácsadás\", \"quantity\": 1, \"unit\": \"óra\", \"unit_price_net\": 29100, \"vat_rate\": \"27\", \"net_amount\": 29100, \"vat_amount\": 7857, \"gross_amount\": 36957}, {\"description\": \"Hálózati switch\", \"quantity\": 1, \"unit\": \"db\", \"unit_price_net\": 66900, \"vat_rate\": \"27\", \"net_amount\": 66900, \"vat_amount\": 18063, \"gross_amount\": 84963}, {\"description\": \"Rendszerüzemeltetés\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 404800, \"vat_rate\": \"27\", \"net_amount\": 404800, \"vat_amount\": 109296, \"gross_amount\": 514096}, {\"description\": \"Laptop\", \"quantity\": 5, \"unit\": \"db\", \"unit_price_net\": 515600, \"vat_rate\": \"27\", \"net_amount\": 2578000, \"vat_amount\": 696060, \"gross_amount\": 3274060}], \"total_net\": 5145850, \"total_vat\": 1387411, \"total_gross\": 6533261}"
+    },
+    {
+      "id": "hm-063",
+      "latency_s": 25.8342,
+      "prompt_tokens": 1547,
+      "completion_tokens": 373,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"KSZ/2025/4094\", \"invoice_type\": \"storno\", \"issue_date\": \"2025-06-26\", \"delivery_date\": \"2025-06-26\", \"due_date\": \"2025-06-26\", \"payment_method\": \"cash\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Pannon Informatikai Kft.\", \"tax_number\": \"12318012-2-42\", \"eu_vat_number\": null, \"address\": \"1224 Budapest, Szent István körút 120. 3/15.\", \"bank_account\": \"11741512-21823411\"}, \"buyer\": {\"name\": \"Hegedűs Krisztina e.v.\", \"tax_number\": \"76784471-2-30\", \"eu_vat_number\": null, \"address\": \"3300 Eger, Vasút utca 131.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Adatmentés felhőben\", \"quantity\": -2, \"unit\": \"hó\", \"unit_price_net\": 89100, \"vat_rate\": \"27\", \"net_amount\": -178200, \"vat_amount\": -48114, \"gross_amount\": -226314}], \"total_net\": -178200, \"total_vat\": -48114, \"total_gross\": -226314}"
+    },
+    {
+      "id": "hm-065",
+      "latency_s": 36.9738,
+      "prompt_tokens": 1648,
+      "completion_tokens": 534,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"HSZ202607189\", \"invoice_type\": \"modifying\", \"issue_date\": \"2026-01-20\", \"delivery_date\": \"2026-01-20\", \"due_date\": \"2026-03-06\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Biró Vendéglátó Kft.\", \"tax_number\": \"21815397-2-42\", \"eu_vat_number\": \"HU21815397\", \"address\": \"1138 Budapest, Rákóczi út 72.\", \"bank_account\": \"10820036-18874606-60481739\"}, \"buyer\": {\"name\": \"Tavasz Consulting Kft.\", \"tax_number\": \"26193496-2-13\", \"eu_vat_number\": null, \"address\": \"2000 Szentendre, Ipari park 142.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Teremhasználat\", \"quantity\": -2.5, \"unit\": \"óra\", \"unit_price_net\": 52100, \"vat_rate\": \"27\", \"net_amount\": -130250, \"vat_amount\": -35168, \"gross_amount\": -165418}, {\"description\": \"Rendezvény catering\", \"quantity\": -2, \"unit\": \"fő\", \"unit_price_net\": 10300, \"vat_rate\": \"5\", \"net_amount\": -20600, \"vat_amount\": -1030, \"gross_amount\": -21630}, {\"description\": \"Szállás\", \"quantity\": 10, \"unit\": \"éj\", \"unit_price_net\": 59300, \"vat_rate\": \"18\", \"net_amount\": 593000, \"vat_amount\": 106740, \"gross_amount\": 699740}], \"total_net\": 442150, \"total_vat\": 70542, \"total_gross\": 512692}"
+    },
+    {
+      "id": "hm-068",
+      "latency_s": 43.4847,
+      "prompt_tokens": 1683,
+      "completion_tokens": 660,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2024/04012\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-12-23\", \"delivery_date\": \"2024-12-23\", \"due_date\": \"2025-02-06\", \"payment_method\": \"bank_transfer\", \"currency\": \"EUR\", \"seller\": {\"name\": \"Arany Burkoló Bt.\", \"tax_number\": \"25287495-2-13\", \"eu_vat_number\": \"HU25287495\", \"address\": \"2030 Érd, Ady Endre utca 156. 8/27.\", \"bank_account\": \"12078895-96373042\"}, \"buyer\": {\"name\": \"Rheinkiesel Logistik GmbH\", \"tax_number\": null, \"eu_vat_number\": \"DE058248993\", \"address\": \"Hafenstraße 7, 68159 Mannheim, Németország\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Ipari alkatrész\", \"quantity\": 6, \"unit\": \"db\", \"unit_price_net\": 123.01, \"vat_rate\": \"KBAET\", \"net_amount\": 738.06, \"vat_amount\": 0, \"gross_amount\": 738.06}, {\"description\": \"Csomagolóanyag\", \"quantity\": 2, \"unit\": \"tekercs\", \"unit_price_net\": 13.98, \"vat_rate\": \"KBAET\", \"net_amount\": 27.96, \"vat_amount\": 0, \"gross_amount\": 27.96}, {\"description\": \"Elektronikai modul\", \"quantity\": 6, \"unit\": \"db\", \"unit_price_net\": 286.97, \"vat_rate\": \"KBAET\", \"net_amount\": 1721.82, \"vat_amount\": 0, \"gross_amount\": 1721.82}, {\"description\": \"Acélprofil\", \"quantity\": 43, \"unit\": \"kg\", \"unit_price_net\": 2.9, \"vat_rate\": \"KBAET\", \"net_amount\": 124.7, \"vat_amount\": 0, \"gross_amount\": 124.7}, {\"description\": \"Fa raklap\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 11.26, \"vat_rate\": \"KBAET\", \"net_amount\": 22.52, \"vat_amount\": 0, \"gross_amount\": 22.52}], \"total_net\": 2635.06, \"total_vat\": 0, \"total_gross\": 2635.06}"
+    },
+    {
+      "id": "hm-090",
+      "latency_s": 69.028,
+      "prompt_tokens": 1848,
+      "completion_tokens": 1069,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2026/00623\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-03-19\", \"delivery_date\": \"2026-03-19\", \"due_date\": \"2026-04-18\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Gulyás Pénzügyi Kft.\", \"tax_number\": \"19938659-2-41\", \"eu_vat_number\": null, \"address\": \"1191 Budapest, Ipari park 70. 7/27.\", \"bank_account\": \"10729966-04389107\"}, \"buyer\": {\"name\": \"Fülöp Könyvelő Kft.\", \"tax_number\": \"12247035-2-08\", \"eu_vat_number\": null, \"address\": \"9024 Győr, Béke utca 57.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Üzleti terv készítése\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 632100, \"vat_rate\": \"27\", \"net_amount\": 1264200, \"vat_amount\": 341334, \"gross_amount\": 1605534}, {\"description\": \"Jogi tanácsadás\", \"quantity\": 10, \"unit\": \"óra\", \"unit_price_net\": 31000, \"vat_rate\": \"27\", \"net_amount\": 310000, \"vat_amount\": 83700, \"gross_amount\": 393700}, {\"description\": \"Bérszámfejtés\", \"quantity\": 1, \"unit\": \"fő\", \"unit_price_net\": 4410, \"vat_rate\": \"27\", \"net_amount\": 4410, \"vat_amount\": 1191, \"gross_amount\": 5601}, {\"description\": \"Könyvelési díj\", \"quantity\": 1, \"unit\": \"hó\", \"unit_price_net\": 242100, \"vat_rate\": \"27\", \"net_amount\": 242100, \"vat_amount\": 65367, \"gross_amount\": 307467}, {\"description\": \"Pénzügyi tanácsadás\", \"quantity\": 20, \"unit\": \"óra\", \"unit_price_net\": 34200, \"vat_rate\": \"27\", \"net_amount\": 684000, \"vat_amount\": 184680, \"gross_amount\": 868680}, {\"description\": \"Adóbevallás elkészítése\", \"quantity\": 6, \"unit\": \"db\", \"unit_price_net\": 87500, \"vat_rate\": \"27\", \"net_amount\": 525000, \"vat_amount\": 141750, \"gross_amount\": 666750}, {\"description\": \"Bor 0,75 l\", \"quantity\": 2, \"unit\": \"üveg\", \"unit_price_net\": 4660, \"vat_rate\": \"27\", \"net_amount\": 9320, \"vat_amount\": 2516, \"gross_amount\": 11836}, {\"description\": \"Szoftverfejlesztés\", \"quantity\": 8, \"unit\": \"óra\", \"unit_price_net\": 17700, \"vat_rate\": \"27\", \"net_amount\": 141600, \"vat_amount\": 38232, \"gross_amount\": 179832}, {\"description\": \"Napilap\", \"quantity\": 56, \"unit\": \"db\", \"unit_price_net\": 374, \"vat_rate\": \"0\", \"net_amount\": 20944, \"vat_amount\": 0, \"gross_amount\": 20944}, {\"description\": \"Belföldi fuvardíj\", \"quantity\": 12, \"unit\": \"km\", \"unit_price_net\": 308, \"vat_rate\": \"27\", \"net_amount\": 3696, \"vat_amount\": 998, \"gross_amount\": 4694}], \"total_net\": 3205270, \"total_vat\": 859768, \"total_gross\": 4065038}"
+    },
+    {
+      "id": "hm-093",
+      "latency_s": 23.3641,
+      "prompt_tokens": 1302,
+      "completion_tokens": 362,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SEGD-2026-0051\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-07-28\", \"delivery_date\": \"2026-07-20\", \"due_date\": \"2026-08-27\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Bogdán Tamás e.v.\", \"tax_number\": \"86739764-2-31\", \"eu_vat_number\": null, \"address\": \"2800 Tatabánya, Kölcsey utca 88.\", \"bank_account\": \"11422181-96948939-43795348\"}, \"buyer\": {\"name\": \"Kovács Attila e.v.\", \"tax_number\": \"66013549-2-43\", \"eu_vat_number\": null, \"address\": \"1149 Budapest, Madách Imre utca 135.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Üdítőital\", \"quantity\": 22, \"unit\": \"db\", \"unit_price_net\": 537, \"vat_rate\": \"5\", \"net_amount\": 11814, \"vat_amount\": 591, \"gross_amount\": 12405}], \"total_net\": 11814, \"total_vat\": 591, \"total_gross\": 12405}"
+    },
+    {
+      "id": "hm-095",
+      "latency_s": 22.7822,
+      "prompt_tokens": 1348,
+      "completion_tokens": 348,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"MTX/2025/4695\", \"invoice_type\": \"advance\", \"issue_date\": \"2025-06-14\", \"delivery_date\": \"2025-06-09\", \"due_date\": \"2025-07-14\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Magyar és Társa Bt.\", \"tax_number\": \"38556687-2-42\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": \"11712925-70141379\"}, \"buyer\": {\"name\": \"Pannon Fuvarozó Kft.\", \"tax_number\": \"37569222-2-17\", \"eu_vat_number\": null, \"address\": \"Kossuth Lajos utca 61.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Előleg a megrendelés alapján\", \"quantity\": 1, \"unit\": \"alkalom\", \"unit_price_net\": 440700, \"vat_rate\": \"27\", \"net_amount\": 440700, \"vat_amount\": 118989, \"gross_amount\": 559689}], \"total_net\": 440700, \"total_vat\": 118989, \"total_gross\": 559689}"
+    },
+    {
+      "id": "hm-097",
+      "latency_s": 29.2909,
+      "prompt_tokens": 1385,
+      "completion_tokens": 460,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"KSZ/2024/1620\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-04-29\", \"delivery_date\": \"2024-04-28\", \"due_date\": \"2024-05-29\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Alföld Étterem Kft.\", \"tax_number\": \"21330845-2-07\", \"eu_vat_number\": \"HU21330845\", \"address\": \"2400 Dunaújváros, Győri és Társa Kft. Damjanich utca 67.\", \"bank_account\": \"10448955-26227449\"}, \"buyer\": {\"name\": \"Győri és Társa Kft.\", \"tax_number\": \"18251593-2-20\", \"eu_vat_number\": null, \"address\": \"8900 Zalaegerszeg, Liget sor 159.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Bor 0,75 l\", \"quantity\": 10, \"unit\": \"üveg\", \"unit_price_net\": 10400, \"vat_rate\": \"27\", \"net_amount\": 104000, \"vat_amount\": 28080, \"gross_amount\": 132080}, {\"description\": \"Kávé\", \"quantity\": 90, \"unit\": \"db\", \"unit_price_net\": 419, \"vat_rate\": \"5\", \"net_amount\": 37710, \"vat_amount\": 1886, \"gross_amount\": 39596}], \"total_net\": 145940, \"total_vat\": 30177, \"total_gross\": 176117}"
+    },
+    {
+      "id": "hm-103",
+      "latency_s": 21.9945,
+      "prompt_tokens": 1231,
+      "completion_tokens": 350,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2024-003511\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-07-23\", \"delivery_date\": null, \"due_date\": \"2024-08-07\", \"payment_method\": null, \"currency\": \"HUF\", \"seller\": {\"name\": \"Sárga Rigó Kisker Kft.\", \"tax_number\": \"32199628-2-07\", \"eu_vat_number\": null, \"address\": \"8019 Székesfehérvár, Lukács János e.v. Madách Imre utca 148.\", \"bank_account\": null}, \"buyer\": {\"name\": \"Sárga Rigó Kisker Kft.\", \"tax_number\": \"90890240-2-27\", \"eu_vat_number\": null, \"address\": \"8019 Székesfehérvár, Illés János e.v. Madách Imre utca 148.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Napilap\", \"quantity\": 93, \"unit\": \"db\", \"unit_price_net\": 413, \"vat_rate\": \"0\", \"net_amount\": 38409, \"vat_amount\": 0, \"gross_amount\": 38409}], \"total_net\": 38409, \"total_vat\": 0, \"total_gross\": 38409}"
+    },
+    {
+      "id": "hm-105",
+      "latency_s": 48.4536,
+      "prompt_tokens": 1670,
+      "completion_tokens": 747,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2026-09141\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-08-02\", \"delivery_date\": null, \"due_date\": \"2026-08-02\", \"payment_method\": \"card\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Magyar Informatikai Kft.\", \"tax_number\": \"19078607-2-13\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": \"10945517-12605777-08143399\"}, \"buyer\": {\"name\": \"Fehér és Társa Bt.\", \"tax_number\": \"27898895-2-42\", \"eu_vat_number\": null, \"address\": \"2030 Érd, Fehér és Társa Bt.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Hálózati switch\", \"quantity\": 2, \"unit\": null, \"unit_price_net\": 100000, \"vat_rate\": \"27\", \"net_amount\": 200000, \"vat_amount\": 54000, \"gross_amount\": 254000}, {\"description\": \"Szoftverfejlesztés\", \"quantity\": 10, \"unit\": null, \"unit_price_net\": 15100, \"vat_rate\": \"27\", \"net_amount\": 151000, \"vat_amount\": 40770, \"gross_amount\": 191770}, {\"description\": \"Rendszerüzemeltetés\", \"quantity\": 6, \"unit\": null, \"unit_price_net\": 435900, \"vat_rate\": \"27\", \"net_amount\": 2615400, \"vat_amount\": 706158, \"gross_amount\": 3321558}, {\"description\": \"Informatikai tanácsadás\", \"quantity\": 12, \"unit\": null, \"unit_price_net\": 40800, \"vat_rate\": \"27\", \"net_amount\": 489600, \"vat_amount\": 132192, \"gross_amount\": 621792}, {\"description\": \"Irodai szoftverlicenc\", \"quantity\": 3, \"unit\": null, \"unit_price_net\": 185700, \"vat_rate\": \"27\", \"net_amount\": 557100, \"vat_amount\": 150417, \"gross_amount\": 707517}, {\"description\": \"Adatmentés felhőben\", \"quantity\": 12, \"unit\": null, \"unit_price_net\": 69480, \"vat_rate\": \"27\", \"net_amount\": 833760, \"vat_amount\": 225115, \"gross_amount\": 1058875}], \"total_net\": 4254900, \"total_vat\": 1148823, \"total_gross\": 5403723}"
+    },
+    {
+      "id": "hm-117",
+      "latency_s": 38.9753,
+      "prompt_tokens": 1509,
+      "completion_tokens": 607,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2025/08160\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-09-24\", \"delivery_date\": \"2025-09-17\", \"due_date\": \"2025-10-24\", \"payment_method\": \"bank_transfer\", \"currency\": \"EUR\", \"seller\": {\"name\": \"Délibáb Kereskedelmi Kft.\", \"tax_number\": \"13978705-2-04\", \"eu_vat_number\": \"HU13978705\", \"address\": \"5600 Békéscsaba, Jókai Mór utca 100.\", \"bank_account\": \"HU67162955350343188500000000\"}, \"buyer\": {\"name\": \"Steirerwerk Technik GmbH\", \"tax_number\": null, \"eu_vat_number\": \"ATU05867520\", \"address\": \"Annenstraße 34, 8020 Graz, Ausztria\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Mérnöki tervezés\", \"quantity\": 4.5, \"unit\": \"óra\", \"unit_price_net\": 94.97, \"vat_rate\": \"EUFAD37\", \"net_amount\": 427.37, \"vat_amount\": 0, \"gross_amount\": 427.37}, {\"description\": \"Marketing tanácsadás\", \"quantity\": 0.5, \"unit\": \"óra\", \"unit_price_net\": 37.44, \"vat_rate\": \"EUFAD37\", \"net_amount\": 18.72, \"vat_amount\": 0, \"gross_amount\": 18.72}, {\"description\": \"Szoftverfejlesztési szolgáltatás\", \"quantity\": 1, \"unit\": \"óra\", \"unit_price_net\": 77.87, \"vat_rate\": \"EUFAD37\", \"net_amount\": 77.87, \"vat_amount\": 0, \"gross_amount\": 77.87}, {\"description\": \"Fordítás\", \"quantity\": 3, \"unit\": \"oldal\", \"unit_price_net\": 20.53, \"vat_rate\": \"EUFAD37\", \"net_amount\": 61.59, \"vat_amount\": 0, \"gross_amount\": 61.59}], \"total_net\": 585.55, \"total_vat\": 0, \"total_gross\": 585.55}"
+    },
+    {
+      "id": "hm-118",
+      "latency_s": 23.4117,
+      "prompt_tokens": 1304,
+      "completion_tokens": 368,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2025-000281\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-10-29\", \"delivery_date\": \"2025-10-29\", \"due_date\": \"2025-11-13\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Sárga Rigó Áruház Kft.\", \"tax_number\": \"33470900-2-41\", \"eu_vat_number\": null, \"address\": \"1101 Budapest, Béke utca 149. 2/15.\", \"bank_account\": \"10868827-167715189\"}, \"buyer\": {\"name\": \"Bakony Nagykereskedelmi Kft.\", \"tax_number\": \"32696974-2-07\", \"eu_vat_number\": null, \"address\": \"8000 Székesfehérvár, Rákóczi út 81.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Friss tojás\", \"quantity\": 103, \"unit\": \"db\", \"unit_price_net\": 153, \"vat_rate\": \"5\", \"net_amount\": 15639, \"vat_amount\": 782, \"gross_amount\": 16421}], \"total_net\": 15639, \"total_vat\": 782, \"total_gross\": 16421}"
+    },
+    {
+      "id": "hm-120",
+      "latency_s": 33.459,
+      "prompt_tokens": 1435,
+      "completion_tokens": 524,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2024/05994\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-09-28\", \"delivery_date\": \"2024-09-28\", \"due_date\": \"2024-11-27\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Tölgy Rendszerház Kft.\", \"tax_number\": \"10780772-2-41\", \"eu_vat_number\": \"HU10780772\", \"address\": \"1162 Budapest, Kazinczy utca 86.\", \"bank_account\": \"10874640-40730017\"}, \"buyer\": {\"name\": \"Bogdán Kereskedelmi Kft.\", \"tax_number\": \"11815138-2-20\", \"eu_vat_number\": null, \"address\": \"8800 Nagykanizsa, Petőfi Sándor utca 116.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Felnőttképzési tanfolyam\", \"quantity\": 3, \"unit\": \"fő\", \"unit_price_net\": 171900, \"vat_rate\": \"TAM\", \"net_amount\": 515700, \"vat_amount\": 0, \"gross_amount\": 515700}, {\"description\": \"Gyógytorna\", \"quantity\": 12, \"unit\": \"alkalom\", \"unit_price_net\": 8080, \"vat_rate\": \"TAM\", \"net_amount\": 96960, \"vat_amount\": 0, \"gross_amount\": 96960}, {\"description\": \"Fogorvosi kezelés\", \"quantity\": 5, \"unit\": \"alkalom\", \"unit_price_net\": 35500, \"vat_rate\": \"TAM\", \"net_amount\": 177500, \"vat_amount\": 0, \"gross_amount\": 177500}], \"total_net\": 790160, \"total_vat\": 0, \"total_gross\": 790160}"
+    },
+    {
+      "id": "hm-125",
+      "latency_s": 35.551,
+      "prompt_tokens": 1454,
+      "completion_tokens": 541,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2025-008501\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-04-01\", \"delivery_date\": \"2025-03-30\", \"due_date\": \"2025-05-01\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Győri Ildikó e.v.\", \"tax_number\": \"99732262-2-38\", \"eu_vat_number\": null, \"address\": \"9700 Szombathely, Táncsics Mihály utca 70. 1/28.\", \"bank_account\": \"11446358-93709622-54141179\"}, \"buyer\": {\"name\": \"Őrség Tanácsadó Kft.\", \"tax_number\": \"26362942-2-05\", \"eu_vat_number\": \"HU26362942\", \"address\": \"3534 Miskolc, Madách Imre utca 62.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Lakásbérleti díj\", \"quantity\": 3, \"unit\": \"hó\", \"unit_price_net\": 258300, \"vat_rate\": \"TAM\", \"net_amount\": 774900, \"vat_amount\": 0, \"gross_amount\": 774900}, {\"description\": \"Felnőttképzési tanfolyam\", \"quantity\": 3, \"unit\": \"fő\", \"unit_price_net\": 95900, \"vat_rate\": \"TAM\", \"net_amount\": 287700, \"vat_amount\": 0, \"gross_amount\": 287700}, {\"description\": \"Nyelvóra\", \"quantity\": 2, \"unit\": \"óra\", \"unit_price_net\": 9430, \"vat_rate\": \"TAM\", \"net_amount\": 18860, \"vat_amount\": 0, \"gross_amount\": 18860}], \"total_net\": 1081460, \"total_vat\": 0, \"total_gross\": 1081460}"
+    },
+    {
+      "id": "hm-127",
+      "latency_s": 28.6327,
+      "prompt_tokens": 1451,
+      "completion_tokens": 437,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"VSZ202601389\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-10-05\", \"delivery_date\": \"2026-10-05\", \"due_date\": \"2026-10-20\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Győri Menedzsment Kft.\", \"tax_number\": \"17495264-2-07\", \"eu_vat_number\": null, \"address\": \"8019 Székesfehérvár, Ipari park 158.\", \"bank_account\": \"10109038-88788317\"}, \"buyer\": {\"name\": \"Alpenblick Handels GmbH\", \"tax_number\": null, \"eu_vat_number\": \"HU17495264\", \"address\": \"Mariahilfer Straße 112, 1070 Wien, Ausztria\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Acélprofil\", \"quantity\": 12.5, \"unit\": \"kg\", \"unit_price_net\": 1040, \"vat_rate\": \"KBAET\", \"net_amount\": 13000, \"vat_amount\": 0, \"gross_amount\": 13000}, {\"description\": \"Ipari alkatrész\", \"quantity\": 20, \"unit\": \"db\", \"unit_price_net\": 68800, \"vat_rate\": \"KBAET\", \"net_amount\": 1376000, \"vat_amount\": 0, \"gross_amount\": 1376000}], \"total_net\": 1389000, \"total_vat\": 0, \"total_gross\": 1389000}"
+    },
+    {
+      "id": "hm-131",
+      "latency_s": 23.657,
+      "prompt_tokens": 1353,
+      "completion_tokens": 366,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"ABC/2024/6742\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-07-18\", \"delivery_date\": \"2024-07-18\", \"due_date\": \"2024-09-01\", \"payment_method\": \"bank_transfer\", \"currency\": \"USD\", \"seller\": {\"name\": \"Őrség Futár Kft.\", \"tax_number\": \"12457306-2-13\", \"eu_vat_number\": null, \"address\": \"2000 Szentendre, Bajcsy-Zsilinszky út 157.\", \"bank_account\": \"HU89101850123286732900000000\"}, \"buyer\": {\"name\": \"Lakeshore Supply LLC\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"2200 Lakeview Ave, Chicago, IL 60614, USA\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Gépbeüzemelés külföldön\", \"quantity\": 3, \"unit\": \"alkalom\", \"unit_price_net\": 681.28, \"vat_rate\": \"HO\", \"net_amount\": 2043.84, \"vat_amount\": 0, \"gross_amount\": 2043.84}], \"total_net\": 2043.84, \"total_vat\": 0, \"total_gross\": 2043.84}"
+    },
+    {
+      "id": "hm-133",
+      "latency_s": 49.7061,
+      "prompt_tokens": 1475,
+      "completion_tokens": 797,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-VSZ-2026-9682\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-04-30\", \"delivery_date\": \"2026-04-27\", \"due_date\": \"2026-05-15\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Budai és Társa Kft.\", \"tax_number\": \"10929874-2-41\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"buyer\": {\"name\": \"Pannon Kereskedelmi Kft.\", \"tax_number\": \"37321286-2-43\", \"eu_vat_number\": null, \"address\": \"1039 Budapest, Petőfi Sándor utca 142. 1/4.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Kerámia burkolólap\", \"quantity\": 2, \"unit\": \"m2\", \"unit_price_net\": 15400, \"vat_rate\": \"27\", \"net_amount\": 30800, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Cement 25 kg\", \"quantity\": 8, \"unit\": \"zsák\", \"unit_price_net\": 3660, \"vat_rate\": \"27\", \"net_amount\": 29280, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Konténeres sittszállítás\", \"quantity\": 20, \"unit\": \"alkalom\", \"unit_price_net\": 51800, \"vat_rate\": \"27\", \"net_amount\": 1036000, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Kőműves munka\", \"quantity\": 8, \"unit\": \"óra\", \"unit_price_net\": 7930, \"vat_rate\": \"27\", \"net_amount\": 63440, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Villanyszerelési munka\", \"quantity\": 8, \"unit\": \"óra\", \"unit_price_net\": 11200, \"vat_rate\": \"27\", \"net_amount\": 89600, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Festés, mázolás\", \"quantity\": 1, \"unit\": \"m2\", \"unit_price_net\": 2440, \"vat_rate\": \"27\", \"net_amount\": 2440, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Állványbérlés\", \"quantity\": 1, \"unit\": \"nap\", \"unit_price_net\": 15400, \"vat_rate\": \"27\", \"net_amount\": 15400, \"vat_amount\": null, \"gross_amount\": null}, {\"description\": \"Burkolás\", \"quantity\": 5, \"unit\": \"m2\", \"unit_price_net\": 7680, \"vat_rate\": \"27\", \"net_amount\": 38400, \"vat_amount\": null, \"gross_amount\": null}], \"total_net\": 1305360, \"total_vat\": 352448, \"total_gross\": 1657808}"
+    },
+    {
+      "id": "hm-134",
+      "latency_s": 28.3725,
+      "prompt_tokens": 1390,
+      "completion_tokens": 441,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"PRM202504667\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-12-06\", \"delivery_date\": null, \"due_date\": null, \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Szivárvány Digitál és Szolgáltató Kft.\", \"tax_number\": \"27547805-2-43\", \"eu_vat_number\": null, \"address\": \"1036 Budapest, Bajcsy-Zsilinszky út 77.\", \"bank_account\": \"10442911-57112206-82892313\"}, \"buyer\": {\"name\": \"Lukács Adatkezelő Kft.\", \"tax_number\": \"24678100-2-08\", \"eu_vat_number\": null, \"address\": \"9022 Győr, Bem József utca 20.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Monitor 27\\\"\", \"quantity\": 1, \"unit\": \"db\", \"unit_price_net\": 71200, \"vat_rate\": \"27\", \"net_amount\": 71200, \"vat_amount\": 19224, \"gross_amount\": 90424}, {\"description\": \"Webtárhely-szolgáltatás\", \"quantity\": 4, \"unit\": \"hó\", \"unit_price_net\": 27500, \"vat_rate\": \"27\", \"net_amount\": 110000, \"vat_amount\": 29700, \"gross_amount\": 139700}], \"total_net\": 181200, \"total_vat\": 48924, \"total_gross\": 230124}"
+    },
+    {
+      "id": "hm-142",
+      "latency_s": 36.861,
+      "prompt_tokens": 1472,
+      "completion_tokens": 579,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2025-0016\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-03-07\", \"delivery_date\": \"2025-03-06\", \"due_date\": \"2025-04-06\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Horváth és Társa Bt.\", \"tax_number\": \"35552505-1-11\", \"eu_vat_number\": null, \"address\": \"2800 Tatabánya, Ipari park 150.\", \"bank_account\": \"10896602-74087905\"}, \"buyer\": {\"name\": \"Pintér Attila e.v.\", \"tax_number\": \"99109583-2-24\", \"eu_vat_number\": null, \"address\": \"5600 Békéscsaba, Szent István körút 68.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Raktározás\", \"quantity\": 20, \"unit\": \"raklaphely\", \"unit_price_net\": 4450, \"vat_rate\": \"AAM\", \"net_amount\": 89000, \"vat_amount\": 0, \"gross_amount\": 89000}, {\"description\": \"Belföldi fuvardíj\", \"quantity\": 177, \"unit\": \"km\", \"unit_price_net\": 395, \"vat_rate\": \"AAM\", \"net_amount\": 69915, \"vat_amount\": 0, \"gross_amount\": 69915}, {\"description\": \"Kiszállítás\", \"quantity\": 3, \"unit\": \"alkalom\", \"unit_price_net\": 12900, \"vat_rate\": \"AAM\", \"net_amount\": 38700, \"vat_amount\": 0, \"gross_amount\": 38700}, {\"description\": \"Rakodási díj\", \"quantity\": 12.5, \"unit\": \"óra\", \"unit_price_net\": 9680, \"vat_rate\": \"AAM\", \"net_amount\": 121000, \"vat_amount\": 0, \"gross_amount\": 121000}], \"total_net\": 318615, \"total_vat\": 0, \"total_gross\": 318615}"
+    },
+    {
+      "id": "hm-145",
+      "latency_s": 28.8231,
+      "prompt_tokens": 1494,
+      "completion_tokens": 431,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-ABC-2025-1402\", \"invoice_type\": \"modifying\", \"issue_date\": \"2025-04-03\", \"delivery_date\": \"2025-04-03\", \"due_date\": \"2025-05-18\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Tölgy Vendéglátó Bt.\", \"tax_number\": \"26029801-2-06\", \"eu_vat_number\": null, \"address\": \"7100 Szekszárd, Ipari park 70.\", \"bank_account\": \"11443238-77371797\"}, \"buyer\": {\"name\": \"Tölgy Vendéglátó Takács Balázs\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"6800 Hódmezővásárhely, Fő utca 147.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Gyógytorna\", \"quantity\": 20, \"unit\": \"alkalom\", \"unit_price_net\": 14900, \"vat_rate\": \"TAM\", \"net_amount\": 298000, \"vat_amount\": 0, \"gross_amount\": 298000}, {\"description\": \"Fogorvosi kezelés\", \"quantity\": 1, \"unit\": \"alkalom\", \"unit_price_net\": 22300, \"vat_rate\": \"TAM\", \"net_amount\": 22300, \"vat_amount\": 0, \"gross_amount\": 22300}], \"total_net\": -275700, \"total_vat\": 0, \"total_gross\": -275700}"
+    },
+    {
+      "id": "hm-146",
+      "latency_s": 27.6182,
+      "prompt_tokens": 1467,
+      "completion_tokens": 415,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"BKS/2025/4729\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-07-23\", \"delivery_date\": \"2025-07-23\", \"due_date\": \"2025-07-31\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Bakony Futár és Szolgáltató Kft.\", \"tax_number\": \"24060596-2-12\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": \"10112188-87018446\"}, \"buyer\": {\"name\": \"Lakeshore Supply LLC\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"2200 Lakeview Ave, Chicago, IL 60614, USA\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Szerelési munka a helyszínen\", \"quantity\": 3.25, \"unit\": \"óra\", \"unit_price_net\": 21700, \"vat_rate\": \"HO\", \"net_amount\": 70525, \"vat_amount\": 0, \"gross_amount\": 70525}, {\"description\": \"Gépbeüzemelés külföldön\", \"quantity\": 1, \"unit\": \"alkalom\", \"unit_price_net\": 263000, \"vat_rate\": \"HO\", \"net_amount\": 263000, \"vat_amount\": 0, \"gross_amount\": 263000}], \"total_net\": 333525, \"total_vat\": 0, \"total_gross\": 333525}"
+    },
+    {
+      "id": "hm-147",
+      "latency_s": 20.7975,
+      "prompt_tokens": 1323,
+      "completion_tokens": 302,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"ABC/2026/9864\", \"invoice_type\": \"normal\", \"issue_date\": \"2026-02-11\", \"delivery_date\": null, \"due_date\": null, \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Délibáb Könyvelő Bt.\", \"tax_number\": \"36964473-1-06\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": \"16236563-39269674\"}, \"buyer\": {\"name\": \"Illés Rendszerház Kft.\", \"tax_number\": \"29953921-2-14\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"line_items\": [{\"description\": \"Bérszámfejtés\", \"quantity\": 2, \"unit\": \"fő\", \"unit_price_net\": 6370, \"vat_rate\": \"AAM\", \"net_amount\": 12740, \"vat_amount\": 0, \"gross_amount\": 12740}], \"total_net\": 12740, \"total_vat\": 0, \"total_gross\": 12740}"
+    },
+    {
+      "id": "hm-157",
+      "latency_s": 37.5704,
+      "prompt_tokens": 1558,
+      "completion_tokens": 512,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"SZ-2024/01195\", \"invoice_type\": \"modifying\", \"issue_date\": \"2024-11-14\", \"delivery_date\": \"2024-11-13\", \"due_date\": \"2024-11-22\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Balog Közelítési Kft.\", \"tax_number\": \"29587498-2-14\", \"eu_vat_number\": \"HU29587498\", \"address\": \"8800 Nagykanizsa, Szent István körút 102.\", \"bank_account\": \"10712434-93076540\"}, \"buyer\": {\"name\": \"Nagykereskedelmi Kft.\", \"tax_number\": \"11593663-2-41\", \"eu_vat_number\": null, \"address\": \"7400 Kaposvár, Batthyány utca 13.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Friss tojás\", \"quantity\": -20, \"unit\": \"db\", \"unit_price_net\": 83, \"vat_rate\": \"5\", \"net_amount\": -1660, \"vat_amount\": -83, \"gross_amount\": -1743}, {\"description\": \"Irodaszer csomag\", \"quantity\": -1, \"unit\": \"csomag\", \"unit_price_net\": 20300, \"vat_rate\": \"27\", \"net_amount\": -20300, \"vat_amount\": -5481, \"gross_amount\": -25781}, {\"description\": \"Tisztítószer\", \"quantity\": -3, \"unit\": \"l\", \"unit_price_net\": 2340, \"vat_rate\": \"27\", \"net_amount\": -7020, \"vat_amount\": -1895, \"gross_amount\": -8915}], \"total_net\": -94088, \"total_vat\": -7563, \"total_gross\": -101651}"
+    },
+    {
+      "id": "hm-160",
+      "latency_s": 23.6817,
+      "prompt_tokens": 1472,
+      "completion_tokens": 328,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"INV-2024-1224\", \"invoice_type\": \"storno\", \"issue_date\": \"2024-12-15\", \"delivery_date\": \"2024-12-15\", \"due_date\": null, \"payment_method\": \"other\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Bogdán Építőipari Kft.\", \"tax_number\": \"18031096-2-20\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": \"HU09108056933688385100000000\"}, \"buyer\": {\"name\": \"Bogdán Török\", \"tax_number\": \"30801316-2-41\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"line_items\": [{\"description\": \"Kőműves munka\", \"quantity\": 2.5, \"unit\": \"óra\", \"unit_price_net\": 25.52, \"vat_rate\": \"27\", \"net_amount\": 63.8, \"vat_amount\": -17.23, \"gross_amount\": 46.57}], \"total_net\": 63.8, \"total_vat\": -17.23, \"total_gross\": 46.57}"
+    },
+    {
+      "id": "hm-170",
+      "latency_s": 32.6962,
+      "prompt_tokens": 1468,
+      "completion_tokens": 507,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"PRM202402040\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-10-20\", \"delivery_date\": \"2024-10-20\", \"due_date\": null, \"payment_method\": \"cash\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Fehérló Burkoló Bt.\", \"tax_number\": \"34649552-2-08\", \"eu_vat_number\": \"HU34649552\", \"address\": \"9400 Sopron, Hunyadi János utca 103.\", \"bank_account\": \"11403359-13770169-29372766\"}, \"buyer\": {\"name\": \"Steirerwerk Technik GmbH\", \"tax_number\": null, \"eu_vat_number\": \"ATU21039412\", \"address\": \"Annenstraße 34, 8020 Graz, Ausztria\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Szoftverfejlesztési szolgáltatás\", \"quantity\": 1, \"unit\": \"óra\", \"unit_price_net\": 21700, \"vat_rate\": \"EUFADE\", \"net_amount\": 21700, \"vat_amount\": 0, \"gross_amount\": 21700}, {\"description\": \"Mérnöki tervezés\", \"quantity\": 8, \"unit\": \"óra\", \"unit_price_net\": 35300, \"vat_rate\": \"EUFADE\", \"net_amount\": 282400, \"vat_amount\": 0, \"gross_amount\": 282400}, {\"description\": \"Fordítás\", \"quantity\": 5, \"unit\": \"oldal\", \"unit_price_net\": 6460, \"vat_rate\": \"EUFADE\", \"net_amount\": 32300, \"vat_amount\": 0, \"gross_amount\": 32300}], \"total_net\": 336400, \"total_vat\": 0, \"total_gross\": 336400}"
+    },
+    {
+      "id": "hm-178",
+      "latency_s": 28.3379,
+      "prompt_tokens": 1392,
+      "completion_tokens": 441,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-VSZ-2024-4876\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-02-01\", \"delivery_date\": \"2024-01-29\", \"due_date\": \"2024-02-09\", \"payment_method\": \"bank_transfer\", \"currency\": \"EUR\", \"seller\": {\"name\": \"Balaton Szoftver Kft.\", \"tax_number\": \"32944727-2-42\", \"eu_vat_number\": null, \"address\": \"1228 Budapest, Kazinczy utca 119.\", \"bank_account\": \"HU24117243807899061000000000\"}, \"buyer\": {\"name\": \"Lakeshore Supply LLC\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"1228 Budapest, 2200 Lakeview Ave, Kazinczy utca 119.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Szerelési munka a helyszínen\", \"quantity\": 1, \"unit\": \"óra\", \"unit_price_net\": 4.22, \"vat_rate\": \"HO\", \"net_amount\": 4.22, \"vat_amount\": 0, \"gross_amount\": 4.22}, {\"description\": \"Gépbeüzemelés külföldön\", \"quantity\": 3, \"unit\": \"alkalom\", \"unit_price_net\": 1979.47, \"vat_rate\": \"HO\", \"net_amount\": 5938.41, \"vat_amount\": 0, \"gross_amount\": 5938.41}], \"total_net\": 6020.69, \"total_vat\": 0, \"total_gross\": 6020.69}"
+    },
+    {
+      "id": "hm-182",
+      "latency_s": 23.3808,
+      "prompt_tokens": 1352,
+      "completion_tokens": 360,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2025-005700\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-07-07\", \"delivery_date\": \"2025-07-06\", \"due_date\": \"2025-07-15\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Sárga Rigó Catering Kft.\", \"tax_number\": \"21930940-2-42\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"buyer\": {\"name\": \"Nagy és Társa Kft.\", \"tax_number\": \"17733788-2-09\", \"eu_vat_number\": \"HU17733788\", \"address\": \"4032 Debrecen, Szent István körút 54.\", \"bank_account\": \"10393752-44356621-36835163\"}, \"line_items\": [{\"description\": \"Bérszámfejtés\", \"quantity\": 1, \"unit\": \"fő\", \"unit_price_net\": 4780, \"vat_rate\": \"27\", \"net_amount\": 4780, \"vat_amount\": 1291, \"gross_amount\": 6071}], \"total_net\": 4780, \"total_vat\": 1291, \"total_gross\": 6071}"
+    },
+    {
+      "id": "hm-188",
+      "latency_s": 24.7468,
+      "prompt_tokens": 1354,
+      "completion_tokens": 381,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"VSZ202401141\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-02-21\", \"delivery_date\": \"2024-02-18\", \"due_date\": \"2024-03-07\", \"payment_method\": \"bank_transfer\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Szűcs és Társa Kft.\", \"tax_number\": \"21101412-2-15\", \"eu_vat_number\": \"HU21101412\", \"address\": \"4400 Nyíregyháza, Vörösmarty tér 57.\", \"bank_account\": \"11687627-68477118\"}, \"buyer\": {\"name\": \"Török Tamás e.v.\", \"tax_number\": \"75001807-2-35\", \"eu_vat_number\": \"HU75001807\", \"address\": \"4400 Nyíregyháza, Vasút utca 72. 2/26.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Sertéskaraj\", \"quantity\": 4, \"unit\": \"kg\", \"unit_price_net\": 3460, \"vat_rate\": \"5\", \"net_amount\": 13840, \"vat_amount\": 692, \"gross_amount\": 14532}], \"total_net\": 13840, \"total_vat\": 692, \"total_gross\": 14532}"
+    },
+    {
+      "id": "hm-189",
+      "latency_s": 19.6296,
+      "prompt_tokens": 1174,
+      "completion_tokens": 325,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"INV-2025-9183\", \"invoice_type\": \"normal\", \"issue_date\": \"2025-02-20\", \"delivery_date\": null, \"due_date\": \"2025-02-20\", \"payment_method\": \"card\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Antal Tamás e.v.\", \"tax_number\": \"17908230-1-13\", \"eu_vat_number\": null, \"address\": \"2600 Vác, Adószám: 17908230-1-13\", \"bank_account\": \"10877124-17908230-1-13\"}, \"buyer\": {\"name\": \"Hegedűs és Társa Bt.\", \"tax_number\": \"91809911-2-33\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"line_items\": [{\"description\": \"Kávé\", \"quantity\": 1, \"unit\": null, \"unit_price_net\": 2035, \"vat_rate\": \"AAM\", \"net_amount\": 2035, \"vat_amount\": null, \"gross_amount\": null}], \"total_net\": 2035, \"total_vat\": 0, \"total_gross\": 2035}"
+    },
+    {
+      "id": "hm-191",
+      "latency_s": 29.4078,
+      "prompt_tokens": 1408,
+      "completion_tokens": 449,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"2024-004366\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-10-26\", \"delivery_date\": \"2024-10-25\", \"due_date\": \"2024-11-03\", \"payment_method\": \"bank_transfer\", \"currency\": \"EUR\", \"seller\": {\"name\": \"Alpenblick Handels GmbH\", \"tax_number\": \"18881767-2-20\", \"eu_vat_number\": \"ATU52847127\", \"address\": \"Mariahilfer Straße 112, 1070 Wien, Ausztria\", \"bank_account\": \"HU12104972039383873100000000\"}, \"buyer\": {\"name\": \"Szalai és Társa Bt.\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"Rakoczi út 148.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Standépítés (Bécs)\", \"quantity\": 2, \"unit\": \"db\", \"unit_price_net\": 18790.04, \"vat_rate\": \"EUE\", \"net_amount\": 37580.08, \"vat_amount\": 0, \"gross_amount\": 37580.08}, {\"description\": \"Rendezvényszervezés\", \"quantity\": 12, \"unit\": \"fő\", \"unit_price_net\": 1324.39, \"vat_rate\": \"EUE\", \"net_amount\": 15892.68, \"vat_amount\": 0, \"gross_amount\": 15892.68}], \"total_net\": 47582.76, \"total_vat\": 0, \"total_gross\": 47582.76}"
+    },
+    {
+      "id": "hm-192",
+      "latency_s": 23.7096,
+      "prompt_tokens": 1303,
+      "completion_tokens": 370,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"INV-2024-2193\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-11-10\", \"delivery_date\": \"2024-11-08\", \"due_date\": \"2024-12-10\", \"payment_method\": \"bank_transfer\", \"currency\": \"EUR\", \"seller\": {\"name\": \"Pintér és Társa Bt.\", \"tax_number\": \"31352059-2-16\", \"eu_vat_number\": \"HU31352059\", \"address\": \"400114 Cluj-Napoca, Románia\", \"bank_account\": \"HU65117621335087756610514458\"}, \"buyer\": {\"name\": \"Carpatica Comerț S.R.L.\", \"tax_number\": null, \"eu_vat_number\": \"RO44368023\", \"address\": \"Strada Memorandumului 9, Batthyány utca 36.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Bérszámfejtés\", \"quantity\": 3, \"unit\": \"óra\", \"unit_price_net\": 40.45, \"vat_rate\": \"FAD\", \"net_amount\": 121.35, \"vat_amount\": 0, \"gross_amount\": 121.35}], \"total_net\": 121.35, \"total_vat\": 0, \"total_gross\": 121.35}"
+    },
+    {
+      "id": "hm-195",
+      "latency_s": 31.0905,
+      "prompt_tokens": 1391,
+      "completion_tokens": 491,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"INV-2025-6716\", \"invoice_type\": \"storno\", \"issue_date\": \"2025-10-01\", \"delivery_date\": \"2025-09-28\", \"due_date\": \"2025-10-01\", \"payment_method\": \"cash\", \"currency\": \"HUF\", \"seller\": {\"name\": \"Kovács és Társa Bt.\", \"tax_number\": \"28442796-2-43\", \"eu_vat_number\": null, \"address\": \"1214 Budapest, Mártírok útja 27.\", \"bank_account\": \"11472966-28775632\"}, \"buyer\": {\"name\": \"Biró Zsófia\", \"tax_number\": null, \"eu_vat_number\": null, \"address\": \"6800 Hódmezővásárhely, Liget sor 22.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Yógytorna\", \"quantity\": -2, \"unit\": \"óra\", \"unit_price_net\": 74200, \"vat_rate\": \"TAM\", \"net_amount\": -148400, \"vat_amount\": 0, \"gross_amount\": -148400}, {\"description\": \"Iakásbérleti díj\", \"quantity\": -1, \"unit\": \"hó\", \"unit_price_net\": 19800, \"vat_rate\": \"TAM\", \"net_amount\": -19800, \"vat_amount\": 0, \"gross_amount\": -19800}, {\"description\": \"Fogorvosi kezelés\", \"quantity\": -3, \"unit\": \"alkalom\", \"unit_price_net\": 103500, \"vat_rate\": \"TAM\", \"net_amount\": -310500, \"vat_amount\": 0, \"gross_amount\": -310500}], \"total_net\": -857800, \"total_vat\": 0, \"total_gross\": -857800}"
+    },
+    {
+      "id": "hm-197",
+      "latency_s": 25.1224,
+      "prompt_tokens": 1270,
+      "completion_tokens": 404,
+      "finish_reason": "stop",
+      "cached": false,
+      "output": "{\"invoice_number\": \"E-HSZ-2024-8569\", \"invoice_type\": \"normal\", \"issue_date\": \"2024-03-18\", \"delivery_date\": null, \"due_date\": null, \"payment_method\": null, \"currency\": \"USD\", \"seller\": {\"name\": \"Kőris és Társa Bt.\", \"tax_number\": \"14331899-2-19\", \"eu_vat_number\": null, \"address\": null, \"bank_account\": null}, \"buyer\": {\"name\": \"Arany Tanácsadó Kft.\", \"tax_number\": \"19060655-2-20\", \"eu_vat_number\": \"HU19060655\", \"address\": \"8900 Zalaegerszeg, Kazinczy utca 128.\", \"bank_account\": null}, \"line_items\": [{\"description\": \"Tanácsadás\", \"quantity\": 6, \"unit\": \"óra\", \"unit_price_net\": 1210.44, \"vat_rate\": \"27\", \"net_amount\": 7262.64, \"vat_amount\": 1960.91, \"gross_amount\": 9223.55}, {\"description\": \"Kávé\", \"quantity\": 12, \"unit\": \"db\", \"unit_price_net\": 766.1, \"vat_rate\": \"5\", \"net_amount\": 9193.2, \"vat_amount\": 459.66, \"gross_amount\": 9652.86}], \"total_net\": 9531.08, \"total_vat\": 2573.3, \"total_gross\": 12104.48}"
+    }
+  ]
+}

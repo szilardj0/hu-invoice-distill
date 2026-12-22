@@ -533,3 +533,59 @@ set 2 passed for both training sets (0 shared records, labels or near duplicates
 **Val sanity (Task 5, not used for choices):** v2 on v1 val field accuracy 0.9997, line-item F1
 0.9986 (v1: 0.9998 / 0.9991); on v2 val (with OCR rows) 0.9955 / 0.9949. The v2 val run uses a
 copy named `val_v2.jsonl` because outputs are keyed by the data file's stem.
+
+## 2026-12-23 — Phase 7: serving benchmarks and cost
+
+Design: `docs/superpowers/specs/2026-12-22-phase7-benchmarks-design.md` (approved, criteria fixed
+before running). Student: the v2 run `qwen3.5-2b_v2_s20261215` (Q8_0); all numbers from
+`results/bench/summary.json` (`make bench`); tables below are `results/bench/summary.md` verbatim.
+
+- **llama.cpp instead of vLLM on the GPU,** because vLLM does not install on Windows (2026-12-08).
+  The GPU is the local RTX 3060 12 GB; one server start per run, `-np` = concurrency, 4,096 tokens
+  per slot; warm-up from val, every timed call uncached.
+- **"Laptop CPU" is this desktop:** Intel i7-7700 (4 cores, 2017), 32 GB RAM, llama.cpp with
+  `-dev none -ngl 0 -t 4` (no GPU device; the CPU smoke test's server log showed no CUDA
+  backend). Current laptop CPUs are usually
+  faster, so these CPU latencies are a pessimistic stand-in.
+
+**Criteria (design doc):**
+- **Cost — met.** Student $0.042 per 1,000 invoices on a rented RTX 3060 at $0.17/h (throughput at
+  concurrency 32, 1.12 invoices/s) vs the teacher's $1.86 at Groq list price: 2.3% (0.8% at the
+  $0.062/h median rental price). Measured GPU board energy at concurrency 32: 25 Wh per 1,000.
+- **Latency — not met.** On the same 50 invoices at concurrency 1 the student's p50 / p95 are
+  3.65 s / 8.09 s, the teacher's 2.04 s / 4.35 s. The teacher runs on Groq's inference hardware
+  and streams far more tokens per second than a 2020 consumer GPU, even though it writes ~3.2x
+  more tokens (1,681 vs 519 per set-2 invoice, reasoning included). The student is cheaper, not
+  faster.
+- **Runs on CPU — met.** Both CPU runs completed all 50 invoices with valid JSON; field accuracy
+  on those 50: Q8_0 0.888, Q4_K_M 0.893, GPU Q8_0 0.884 (greedy decoding differs slightly between
+  backends). CPU latency p50 / p95: Q8_0 43.7 s / 94.9 s, Q4_K_M 29.1 s / 64.2 s per invoice —
+  usable for batch or one-off documents, not interactive.
+
+**Accuracy impact (3 seeds, variant minus shipped Q8_0 + JSON schema, paired bootstrap):**
+Q4_K_M costs ~0.3 points of field accuracy and ~0.5-0.8 points of line-item F1, with no seed's
+95% interval on field accuracy excluding 0; decoding without the JSON schema loses ~1% JSON
+validity (every seed) and moves field accuracy by at most 0.6 points, in both directions. Constrained decoding
+stays on; Q4_K_M is a fair choice for the CPU, where it is 1.5x faster.
+
+| run | items | concurrency | throughput /s | p50 s | p95 s | p50 s (50) | p95 s (50) |
+|---|---|---|---|---|---|---|---|
+| cpu_q4km_c1 | 50 | 1 | 0.029 | 29.06 | 64.18 | 29.06 | 64.18 |
+| cpu_q8_c1 | 50 | 1 | 0.019 | 43.66 | 94.94 | 43.66 | 94.94 |
+| gpu_q8_c1 | 195 | 1 | 0.236 | 3.68 | 7.79 | 3.65 | 8.09 |
+| gpu_q8_c32 | 195 | 32 | 1.120 | 23.34 | 47.33 | 25.23 | 47.58 |
+| gpu_q8_c8 | 195 | 8 | 0.860 | 7.88 | 17.18 | 7.96 | 17.50 |
+| teacher_c1 | 50 | 1 | 0.417 | 2.04 | 4.35 | 2.04 | 4.35 |
+
+| cost per 1,000 invoices | USD |
+|---|---|
+| teacher (API list price) | 1.8636 |
+| student, rented GPU at $0.17/h | 0.0422 |
+| student, rented GPU at $0.062/h | 0.0154 |
+
+| variant / set | seeds | Δ JSON valid | Δ field acc. | Δ line-item F1 | Δ fully correct |
+|---|---|---|---|---|---|
+| q4km/test_external2 | 3 | 0.0000 ± 0.0000 | -0.0030 ± 0.0009 | -0.0053 ± 0.0023 | -0.0171 ± 0.0207 |
+| q4km/test_handmade | 3 | 0.0000 ± 0.0052 | -0.0024 ± 0.0026 | -0.0079 ± 0.0034 | -0.0207 ± 0.0187 |
+| nojson/test_external2 | 3 | -0.0120 ± 0.0078 | -0.0032 ± 0.0023 | 0.0011 ± 0.0017 | -0.0034 ± 0.0029 |
+| nojson/test_handmade | 3 | -0.0104 ± 0.0052 | 0.0041 ± 0.0016 | 0.0008 ± 0.0008 | -0.0017 ± 0.0030 |
