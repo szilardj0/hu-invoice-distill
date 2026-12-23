@@ -108,6 +108,20 @@ def gold_check(rows: list[dict[str, Any]], table: dict[str, int]) -> dict[str, i
     return {"n": len(rows), **out}
 
 
+def _address(data: dict[str, Any] | None, party: str) -> Any:
+    block = (data or {}).get(party)
+    return block.get("address") if isinstance(block, dict) else None
+
+
+def addresses_crossed(gold: dict[str, Any], pred: dict[str, Any] | None) -> bool:
+    """A party carries the other party's address (exact match after the scorer's text rules,
+    so OCR-damaged crossings are missed: a lower bound)."""
+    seller, buyer = _address(pred, "seller"), _address(pred, "buyer")
+    return (seller is not None and same("text", _address(gold, "buyer"), seller)) or (
+        buyer is not None and same("text", _address(gold, "seller"), buyer)
+    )
+
+
 def primary_verdict(lower_bounds: list[float]) -> str:
     """Set 2: shown if every one of the three v2 seeds' CI lower bounds is above 0."""
     return "shown" if len(lower_bounds) == 3 and all(lo > 0 for lo in lower_bounds) else "not shown"
@@ -139,11 +153,18 @@ def _cell(run: str, name: str, results: Path) -> dict[str, Any] | None:
     before = {r["id"]: parse_output(r.get("output")).data for r in _jsonl(before_path)}
     after = {r["id"]: parse_output(r.get("output")).data for r in _jsonl(after_path)}
     classes = Counter(classify(g, before.get(i), after.get(i)) for i, g in gold.items())
+    wrong_ids = [
+        i for i, g in gold.items() if classify(g, before.get(i), after.get(i)) == "wrong_repair"
+    ]
     cmp = _json(results / "comparisons" / f"{run}_taxfix__vs__{run}__{name}.json")
     diff = cmp["difference"] if cmp else {}
     return {
         "n": len(gold),
         **{c: classes[c] for c in CLASSES},
+        "wrong_repair_addresses_crossed": sum(
+            addresses_crossed(gold[i], before.get(i)) for i in wrong_ids
+        ),
+        "wrong_repair_ids": wrong_ids,
         "tax_swaps_before": sum(tax_swapped(g, before.get(i)) for i, g in gold.items()),
         "tax_swaps_after": sum(tax_swapped(g, after.get(i)) for i, g in gold.items()),
         "field_accuracy_difference": diff.get("field_accuracy"),
@@ -199,7 +220,7 @@ def verdicts(cells: dict[str, dict[str, Any]], results: Path) -> dict[str, Any]:
         if any(k.endswith(f"/{name}") for k in cells):
             d = diffs(name)
             out[f"control_{name}"] = {
-                "rule": "no v2 seed's field-accuracy interval entirely below 0",
+                "rule": "regression if any v2 seed's field-accuracy interval lies entirely below 0",
                 "intervals": [x["ci95"] for x in d],
                 "verdict": control_verdict([x["ci95"] for x in d]),
             }
@@ -217,13 +238,14 @@ def _fmt(cell: dict[str, Any] | None) -> str:
 
 def render_markdown(summary: dict[str, Any]) -> str:
     lines = [
-        "| run / set | n | correct | wrong | neutral | tax swaps before → after "
-        "| Δ field accuracy [95% CI] |",
+        "| run / set | n | correct | wrong (addresses crossed) | neutral "
+        "| tax swaps before → after | Δ field accuracy [95% CI] |",
         "|---|---|---|---|---|---|---|",
     ]
     for key, c in summary["cells"].items():
         lines.append(
-            f"| {key} | {c['n']} | {c['correct_repair']} | {c['wrong_repair']} | "
+            f"| {key} | {c['n']} | {c['correct_repair']} | {c['wrong_repair']} "
+            f"({c['wrong_repair_addresses_crossed']}) | "
             f"{c['neutral_repair']} | {c['tax_swaps_before']} → {c['tax_swaps_after']} | "
             f"{_fmt(c['field_accuracy_difference'])} |"
         )

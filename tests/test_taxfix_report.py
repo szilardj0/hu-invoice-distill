@@ -94,3 +94,17 @@ def test_gold_check_counts_firing_and_recovery(mod: ModuleType) -> None:
         "repaired_after_crossing": 1,
         "repaired_wrongly_after_crossing": 0,
     }
+
+
+def test_addresses_crossed(mod: ModuleType) -> None:
+    gold = {
+        "seller": {"address": "1173 Budapest, Fő u. 1."},
+        "buyer": {"address": "9700 Szombathely, Fő u. 2."},
+    }
+    crossed = {
+        "seller": {"address": "9700 Szombathely, Fő u. 2."},
+        "buyer": {"address": "1173 Budapest, Fő u. 1."},
+    }
+    assert mod.addresses_crossed(gold, crossed)
+    assert not mod.addresses_crossed(gold, gold)
+    assert not mod.addresses_crossed(gold, None)

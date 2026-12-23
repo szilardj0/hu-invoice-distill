@@ -589,3 +589,69 @@ stays on; Q4_K_M is a fair choice for the CPU, where it is 1.5x faster.
 | q4km/test_handmade | 3 | 0.0000 ± 0.0052 | -0.0024 ± 0.0026 | -0.0079 ± 0.0034 | -0.0207 ± 0.0187 |
 | nojson/test_external2 | 3 | -0.0120 ± 0.0078 | -0.0032 ± 0.0023 | 0.0011 ± 0.0017 | -0.0034 ± 0.0029 |
 | nojson/test_handmade | 3 | -0.0104 ± 0.0052 | 0.0041 ± 0.0016 | 0.0008 ± 0.0008 | -0.0017 ± 0.0030 |
+
+## 2026-12-23 — Tax-number repair from the NAV county code: not adopted
+
+Design `docs/superpowers/specs/2026-12-23-taxfix-design.md` (criteria fixed before any test-set
+run), plan `docs/superpowers/plans/2026-12-23-taxfix.md`. A deterministic post-processing rule
+swaps the two tax numbers when both contradict their own party's address (postal code → NAV
+county code, table from the Magyar Posta postcode file + Wikidata, `make postal-county`) and both
+fit after the swap. Applied the same way to the teacher and all six students (`make taxfix-all`);
+numbers below are `results/taxfix/summary.md` verbatim (`scripts/taxfix_report.py`).
+
+- **Val (development):** the students cross no tax numbers on val, so the rule never fires. On
+  gold val invoices it never fires either, and after the two tax numbers are crossed on purpose it
+  swaps back most of them with no wrong swap (gold-check lines below).
+- **External set 2 (post-hoc, where the defect was found): shown.** Every v2 seed gains field
+  accuracy with the interval above 0, and the student/teacher ratio rises when both are repaired.
+- **Synthetic test (control): no change** (the rule never fires there).
+- **Set 1, handmade (control): regression.** The rule makes correct tax numbers wrong on 5–7
+  invoices per v2 seed, and two seeds' intervals lie entirely below 0. Diagnosis: on these layouts
+  the model often crosses the **addresses** instead of the tax numbers (parenthesised column, an
+  exact-match lower bound). Seen from the output, "tax numbers crossed" and "addresses crossed"
+  are the same inconsistency, and the rule trusts the addresses.
+
+**Decision:** the pre-registered control failed, so the repair is not part of the shipped
+pipeline and the raw numbers stay the headline. The rule is not changed after seeing set 1:
+tuning it there would turn a control into a training set. What it does show: the tax-number /
+address consistency check finds a real error on both sets, but cannot say which field is wrong.
+A later version could flag the inconsistency instead of swapping, or decide with a second cue
+(e.g. which address the bank account or the letterhead sits next to); judging that needs a new
+independent set.
+
+| run / set | n | correct | wrong (addresses crossed) | neutral | tax swaps before → after | Δ field accuracy [95% CI] |
+|---|---|---|---|---|---|---|
+| teacher_gptoss120b_v2/test | 500 | 0 | 0 (0) | 0 | 1 → 1 | +0.0000 [+0.0000, +0.0000] |
+| teacher_gptoss120b_v2/test_handmade | 193 | 1 | 4 (4) | 0 | 27 → 30 | -0.0031 [-0.0073, +0.0005] |
+| teacher_gptoss120b_v2/test_external2 | 195 | 6 | 2 (1) | 0 | 32 → 28 | +0.0026 [-0.0015, +0.0067] |
+| qwen3.5-2b_v2_s20261215/test | 500 | 0 | 0 (0) | 0 | 0 → 0 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_v2_s20261215/test_handmade | 193 | 0 | 5 (3) | 0 | 23 → 28 | -0.0036 [-0.0073, -0.0010] |
+| qwen3.5-2b_v2_s20261215/test_external2 | 195 | 14 | 0 (0) | 0 | 31 → 17 | +0.0115 [+0.0056, +0.0182] |
+| qwen3.5-2b_v2_s20261216/test | 500 | 0 | 0 (0) | 0 | 0 → 0 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_v2_s20261216/test_handmade | 193 | 1 | 7 (4) | 0 | 23 → 29 | -0.0052 [-0.0104, -0.0010] |
+| qwen3.5-2b_v2_s20261216/test_external2 | 195 | 18 | 1 (1) | 0 | 40 → 23 | +0.0138 [+0.0077, +0.0210] |
+| qwen3.5-2b_v2_s20261217/test | 500 | 0 | 0 (0) | 0 | 1 → 1 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_v2_s20261217/test_handmade | 193 | 3 | 7 (6) | 0 | 22 → 26 | -0.0036 [-0.0093, +0.0021] |
+| qwen3.5-2b_v2_s20261217/test_external2 | 195 | 14 | 4 (2) | 0 | 33 → 23 | +0.0072 [+0.0010, +0.0138] |
+| qwen3.5-2b_s20261215_datefmt/test | 500 | 0 | 0 (0) | 0 | 3 → 3 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_s20261215_datefmt/test_handmade | 193 | 3 | 6 (4) | 0 | 23 → 26 | -0.0031 [-0.0073, +0.0010] |
+| qwen3.5-2b_s20261215_datefmt/test_external2 | 195 | 11 | 2 (1) | 0 | 32 → 23 | +0.0059 [+0.0000, +0.0115] |
+| qwen3.5-2b_s20261216_datefmt/test | 500 | 0 | 0 (0) | 0 | 1 → 1 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_s20261216_datefmt/test_handmade | 193 | 3 | 2 (2) | 0 | 23 → 22 | +0.0005 [-0.0026, +0.0041] |
+| qwen3.5-2b_s20261216_datefmt/test_external2 | 195 | 6 | 1 (1) | 0 | 32 → 27 | +0.0036 [+0.0005, +0.0077] |
+| qwen3.5-2b_s20261217_datefmt/test | 500 | 0 | 0 (0) | 0 | 0 → 0 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_s20261217_datefmt/test_handmade | 193 | 1 | 5 (5) | 0 | 21 → 25 | -0.0036 [-0.0078, +0.0000] |
+| qwen3.5-2b_s20261217_datefmt/test_external2 | 195 | 13 | 2 (0) | 0 | 32 → 21 | +0.0069 [+0.0018, +0.0123] |
+
+- **primary_set2_post_hoc**: shown (every v2 seed: field accuracy (taxfix - raw) 95% CI lower bound > 0)
+- **control_test**: no regression (regression if any v2 seed's field-accuracy interval lies entirely below 0)
+- **control_test_handmade**: regression (regression if any v2 seed's field-accuracy interval lies entirely below 0)
+- student/teacher field accuracy, set 2, raw: 1.025 ± 0.004
+- student/teacher field accuracy, set 2, both_repaired: 1.034 ± 0.003
+- wrong repairs, all runs and sets: 48
+- gold check data/val/val.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
+- gold check data/v2/val/val_v2.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
+
+_External set 2 is where the defect was found: its result is post-hoc, not a pre-registered test. Set 1 and the synthetic test are controls._
+
+_Our records follow the NAV county rule by construction; on real invoices it holds for most companies but not all (e.g. after a seat move), so these gains are an upper bound._
