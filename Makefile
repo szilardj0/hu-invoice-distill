@@ -24,7 +24,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis postal-county bench-variants bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis postal-county taxfix taxfix-all bench-variants bench report
 
 help:  ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -134,6 +134,16 @@ error-analysis:  ## Categorize a run's failures (RUN=<run_id> [SET=test_handmade
 
 postal-county:  ## Postal code -> NAV county table from the Posta xlsx + Wikidata result in data/reference/ (tax-number repair)
 	$(UVRUN) python scripts/build_postal_county.py
+
+TAXFIX_RUNS := teacher_gptoss120b_v2 qwen3.5-2b_v2_s20261215 qwen3.5-2b_v2_s20261216 qwen3.5-2b_v2_s20261217 qwen3.5-2b_s20261215_datefmt qwen3.5-2b_s20261216_datefmt qwen3.5-2b_s20261217_datefmt
+
+taxfix:  ## Tax-number repair of one run into results/<RUN_ID>_taxfix/, then score it (RUN_ID=<id> [SETS="test_external2 ..."])
+	@test -n "$(RUN_ID)" || { echo "taxfix needs RUN_ID=<id>" >&2; exit 2; }
+	$(UVRUN) python scripts/apply_taxfix.py --run-id $(RUN_ID) $(foreach s,$(SETS),--set $(s))
+	$(UVRUN) python -m hu_invoice.infer score --run-id $(RUN_ID)_taxfix
+
+taxfix-all:  ## Tax-number repair of the teacher and the six students (every set they have)
+	for r in $(TAXFIX_RUNS); do $(MAKE) --no-print-directory taxfix RUN_ID=$$r || exit 1; done
 
 bench-variants:  ## Q4_K_M and no-JSON-schema serving variants of the v2 runs (CPU, ~10 min)
 	for s in 20261215 20261216 20261217; do \
