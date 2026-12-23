@@ -601,7 +601,8 @@ numbers below are `results/taxfix/summary.md` verbatim (`scripts/taxfix_report.p
 
 - **Val (development):** the students cross no tax numbers on val, so the rule never fires. On
   gold val invoices it never fires either, and after the two tax numbers are crossed on purpose it
-  swaps back most of them with no wrong swap (gold-check lines below).
+  swaps back most of them with no wrong swap (gold-check line below; val and val_v2 hold the
+  same 500 invoices, so it is one check).
 - **External set 2 (post-hoc, where the defect was found): shown.** Every v2 seed gains field
   accuracy with the interval above 0, and the student/teacher ratio rises when both are repaired.
 - **Synthetic test (control): no change** (the rule never fires there).
@@ -650,7 +651,6 @@ independent set.
 - student/teacher field accuracy, set 2, both_repaired: 1.034 ± 0.003
 - wrong repairs, all runs and sets: 48
 - gold check data/val/val.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
-- gold check data/v2/val/val_v2.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
 
 _External set 2 is where the defect was found: its result is post-hoc, not a pre-registered test. Set 1 and the synthetic test are controls._
 

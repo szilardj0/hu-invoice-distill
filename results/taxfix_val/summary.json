@@ -14,6 +14,8 @@
    "correct_repair": 0,
    "wrong_repair": 0,
    "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
    "tax_swaps_before": 0,
    "tax_swaps_after": 0,
    "field_accuracy_difference": {
@@ -36,6 +38,8 @@
    "correct_repair": 0,
    "wrong_repair": 0,
    "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
    "tax_swaps_before": 0,
    "tax_swaps_after": 0,
    "field_accuracy_difference": {
@@ -58,6 +62,8 @@
    "correct_repair": 0,
    "wrong_repair": 0,
    "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
    "tax_swaps_before": 0,
    "tax_swaps_after": 0,
    "field_accuracy_difference": {
@@ -80,6 +86,8 @@
    "correct_repair": 0,
    "wrong_repair": 0,
    "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
    "tax_swaps_before": 0,
    "tax_swaps_after": 0,
    "field_accuracy_difference": {
@@ -102,6 +110,8 @@
    "correct_repair": 0,
    "wrong_repair": 0,
    "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
    "tax_swaps_before": 0,
    "tax_swaps_after": 0,
    "field_accuracy_difference": {
@@ -124,6 +134,8 @@
    "correct_repair": 0,
    "wrong_repair": 0,
    "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
    "tax_swaps_before": 0,
    "tax_swaps_after": 0,
    "field_accuracy_difference": {
@@ -149,13 +161,6 @@
  },
  "gold_check": {
   "data/val/val.jsonl": {
-   "n": 500,
-   "fired_on_gold": 0,
-   "crossable": 380,
-   "repaired_after_crossing": 290,
-   "repaired_wrongly_after_crossing": 0
-  },
-  "data/v2/val/val_v2.jsonl": {
    "n": 500,
    "fired_on_gold": 0,
    "crossable": 380,

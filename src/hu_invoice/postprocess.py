@@ -27,7 +27,7 @@ _POSTAL = re.compile(r"(?<!\d)(\d{4})(?!\d)\s*(?=[^\W\d_])")
 
 def postal_code(address: str | None) -> str | None:
     """The first 4-digit number in the address that is followed by a word (the town)."""
-    if not address:
+    if not isinstance(address, str):
         return None
     match = _POSTAL.search(address)
     return match.group(1) if match else None
@@ -46,7 +46,7 @@ def allowed_codes(address: str | None, table: Mapping[str, int]) -> frozenset[in
 
 def county_code(tax_number: str | None) -> int | None:
     """The county code of a format-valid tax number; None if invalid or a large-taxpayer code."""
-    if not tax_number or not is_valid_tax_number(tax_number):
+    if not isinstance(tax_number, str) or not is_valid_tax_number(tax_number):
         return None
     code = int(normalize_tax_number(tax_number)[-2:])
     return None if code in NO_COUNTY_CODES else code

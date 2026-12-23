@@ -8,7 +8,7 @@ from typing import Any
 import pytest
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "taxfix_report.py"
-GAL, BALAZS, OTHER = "15183376-2-13", "31053114-2-14", "10331574-2-13"
+PEST_CO, SOMOGY_CO, OTHER = "24680242-2-13", "13579131-2-14", "97531869-2-13"
 
 
 @pytest.fixture(scope="module")
@@ -24,34 +24,37 @@ def inv(seller: str | None, buyer: str | None) -> dict[str, Any]:
     return {"seller": {"tax_number": seller}, "buyer": {"tax_number": buyer}}
 
 
-GOLD = inv(GAL, BALAZS)
+GOLD = inv(PEST_CO, SOMOGY_CO)
 
 
 def test_classify_correct_repair(mod: ModuleType) -> None:
-    assert mod.classify(GOLD, inv(BALAZS, GAL), inv(GAL, BALAZS)) == "correct_repair"
+    assert mod.classify(GOLD, inv(SOMOGY_CO, PEST_CO), inv(PEST_CO, SOMOGY_CO)) == "correct_repair"
 
 
 def test_classify_correct_repair_ignores_formatting(mod: ModuleType) -> None:
-    assert mod.classify(GOLD, inv(BALAZS, GAL), inv("15183376213", BALAZS)) == "correct_repair"
+    assert (
+        mod.classify(GOLD, inv(SOMOGY_CO, PEST_CO), inv("24680242213", SOMOGY_CO))
+        == "correct_repair"
+    )
 
 
 def test_classify_wrong_repair(mod: ModuleType) -> None:
-    assert mod.classify(GOLD, inv(GAL, BALAZS), inv(BALAZS, GAL)) == "wrong_repair"
+    assert mod.classify(GOLD, inv(PEST_CO, SOMOGY_CO), inv(SOMOGY_CO, PEST_CO)) == "wrong_repair"
 
 
 def test_classify_neutral_repair(mod: ModuleType) -> None:
-    assert mod.classify(GOLD, inv(OTHER, GAL), inv(GAL, OTHER)) == "neutral_repair"
+    assert mod.classify(GOLD, inv(OTHER, PEST_CO), inv(PEST_CO, OTHER)) == "neutral_repair"
 
 
 def test_classify_unchanged(mod: ModuleType) -> None:
-    assert mod.classify(GOLD, inv(BALAZS, GAL), inv(BALAZS, GAL)) == "unchanged"
+    assert mod.classify(GOLD, inv(SOMOGY_CO, PEST_CO), inv(SOMOGY_CO, PEST_CO)) == "unchanged"
     assert mod.classify(GOLD, None, None) == "unchanged"
 
 
 def test_tax_swapped(mod: ModuleType) -> None:
-    assert mod.tax_swapped(GOLD, inv(BALAZS, GAL))
-    assert mod.tax_swapped(GOLD, inv(GAL, GAL))  # buyer got the seller's number
-    assert not mod.tax_swapped(GOLD, inv(GAL, BALAZS))
+    assert mod.tax_swapped(GOLD, inv(SOMOGY_CO, PEST_CO))
+    assert mod.tax_swapped(GOLD, inv(PEST_CO, PEST_CO))  # buyer got the seller's number
+    assert not mod.tax_swapped(GOLD, inv(PEST_CO, SOMOGY_CO))
     assert not mod.tax_swapped(GOLD, inv(None, None))
     assert not mod.tax_swapped(GOLD, None)
 
@@ -65,6 +68,7 @@ def test_primary_verdict(mod: ModuleType) -> None:
 def test_control_verdict(mod: ModuleType) -> None:
     assert mod.control_verdict([[-0.01, 0.02], [0.0, 0.0], [0.001, 0.01]]) == "no regression"
     assert mod.control_verdict([[-0.01, 0.02], [-0.02, -0.001]]) == "regression"
+    assert mod.control_verdict([[0.0, 0.01], [0.0, 0.02]]) == "incomplete"  # a seed is missing
 
 
 def gold_row(seller_tax: str, seller_addr: str, buyer_tax: Any, buyer_addr: str) -> dict[str, Any]:
@@ -79,12 +83,12 @@ def gold_row(seller_tax: str, seller_addr: str, buyer_tax: Any, buyer_addr: str)
 def test_gold_check_counts_firing_and_recovery(mod: ModuleType) -> None:
     table = {"2000": 13, "7400": 14}
     rows = [
-        gold_row(GAL, "2000 Szentendre, Fő u. 1.", BALAZS, "7400 Kaposvár, Fő u. 2."),
+        gold_row(PEST_CO, "2000 Szentendre, Fő u. 1.", SOMOGY_CO, "7400 Kaposvár, Fő u. 2."),
         gold_row(
-            GAL, "2000 Szentendre, Fő u. 1.", None, "7400 Kaposvár, Fő u. 2."
+            PEST_CO, "2000 Szentendre, Fő u. 1.", None, "7400 Kaposvár, Fő u. 2."
         ),  # private buyer
         gold_row(
-            GAL, "2000 Szentendre, Fő u. 1.", OTHER, "2000 Szentendre, Fő u. 3."
+            PEST_CO, "2000 Szentendre, Fő u. 1.", OTHER, "2000 Szentendre, Fő u. 3."
         ),  # same county
     ]
     assert mod.gold_check(rows, table) == {
@@ -108,3 +112,15 @@ def test_addresses_crossed(mod: ModuleType) -> None:
     assert mod.addresses_crossed(gold, crossed)
     assert not mod.addresses_crossed(gold, gold)
     assert not mod.addresses_crossed(gold, None)
+
+
+def test_cli_survives_a_non_utf8_console(tmp_path: Path) -> None:
+    import os
+    import subprocess
+    import sys
+
+    env = {**os.environ, "PYTHONIOENCODING": "cp1250"}
+    cmd = [sys.executable, str(SCRIPT), "--run", "none", "--out-dir", str(tmp_path)]
+    done = subprocess.run(cmd, env=env, capture_output=True, check=False)
+    assert done.returncode == 0, done.stderr[-500:]
+    assert "→" in (tmp_path / "summary.md").read_text(encoding="utf-8")

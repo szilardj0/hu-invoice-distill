@@ -24,7 +24,7 @@ define not_implemented
 	@exit 1
 endef
 
-.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis postal-county taxfix taxfix-all bench-variants bench report
+.PHONY: help setup lint format test gen-records render-samples teacher-render handmade-cards tessdata handmade-fill handmade-sample handmade-extract handmade-review handmade-build gen-data gen-data-v2 check-leakage predict-set verdict-v2 eval-set2 baseline baseline-val train finetuned-val finetuned-test eval compare error-analysis postal-county taxfix taxfix-all taxfix-report bench-variants bench report
 
 help:  ## List targets
 	@grep -E '^[a-z0-9-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-15s %s\n", $$1, $$2}'
@@ -144,6 +144,9 @@ taxfix:  ## Tax-number repair of one run into results/<RUN_ID>_taxfix/, then sco
 
 taxfix-all:  ## Tax-number repair of the teacher and the six students (every set they have)
 	for r in $(TAXFIX_RUNS); do $(MAKE) --no-print-directory taxfix RUN_ID=$$r || exit 1; done
+
+taxfix-report:  ## Comparisons + results/taxfix{,_val}/summary.{json,md} for the repaired runs (after taxfix-all)
+	bash scripts/taxfix_report.sh
 
 bench-variants:  ## Q4_K_M and no-JSON-schema serving variants of the v2 runs (CPU, ~10 min)
 	for s in 20261215 20261216 20261217; do \

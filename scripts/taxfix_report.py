@@ -10,6 +10,7 @@ from __future__ import annotations
 import copy
 import json
 import statistics
+import sys
 from collections import Counter
 from pathlib import Path
 from typing import Annotated, Any
@@ -128,8 +129,11 @@ def primary_verdict(lower_bounds: list[float]) -> str:
 
 
 def control_verdict(intervals: list[list[float]]) -> str:
-    """Controls: a regression if any seed's interval lies entirely below 0."""
-    return "regression" if any(hi < 0 for _, hi in intervals) else "no regression"
+    """Controls: a regression if any seed's interval lies entirely below 0; with fewer than the
+    three v2 seeds and no regression seen, "incomplete"."""
+    if any(hi < 0 for _, hi in intervals):
+        return "regression"
+    return "no regression" if len(intervals) == 3 else "incomplete"
 
 
 def _jsonl(path: Path) -> list[dict[str, Any]]:
@@ -308,6 +312,8 @@ def main(
     (out_dir / "summary.json").write_text(text, encoding="utf-8", newline="\n")
     md = render_markdown(summary)
     (out_dir / "summary.md").write_text(md, encoding="utf-8", newline="\n")
+    # The console may not be UTF-8 (Windows cp1250): never let printing fail the report.
+    sys.stdout.reconfigure(errors="replace")  # type: ignore[union-attr]
     typer.echo(md)
 
 

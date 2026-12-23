@@ -13,7 +13,7 @@ from hu_invoice.evaluate import parse_output
 
 SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "apply_taxfix.py"
 TABLE = {"2000": 13, "7400": 14}
-GAL, BALAZS = "15183376-2-13", "31053114-2-14"
+PEST_CO, SOMOGY_CO = "24680242-2-13", "13579131-2-14"
 
 
 @pytest.fixture(scope="module")
@@ -27,8 +27,12 @@ def mod() -> ModuleType:
 
 def pred(seller_tax: str, buyer_tax: str) -> str:
     data: dict[str, Any] = {
-        "seller": {"name": "Gál", "tax_number": seller_tax, "address": "2000 Szentendre, Fő u. 1."},
-        "buyer": {"name": "Balázs", "tax_number": buyer_tax, "address": "7400 Kaposvár, Fő u. 2."},
+        "seller": {
+            "name": "Árpád",
+            "tax_number": seller_tax,
+            "address": "2000 Szentendre, Fő u. 1.",
+        },
+        "buyer": {"name": "Béta", "tax_number": buyer_tax, "address": "7400 Kaposvár, Fő u. 2."},
         "total_gross": 70739,
     }
     return json.dumps(data, ensure_ascii=False)
@@ -40,7 +44,10 @@ def run_dir(tmp_path: Path) -> Path:
     data.write_text('{"id": "a"}\n{"id": "b"}\n', encoding="utf-8")
     run = tmp_path / "results" / "r1"
     run.mkdir(parents=True)
-    rows = [{"id": "a", "output": pred(BALAZS, GAL)}, {"id": "b", "output": pred(GAL, BALAZS)}]
+    rows = [
+        {"id": "a", "output": pred(SOMOGY_CO, PEST_CO)},
+        {"id": "b", "output": pred(PEST_CO, SOMOGY_CO)},
+    ]
     lines = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     (run / "predictions_test_x.jsonl").write_text(lines, encoding="utf-8")
     record = {
@@ -77,7 +84,7 @@ def test_apply_only_changes_tax_fields(mod: ModuleType, run_dir: Path) -> None:
     assert after[1] == before[1]  # untouched row kept as it was
     a0, b0 = parse_output(after[0]["output"]).data, parse_output(before[0]["output"]).data
     assert a0 is not None and b0 is not None
-    assert a0["seller"]["tax_number"] == GAL and a0["buyer"]["tax_number"] == BALAZS
+    assert a0["seller"]["tax_number"] == PEST_CO and a0["buyer"]["tax_number"] == SOMOGY_CO
     for d in (a0, b0):
         d["seller"].pop("tax_number")
         d["buyer"].pop("tax_number")

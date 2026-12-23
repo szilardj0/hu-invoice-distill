@@ -647,13 +647,6 @@
    "crossable": 380,
    "repaired_after_crossing": 290,
    "repaired_wrongly_after_crossing": 0
-  },
-  "data/v2/val/val_v2.jsonl": {
-   "n": 500,
-   "fired_on_gold": 0,
-   "crossable": 380,
-   "repaired_after_crossing": 290,
-   "repaired_wrongly_after_crossing": 0
   }
  }
 }

@@ -29,7 +29,6 @@
 - student/teacher field accuracy, set 2, both_repaired: 1.034 ± 0.003
 - wrong repairs, all runs and sets: 48
 - gold check data/val/val.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
-- gold check data/v2/val/val_v2.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
 
 _External set 2 is where the defect was found: its result is post-hoc, not a pre-registered test. Set 1 and the synthetic test are controls._
 
