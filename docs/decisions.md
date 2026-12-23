@@ -533,3 +533,125 @@ set 2 passed for both training sets (0 shared records, labels or near duplicates
 **Val sanity (Task 5, not used for choices):** v2 on v1 val field accuracy 0.9997, line-item F1
 0.9986 (v1: 0.9998 / 0.9991); on v2 val (with OCR rows) 0.9955 / 0.9949. The v2 val run uses a
 copy named `val_v2.jsonl` because outputs are keyed by the data file's stem.
+
+## 2026-12-23 — Phase 7: serving benchmarks and cost
+
+Design: `docs/superpowers/specs/2026-12-22-phase7-benchmarks-design.md` (approved, criteria fixed
+before running). Student: the v2 run `qwen3.5-2b_v2_s20261215` (Q8_0); all numbers from
+`results/bench/summary.json` (`make bench`); tables below are `results/bench/summary.md` verbatim.
+
+- **llama.cpp instead of vLLM on the GPU,** because vLLM does not install on Windows (2026-12-08).
+  The GPU is the local RTX 3060 12 GB; one server start per run, `-np` = concurrency, 4,096 tokens
+  per slot; warm-up from val, every timed call uncached.
+- **"Laptop CPU" is this desktop:** Intel i7-7700 (4 cores, 2017), 32 GB RAM, llama.cpp with
+  `-dev none -ngl 0 -t 4` (no GPU device; the CPU smoke test's server log showed no CUDA
+  backend). Current laptop CPUs are usually
+  faster, so these CPU latencies are a pessimistic stand-in.
+
+**Criteria (design doc):**
+- **Cost — met.** Student $0.042 per 1,000 invoices on a rented RTX 3060 at $0.17/h (throughput at
+  concurrency 32, 1.12 invoices/s) vs the teacher's $1.86 at Groq list price: 2.3% (0.8% at the
+  $0.062/h median rental price). Measured GPU board energy at concurrency 32: 25 Wh per 1,000.
+- **Latency — not met.** On the same 50 invoices at concurrency 1 the student's p50 / p95 are
+  3.65 s / 8.09 s, the teacher's 2.04 s / 4.35 s. The teacher runs on Groq's inference hardware
+  and streams far more tokens per second than a 2020 consumer GPU, even though it writes ~3.2x
+  more tokens (1,681 vs 519 per set-2 invoice, reasoning included). The student is cheaper, not
+  faster.
+- **Runs on CPU — met.** Both CPU runs completed all 50 invoices with valid JSON; field accuracy
+  on those 50: Q8_0 0.888, Q4_K_M 0.893, GPU Q8_0 0.884 (greedy decoding differs slightly between
+  backends). CPU latency p50 / p95: Q8_0 43.7 s / 94.9 s, Q4_K_M 29.1 s / 64.2 s per invoice —
+  usable for batch or one-off documents, not interactive.
+
+**Accuracy impact (3 seeds, variant minus shipped Q8_0 + JSON schema, paired bootstrap):**
+Q4_K_M costs ~0.3 points of field accuracy and ~0.5-0.8 points of line-item F1, with no seed's
+95% interval on field accuracy excluding 0; decoding without the JSON schema loses ~1% JSON
+validity (every seed) and moves field accuracy by at most 0.6 points, in both directions. Constrained decoding
+stays on; Q4_K_M is a fair choice for the CPU, where it is 1.5x faster.
+
+| run | items | concurrency | throughput /s | p50 s | p95 s | p50 s (50) | p95 s (50) |
+|---|---|---|---|---|---|---|---|
+| cpu_q4km_c1 | 50 | 1 | 0.029 | 29.06 | 64.18 | 29.06 | 64.18 |
+| cpu_q8_c1 | 50 | 1 | 0.019 | 43.66 | 94.94 | 43.66 | 94.94 |
+| gpu_q8_c1 | 195 | 1 | 0.236 | 3.68 | 7.79 | 3.65 | 8.09 |
+| gpu_q8_c32 | 195 | 32 | 1.120 | 23.34 | 47.33 | 25.23 | 47.58 |
+| gpu_q8_c8 | 195 | 8 | 0.860 | 7.88 | 17.18 | 7.96 | 17.50 |
+| teacher_c1 | 50 | 1 | 0.417 | 2.04 | 4.35 | 2.04 | 4.35 |
+
+| cost per 1,000 invoices | USD |
+|---|---|
+| teacher (API list price) | 1.8636 |
+| student, rented GPU at $0.17/h | 0.0422 |
+| student, rented GPU at $0.062/h | 0.0154 |
+
+| variant / set | seeds | Δ JSON valid | Δ field acc. | Δ line-item F1 | Δ fully correct |
+|---|---|---|---|---|---|
+| q4km/test_external2 | 3 | 0.0000 ± 0.0000 | -0.0030 ± 0.0009 | -0.0053 ± 0.0023 | -0.0171 ± 0.0207 |
+| q4km/test_handmade | 3 | 0.0000 ± 0.0052 | -0.0024 ± 0.0026 | -0.0079 ± 0.0034 | -0.0207 ± 0.0187 |
+| nojson/test_external2 | 3 | -0.0120 ± 0.0078 | -0.0032 ± 0.0023 | 0.0011 ± 0.0017 | -0.0034 ± 0.0029 |
+| nojson/test_handmade | 3 | -0.0104 ± 0.0052 | 0.0041 ± 0.0016 | 0.0008 ± 0.0008 | -0.0017 ± 0.0030 |
+
+## 2026-12-23 — Tax-number repair from the NAV county code: not adopted
+
+Design `docs/superpowers/specs/2026-12-23-taxfix-design.md` (criteria fixed before any test-set
+run), plan `docs/superpowers/plans/2026-12-23-taxfix.md`. A deterministic post-processing rule
+swaps the two tax numbers when both contradict their own party's address (postal code → NAV
+county code, table from the Magyar Posta postcode file + Wikidata, `make postal-county`) and both
+fit after the swap. Applied the same way to the teacher and all six students (`make taxfix-all`);
+numbers below are `results/taxfix/summary.md` verbatim (`scripts/taxfix_report.py`).
+
+- **Val (development):** the students cross no tax numbers on val, so the rule never fires. On
+  gold val invoices it never fires either, and after the two tax numbers are crossed on purpose it
+  swaps back most of them with no wrong swap (gold-check line below; val and val_v2 hold the
+  same 500 invoices, so it is one check).
+- **External set 2 (post-hoc, where the defect was found): shown.** Every v2 seed gains field
+  accuracy with the interval above 0, and the student/teacher ratio rises when both are repaired.
+- **Synthetic test (control): no change** (the rule never fires there).
+- **Set 1, handmade (control): regression.** The rule makes correct tax numbers wrong on 5–7
+  invoices per v2 seed, and two seeds' intervals lie entirely below 0. Diagnosis: on these layouts
+  the model often crosses the **addresses** instead of the tax numbers (parenthesised column, an
+  exact-match lower bound). Seen from the output, "tax numbers crossed" and "addresses crossed"
+  are the same inconsistency, and the rule trusts the addresses.
+
+**Decision:** the pre-registered control failed, so the repair is not part of the shipped
+pipeline and the raw numbers stay the headline. The rule is not changed after seeing set 1:
+tuning it there would turn a control into a training set. What it does show: the tax-number /
+address consistency check finds a real error on both sets, but cannot say which field is wrong.
+A later version could flag the inconsistency instead of swapping, or decide with a second cue
+(e.g. which address the bank account or the letterhead sits next to); judging that needs a new
+independent set.
+
+| run / set | n | correct | wrong (addresses crossed) | neutral | tax swaps before → after | Δ field accuracy [95% CI] |
+|---|---|---|---|---|---|---|
+| teacher_gptoss120b_v2/test | 500 | 0 | 0 (0) | 0 | 1 → 1 | +0.0000 [+0.0000, +0.0000] |
+| teacher_gptoss120b_v2/test_handmade | 193 | 1 | 4 (4) | 0 | 27 → 30 | -0.0031 [-0.0073, +0.0005] |
+| teacher_gptoss120b_v2/test_external2 | 195 | 6 | 2 (1) | 0 | 32 → 28 | +0.0026 [-0.0015, +0.0067] |
+| qwen3.5-2b_v2_s20261215/test | 500 | 0 | 0 (0) | 0 | 0 → 0 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_v2_s20261215/test_handmade | 193 | 0 | 5 (3) | 0 | 23 → 28 | -0.0036 [-0.0073, -0.0010] |
+| qwen3.5-2b_v2_s20261215/test_external2 | 195 | 14 | 0 (0) | 0 | 31 → 17 | +0.0115 [+0.0056, +0.0182] |
+| qwen3.5-2b_v2_s20261216/test | 500 | 0 | 0 (0) | 0 | 0 → 0 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_v2_s20261216/test_handmade | 193 | 1 | 7 (4) | 0 | 23 → 29 | -0.0052 [-0.0104, -0.0010] |
+| qwen3.5-2b_v2_s20261216/test_external2 | 195 | 18 | 1 (1) | 0 | 40 → 23 | +0.0138 [+0.0077, +0.0210] |
+| qwen3.5-2b_v2_s20261217/test | 500 | 0 | 0 (0) | 0 | 1 → 1 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_v2_s20261217/test_handmade | 193 | 3 | 7 (6) | 0 | 22 → 26 | -0.0036 [-0.0093, +0.0021] |
+| qwen3.5-2b_v2_s20261217/test_external2 | 195 | 14 | 4 (2) | 0 | 33 → 23 | +0.0072 [+0.0010, +0.0138] |
+| qwen3.5-2b_s20261215_datefmt/test | 500 | 0 | 0 (0) | 0 | 3 → 3 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_s20261215_datefmt/test_handmade | 193 | 3 | 6 (4) | 0 | 23 → 26 | -0.0031 [-0.0073, +0.0010] |
+| qwen3.5-2b_s20261215_datefmt/test_external2 | 195 | 11 | 2 (1) | 0 | 32 → 23 | +0.0059 [+0.0000, +0.0115] |
+| qwen3.5-2b_s20261216_datefmt/test | 500 | 0 | 0 (0) | 0 | 1 → 1 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_s20261216_datefmt/test_handmade | 193 | 3 | 2 (2) | 0 | 23 → 22 | +0.0005 [-0.0026, +0.0041] |
+| qwen3.5-2b_s20261216_datefmt/test_external2 | 195 | 6 | 1 (1) | 0 | 32 → 27 | +0.0036 [+0.0005, +0.0077] |
+| qwen3.5-2b_s20261217_datefmt/test | 500 | 0 | 0 (0) | 0 | 0 → 0 | +0.0000 [+0.0000, +0.0000] |
+| qwen3.5-2b_s20261217_datefmt/test_handmade | 193 | 1 | 5 (5) | 0 | 21 → 25 | -0.0036 [-0.0078, +0.0000] |
+| qwen3.5-2b_s20261217_datefmt/test_external2 | 195 | 13 | 2 (0) | 0 | 32 → 21 | +0.0069 [+0.0018, +0.0123] |
+
+- **primary_set2_post_hoc**: shown (every v2 seed: field accuracy (taxfix - raw) 95% CI lower bound > 0)
+- **control_test**: no regression (regression if any v2 seed's field-accuracy interval lies entirely below 0)
+- **control_test_handmade**: regression (regression if any v2 seed's field-accuracy interval lies entirely below 0)
+- student/teacher field accuracy, set 2, raw: 1.025 ± 0.004
+- student/teacher field accuracy, set 2, both_repaired: 1.034 ± 0.003
+- wrong repairs, all runs and sets: 48
+- gold check data/val/val.jsonl: fired on gold 0/500; after crossing repaired 290/380, wrongly 0
+
+_External set 2 is where the defect was found: its result is post-hoc, not a pre-registered test. Set 1 and the synthetic test are controls._
+
+_Our records follow the NAV county rule by construction; on real invoices it holds for most companies but not all (e.g. after a seat move), so these gains are an upper bound._

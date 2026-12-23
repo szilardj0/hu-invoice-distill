@@ -1,0 +1,652 @@
+{
+ "runs": [
+  "teacher_gptoss120b_v2",
+  "qwen3.5-2b_v2_s20261215",
+  "qwen3.5-2b_v2_s20261216",
+  "qwen3.5-2b_v2_s20261217",
+  "qwen3.5-2b_s20261215_datefmt",
+  "qwen3.5-2b_s20261216_datefmt",
+  "qwen3.5-2b_s20261217_datefmt"
+ ],
+ "sets": [
+  "test",
+  "test_handmade",
+  "test_external2"
+ ],
+ "cells": {
+  "teacher_gptoss120b_v2/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 1,
+   "tax_swaps_after": 1,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "teacher_gptoss120b_v2/test_handmade": {
+   "n": 193,
+   "correct_repair": 1,
+   "wrong_repair": 4,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 4,
+   "wrong_repair_ids": [
+    "hm-079",
+    "hm-083",
+    "hm-090",
+    "hm-091"
+   ],
+   "tax_swaps_before": 27,
+   "tax_swaps_after": 30,
+   "field_accuracy_difference": {
+    "estimate": -0.0031,
+    "ci95": [
+     -0.0073,
+     0.0005
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "teacher_gptoss120b_v2/test_external2": {
+   "n": 195,
+   "correct_repair": 6,
+   "wrong_repair": 2,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 1,
+   "wrong_repair_ids": [
+    "hm-114",
+    "hm-159"
+   ],
+   "tax_swaps_before": 32,
+   "tax_swaps_after": 28,
+   "field_accuracy_difference": {
+    "estimate": 0.0026,
+    "ci95": [
+     -0.0015,
+     0.0067
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261215/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 0,
+   "tax_swaps_after": 0,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261215/test_handmade": {
+   "n": 193,
+   "correct_repair": 0,
+   "wrong_repair": 5,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 3,
+   "wrong_repair_ids": [
+    "hm-062",
+    "hm-070",
+    "hm-079",
+    "hm-083",
+    "hm-091"
+   ],
+   "tax_swaps_before": 23,
+   "tax_swaps_after": 28,
+   "field_accuracy_difference": {
+    "estimate": -0.0036,
+    "ci95": [
+     -0.0073,
+     -0.001
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261215/test_external2": {
+   "n": 195,
+   "correct_repair": 14,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 31,
+   "tax_swaps_after": 17,
+   "field_accuracy_difference": {
+    "estimate": 0.0115,
+    "ci95": [
+     0.0056,
+     0.0182
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0564,
+    "ci95": [
+     0.0256,
+     0.0923
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261216/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 0,
+   "tax_swaps_after": 0,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261216/test_handmade": {
+   "n": 193,
+   "correct_repair": 1,
+   "wrong_repair": 7,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 4,
+   "wrong_repair_ids": [
+    "hm-062",
+    "hm-070",
+    "hm-079",
+    "hm-083",
+    "hm-090",
+    "hm-091",
+    "hm-121"
+   ],
+   "tax_swaps_before": 23,
+   "tax_swaps_after": 29,
+   "field_accuracy_difference": {
+    "estimate": -0.0052,
+    "ci95": [
+     -0.0104,
+     -0.001
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261216/test_external2": {
+   "n": 195,
+   "correct_repair": 18,
+   "wrong_repair": 1,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 1,
+   "wrong_repair_ids": [
+    "hm-114"
+   ],
+   "tax_swaps_before": 40,
+   "tax_swaps_after": 23,
+   "field_accuracy_difference": {
+    "estimate": 0.0138,
+    "ci95": [
+     0.0077,
+     0.021
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0615,
+    "ci95": [
+     0.0308,
+     0.0974
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261217/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 1,
+   "tax_swaps_after": 1,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261217/test_handmade": {
+   "n": 193,
+   "correct_repair": 3,
+   "wrong_repair": 7,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 6,
+   "wrong_repair_ids": [
+    "hm-046",
+    "hm-070",
+    "hm-079",
+    "hm-080",
+    "hm-083",
+    "hm-090",
+    "hm-091"
+   ],
+   "tax_swaps_before": 22,
+   "tax_swaps_after": 26,
+   "field_accuracy_difference": {
+    "estimate": -0.0036,
+    "ci95": [
+     -0.0093,
+     0.0021
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_v2_s20261217/test_external2": {
+   "n": 195,
+   "correct_repair": 14,
+   "wrong_repair": 4,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 2,
+   "wrong_repair_ids": [
+    "hm-114",
+    "hm-130",
+    "hm-187",
+    "hm-196"
+   ],
+   "tax_swaps_before": 33,
+   "tax_swaps_after": 23,
+   "field_accuracy_difference": {
+    "estimate": 0.0072,
+    "ci95": [
+     0.001,
+     0.0138
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0513,
+    "ci95": [
+     0.0255,
+     0.0821
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261215_datefmt/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 3,
+   "tax_swaps_after": 3,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261215_datefmt/test_handmade": {
+   "n": 193,
+   "correct_repair": 3,
+   "wrong_repair": 6,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 4,
+   "wrong_repair_ids": [
+    "hm-062",
+    "hm-070",
+    "hm-079",
+    "hm-080",
+    "hm-090",
+    "hm-091"
+   ],
+   "tax_swaps_before": 23,
+   "tax_swaps_after": 26,
+   "field_accuracy_difference": {
+    "estimate": -0.0031,
+    "ci95": [
+     -0.0073,
+     0.001
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261215_datefmt/test_external2": {
+   "n": 195,
+   "correct_repair": 11,
+   "wrong_repair": 2,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 1,
+   "wrong_repair_ids": [
+    "hm-159",
+    "hm-186"
+   ],
+   "tax_swaps_before": 32,
+   "tax_swaps_after": 23,
+   "field_accuracy_difference": {
+    "estimate": 0.0059,
+    "ci95": [
+     0.0,
+     0.0115
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0205,
+    "ci95": [
+     0.0051,
+     0.041
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261216_datefmt/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 1,
+   "tax_swaps_after": 1,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261216_datefmt/test_handmade": {
+   "n": 193,
+   "correct_repair": 3,
+   "wrong_repair": 2,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 2,
+   "wrong_repair_ids": [
+    "hm-079",
+    "hm-091"
+   ],
+   "tax_swaps_before": 23,
+   "tax_swaps_after": 22,
+   "field_accuracy_difference": {
+    "estimate": 0.0005,
+    "ci95": [
+     -0.0026,
+     0.0041
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261216_datefmt/test_external2": {
+   "n": 195,
+   "correct_repair": 6,
+   "wrong_repair": 1,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 1,
+   "wrong_repair_ids": [
+    "hm-130"
+   ],
+   "tax_swaps_before": 32,
+   "tax_swaps_after": 27,
+   "field_accuracy_difference": {
+    "estimate": 0.0036,
+    "ci95": [
+     0.0005,
+     0.0077
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0205,
+    "ci95": [
+     0.0051,
+     0.041
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261217_datefmt/test": {
+   "n": 500,
+   "correct_repair": 0,
+   "wrong_repair": 0,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [],
+   "tax_swaps_before": 0,
+   "tax_swaps_after": 0,
+   "field_accuracy_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261217_datefmt/test_handmade": {
+   "n": 193,
+   "correct_repair": 1,
+   "wrong_repair": 5,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 5,
+   "wrong_repair_ids": [
+    "hm-043",
+    "hm-046",
+    "hm-079",
+    "hm-090",
+    "hm-091"
+   ],
+   "tax_swaps_before": 21,
+   "tax_swaps_after": 25,
+   "field_accuracy_difference": {
+    "estimate": -0.0036,
+    "ci95": [
+     -0.0078,
+     0.0
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "qwen3.5-2b_s20261217_datefmt/test_external2": {
+   "n": 195,
+   "correct_repair": 13,
+   "wrong_repair": 2,
+   "neutral_repair": 0,
+   "wrong_repair_addresses_crossed": 0,
+   "wrong_repair_ids": [
+    "hm-114",
+    "hm-196"
+   ],
+   "tax_swaps_before": 32,
+   "tax_swaps_after": 21,
+   "field_accuracy_difference": {
+    "estimate": 0.0069,
+    "ci95": [
+     0.0018,
+     0.0123
+    ]
+   },
+   "fully_correct_difference": {
+    "estimate": 0.0359,
+    "ci95": [
+     0.0103,
+     0.0667
+    ]
+   }
+  }
+ },
+ "verdicts": {
+  "post_hoc_note": "External set 2 is where the defect was found: its result is post-hoc, not a pre-registered test. Set 1 and the synthetic test are controls.",
+  "caveat": "Our records follow the NAV county rule by construction; on real invoices it holds for most companies but not all (e.g. after a seat move), so these gains are an upper bound.",
+  "primary_set2_post_hoc": {
+   "rule": "every v2 seed: field accuracy (taxfix - raw) 95% CI lower bound > 0",
+   "lower_bounds": [
+    0.0056,
+    0.0077,
+    0.001
+   ],
+   "verdict": "shown"
+  },
+  "student_teacher_ratio_set2": {
+   "raw": {
+    "mean": 1.0246000000000002,
+    "std": 0.004095119045888661
+   },
+   "both_repaired": {
+    "mean": 1.0338333333333334,
+    "std": 0.003121431295629228
+   }
+  },
+  "control_test": {
+   "rule": "regression if any v2 seed's field-accuracy interval lies entirely below 0",
+   "intervals": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ],
+   "verdict": "no regression"
+  },
+  "control_test_handmade": {
+   "rule": "regression if any v2 seed's field-accuracy interval lies entirely below 0",
+   "intervals": [
+    [
+     -0.0073,
+     -0.001
+    ],
+    [
+     -0.0104,
+     -0.001
+    ],
+    [
+     -0.0093,
+     0.0021
+    ]
+   ],
+   "verdict": "regression"
+  },
+  "wrong_repairs_total": 48
+ },
+ "gold_check": {
+  "data/val/val.jsonl": {
+   "n": 500,
+   "fired_on_gold": 0,
+   "crossable": 380,
+   "repaired_after_crossing": 290,
+   "repaired_wrongly_after_crossing": 0
+  }
+ }
+}

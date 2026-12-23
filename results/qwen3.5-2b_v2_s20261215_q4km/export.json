@@ -1,0 +1,5 @@
+{
+  "gguf": "C:/Users/szilard/llm/models/finetuned/qwen3.5-2b_v2_s20261215/qwen3.5-2b_v2_s20261215-Q4_K_M.gguf",
+  "sha256": "8eb771e977a18e47b4ebfb6efc780eefaece4c3be56cac339e558a55443fef54",
+  "server_args": []
+}

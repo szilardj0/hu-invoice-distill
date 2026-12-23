@@ -1,0 +1,10 @@
+# Hungarian settlements (every item with a KSH settlement code, P939) and the county (megye,
+# Q188604) they lie in, following "located in" (P131) upward. Budapest has no county.
+SELECT ?item ?name ?ksh ?county ?countyName WHERE {
+  ?item wdt:P939 ?ksh .
+  ?item rdfs:label ?name . FILTER(LANG(?name) = "hu")
+  OPTIONAL {
+    ?item wdt:P131+ ?county . ?county wdt:P31 wd:Q188604 .
+    ?county rdfs:label ?countyName . FILTER(LANG(?countyName) = "hu")
+  }
+}
